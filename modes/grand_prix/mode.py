@@ -4,7 +4,7 @@
   another. If it runs out, the last ball held is kicked back out.
 - The first and the second ball held are jackpots, once each. All three held is the super jackpot
   instead: the holes let go, and it starts over.
-- A drain empties the holes.
+- A drain empties the holes. So does holding every ball that's left: one is always in play.
 - Every lap is a leader bonus, worth more each time.
 """
 
@@ -12,6 +12,7 @@ from typing import Any
 
 from vukery import BallHold, Multiball, on
 
+from ..green_flag.chains import empty
 from ..multiballs.base import OVER, MultiballMode
 from ..pit.theme import PINK
 from .scenes import grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus
@@ -60,6 +61,9 @@ class GrandPrix(MultiballMode):
     def mode_stop(self, **_: Any) -> None:
         super().mode_stop()
         self.empty_holes()
+        # here and not in the race, which may have ended first: GRAND and PRIX are earned again
+        empty(self.player, "grand")
+        empty(self.player, "prix")
 
     def release_locks(self) -> None:
         """The locked balls join in. They weren't in play, so the multiball counts them now and
@@ -85,7 +89,11 @@ class GrandPrix(MultiballMode):
             self.post("grand_prix_jackpot", holes=total_balls_held)
             self.play_sound("jackpot")
             self.show_jackpot()
-        self.delay("hurry_up", HURRY_UP, self.too_late)
+
+        if total_balls_held >= self.machine.game.balls_in_play:
+            self.empty_holes()
+        else:
+            self.delay("hurry_up", HURRY_UP, self.too_late)
 
     def win(self) -> None:
         self.jackpots = 0

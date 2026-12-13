@@ -1,8 +1,9 @@
 """Grand Prix's locks: light GRAND and the Pot Hole keeps a ball, light PRIX and the Oil Slick does.
 
 Each lock kicks out another ball to play on with. With both locked, the Backfire Hole starts Grand
-Prix Multiball. The holes let go of their balls as the player's ball ends, but the locks still
-count: the multiball takes what it's missing from the trough.
+Prix Multiball. Nothing locks during a multiball: there are only three balls. The holes let go of
+theirs as the player's ball ends, or when another multiball needs them, but the locks still count:
+Grand Prix takes what it's missing from the trough.
 """
 
 from typing import Any
@@ -10,7 +11,7 @@ from typing import Any
 from vukery import BallHold, Mode, on
 
 from ..green_flag.chains import is_full
-from ..multiballs.running import is_running
+from ..multiballs.running import is_running, multiball_running
 
 
 class GrandPrixLocks(Mode):
@@ -32,9 +33,9 @@ class GrandPrixLocks(Mode):
     @on.event("player_is_prix_locked")
     @on.event("mode_green_flag_started")
     @on.event("mode_green_flag_stopped")
-    @on.event("mode_grand_prix_started")
-    @on.event("mode_red_line_started")
+    @on.event("multiball_started")
     @on.event("multiball_stopped")
+    @on.event("ball_drain", priority=-2000)      # once it's been counted
     def update(self, **_: Any) -> None:
         """Each hole holds a ball only while its lock is lit."""
         for chain, hole in self.locks.items():
@@ -45,7 +46,8 @@ class GrandPrixLocks(Mode):
 
     def is_lit(self, chain: str) -> bool:
         racing = is_running(self.machine, "green_flag")
-        busy = is_running(self.machine, "grand_prix") or is_running(self.machine, "red_line")
+        # the balls are all busy: a multiball's on, or still has two of them out
+        busy = multiball_running(self.machine) or self.machine.game.balls_in_play > 1
         # any hole starts Red Line when it's ready
         red_line_next = self.machine.modes["multiballs"].red_line_ready()
         if not racing or busy or red_line_next:

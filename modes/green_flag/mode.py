@@ -12,7 +12,7 @@ from vukery.shows import flash
 
 from ..multiballs.running import is_running, multiball_running
 from ..pit.theme import LIME, ORANGE, RED, YELLOW
-from .chains import FULL, count, empty, is_full, step
+from .chains import FULL, count, is_full, step
 from .scenes import countdown, get_ready, green_flag, race
 from .shows import grooveline_run, lap_chaser, under_green
 
@@ -195,11 +195,6 @@ class GreenFlag(Mode):
             self.post("chain_complete", chain="prix")
             if count(self.player, "awareness") == 0:
                 self.play_sound("awareness", delay=2)
-
-    @on.event("mode_grand_prix_stopped")
-    def grand_prix_over(self, **_: Any) -> None:
-        empty(self.player, "grand")
-        empty(self.player, "prix")
 
     @on.event("player_grooveline_counter_count")
     @on.event("multiball_started")

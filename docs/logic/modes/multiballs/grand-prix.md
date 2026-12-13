@@ -21,7 +21,9 @@ Activation
 Each lock kicks out another ball to play on with. The holes let their balls go when the player's
 ball ends, but the locks still count on the next one.
 
-When Red Line is ready, any hole starts that instead, so nothing locks.
+When Red Line is ready, any hole starts that instead, so nothing locks. Nothing locks during a
+multiball either, or with more than one ball in play. If another multiball starts with both locked,
+it needs one of them back: the hole lets go, and the lock still counts.
 
 ![Backfire Hole](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/backfire.jpeg)
 
@@ -37,7 +39,9 @@ Get the balls back into the same three holes. The ball hold is `holes` in
    sequence.
 1. All three held is the **Super Jackpot** (500,000) instead. The holes let go, the multiplier steps
    up and the sequence starts over.
-1. A drain empties every hole.
+1. A drain empties every hole, and so does holding every ball that's left: there's always one to
+   play.
+1. However it ends, GRAND and PRIX go out, so it has to be earned again.
 1. Every lap is a **Leader Bonus**: 20,000 more each lap, up to 100,000.
 
 Lights
