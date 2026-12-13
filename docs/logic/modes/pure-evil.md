@@ -7,6 +7,8 @@ A random problem the player needs to deal with: `modes/pure_evil/mode.py`.
 
 ![Pure Evil Mode](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/pure-evil.jpeg)
 
+![Pure Evil on the display](../../images/screens/pure-evil.jpg)
+
 Activation
 ----------
 

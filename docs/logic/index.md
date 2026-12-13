@@ -12,6 +12,13 @@ Running the Game
 
 **The tools below** (`bin/`) still write to the MPF version's folders (see `MIGRATION.md`).
 
+Screenshots
+-----------
+
+The display's pictures in these docs are drawn by the game itself, 640 wide. After changing a screen,
+take them again: `uv run python scripts/screenshots.py`, or with names for only some (`pit bonus`). It
+needs `ffmpeg`.
+
 Synthesis Call outs
 -------------------
 

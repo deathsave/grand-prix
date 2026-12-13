@@ -30,6 +30,8 @@ Out of the gate, try to get into the Backfire Hole with a skillful plunge. This 
 
 **Lost out there?** Hold both flippers for 5 seconds and the Pit Crew shows you what to do in the mode you're playing. Let go to get back to the race.
 
+![A Pit Crew tip during Grooveline Multiball](images/screens/hold-for-tip.jpg)
+
 #### Skill Shots
 
 **Backfire Skill Shot** (Ball 1 launch)
@@ -42,11 +44,13 @@ Plunge directly into the Backfire Hole on your first launch:
 
 **Off the Line** (Under a Green Flag)
 
+![Off the Line!](images/screens/off-the-line.jpg)
 
 When a ball begins under a Green Flag, a chime countdown keeps you honest (the display counts along: Get Ready, 3, 2, 1, Race!). Launch the ball out of the shooter lane right on the final ding (you get a split second either side) to pocket an extra 25,000 points (and a Luxury insert) with a shit-eating grin. Still sitting in the shooter lane when the window closes? You'll hear about being late.
 
 #### Green-flag (Main Mode)
 
+![Racing under green](images/screens/green-flag.jpg)
 
 With a well-oiled vehicle, the race begins:
 
@@ -75,6 +79,8 @@ The ball start has a 10 second ball save once you hit the playfield.
 
 ![Backfire Hole](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/backfire.jpeg)
 
+![Backfire Pops](images/screens/backfire.jpg)
+
 When returning to the pit, your engine may "backfire just right". After leaving Green Flag:
 
 - You have 15 seconds to hit the Spinner, then enter the Backfire Hole
@@ -86,11 +92,15 @@ before getting back under green.
 
 #### Red Flag
 
+![The red flag](images/screens/red-flag.jpg)
+
 A multi-car wreck now and then brings out the red flag (not during a multiball). The race stops: scoring drops to the pit's, and topping up the pit (or Backfire) won't get you going again. The pit lights chase toward the Pot Hole and GRAND flashes: get in there to restart the race, or it's over for that ball.
 
 #### End of Ball Bonus
 
 ![Bonus](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/bonus.jpeg)
+
+![The results board](images/screens/bonus.jpg)
 
 At the end of each ball, the bonus is tallied on a results board and added to your score. Only what you've earned is shown:
 
@@ -114,6 +124,8 @@ The multiplier (1X, 2X, 5X) multiplies the playfield switches, laps and the regu
 
 ### Extra Ball
 
+![The extra ball, lit](images/screens/extra-ball-lit.jpg)
+
 Light PRIX, then show some awareness: hit the right standing target 4 more times *without* falling into the Oil Slick beside it. That lights the extra ball; roll through the right inlane to collect it.
 
 ### Replay
@@ -131,6 +143,8 @@ Three special modes build up to the activation of a fourth, wizard mode.
 Laps light both Grooveline and Lap of Luxury, so they're often ready together. Then the multiball target starts Lap of Luxury first, and Grooveline starts the moment it's over (they don't run at the same time).
 
 #### Grooveline Multiball 1/3
+
+![Grooveline Multiball](images/screens/grooveline.jpg)
 
 ![Grooveline B](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/grooveline-b.jpeg)
 
@@ -156,6 +170,8 @@ lane, the multiball target, and the Pot Hole or the target below it.
 
 #### Lap of Luxury Multiball 2/3
 
+![Lap of Luxury Multiball](images/screens/luxury.jpg)
+
 ![Luxury](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/luxury.jpeg)
 
 Race in style during Green Flag across multiple balls to max out the bonus, lighting all inserts in the North-East chain and qualifying the "Lap of Luxury".
@@ -178,6 +194,8 @@ Each Luxury step lights an insert (worth 10,000 in the end of ball bonus). Steps
 - Playing it (once it ends) marks it done and advances Red Line progress
 
 #### Grand Prix Multiball 3/3
+
+![Grand Prix Multiball](images/screens/grand-prix.jpg)
 
 ![Prix](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/prix.jpeg)
 
@@ -216,6 +234,8 @@ Slick and the Backfire Hole):
 
 #### Red Line (Wizard Mode)
 
+![Red Line](images/screens/red-line.jpg)
+
 Play all three special modes — Grooveline, Lap of Luxury, and Grand Prix — to qualify Red Line (the multiball lamp blinks). Enter any hole (the Pot Hole, the Oil Slick, or the Backfire Hole) to start the wizard mode: a 3 ball multiball with a full minute of ball save.
 
 After Red Line, play Grooveline and Grand Prix again to get back to it (Lap of Luxury stays done). Pure Evil can't show up during Red Line.
@@ -229,6 +249,8 @@ After Red Line, play Grooveline and Grand Prix again to get back to it (Lap of L
 ### Pure Evil
 
 ![Pure Evil](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/pure-evil.jpeg)
+
+![Pure Evil](images/screens/pure-evil.jpg)
 
 Beware the "Pure Evil" straight from James Cameron's nitemarish dreams. It shows up on a random lap:
 

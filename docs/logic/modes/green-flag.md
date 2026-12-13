@@ -1,11 +1,11 @@
 Green Flag Mode
 ===============
 
-    Updated 12/12/26.
+    Updated 12/13/26.
 
 The main mode, `modes/green_flag/mode.py`.
 
-![Green Flag Mode](https://github.com/deathsave/grand-prix/raw/main/misc/images/screens/green-flag.png)
+![Green Flag Mode](../../images/screens/green-flag.jpg)
 
 Activation
 ----------
@@ -65,3 +65,7 @@ Off the Line
 Each green flag starts `under_green` (`modes/green_flag/shows.py`): the chimes and signal lights count down
 with "Get Ready", 3, 2, 1 and "Race!" on the display. A plunge within about half a second of the
 final ding is Off the Line (`modes/skill_shots/mode.py`): 25,000 points and a Luxury step.
+
+![The countdown](../../images/screens/countdown.jpg)
+
+![Off the Line](../../images/screens/off-the-line.jpg)

@@ -10,6 +10,10 @@ what starts it, and `base.py` is what each is built on.
 
 ![Luxury](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/luxury.jpeg)
 
+![Lap of Luxury Multiball](../../../images/screens/luxury.jpg)
+
+![A Lap of Luxury jackpot](../../../images/screens/luxury-jackpot.jpg)
+
 Activation
 ----------
 

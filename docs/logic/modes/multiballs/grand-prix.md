@@ -9,7 +9,9 @@ Grand Prix Multiball
 What every multiball shares is in `modes/multiballs/`: `mode.py` decides which one is ready and
 what starts it, and `base.py` is what each is built on.
 
-![Grand Prix Multiball](https://github.com/deathsave/grand-prix/raw/main/assets/images/grand-prix.png)
+![Grand Prix Multiball](../../../images/screens/grand-prix.jpg)
+
+![A Grand Prix jackpot](../../../images/screens/grand-prix-jackpot.jpg)
 
 Activation
 ----------
@@ -43,6 +45,8 @@ Get the balls back into the same three holes. The ball hold is `holes` in
    play.
 1. However it ends, GRAND and PRIX go out, so it has to be earned again.
 1. Every lap is a **Leader Bonus**: 20,000 more each lap, up to 100,000.
+
+![The leader bonus](../../../images/screens/leader-bonus.jpg)
 
 Lights
 ------

@@ -1,7 +1,9 @@
 Replay
 ======
 
-    Updated 12/12/26.
+    Updated 12/13/26.
+
+![Replay!](../images/screens/replay.jpg)
 
 `modes/replay/mode.py`. A player whose score passes the replay score gets one, once a game: an extra
 ball on free play, or a credit (there's no credits mode in the vukery version yet, so for now it's

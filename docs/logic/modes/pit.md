@@ -1,11 +1,11 @@
 Pit Mode
 ========
 
-    Updated 12/12/26.
+    Updated 12/13/26.
 
 The base mode, `modes/pit/mode.py`. It runs under everything else for as long as a ball is in play.
 
-![Pit Mode](https://github.com/deathsave/grand-prix/raw/main/misc/images/screens/pit.png)
+![Pit Mode](../../images/screens/pit.jpg)
 
 What it does
 ------------

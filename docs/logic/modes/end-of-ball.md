@@ -19,6 +19,8 @@ Only what was earned gets a line, 4 seconds apart, then the total goes to the sc
 earned nothing has no bonus. The Luxury inserts go out one a second to the chimes, as the 1976
 game's bonus did. Both flippers together hurry it along. A tilted ball has none.
 
+![The results board](../../images/screens/bonus.jpg)
+
 High Scores
 -----------
 

@@ -64,3 +64,8 @@ a:hover {
 .md-nav {
   background: #0d0d1a;
 }
+
+/* the pictures of the display (scripts/screenshots.py) */
+img[src*="images/screens/"] {
+  max-width: min(640px, 100%);
+}

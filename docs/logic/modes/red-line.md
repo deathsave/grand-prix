@@ -10,6 +10,8 @@ with 60 seconds of ball save.
 Leaving it puts Grooveline and Grand Prix back to not played, so those two earn another go. Lap of
 Luxury stays played. Pure Evil stays out.
 
+![Red Line](../../images/screens/red-line.jpg)
+
 Shots
 -----
 
@@ -23,6 +25,8 @@ Shots
    **Checkered Flag** (2,000,000). Then it's 1st gear again.
 
 Each shift counts in `shift_count`.
+
+![At the red line](../../images/screens/red-line-shift.jpg)
 
 Sound
 -----
