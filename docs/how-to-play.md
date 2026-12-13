@@ -8,7 +8,7 @@ Strap in for Grand Prix '86!
 
 The homebrew pinball thrill ride where speed meets spaghetti code, and every multiball is a minor miracle!
 
-![Attract Slide](https://raw.githubusercontent.com/deathsave/grand-prix/refs/heads/main/images/preload/splash.png)
+![Attract Slide](https://raw.githubusercontent.com/deathsave/grand-prix/refs/heads/main/assets/images/splash.png)
 
 **Your quest**: fuel up, fix up, and fly through laps in Green Flag Mode, where orbit shots rack up points and wear and tear sends you back to the pit. Smash your way through Backfire Pops for a frenzy of bumpers that skips the pit stop entirely. Craving more chaos? Play Grooveline, Lap of Luxury, and the gloriously glitchy Grand Prix multiballs—each one lighting up inserts like a disco ball with a loose wire. Play all three to unlock the Red Line Wizard Mode: three balls, a tach in the backbox, and five gears to shift through on the way to the checkered flag. And keep an eye out for Pure Evil.
 

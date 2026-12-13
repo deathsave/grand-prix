@@ -8,7 +8,7 @@ Grooveline Multiball
 What every multiball shares is in `modes/multiballs/`: `mode.py` decides which one is ready and
 what starts it, and `base.py` is what each is built on.
 
-![Grooveline Multiball](https://github.com/deathsave/grand-prix/raw/main/images/preload/grooveline.png)
+![Grooveline Multiball](https://github.com/deathsave/grand-prix/raw/main/assets/images/grooveline.png)
 
 Activation
 ----------

@@ -1,10 +1,10 @@
 # Migrating Grand Prix '86 from MPF to vukery
 
-Grand Prix runs on the [Mission Pinball Framework](https://missionpinball.org) 0.57. This branch
-moves it to [vukery](https://github.com/vukery/vukery), starting from `vibes` at `8562c0d`, the
-version on the machine. Anything not moved yet is listed below, so nothing is lost quietly.
+Grand Prix ran on the [Mission Pinball Framework](https://missionpinball.org) 0.57. This branch
+moves it to [vukery](https://github.com/vukery/vukery), starting from the MPF version at
+`8562c0d`, the last one on the machine. Anything not moved yet is listed below, so nothing is lost quietly.
 
-The MPF version is on `vibes`, and in this branch's history before its first commit.
+The MPF version is on the `mpf` branch, and in this branch's history before its first commit.
 
 Play what's here with `uv run vuk me`, and run the specs with `uv run vuk you`.
 
@@ -66,7 +66,7 @@ This branch needs vukery 0.0.75. To set it up:
 2. Stop MPF: `sudo systemctl disable --now grand-prix`, and
    `rm ~/.config/autostart/mpf.desktop`: that link starts it again at every login.
 3. Put this branch in a folder of its own, so `~/grand-prix` stays as it is for going back:
-   `git clone -b feat/vukery-migration git@github.com:deathsave/grand-prix.git ~/grand-prix-vukery`
+   `git clone git@github.com:deathsave/grand-prix.git ~/grand-prix-vukery`
 4. If they're missing: `sudo apt install ffmpeg`, and uv
    (`curl -LsSf https://astral.sh/uv/install.sh | sh`, then open a new terminal). In the new folder:
    `uv sync`, then `DISPLAY=:0 VUK_ENV=production uv run vuk us`. The log lists five boards.

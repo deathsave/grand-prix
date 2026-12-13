@@ -6,7 +6,7 @@ Awareness Bonus (Extra Ball)
 The bonus target doubles as an awareness bonus once "P R I X" is fully lit. It's
 `modes/awareness/mode.py`.
 
-![Extra Ball](https://github.com/deathsave/grand-prix/raw/main/images/preload/extra-ball.png)
+![Extra Ball](https://github.com/deathsave/grand-prix/raw/main/assets/images/extra-ball.png)
 
 1. Under green, the **Advance Awareness Bonus** target (`s_target_bonus`) lights P-R-I-X.
 1. With all four lit, each more hit puts a letter out.
