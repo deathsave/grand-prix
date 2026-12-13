@@ -6,12 +6,14 @@ It's played once a game.
 
 from typing import Any
 
-from vukery import Score, on
+from vukery import Multiball, Score, on
+from vukery.shows import flash, lit, unlit
 
 from ..multiballs.base import MultiballMode
 from ..multiballs.running import is_running
 from ..pit.theme import PURPLE
 from .scenes import luxury, luxury_jackpot, luxury_super_jackpot
+from .shows import collected
 
 JACKPOT = 75000
 SUPER_JACKPOT = 300000
@@ -36,6 +38,8 @@ class Luxury(MultiballMode):
     music = "million_dollars"
     music_after = 1
 
+    multiball = Multiball(ball_count=2, shoot_again=10)
+
     # the shots only pay their jackpots
     scoring = dict.fromkeys(SHOTS, Score(0, block=True))
 
@@ -43,10 +47,10 @@ class Luxury(MultiballMode):
         self.collected: set[str] = set()
         super().mode_start()
         self.play_sound("luxury_starting")
-        self.play_show("off", show_tokens={"lights": "tag_lights_state"})
-        self.play_show("on", key="sign", show_tokens={"lights": "l_luxury"})
+        self.play_show(unlit("tag_lights_state"))
+        self.play_show(lit("l_luxury"), key="sign")
         for insert in SHOTS.values():
-            self.play_show("flash", key=insert, priority=20, show_tokens={"lights": insert})
+            self.play_show(flash(insert, every=1), key=insert, priority=20)
 
     @on.switch("s_target_bonus")
     def bonus_target(self) -> None:
@@ -77,7 +81,7 @@ class Luxury(MultiballMode):
             return
         self.collected.add(shot)
         insert = SHOTS[shot]
-        self.play_show("collected", key=insert, priority=20, show_tokens={"lights": insert})
+        self.play_show(collected(insert), key=insert, priority=20)
         self.play_sound("cash_register")
 
         if len(self.collected) < len(SHOTS):
@@ -89,7 +93,7 @@ class Luxury(MultiballMode):
             self.complete()
 
     def complete(self) -> None:
-        self.machine.multiballs["luxury"].stop()       # no more ball save
+        self.multiball.stop()                          # no more ball save
         self.score(SUPER_JACKPOT, "luxury_super_jackpot")
         self.player.is_luxury_super = 1
         self.post("luxury_super_jackpot")              # the multiplier steps up

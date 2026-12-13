@@ -18,6 +18,8 @@ class OutlaneSave(Mode):
     priority = 2500
     start_on = "mode_pit_started"
 
+    player_vars = {"is_outlane_save_lit": 0}
+
     def mode_start(self, **_: Any) -> None:
         self.saved = False    # an outlaned ball is on its way down, already replaced
 

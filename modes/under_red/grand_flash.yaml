@@ -1,8 +1,0 @@
-# The first two GRAND lights take turns: that way out
-every: 0.35s
-lights: [l_grand1, l_grand2]
-colors:
-  W: ffffff
-frames: |
-  W.
-  .W

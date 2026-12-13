@@ -62,6 +62,6 @@ The drop target (`s_disqualifier`) wears one down too.
 Off the Line
 ------------
 
-Each green flag starts `modes/green_flag/under_green.yaml`: the chimes and signal lights count down
+Each green flag starts `under_green` (`modes/green_flag/shows.py`): the chimes and signal lights count down
 with "Get Ready", 3, 2, 1 and "Race!" on the display. A plunge within about half a second of the
 final ding is Off the Line (`modes/skill_shots/mode.py`): 25,000 points and a Luxury step.

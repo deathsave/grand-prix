@@ -7,19 +7,23 @@ count: the multiball takes what it's missing from the trough.
 
 from typing import Any
 
-from vukery import Mode, on
+from vukery import BallHold, Mode, on
 
 from ..green_flag.chains import is_full
 from ..multiballs.running import is_running
-
-LOCKS = {"grand": "grand_hole", "prix": "prix_hole"}      # a chain, and its ball hold
 
 
 class GrandPrixLocks(Mode):
     priority = 2000
     start_on = "mode_pit_started"
 
+    player_vars = {"is_grand_locked": 0, "is_prix_locked": 0}
+
+    pot_hole = BallHold("bd_hole_grand", balls_to_hold=1, name="grand_hole", with_mode=False)
+    oil_slick = BallHold("bd_hole_prix", balls_to_hold=1, name="prix_hole", with_mode=False)
+
     def mode_start(self, **_: Any) -> None:
+        self.locks = {"grand": self.pot_hole, "prix": self.oil_slick}      # by chain
         self.update()
 
     @on.event("player_grand_counter_count")
@@ -33,11 +37,11 @@ class GrandPrixLocks(Mode):
     @on.event("multiball_stopped")
     def update(self, **_: Any) -> None:
         """Each hole holds a ball only while its lock is lit."""
-        for chain, hold in LOCKS.items():
+        for chain, hole in self.locks.items():
             if self.is_lit(chain):
-                self.machine.ball_holds[hold].enable()
+                hole.enable()
             else:
-                self.machine.ball_holds[hold].disable()
+                hole.disable()
 
     def is_lit(self, chain: str) -> bool:
         racing = is_running(self.machine, "green_flag")
@@ -61,6 +65,14 @@ class GrandPrixLocks(Mode):
         self.machine.playfield.add_ball(balls=1, player_controlled=False)
         callout = "ball_two_locked" if self.is_ready() else "grand_prix_ball_locked"
         self.play_sound(callout, delay=0.5)
+
+    def release(self) -> int:
+        """Let the locked balls go. How many there were."""
+        released = 0
+        for hole in self.locks.values():
+            hole.disable()
+            released += hole.release_all()
+        return released
 
     def is_ready(self) -> bool:
         return bool(self.player.is_grand_locked and self.player.is_prix_locked)

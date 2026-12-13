@@ -6,7 +6,8 @@ rarely it's plain bad luck, which kills the flippers.
 
 from typing import Any
 
-from vukery import Mode, on
+from vukery import BallSave, Mode, on
+from vukery.shows import lit
 
 from ..multiballs.running import multiball_running
 from ..pit.theme import RED
@@ -41,6 +42,14 @@ class RacingGods(Mode):
 
     scoring = {"racing_gods_sponsor": SPONSOR_MONEY}
 
+    ball_save = BallSave(
+        name="safety_car",
+        active_time=15,
+        hurry_up_time=5,
+        grace_period=2,
+        with_mode=False,
+    )
+
     @on.event("went_around")
     def decide(self, times: int = 0, **_: Any) -> None:
         if times % EVERY == 0:
@@ -52,8 +61,9 @@ class RacingGods(Mode):
     def smooth_sailing(self, **_: Any) -> None:
         self.play_sound("smooth_sailing")
 
-    @on.event("racing_gods_safety_car")          # and the safety_car ball save
+    @on.event("racing_gods_safety_car")
     def safety_car(self, **_: Any) -> None:
+        self.ball_save.enable()
         self.play_sound("racing_gods_safety_car")
 
     @on.event("racing_gods_sponsor")
@@ -80,8 +90,4 @@ class RacingGods(Mode):
     @on.event("green_flag_bad_luck")             # the flippers die on it too (coils.yaml)
     def bad_luck(self, **_: Any) -> None:
         self.play_sound(self.machine.random.choice(BAD_LUCK))
-        self.play_show(
-            "led_color",
-            priority=10000,
-            show_tokens={"lights": "tag_rgb", "color": RED},
-        )
+        self.play_show(lit("tag_rgb", RED), priority=10000)

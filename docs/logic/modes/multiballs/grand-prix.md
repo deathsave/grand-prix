@@ -28,8 +28,8 @@ When Red Line is ready, any hole starts that instead, so nothing locks.
 Shots
 -----
 
-Get the balls back into the same three holes. The ball hold is `grand_prix_holes` in
-`config/playfield.yaml`.
+Get the balls back into the same three holes. The ball hold is `holes` in
+`modes/grand_prix/mode.py`.
 
 1. Each ball held starts a **30 second hurry-up**, shared by the three holes. If it runs out, the
    last ball held is kicked out ("Lost position!") and it starts again for any still held.
@@ -43,5 +43,5 @@ Get the balls back into the same three holes. The ball hold is `grand_prix_holes
 Lights
 ------
 
-GRAND chases down, PRIX chases up and the swerve lights alternate (`grand_chase.yaml`,
-`prix_chase.yaml`, `swerves.yaml`). While a hole holds a ball, its area stays lit.
+GRAND chases down, PRIX chases up and the swerve lights alternate (`grand_chase`,
+`prix_chase` and `swerves` in `modes/grand_prix/shows.py`). While a hole holds a ball, its area stays lit.

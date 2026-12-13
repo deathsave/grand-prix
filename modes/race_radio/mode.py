@@ -5,6 +5,8 @@ from typing import Any
 
 from vukery import Mode, on
 
+from .shows import player_chimes
+
 CHIMES_FIRST = 1              # after the chimes of a player joining
 HISS_AFTER = 1.5              # once the channel's opening noise is over
 
@@ -17,7 +19,7 @@ class RaceRadio(Mode):
 
     @on.event("player_will_add")
     def chime(self, **_: Any) -> None:
-        self.play_show("player_chimes", loops=0)
+        self.play_show(player_chimes, loops=0)
 
     @on.event("ball_starting")
     def call_driver(self, **_: Any) -> None:

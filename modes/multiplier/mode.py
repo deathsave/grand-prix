@@ -19,6 +19,11 @@ class Multiplier(Mode):
     priority = 100
     start_on = "mode_pit_started"
 
+    player_vars = {
+        "multiplier": 1,
+        "is_grooveline_boosted": 0,       # Grooveline's super jackpot is holding it
+    }
+
     def mode_start(self, **_: Any) -> None:
         self.swerves = 0
 

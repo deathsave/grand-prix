@@ -7,6 +7,7 @@ own evil lap. It stays out of Red Line, which has a mood of its own.
 from typing import Any
 
 from vukery import Mode, on
+from vukery.shows import flash
 
 from ..pit.theme import RED
 from .scenes import pure_evil
@@ -28,7 +29,7 @@ class PureEvil(Mode):
         self.target_is_up = False
 
         self.show_scene(pure_evil)
-        self.play_show("flash_color", speed=8, show_tokens={"lights": "tag_rgb", "color": RED})
+        self.play_show(flash("tag_rgb", RED, every=0.125))
         self.play_sound("pure_evil_enters")
         self.play_sound("civil_siren", loops=-1)
 

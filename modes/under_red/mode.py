@@ -9,6 +9,7 @@ from typing import Any
 from vukery import Mode, on
 
 from .scenes import under_red
+from .shows import grand_flash, pit_chase
 
 REMIND_EVERY = 20
 
@@ -21,8 +22,8 @@ class UnderRed(Mode):
 
     def mode_start(self, **_: Any) -> None:
         self.show_scene(under_red)
-        self.play_show("pit_chase")           # up the pit's inserts, toward the Pot Hole…
-        self.play_show("grand_flash")         # …where GRAND flashes
+        self.play_show(pit_chase)             # up the pit's inserts, toward the Pot Hole…
+        self.play_show(grand_flash)           # …where GRAND flashes
 
         self.play_sound("crash")
         self.play_sound("red_flag", delay=3)

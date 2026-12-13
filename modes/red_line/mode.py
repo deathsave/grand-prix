@@ -15,7 +15,8 @@ keeps its sounds to itself while this runs.
 
 from typing import Any
 
-from vukery import Award, Score, on
+from vukery import Award, Multiball, Score, on
+from vukery.shows import flash
 
 from ..multiballs.base import MultiballMode
 from ..pit.theme import RED
@@ -80,12 +81,15 @@ class RedLine(MultiballMode):
     stop_on = "multiball_red_line_ended"
     scenes = (red_line, red_line_jackpot, red_line_super_jackpot)
     color = RED
-    flash_speed = 10
+    flash_every = 0.1
+
+    player_vars = {"shift_count": 0}              # this game, for the Shift Champ
+    multiball = Multiball(ball_count=3, shoot_again=60)
 
     scoring = {
         **dict.fromkeys(SWITCHES, at_the_red_line(PIT_SCORE)),
         "lap_complete": at_the_red_line(0),
-        "red_line_shift": Award(shift_count=1),        # for the Shift Champ
+        "red_line_shift": Award(shift_count=1),
     }
 
     def mode_start(self, **_: Any) -> None:
@@ -219,13 +223,7 @@ class RedLine(MultiballMode):
             if name in self.blinking:
                 return                                 # in step, not from the start again
             self.blinking.add(name)
-            self.play_show(
-                "flash",
-                key=name,
-                speed=6,
-                priority=11,
-                show_tokens={"lights": name},
-            )
+            self.play_show(flash(name, every=0.17), key=name, priority=11)
             return
 
         if name in self.blinking:

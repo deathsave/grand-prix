@@ -10,9 +10,11 @@ like. Each one is a mode of its own, built on `base.MultiballMode`.
 from typing import Any
 
 from vukery import Mode, on
+from vukery.shows import flash
 
 from ..green_flag.chains import empty, is_full
-from .running import is_running, multiball_running
+from .running import MULTIBALLS, is_running, multiball_running
+from .shows import super_jackpot_chimes
 
 FOR_RED_LINE = ("grooveline", "luxury", "grand_prix")
 
@@ -20,6 +22,13 @@ FOR_RED_LINE = ("grooveline", "luxury", "grand_prix")
 class Multiballs(Mode):
     priority = 2000
     start_on = "mode_pit_started"
+
+    player_vars = {
+        # the first three played light Red Line
+        **{f"is_{name}_played": 0 for name in MULTIBALLS},
+        # completed, with a super jackpot: for the bonus
+        **{f"is_{name}_super": 0 for name in MULTIBALLS},
+    }
 
     def mode_start(self, **_: Any) -> None:
         self.ball_ending = False
@@ -55,9 +64,9 @@ class Multiballs(Mode):
         racing = is_running(self.machine, "green_flag")
 
         if ready and racing and not multiball_running(self.machine):
-            self.play_show("flash", show_tokens={"lights": "l_multiball"})
+            self.play_show(flash("l_multiball", every=1))
         else:
-            self.stop_show("flash")
+            self.stop_show(flash)
 
     # --- starting them
 
@@ -138,7 +147,7 @@ class Multiballs(Mode):
     @on.event("grand_prix_super_jackpot")
     @on.event("red_line_checkered_flag")
     def super_jackpot(self, **_: Any) -> None:
-        self.play_show("super_jackpot_chimes", loops=0)
+        self.play_show(super_jackpot_chimes, loops=0)
 
     @on.event("super_jackpot_chimes_done")
     def super_jackpot_callout(self, **_: Any) -> None:

@@ -5,6 +5,8 @@ from typing import Any
 
 from vukery import Mode, on
 
+from .shows import long_rumble
+
 SPIN_MS = 100
 KICK_MS = 150
 
@@ -42,7 +44,7 @@ class Shaker(Mode):
     @on.event("red_line_checkered_flag")
     @on.event("mode_under_red_started")
     def rumble(self, **_: Any) -> None:
-        self.play_show("rumble", loops=0)
+        self.play_show(long_rumble, loops=0)
 
     def shake(self, pulse_ms: int | None = None) -> None:
         self.machine.coils["c_shaker_motor"].pulse(pulse_ms)

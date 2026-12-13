@@ -8,6 +8,7 @@ inlane. One a game.
 from typing import Any
 
 from vukery import Mode, on
+from vukery.shows import flash, lit
 
 from ..green_flag.chains import empty, is_full, step
 from ..multiballs.running import is_running
@@ -18,6 +19,11 @@ class Awareness(Mode):
     priority = 5000           # the extra ball's scene goes over a multiball's
     start_on = "mode_pit_started"
     scenes = (extra_ball,)
+
+    player_vars = {
+        "is_extra_ball_lit": 0,
+        "is_extra_ball_collected": 0,     # one a game
+    }
 
     def mode_start(self, **_: Any) -> None:
         self.show_lit()
@@ -59,8 +65,8 @@ class Awareness(Mode):
 
     def show_lit(self) -> None:
         if self.player.is_extra_ball_lit:
-            self.play_show("on", show_tokens={"lights": "l_outlane_top2"})
-            self.play_show("flash", speed=4, show_tokens={"lights": "tag_lights_prix"})
+            self.play_show(lit("l_outlane_top2"))
+            self.play_show(flash("tag_lights_prix"))
         else:
-            self.stop_show("on")
-            self.stop_show("flash")
+            self.stop_show(lit)
+            self.stop_show(flash)

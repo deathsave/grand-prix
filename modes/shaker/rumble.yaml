@@ -1,8 +1,0 @@
-# The shaker's longest pulse, three times back to back
-- time: 0
-  coils: c_shaker_motor
-- time: "+0.25s"
-  coils: c_shaker_motor
-- time: "+0.25s"
-  coils: c_shaker_motor
-- time: "+0.3s"

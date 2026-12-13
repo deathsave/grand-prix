@@ -11,6 +11,7 @@ from vukery import BLOCK, Mode, on
 from ..green_flag.chains import step
 from ..multiballs.running import is_running
 from .scenes import off_the_line
+from .shows import off_the_line_chimes, swerve
 
 SKILL_SHOT = 25000
 BACKFIRE_FOR = 7              # from the plunge
@@ -34,7 +35,7 @@ class SkillShots(Mode):
             self.made_off_the_line()
         elif not is_running(self.machine, "green_flag"):
             self.backfire_lit = True
-            self.play_show("swerve")
+            self.play_show(swerve)
             self.delay("backfire", BACKFIRE_FOR, self.backfire_over)
 
     @on.event("shooter_lane_rolled_back")        # the next plunge gets the full time again
@@ -42,7 +43,7 @@ class SkillShots(Mode):
     def backfire_over(self, **_: Any) -> None:
         self.backfire_lit = False
         self.cancel_delay("backfire")
-        self.stop_show("swerve")
+        self.stop_show(swerve)
 
     @on.switch("s_hole_backfire")
     def backfire_hole(self) -> object:
@@ -81,7 +82,7 @@ class SkillShots(Mode):
         self.score(SKILL_SHOT, "off_the_line_hit")
         step(self.player, "luxury")
         self.play_sound("good")
-        self.play_show("off_the_line_chimes", loops=0)
+        self.play_show(off_the_line_chimes, loops=0)
         self.show_scene(off_the_line, priority=1000)
         self.delay("scene", 3, lambda: self.remove_scene(off_the_line))
         self.post("off_the_line_hit")

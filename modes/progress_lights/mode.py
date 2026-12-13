@@ -4,6 +4,7 @@ the outlane save and the ball save. The pit's own inserts are the pit's."""
 from typing import Any
 
 from vukery import Mode, on
+from vukery.shows import flash
 
 from ..green_flag.chains import count
 
@@ -72,21 +73,16 @@ class ProgressLights(Mode):
 
     @on.event("ball_save_ball_start_timer_start")
     def save_on(self, **_: Any) -> None:
-        self.flash_shoot_again(4)
+        self.flash_shoot_again(0.25)
 
     @on.event("ball_save_ball_start_hurry_up")
     def save_ending(self, **_: Any) -> None:
-        self.flash_shoot_again(8)
+        self.flash_shoot_again(0.125)
 
     @on.event("ball_save_ball_start_grace_period")
     @on.event("ball_save_ball_start_disabled")
     def save_off(self, **_: Any) -> None:
-        self.stop_show("shoot_again")
+        self.stop_show(flash)
 
-    def flash_shoot_again(self, speed: float) -> None:
-        self.play_show(
-            "flash",
-            key="shoot_again",
-            speed=speed,
-            show_tokens={"lights": "tag_shoot_again"},
-        )
+    def flash_shoot_again(self, every: float) -> None:
+        self.play_show(flash("tag_shoot_again", every=every))

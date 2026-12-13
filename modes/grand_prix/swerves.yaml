@@ -1,9 +1,0 @@
-# The two swerve lights take turns
-- duration: 1s
-  lights:
-    l_swerve1: on
-    l_swerve2: off
-- duration: 1s
-  lights:
-    l_swerve1: off
-    l_swerve2: on

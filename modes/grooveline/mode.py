@@ -7,7 +7,8 @@ is the super jackpot instead, and holds a step of the multiplier until the multi
 
 from typing import Any
 
-from vukery import on
+from vukery import Multiball, on
+from vukery.shows import flash
 
 from ..multiballs.base import MultiballMode
 from ..pit.theme import CYAN
@@ -29,6 +30,8 @@ class Grooveline(MultiballMode):
     scenes = (grooveline, grooveline_jackpot, grooveline_super_jackpot)
     color = CYAN
     music = "groove_thing"
+
+    multiball = Multiball(ball_count=2, shoot_again=10)
 
     def mode_start(self, **_: Any) -> None:
         self.hits = 0
@@ -76,10 +79,4 @@ class Grooveline(MultiballMode):
             if self.hits >= len(INSERTS):
                 self.stop_show(light)
             elif self.hits == 0:
-                self.play_show(
-                    "flash",
-                    key=light,
-                    speed=4,
-                    priority=20,
-                    show_tokens={"lights": light},
-                )
+                self.play_show(flash(light), key=light, priority=20)

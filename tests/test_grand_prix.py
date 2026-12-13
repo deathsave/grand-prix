@@ -129,7 +129,7 @@ def describe_the_pit():
         def it_reminds_a_player_who_hasnt_scored(game):
             plunged(game)
             game.advance(46)
-            expect(game).to_have_played("fuel1", times=1)
+            expect(game).to_have_played("fuel", times=1)
 
     def describe_the_shooter_lane():
         def it_takes_80_ms_to_count_as_aplunge(game):   # MPF: …_bounce_isnt_a_plunge

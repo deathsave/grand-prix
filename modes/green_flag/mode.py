@@ -8,11 +8,13 @@ Every third time around, the Racing Gods decide what happens (`racing_gods`).
 from typing import Any
 
 from vukery import BLOCK, Mode, Score, on
+from vukery.shows import flash
 
 from ..multiballs.running import is_running, multiball_running
 from ..pit.theme import LIME, ORANGE, RED, YELLOW
-from .chains import count, empty, is_full, step
+from .chains import FULL, count, empty, is_full, step
 from .scenes import countdown, get_ready, green_flag, race
+from .shows import grooveline_run, lap_chaser, under_green
 
 LAP = 5000
 SPINS_A_STEP = 8              # of the spinner, or swerves, for a Luxury step
@@ -23,6 +25,7 @@ RESOURCES = ("fuel", "lube", "tires")
 MUSIC_AFTER = 6               # the race's start, or a multiball's end
 CROWD_AFTER = 7
 TRACK_SOUND_AFTER = 1         # once the flag has dropped
+NOTES = ("fn", "gn", "bb", "cn")      # the pops play one
 
 COUNTDOWN_COLORS = {3: RED, 2: ORANGE, 1: YELLOW}
 COUNTDOWN_FOR = 1.5           # past its second, so the next number always takes over
@@ -51,6 +54,14 @@ class GreenFlag(Mode):
         "mode_under_red_started",
     )
     scenes = (green_flag, get_ready, countdown, race)
+
+    player_vars = {
+        "lap_count": 0,
+        "is_green_flag_completed": 0,     # has raced
+        "spin_counter_count": 0,          # spins toward a Luxury step
+        "rubs": 0,                        # pops toward a lap
+        **{f"{chain}_counter_count": 0 for chain in FULL},
+    }
 
     scoring = {
         # 500 for Luxury's pops: less than Backfire Pops', which block this
@@ -87,12 +98,8 @@ class GreenFlag(Mode):
 
         self.show_scene(green_flag)
         self.show_scene(get_ready, priority=OVER_EVERYTHING)
-        self.play_show("under_green", loops=0)
-        self.play_show(
-            "flash_color",
-            speed=3,
-            show_tokens={"lights": "tag_lights_mode", "color": LIME},
-        )
+        self.play_show(under_green, loops=0)
+        self.play_show(flash("tag_lights_mode", LIME, every=0.33))
         self.show_grooveline_ready()
 
         self.delay("music", MUSIC_AFTER, self.play_music)
@@ -144,7 +151,7 @@ class GreenFlag(Mode):
     @on.switch("s_pop1")
     @on.switch("s_pop2")
     def rubbing_is_racing(self) -> None:
-        rubs = self.player.get("rubs", 0) + 1
+        rubs = self.player.rubs + 1
         self.player.rubs = rubs % POPS_A_LAP
         if rubs >= POPS_A_LAP:
             self.go_around()
@@ -165,7 +172,7 @@ class GreenFlag(Mode):
 
     def count_spins(self) -> bool:
         """With the multiplier, each spin counts that many times. True if that's a Luxury step."""
-        spins = self.player.get("spin_counter_count", 0) + self.player.multiplier
+        spins = self.player.spin_counter_count + self.player.multiplier
         complete = spins >= SPINS_A_STEP
         self.player.spin_counter_count = 0 if complete else spins
 
@@ -199,9 +206,9 @@ class GreenFlag(Mode):
     @on.event("multiball_stopped")
     def show_grooveline_ready(self, **_: Any) -> None:
         if is_full(self.player, "grooveline") and not multiball_running(self.machine):
-            self.play_show("grooveline_run")
+            self.play_show(grooveline_run)
         else:
-            self.stop_show("grooveline_run")
+            self.stop_show(grooveline_run)
 
     # --- wear and tear
 
@@ -240,7 +247,7 @@ class GreenFlag(Mode):
             case _:
                 self.post("pit_required")
 
-    # --- the countdown (under_green.yaml posts it, with its chimes)
+    # --- the countdown (the under_green show posts it, with its chimes)
 
     @on.event("off_the_line_countdown3")
     def three(self, **_: Any) -> None:
@@ -307,7 +314,7 @@ class GreenFlag(Mode):
     @on.event("sw_tag_pops")
     def pops(self, **_: Any) -> None:
         if not is_running(self.machine, "luxury"):        # which rains coins
-            self.track_sound("green_flag_notes")
+            self.track_sound(self.machine.random.choice(NOTES))
 
     @on.event("sw_tag_slings")
     def slings(self, **_: Any) -> None:
@@ -320,13 +327,7 @@ class GreenFlag(Mode):
     @on.event("sw_tag_rev")
     def rev(self, **_: Any) -> None:
         self.track_sound("rev")
-        self.play_show(
-            "flash",
-            key="tach",
-            speed=1.5,
-            loops=0,
-            show_tokens={"lights": "l_tach"},
-        )
+        self.play_show(flash("l_tach", every=0.67), key="tach", loops=0)
 
     @on.switch("s_inlane2")
     def swoop(self) -> None:
@@ -334,7 +335,7 @@ class GreenFlag(Mode):
 
     @on.event("went_around")
     def fly_by(self, **_: Any) -> None:
-        self.play_show("lap_chaser", loops=0, show_tokens={"color": LIME})
+        self.play_show(lap_chaser(LIME), loops=0)
         self.fly_past()
 
     @on.event("chain_complete")

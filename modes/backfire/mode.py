@@ -6,7 +6,8 @@ multiplier and puts the car back under green.
 
 from typing import Any
 
-from vukery import Mode, Score, on
+from vukery import BallHold, Mode, Score, on
+from vukery.shows import flash
 
 from ..green_flag.chains import step
 from ..pit.theme import ORANGE
@@ -23,6 +24,10 @@ class Backfire(Mode):
     stop_on = ("mode_green_flag_started", "backfire_over")
     scenes = (backfire,)
 
+    player_vars = {"backfire_counter_count": 0}
+
+    hole = BallHold("bd_hole_backfire", balls_to_hold=1)       # through the introduction
+
     scoring = {
         "sw_tag_pops": Score(
             lambda mode: 1000 * mode.player.backfire_counter_count * mode.player.multiplier,
@@ -34,23 +39,15 @@ class Backfire(Mode):
         self.player.backfire_counter_count = 1           # what the next pop pays, in thousands
 
         self.show_scene(backfire)
-        self.play_show(
-            "flash_color",
-            speed=5,
-            show_tokens={"lights": "tag_lights_mode", "color": ORANGE},
-        )
+        self.play_show(flash("tag_lights_mode", ORANGE, every=0.2))
         self.play_sound("backfire_starting")
         self.delay("music", 1, lambda: self.play_sound("everybody", loops=-1))
 
-        self.delay("kick_out", INTRO, self.kick_out)
+        self.delay("kick_out", INTRO, self.hole.release_all)
         self.delay("over", LASTS, lambda: self.post("backfire_over"))
 
     def mode_stop(self, **_: Any) -> None:
         self.stop_sound("everybody")
-        self.kick_out()
-
-    def kick_out(self) -> None:
-        self.machine.ball_holds["backfire_hole"].release_all()
 
     # the scoring table counts after this, so the count moves last
     @on.event("sw_tag_pops", priority=-1)

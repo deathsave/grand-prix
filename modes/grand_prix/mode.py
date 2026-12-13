@@ -10,11 +10,12 @@
 
 from typing import Any
 
-from vukery import on
+from vukery import BallHold, Multiball, on
 
 from ..multiballs.base import OVER, MultiballMode
 from ..pit.theme import PINK
 from .scenes import grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus
+from .shows import grand_chase, prix_chase, swerves
 
 JACKPOT = 100000
 SUPER_JACKPOT = 500000
@@ -41,16 +42,20 @@ class GrandPrix(MultiballMode):
     music = "favourite_game"
     music_after = 2
 
+    # started by hand, once the locked balls have joined in
+    multiball = Multiball(ball_count=3, shoot_again=20, with_mode=False)
+    holes = BallHold(tuple(AREAS))
+
     def mode_start(self, **_: Any) -> None:
         self.jackpots = 0     # balls held at once, the most so far
         self.laps = 0
-        self.hold = self.machine.ball_holds["grand_prix_holes"]
 
         self.release_locks()
+        self.multiball.start()
         super().mode_start()
         self.play_sound("grand_prix_starting")
-        for chase in ("grand_chase", "prix_chase", "swerves"):
-            self.play_show(chase, speed=2.3)           # about the music's
+        for chase in (grand_chase, prix_chase, swerves):
+            self.play_show(chase)
 
     def mode_stop(self, **_: Any) -> None:
         super().mode_stop()
@@ -59,18 +64,15 @@ class GrandPrix(MultiballMode):
     def release_locks(self) -> None:
         """The locked balls join in. They weren't in play, so the multiball counts them now and
         takes the rest from the trough."""
-        released = 0
-        for lock in ("grand_hole", "prix_hole"):
-            self.machine.ball_holds[lock].disable()
-            released += self.machine.ball_holds[lock].release_all()
-        self.machine.game.balls_in_play += released
+        locks = self.machine.modes["grand_prix_locks"]
+        self.machine.game.balls_in_play += locks.release()
 
         self.player.is_grand_locked = 0
         self.player.is_prix_locked = 0
 
     # --- the holes
 
-    @on.event("ball_hold_grand_prix_holes_held_ball")
+    @on.event("ball_hold_grand_prix_held_ball")
     def ball_held(self, total_balls_held: int = 0, **_: Any) -> None:
         self.show_held()
         if total_balls_held == len(AREAS):
@@ -94,11 +96,11 @@ class GrandPrix(MultiballMode):
         self.empty_holes()
 
     def too_late(self) -> None:
-        self.hold.release_one()                        # the last one in
+        self.holes.release_one()                       # the last one in
         self.show_held()
         self.post("grand_prix_hole_lost")
         self.play_sound("grand_prix_position_lost")
-        if self.hold.balls_held > 0:
+        if self.holes.balls_held > 0:
             self.delay("hurry_up", HURRY_UP, self.too_late)
 
     @on.event("ball_drain")
@@ -108,14 +110,14 @@ class GrandPrix(MultiballMode):
 
     def empty_holes(self) -> None:
         self.cancel_delay("hurry_up")
-        self.hold.release_all()
+        self.holes.release_all()
         self.show_held()
 
     def show_held(self) -> None:
         for hole, lights in AREAS.items():
             for light in lights:
                 lamp = self.machine.lights[light]
-                if self.hold.is_holding(hole):
+                if self.holes.is_holding(hole):
                     lamp.on(priority=self.priority + 10, key=KEY)
                 else:
                     lamp.remove(KEY)

@@ -7,7 +7,8 @@ too. Under a red flag (`under_red`) filling up isn't enough.
 
 from typing import Any
 
-from vukery import Mode, on
+from vukery import BallSave, Mode, on
+from vukery.shows import flash, lit
 
 from ..multiballs.running import is_running
 from .scenes import pit
@@ -21,8 +22,8 @@ LEVEL_COLORS = {              # its insert, at 0, 1 and 2
     "lube": (RED, ORANGE, CYAN),
     "tires": (RED, MAGENTA, LIME),
 }
-LOW_FLASH_SPEED = 4
-ARROW_FLASH_SPEED = 8
+LOW_FLASH = 0.25              # seconds on, and off
+ARROW_FLASH = 0.125
 
 PLUNGED_AFTER = 0.08          # the shooter lane switch bounces open for a moment (34 ms seen) as a
                               # ball rolls in: it's a plunge once it has stayed open this long
@@ -57,6 +58,25 @@ class Pit(Mode):
     priority = 100
     start_on = "ball_starting"
     scenes = (pit,)
+
+    player_vars = {
+        "name": "",
+        "is_playfield_active": 0,     # the ball has hit something since the plunge
+        "level_fuel": 1,              # a game starts with a partly empty tank
+        "level_lube": FULL,
+        "level_tires": FULL,
+        "resume_green_flag": 0,       # the last ball ended under green, so this one starts there
+        "evil_number": 0,             # the lap Pure Evil shows up on, this ball
+    }
+
+    ball_save = BallSave(
+        name="ball_start",
+        active_time=10,
+        hurry_up_time=5,              # part of active_time
+        grace_period=2,
+        only_last_ball=True,          # not while 2 or more balls are in play
+        timer_start_events="sw_playfield_active",
+    )
 
     scoring = {
         "s_pit_fuel": 100,
@@ -107,12 +127,8 @@ class Pit(Mode):
         elsewhere = ("green_flag", "backfire", "under_red")
         if self.ball_ending or any(is_running(self.machine, mode) for mode in elsewhere):
             return
-        self.play_show(
-            "flash_color",
-            speed=ARROW_FLASH_SPEED,
-            show_tokens={"lights": "tag_lights_pit_arrow", "color": YELLOW},
-            key="arrows",
-        )
+        arrows = flash("tag_lights_pit_arrow", YELLOW, every=ARROW_FLASH)
+        self.play_show(arrows, key="arrows")
         self.play_sound("pit_ambience", loops=-1)
 
     @on.event("mode_green_flag_started")
@@ -214,12 +230,8 @@ class Pit(Mode):
         self.light("l_pit_shoot_fuel", WHITE if low_fuel else "off", flashing=low_fuel)
 
     def light(self, light: str, color: str, flashing: bool) -> None:
-        self.play_show(
-            "flash_color" if flashing else "led_color",
-            speed=LOW_FLASH_SPEED,
-            show_tokens={"lights": light, "color": color},
-            key=light,        # replaces what the light was showing
-        )
+        show = flash(light, color, every=LOW_FLASH) if flashing else lit(light, color)
+        self.play_show(show, key=light)      # replaces what the light was showing
 
     def remind_about_fuel(self) -> None:
         """A player who hasn't scored yet hears what to shoot, every so often."""

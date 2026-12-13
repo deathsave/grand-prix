@@ -8,6 +8,12 @@ The MPF version is on `vibes`, and in this branch's history before its first com
 
 Play what's here with `uv run vuk me`, and run the specs with `uv run vuk you`.
 
+## How it's written
+
+It's a rewrite, not a copy: the MPF version says how the game behaves, and the code is laid out as
+vukery's is. YAML is only for what's configured (the hardware, displays, sound settings, keys).
+Rules, shows, multiballs, ball saves, ball holds and player variables are Python, in their mode.
+
 ## What's migrated
 
 | MPF | vukery | Notes |
@@ -16,7 +22,7 @@ Play what's here with `uv run vuk me`, and run the specs with `uv run vuk you`.
 | `coils.yaml`, `flippers.yaml`, `autofire_coils.yaml` | `config/coils.yaml` | all 18 coils, pulse times and hold powers unchanged |
 | `lights.yaml`, `rgb_leds.yaml` | `config/lights.yaml` | all 100, numbers unchanged; the light tags are light groups with the same names |
 | `ball_devices.yaml`, `playfields.yaml` | `config/playfield.yaml` | as is, but for the Backfire hole's `eject_coil_retry_pulse`: `15ms`, where MPF's said `15s` |
-| `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` | `config/sounds.yaml`, `config/media.yaml` | 240 sounds and 39 pools; see [Media](#media) for the settings left out |
+| `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` | `config/sounds.yaml`, `config/media.yaml` | 240 sounds, in a folder for each track, and numbered files are the pools. Only the 18 with a setting are listed; see [Media](#media) for the settings left out |
 | `keyboard.yaml` | `config/keyboard.yaml` | as is. The `ctrl` keys that fire coils do nothing: `vuk me` never fires a coil |
 | `monitor/` | `config/dashboard.yaml`, `assets/images/playfield.jpg` | 129 positions |
 | `images/`, `sounds/`, `videos/`, `fonts/` | `assets/` | one folder each, without `preload/` and what was under it |
@@ -35,7 +41,8 @@ Play what's here with `uv run vuk me`, and run the specs with `uv run vuk you`.
 | the shaker in each `coil_player.yaml` | mode `shaker` | |
 | `backfire`, `under_red`, `pure_evil` | the same, and `backfire_hurry_up` | |
 | `grooveline`, `luxury`, `grand_prix`, `red_line` | the same, and `multiballs`, `grand_prix_locks` | the locks are ball holds |
-| `pit`: the ball save as a ball starts | `config/game.yaml` `ball_saves:` | 10 s, 5 s hurry-up, 2 s grace |
+| `shows/` | `shows.py` in the mode that plays them | Python |
+| `pit`: the ball save as a ball starts | mode `pit`: `ball_save` | 10 s, 5 s hurry-up, 2 s grace |
 
 ## What's left
 
@@ -90,14 +97,17 @@ Waiting on vukery:
   others have played.
 - **Events as a sound plays or stops:** `jackpot`, `jackpot_double`.
 - **Video:** `dspc-animation`.
-- **See-through colors:** a jackpot covers the multiball's picture with its color, where MPF's was
-  60% over it. So do the countdown's numbers.
 
-Not moved yet: the voice track turns the music down by 16 dB while it plays (MPF: `ducking` on the
-track; vukery: on each sound).
+Not moved yet:
+
+- **See-through colors** (vukery 0.0.71 has them): a jackpot covers the multiball's picture with its
+  color, where MPF's was 60% over it. So do the countdown's numbers.
+- The voice track turns the music down by 16 dB while it plays (MPF: `ducking` on the
+  track; vukery: on each sound).
 
 ### Tools
 
 `bin/cash`, `bin/voice-callout`, `bin/voice-crush` and `bin/attract-lights` still use the MPF
-folders (`sounds/preload/`, `shows/`, `config/common/`). In the docs site (`docs/`), credits and
+folders (`sounds/preload/`, `shows/`, `config/common/`) and file names (`at-the-track-1`, where the
+game now has `at_the_track1`). In the docs site (`docs/`), credits and
 replay still describe the MPF version.
