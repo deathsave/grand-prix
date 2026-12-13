@@ -1,0 +1,11 @@
+# Grand Prix '86: the machine. A solid-state conversion of Williams' 1976 Grand Prix, migrated
+# from its MPF config. What isn't migrated yet, and why, is in MIGRATION.md.
+#
+# Game logic lives in Python, in modes/.
+
+machine_vars:
+  # The left inlane and outlane switches work. On the machine they're bridged and fire with no
+  # ball after coils, so it's 0 there (environments/production.yaml).
+  is_left_lanes_working:
+    initial_value: 1
+    persist: false

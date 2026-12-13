@@ -1,9 +1,0 @@
-#config_version=6
-
-shot_profiles:
-  lights_blink_then_on:
-    states:
-      - name: available
-        show: "lights_blink"
-      - name: claimed
-        show: "lights_blink_to_on"

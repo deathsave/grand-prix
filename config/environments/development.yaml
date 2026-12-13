@@ -1,0 +1,5 @@
+# Merged over config/*.yaml when VUK_ENV=development (the default).
+# development runs on a simulated machine: play it with `uv run vuk me`.
+
+logging:
+  level: info                   # VUK_LOG=debug overrides this for one run

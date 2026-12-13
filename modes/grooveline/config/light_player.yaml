@@ -1,7 +1,0 @@
-#config_version=6
-
-# All multi-ball modes
-light_player:
-  mode_grooveline_started:
-    l_multiball:
-      color: white

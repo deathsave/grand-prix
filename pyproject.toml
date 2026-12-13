@@ -1,0 +1,36 @@
+[project]
+name = "grand-prix"
+version = "0.1.0"
+description = "Grand Prix '86: Williams' 1976 Grand Prix, converted to solid state with vukery."
+requires-python = ">=3.15"
+dependencies = [
+    # vukery's main branch: uv.lock holds the commit; `uv sync --upgrade-package vukery` moves it to
+    # main's latest
+    "vukery @ git+https://github.com/vukery/vukery@main",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov>=7.1.0",
+    "pytest-describe",
+    "pytest-spec",
+    "ruff",
+]
+
+[tool.uv]
+package = false  # a game folder, not a Python package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# RSpec-style specs: describe_*/it_* functions (pytest-describe), tree output (pytest-spec)
+addopts = "--spec"
+describe_prefixes = ["describe_", "context_"]
+
+[tool.ruff]
+extend-exclude = ["bin", "debug", "misc", "scripts", "web"]   # from before vukery
+line-length = 100   # vukery's readable layout: `uv run ruff check` fails past it
+
+[tool.ruff.lint]
+# ruff's defaults, sorted imports, and the line length; a mode's scoring = {...} needs no ClassVar
+select = ["E4", "E7", "E9", "F", "I", "E501"]

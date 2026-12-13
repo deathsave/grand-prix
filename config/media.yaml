@@ -1,0 +1,31 @@
+# grand-prix-vukery: what draws and plays: the media controller, displays and the sound system.
+# vuk it --organize keeps each config section in its file.
+
+displays:
+  apron:                        # the 5" LCD on the apron
+    width: 800
+    height: 480
+
+media:
+  font: still-time              # assets/fonts
+
+sound_system:
+  buffer: 2048
+  frequency: 44100
+  channels: 2
+  tracks:
+    voice:                      # MPF: it also turns the music down while it plays (MIGRATION.md)
+      simultaneous_sounds: 1
+      volume: 0.9
+    effects:
+      simultaneous_sounds: 10
+      volume: 0.5
+    music:
+      simultaneous_sounds: 1
+      volume: 0.3
+    ambience:
+      simultaneous_sounds: 3
+      volume: 0.2
+    chimebox:
+      simultaneous_sounds: 10
+      volume: 0.4

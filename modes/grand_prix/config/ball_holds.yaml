@@ -1,9 +1,0 @@
-#config_version=6
-
-# Held by the GrandPrix mode code (code/grand_prix.py), which
-# releases them on a super jackpot, hurry up or drain
-ball_holds:
-  grand_prix_holes:
-    hold_devices: bd_hole_grand, bd_hole_prix, bd_hole_backfire
-    balls_to_hold: 3
-    enable_events: mode_grand_prix_started

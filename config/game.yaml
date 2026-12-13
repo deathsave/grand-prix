@@ -1,0 +1,25 @@
+# grand-prix-vukery: the game: balls, players and ball saves.
+# vuk it --organize keeps each config section in its file.
+
+game:
+  balls_per_game: 3
+  max_players: 4
+
+player_vars:
+  name: ""                      # Juan, Deuce, Trey or Ford, by player number
+  is_playfield_active: 0        # the ball has hit something since the plunge
+  lap_count: 0
+  # the pit's resources: 2 is full, 1 is partial, 0 is empty
+  level_fuel: 1                 # a game starts with a partly empty tank
+  level_lube: 2
+  level_tires: 2
+
+ball_saves:
+  ball_start:
+    active_time: 10s
+    hurry_up_time: 5s           # part of active_time
+    grace_period: 2s
+    auto_launch: true
+    only_last_ball: true        # not while 2 or more balls are in play
+    enable_events: mode_pit_started
+    timer_start_events: sw_playfield_active

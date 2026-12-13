@@ -19,3 +19,8 @@ __pycache__/
 debug/opp/data
 
 site
+
+# vukery
+log/
+.venv/
+.pytest_cache/

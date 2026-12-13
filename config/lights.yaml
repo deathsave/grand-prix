@@ -1,0 +1,641 @@
+# grand-prix-vukery: lights and light groups.
+# vuk it --organize keeps each config section in its file.
+
+lights:                         # MPF's light tags are light groups (light_groups: below)
+
+  # single-color, on the OPP incandescent wings
+  l_backbox_match10:
+    subtype: matrix
+    number: 0-0-0
+  l_backbox_match20:
+    subtype: matrix
+    number: 0-0-1
+  l_backbox_match30:
+    subtype: matrix
+    number: 0-0-2
+  l_backbox_match40:
+    subtype: matrix
+    number: 0-0-3
+  l_backbox_match50:
+    subtype: matrix
+    number: 0-0-4
+  l_backbox_match60:
+    subtype: matrix
+    number: 0-0-5
+  l_backbox_match70:
+    subtype: matrix
+    number: 0-0-6
+  l_backbox_match80:
+    subtype: matrix
+    number: 0-0-7
+  l_backbox_match90:
+    subtype: matrix
+    number: 0-0-8
+  l_backbox_match00:
+    subtype: matrix
+    number: 0-0-9
+  l_tach:
+    subtype: matrix
+    number: 0-0-11
+  l_backbox_players_in1:
+    subtype: matrix
+    number: 0-0-14
+  l_backbox_players_in2:
+    subtype: matrix
+    number: 0-0-15
+  l_backbox_players_in3:
+    subtype: matrix
+    number: 0-0-16
+  l_backbox_players_in4:
+    subtype: matrix
+    number: 0-0-17
+  l_backbox_game_over:
+    subtype: matrix
+    number: 0-0-18
+  l_backbox_tilt:
+    subtype: matrix
+    number: 0-0-19
+  l_backbox_shoot_again:
+    subtype: matrix
+    number: 0-0-20
+  l_backbox_ball1:
+    subtype: matrix
+    number: 0-0-21
+  l_backbox_ball2:
+    subtype: matrix
+    number: 0-0-22
+  l_backbox_ball3:
+    subtype: matrix
+    number: 0-0-23
+  l_swerve1:
+    subtype: matrix
+    number: 0-1-17
+  l_swerve2:
+    subtype: matrix
+    number: 0-1-18
+  l_bonus10:
+    subtype: matrix
+    number: 0-1-19
+  l_bonus08:
+    subtype: matrix
+    number: 0-1-23
+  l_multiball:
+    subtype: matrix
+    number: 0-1-21
+  l_grand3:
+    subtype: matrix
+    number: 0-1-22
+  l_grand5:
+    subtype: matrix
+    number: 0-2-8
+  l_outlane_bottom1:
+    subtype: matrix
+    number: 0-2-9
+  l_multiplier1:
+    subtype: matrix
+    number: 0-2-11
+  l_multiplier2:
+    subtype: matrix
+    number: 0-2-12
+  l_multiplier3:
+    subtype: matrix
+    number: 0-2-13
+  l_outlane_top1:
+    subtype: matrix
+    number: 0-2-14
+  l_luxury:
+    subtype: matrix
+    number: 0-2-15
+  l_bonus01:
+    subtype: matrix
+    number: 0-3-16
+  l_bonus02:
+    subtype: matrix
+    number: 0-3-17
+  l_bonus03:
+    subtype: matrix
+    number: 0-3-18
+  l_bonus04:
+    subtype: matrix
+    number: 0-3-19
+  l_bonus05:
+    subtype: matrix
+    number: 0-3-20
+  l_bonus06:
+    subtype: matrix
+    number: 0-3-21
+  l_bonus07:
+    subtype: matrix
+    number: 0-3-22
+  l_bonus09:
+    subtype: matrix
+    number: 0-3-23
+  l_signal4:
+    subtype: matrix
+    number: 0-1-8
+  l_signal3:
+    subtype: matrix
+    number: 0-1-9
+  l_signal2:
+    subtype: matrix
+    number: 0-1-10
+  l_signal1:
+    subtype: matrix
+    number: 0-1-11
+  l_grand1:
+    subtype: matrix
+    number: 0-1-12
+  l_grand2:
+    subtype: matrix
+    number: 0-1-13
+  l_grand4:
+    subtype: matrix
+    number: 0-1-15
+  l_shoot_again:
+    subtype: matrix
+    number: 0-2-10
+  l_outlane_bottom2:
+    subtype: matrix
+    number: 0-3-8
+  l_outlane_top2:
+    subtype: matrix
+    number: 0-3-11
+  l_prix4:
+    subtype: matrix
+    number: 0-3-12
+  l_prix3:
+    subtype: matrix
+    number: 0-3-13
+  l_prix2:
+    subtype: matrix
+    number: 0-3-14
+  l_prix1:
+    subtype: matrix
+    number: 0-3-15
+
+  # RGB, on the CobraPin
+  l_backfire:
+    subtype: led
+    number: 1-0-0
+  l_grooveline01:
+    type: grb
+    subtype: led
+    number: 1-0-1
+  l_grooveline02:
+    type: grb
+    subtype: led
+    number: 1-0-2
+  l_grooveline03:
+    type: grb
+    subtype: led
+    number: 1-0-3
+  l_grooveline04:
+    type: grb
+    subtype: led
+    number: 1-0-4
+  l_grooveline05:
+    type: grb
+    subtype: led
+    number: 1-0-5
+  l_grooveline06:
+    type: grb
+    subtype: led
+    number: 1-0-6
+  l_grooveline07:
+    type: grb
+    subtype: led
+    number: 1-0-7
+  l_grooveline08:
+    type: grb
+    subtype: led
+    number: 1-0-8
+  l_grooveline09:
+    type: grb
+    subtype: led
+    number: 1-0-9
+  l_grooveline10:
+    type: grb
+    subtype: led
+    number: 1-0-10
+  l_hole_grand:
+    subtype: led
+    number: 1-0-11
+  l_pit_tires:
+    type: grb
+    subtype: led
+    number: 1-0-12
+  l_pit_lube:
+    type: grb
+    subtype: led
+    number: 1-0-13
+  l_pit_fuel:
+    type: grb
+    subtype: led
+    number: 1-0-14
+  l_pit_arrow2:
+    subtype: led
+    number: 1-0-15
+  l_pit_arrow1:
+    subtype: led
+    number: 1-0-16
+  l_mode_arrow1:
+    type: grb
+    subtype: led
+    number: 1-0-17
+  l_mode_arrow2:
+    type: grb
+    subtype: led
+    number: 1-0-18
+  l_hole_prix:
+    subtype: led
+    number: 1-0-19
+  l_pit_shoot_fuel:
+    subtype: led
+    number: 1-0-20
+  l_loop18:
+    type: grb
+    subtype: led
+    number: 1-0-21
+  l_loop17:
+    type: grb
+    subtype: led
+    number: 1-0-22
+  l_loop16:
+    type: grb
+    subtype: led
+    number: 1-0-23
+  l_loop15:
+    type: grb
+    subtype: led
+    number: 1-0-24
+  l_loop14:
+    type: grb
+    subtype: led
+    number: 1-0-25
+  l_loop13:
+    type: grb
+    subtype: led
+    number: 1-0-26
+  l_loop12:
+    type: grb
+    subtype: led
+    number: 1-0-27
+  l_loop11:
+    type: grb
+    subtype: led
+    number: 1-0-28
+  l_loop10:
+    type: grb
+    subtype: led
+    number: 1-0-29
+  l_loop09:
+    type: grb
+    subtype: led
+    number: 1-0-30
+  l_loop08:
+    type: grb
+    subtype: led
+    number: 1-0-31
+  l_loop07:
+    type: grb
+    subtype: led
+    number: 1-0-32
+  l_loop06:
+    type: grb
+    subtype: led
+    number: 1-0-33
+  l_loop05:
+    type: grb
+    subtype: led
+    number: 1-0-34
+  l_loop04:
+    type: grb
+    subtype: led
+    number: 1-0-35
+  l_loop03:
+    type: grb
+    subtype: led
+    number: 1-0-36
+  l_loop02:
+    type: grb
+    subtype: led
+    number: 1-0-37
+  l_loop01:
+    type: grb
+    subtype: led
+    number: 1-0-38
+  l_mode_backbox:
+    subtype: led
+    number: 1-0-39
+  l_backbox_player_up4:
+    type: grb
+    subtype: led
+    number: 1-0-40
+  l_backbox_player_up3:
+    type: grb
+    subtype: led
+    number: 1-0-41
+  l_backbox_player_up2:
+    type: grb
+    subtype: led
+    number: 1-0-42
+  l_backbox_player_up1:
+    type: grb
+    subtype: led
+    number: 1-0-43
+
+light_groups:
+  tag_lights_match:
+    - l_backbox_match00
+    - l_backbox_match10
+    - l_backbox_match20
+    - l_backbox_match30
+    - l_backbox_match40
+    - l_backbox_match50
+    - l_backbox_match60
+    - l_backbox_match70
+    - l_backbox_match80
+    - l_backbox_match90
+  tag_lights_state:
+    - l_backbox_match10
+    - l_backbox_match20
+    - l_backbox_match30
+    - l_backbox_match40
+    - l_backbox_match50
+    - l_backbox_match60
+    - l_backbox_match70
+    - l_backbox_match80
+    - l_backbox_match90
+    - l_backbox_match00
+    - l_bonus10
+    - l_bonus08
+    - l_grand3
+    - l_grand5
+    - l_outlane_bottom1
+    - l_bonus01
+    - l_bonus02
+    - l_bonus03
+    - l_bonus04
+    - l_bonus05
+    - l_bonus06
+    - l_bonus07
+    - l_bonus09
+    - l_grand1
+    - l_grand2
+    - l_grand4
+    - l_prix4
+    - l_prix3
+    - l_prix2
+    - l_prix1
+  tag_lights:
+    - l_backbox_match10
+    - l_backbox_match20
+    - l_backbox_match30
+    - l_backbox_match40
+    - l_backbox_match50
+    - l_backbox_match60
+    - l_backbox_match70
+    - l_backbox_match80
+    - l_backbox_match90
+    - l_backbox_match00
+    - l_backbox_players_in1
+    - l_backbox_players_in2
+    - l_backbox_players_in3
+    - l_backbox_players_in4
+    - l_backbox_game_over
+    - l_backbox_tilt
+    - l_backbox_shoot_again
+    - l_backbox_ball1
+    - l_backbox_ball2
+    - l_backbox_ball3
+    - l_swerve1
+    - l_swerve2
+    - l_bonus10
+    - l_bonus08
+    - l_multiball
+    - l_grand3
+    - l_grand5
+    - l_outlane_bottom1
+    - l_multiplier1
+    - l_multiplier2
+    - l_multiplier3
+    - l_outlane_top1
+    - l_luxury
+    - l_bonus01
+    - l_bonus02
+    - l_bonus03
+    - l_bonus04
+    - l_bonus05
+    - l_bonus06
+    - l_bonus07
+    - l_bonus09
+    - l_signal4
+    - l_signal3
+    - l_signal2
+    - l_signal1
+    - l_grand1
+    - l_grand2
+    - l_grand4
+    - l_shoot_again
+    - l_outlane_bottom2
+    - l_outlane_top2
+    - l_prix4
+    - l_prix3
+    - l_prix2
+    - l_prix1
+    - l_backfire
+    - l_grooveline01
+    - l_grooveline02
+    - l_grooveline03
+    - l_grooveline04
+    - l_grooveline05
+    - l_grooveline06
+    - l_grooveline07
+    - l_grooveline08
+    - l_grooveline09
+    - l_grooveline10
+    - l_hole_grand
+    - l_pit_tires
+    - l_pit_lube
+    - l_pit_fuel
+    - l_pit_arrow2
+    - l_pit_arrow1
+    - l_mode_arrow1
+    - l_mode_arrow2
+    - l_hole_prix
+    - l_pit_shoot_fuel
+    - l_loop18
+    - l_loop17
+    - l_loop16
+    - l_loop15
+    - l_loop14
+    - l_loop13
+    - l_loop12
+    - l_loop11
+    - l_loop10
+    - l_loop09
+    - l_loop08
+    - l_loop07
+    - l_loop06
+    - l_loop05
+    - l_loop04
+    - l_loop03
+    - l_loop02
+    - l_loop01
+    - l_mode_backbox
+    - l_backbox_player_up4
+    - l_backbox_player_up3
+    - l_backbox_player_up2
+    - l_backbox_player_up1
+  tag_lights_players_in:
+    - l_backbox_players_in1
+    - l_backbox_players_in2
+    - l_backbox_players_in3
+    - l_backbox_players_in4
+  tag_lights_info_lights:
+    - l_backbox_players_in1
+    - l_backbox_players_in2
+    - l_backbox_players_in3
+    - l_backbox_players_in4
+    - l_backbox_game_over
+    - l_backbox_tilt
+    - l_backbox_shoot_again
+    - l_backbox_ball1
+    - l_backbox_ball2
+    - l_backbox_ball3
+  tag_shoot_again:
+    - l_backbox_shoot_again
+    - l_shoot_again
+  tag_lights_active_ball:
+    - l_backbox_ball1
+    - l_backbox_ball2
+    - l_backbox_ball3
+  tag_lights_swerve:
+    - l_swerve1
+    - l_swerve2
+  tag_lights_grand:
+    - l_grand1
+    - l_grand2
+    - l_grand3
+    - l_grand4
+    - l_grand5
+    - l_hole_grand
+    - l_hole_prix
+  tag_lights_grand_prix:
+    - l_grand1
+    - l_grand2
+    - l_grand3
+    - l_grand4
+    - l_grand5
+    - l_prix1
+    - l_prix2
+    - l_prix3
+    - l_prix4
+  tag_lights_outlane:
+    - l_outlane_bottom1
+    - l_outlane_bottom2
+    - l_outlane_top1
+    - l_outlane_top2
+  tag_lights_multiplier:
+    - l_multiplier1
+    - l_multiplier2
+    - l_multiplier3
+  tag_lights_signal:
+    - l_signal1
+    - l_signal2
+    - l_signal3
+    - l_signal4
+  tag_lights_prix:
+    - l_prix1
+    - l_prix2
+    - l_prix3
+    - l_prix4
+  tag_lights_grooveline:
+    - l_backfire
+    - l_grooveline01
+    - l_grooveline02
+    - l_grooveline03
+    - l_grooveline04
+    - l_grooveline05
+    - l_grooveline06
+    - l_grooveline07
+    - l_grooveline08
+    - l_grooveline09
+    - l_grooveline10
+  tag_rgb:
+    - l_backfire
+    - l_grooveline01
+    - l_grooveline02
+    - l_grooveline03
+    - l_grooveline04
+    - l_grooveline05
+    - l_grooveline06
+    - l_grooveline07
+    - l_grooveline08
+    - l_grooveline09
+    - l_grooveline10
+    - l_hole_grand
+    - l_pit_tires
+    - l_pit_lube
+    - l_pit_fuel
+    - l_pit_arrow2
+    - l_pit_arrow1
+    - l_mode_arrow1
+    - l_mode_arrow2
+    - l_hole_prix
+    - l_pit_shoot_fuel
+    - l_loop18
+    - l_loop17
+    - l_loop16
+    - l_loop15
+    - l_loop14
+    - l_loop13
+    - l_loop12
+    - l_loop11
+    - l_loop10
+    - l_loop09
+    - l_loop08
+    - l_loop07
+    - l_loop06
+    - l_loop05
+    - l_loop04
+    - l_loop03
+    - l_loop02
+    - l_loop01
+    - l_mode_backbox
+  tag_lights_pit:
+    - l_pit_tires
+    - l_pit_lube
+    - l_pit_fuel
+    - l_pit_shoot_fuel
+  tag_lights_pit_arrow:
+    - l_pit_arrow1
+    - l_pit_arrow2
+  tag_lights_mode:
+    - l_mode_arrow1
+    - l_mode_arrow2
+    - l_mode_backbox
+  tag_lights_loop:
+    - l_loop01
+    - l_loop02
+    - l_loop03
+    - l_loop04
+    - l_loop05
+    - l_loop06
+    - l_loop07
+    - l_loop08
+    - l_loop09
+    - l_loop10
+    - l_loop11
+    - l_loop12
+    - l_loop13
+    - l_loop14
+    - l_loop15
+    - l_loop16
+    - l_loop17
+    - l_loop18
+  tag_lights_player_up:
+    - l_backbox_player_up1
+    - l_backbox_player_up2
+    - l_backbox_player_up3
+    - l_backbox_player_up4

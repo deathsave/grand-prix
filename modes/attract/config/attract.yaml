@@ -1,8 +1,0 @@
-#config_version=6
-
-config:
-- mode.yaml
-- show_player.yaml
-- timers.yaml
-- sound_player.yaml
-- event_player.yaml

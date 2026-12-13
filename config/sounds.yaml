@@ -1,0 +1,1146 @@
+# grand-prix-vukery: sounds and sound pools.
+# vuk it --organize keeps each config section in its file.
+
+# MPF's sounds.yaml and sound_pools.yaml. MIGRATION.md lists the settings vukery doesn't
+# have yet (loop points, fades, events as a sound plays, random_force_all).
+
+sounds:
+  #################
+  ## Workarounds ##
+  #################
+  nothing:
+    file: nothing.ogg
+    track: effects
+  #########################
+  ## Chimebox simulation ##
+  #########################
+  # [x][][]
+  chime_low:
+    file: chime-low.ogg
+    track: chimebox
+  # [][x][]
+  chime_mid:
+    file: chime-mid.ogg
+    track: chimebox
+  # [][][x]
+  chime_high:
+    file: chime-high.ogg
+    track: chimebox
+  # [x][x][]
+  chime_low_mid:
+    file: chime-low-mid.ogg
+    track: chimebox
+  # [x][][x]
+  chime_low_high:
+    file: chime-low-high.ogg
+    track: chimebox
+  # [][x][x]
+  chime_mid_high:
+    file: chime-mid-high.ogg
+    track: chimebox
+  # [x][x][x]
+  chime_full:
+    file: chime-full.ogg
+    track: chimebox
+
+  #########
+  ## BGM ##
+  #########
+  the_distance:
+    file: the-distance.ogg
+    track: music
+    volume: 0.5
+  favourite_game:
+    file: favourite-game.ogg
+    track: music
+    volume: 0.5
+  blinding_lights:
+    file: blinding-lights.ogg
+    track: music
+    volume: 0.5
+  groove_thing:
+    file: groove-thing.ogg
+    track: music
+    volume: 0.5
+  million_dollars:
+    file: million-dollars.ogg
+    track: music
+    volume: 0.5
+  pit_ambience:
+    file: pit-ambience.ogg
+    track: music
+    volume: 0.2
+  everybody:
+    file: everybody.ogg
+    track: music
+    volume: 0.5
+
+  ##############
+  ## Ambience ##
+  ##############
+  comm_noise_loop:
+    file: comm-noise-loop.ogg
+    track: ambience
+    volume: 0.1
+  comm_noise_off:
+    file: comm-noise-off.ogg
+    track: ambience
+    volume: 0.1
+  comm_noise_on:
+    file: comm-noise-on.ogg
+    track: ambience
+    volume: 0.1
+  at_the_track1:
+    file: at-the-track-1.ogg
+    track: ambience
+    volume: 0.6
+  at_the_track2:
+    file: at-the-track-2.ogg
+    track: ambience
+    volume: 0.6
+  at_the_track3:
+    file: at-the-track-3.ogg
+    track: ambience
+    volume: 0.6
+  at_the_track4:
+    file: at-the-track-4.ogg
+    track: ambience
+    volume: 0.6
+  # Red Line's: the 4 above as one seamless loop, reverbed
+  # (by bin/reverb, see misc/reverb.yaml)
+  red_line_at_the_track:
+    file: red-line-at-the-track.wav
+    track: ambience
+    volume: 0.5
+
+  ###########
+  ## NOTES ##
+  ###########
+  ab:
+    file: Ab.ogg
+    track: effects
+  an:
+    file: A.ogg
+    track: effects
+  bb:
+    file: Bb.ogg
+    track: effects
+  bn:
+    file: B.ogg
+    track: effects
+  cn:
+    file: C.ogg
+    track: effects
+  db:
+    file: Db.ogg
+    track: effects
+  dn:
+    file: D.ogg
+    track: effects
+  eb:
+    file: Eb.ogg
+    track: effects
+  en:
+    file: E.ogg
+    track: effects
+  fn:
+    file: F.ogg
+    track: effects
+  gb:
+    file: Gb.ogg
+    track: effects
+  gn:
+    file: G.ogg
+    track: effects
+
+  ###################
+  ## Sound Effects ##
+  ###################
+  ball_will_end:
+    file: ball-will-end.ogg
+    track: effects
+  swoop:
+    file: swoop.ogg
+    track: effects
+  # attract slide changes (shows/attract_rotation.yaml)
+  whoosh:
+    file: whoosh.ogg
+    track: effects
+  welp:
+    file: welp.ogg
+    track: effects
+  # need to test this one
+  pure_evil_enters:
+    file: pure-evil-enters.ogg
+    track: effects
+  boing1:
+    file: boing-1.ogg
+    track: effects
+  boing2:
+    file: boing-2.ogg
+    track: effects
+  civil_siren:
+    file: civil-siren.ogg
+    track: effects
+  # (reverbed by bin/reverb, see misc/reverb.yaml)
+  red_line_breathing:
+    file: red-line-breathing.wav
+    track: effects
+  # Red Line's red line, until the shift (made by bin/drums, a loop;
+  # the volume brings it to about the revs' level)
+  red_line_drums:
+    file: red-line-drums.wav
+    track: effects
+    volume: 0.5
+  # Red Line's shift: letting off the max rev (the volume brings
+  # it to about the revs' level)
+  max_rev_end:
+    file: max-rev-end.ogg
+    track: effects
+    volume: 0.6
+  # (made by bin/heartbeat)
+  red_line_heartbeat:
+    file: red-line-heartbeat.wav
+    track: effects
+  bell:
+    file: bell.ogg
+    volume: 0.2
+    track: effects
+  # Under Red's wreck (the crash pool; your mixes, without their
+  # music). crash2 is about 4.5 dB louder, so it's turned down to match
+  crash1:
+    file: crash1.wav
+    track: effects
+  crash2:
+    file: crash2.wav
+    track: effects
+    volume: 0.6
+  # starting up as the ball reaches the shooter lane, then idling
+  # there (a loop, see misc/reverb.yaml) until the plunge
+  # (see modes/pit/code/pit.py)
+  engine_start:
+    file: engine-start.wav
+    track: effects
+    volume: 0.15
+  engine_idle:
+    file: engine-idle.wav
+    track: effects
+    volume: 0.1
+  # driving around in the pit, from the plunge (or leaving Green
+  # Flag) until the green flag drops or the end of the ball (a loop; it's
+  # louder than the idle, so a bit lower). The engines sit well
+  # under everything else
+  engine_pace:
+    file: engine-pace.wav
+    track: effects
+    volume: 0.05
+  backfire_loop:
+    file: backfire-loop.ogg
+    track: effects
+    volume: 0.5
+  backfire1:
+    file: backfire-1.ogg
+    track: effects
+  backfire2:
+    file: backfire-2.ogg
+    track: effects
+  backfire3:
+    file: backfire-3.ogg
+    track: effects
+  backfire4:
+    file: backfire-4.ogg
+    track: effects
+  backfire5:
+    file: backfire-5.ogg
+    track: effects
+  fly_by_full_long:
+    file: fly-by-full-long.ogg
+    track: effects
+  fly_by_full_mid:
+    file: fly-by-full-mid.ogg
+    track: effects
+  fly_by_short1:
+    file: fly-by-short1.ogg
+    track: effects
+  fly_by_short2:
+    file: fly-by-short2.ogg
+    track: effects
+  fly_by_short3:
+    file: fly-by-short3.ogg
+    track: effects
+  pit_fuel:
+    file: pit-fuel.ogg
+    track: effects
+  pit_lube:
+    file: pit-lube.ogg
+    track: effects
+  pit_tires:
+    file: pit-tires.ogg
+    track: effects
+  real_pit:
+    file: real-pit.ogg
+    track: effects
+    priority: 10
+  rev1:
+    file: rev-1.ogg
+    track: effects
+  rev2:
+    file: rev-2.ogg
+    track: effects
+  rev3:
+    file: rev-3.ogg
+    track: effects
+  rev4:
+    file: rev-4.ogg
+    track: effects
+  swerve1:
+    file: swerve-1.ogg
+    track: effects
+  swerve2:
+    file: swerve-2.ogg
+    track: effects
+  swerve3:
+    file: swerve-3.ogg
+    track: effects
+
+  ###############
+  ## Call outs ##
+  ###############
+
+  ######## Synth #########
+
+  extra_ball:
+    file: extra-ball.ogg
+    track: voice
+  extra_ball_lit:
+    file: extra-ball-lit.ogg
+    track: voice
+  awareness:
+    file: awareness.ogg
+    track: voice
+
+  multiplier_2x:
+    file: multiplier-2x.ogg
+    track: voice
+  multiplier_lost:
+    file: multiplier-lost.ogg
+    track: voice
+
+  skill_shot:
+    file: skill-shot.ogg
+    track: voice
+  you_matched:
+    file: you-matched.ogg
+    track: voice
+  # the jackpot widgets show while these play (see
+  # widget_player in the grooveline, grand_prix and luxury modes)
+  # Lap of Luxury's money (synthesized by bin/cash)
+  cash_register:
+    file: cash-register.ogg
+    track: effects
+  coin1:
+    file: coin-1.ogg
+    track: effects
+  coin2:
+    file: coin-2.ogg
+    track: effects
+  coin3:
+    file: coin-3.ogg
+    track: effects
+  jackpot:
+    file: jackpot.ogg
+    track: voice
+  jackpot_double:
+    file: jackpot-double.ogg
+    track: voice
+
+  tilt1:
+    file: tilt1.ogg
+    track: voice
+  tilt2:
+    file: tilt2.ogg
+    track: voice
+  tilt3:
+    file: tilt3.ogg
+    track: voice
+
+  name1:
+    file: name1.ogg
+    track: voice
+  name2:
+    file: name2.ogg
+    track: voice
+  name3:
+    file: name3.ogg
+    track: voice
+  name4:
+    file: name4.ogg
+    track: voice
+
+  bonus1:
+    file: bonus1.ogg
+    track: voice
+  bonus2:
+    file: bonus2.ogg
+    track: voice
+  bonus3:
+    file: bonus3.ogg
+    track: voice
+
+  bonus_laps1:
+    file: bonus-laps1.ogg
+    track: voice
+  bonus_laps2:
+    file: bonus-laps2.ogg
+    track: voice
+  bonus_laps3:
+    file: bonus-laps3.ogg
+    track: voice
+
+  player_up1:
+    file: player-up1.ogg
+    track: voice
+  player_up2:
+    file: player-up2.ogg
+    track: voice
+  player_up3:
+    file: player-up3.ogg
+    track: voice
+  player_up4:
+    file: player-up4.ogg
+    track: voice
+  player_up5:
+    file: player-up5.ogg
+    track: voice
+  player_up6:
+    file: player-up6.ogg
+    track: voice
+
+  late1:
+    file: late1.ogg
+    track: voice
+  late2:
+    file: late2.ogg
+    track: voice
+  late3:
+    file: late3.ogg
+    track: voice
+  backfire_completed:
+    file: backfire-completed.ogg
+    track: voice
+  backfire_reminder:
+    file: backfire-reminder.ogg
+    track: voice
+  backfire_starting:
+    file: backfire-starting.ogg
+    track: voice
+  compliment1:
+    file: compliment1.ogg
+    track: voice
+  compliment2:
+    file: compliment2.ogg
+    track: voice
+  compliment3:
+    file: compliment3.ogg
+    track: voice
+  compliment4:
+    file: compliment4.ogg
+    track: voice
+  compliment5:
+    file: compliment5.ogg
+    track: voice
+  compliment6:
+    file: compliment6.ogg
+    track: voice
+
+  ball_two_locked:
+    file: ball-two-locked.ogg
+    track: voice
+  grand_prix_ball_locked:
+    file: grand-prix-ball-locked.ogg
+    track: voice
+  grand_prix_completed:
+    file: grand-prix-completed.ogg
+    track: voice
+  grand_prix_starting:
+    file: grand-prix-starting.ogg
+    track: voice
+  grooveline_completed:
+    file: grooveline-completed.ogg
+    track: voice
+  grooveline_multiball_ready:
+    file: grooveline-multiball-ready.ogg
+    track: voice
+  grooveline_starting:
+    file: grooveline-starting.ogg
+    track: voice
+  luxury_completed:
+    file: luxury-completed.ogg
+    track: voice
+  luxury_multiball_ready:
+    file: luxury-multiball-ready.ogg
+    track: voice
+  luxury_starting:
+    file: luxury-starting.ogg
+    track: voice
+  multiball_ready:
+    file: multiball-ready.ogg
+    track: voice
+  grand_prix_position_lost:
+    file: grand-prix-position-lost.ogg
+    track: voice
+  pure_evil_taunt1:
+    file: pure-evil-taunt1.ogg
+    track: voice
+  pure_evil_taunt2:
+    file: pure-evil-taunt2.ogg
+    track: voice
+  pure_evil_taunt3:
+    file: pure-evil-taunt3.ogg
+    track: voice
+  pure_evil_taunt4:
+    file: pure-evil-taunt4.ogg
+    track: voice
+  pure_evil_taunt5:
+    file: pure-evil-taunt5.ogg
+    track: voice
+  pure_evil_taunt6:
+    file: pure-evil-taunt6.ogg
+    track: voice
+  lube1:
+    file: lube1.ogg
+    track: voice
+  lube2:
+    file: lube2.ogg
+    track: voice
+  smooth_sailing1:
+    file: smooth-sailing1.ogg
+    track: voice
+  smooth_sailing2:
+    file: smooth-sailing2.ogg
+    track: voice
+  smooth_sailing3:
+    file: smooth-sailing3.ogg
+    track: voice
+  red_flag1:
+    file: red-flag1.ogg
+    track: voice
+  red_flag2:
+    file: red-flag2.ogg
+    track: voice
+  leader_bonus1:
+    file: leader-bonus1.ogg
+    track: voice
+    # (a lap's moment: dropped if the voice is busy for long)
+    max_queue_time: 1s
+  leader_bonus2:
+    file: leader-bonus2.ogg
+    track: voice
+    # (a lap's moment: dropped if the voice is busy for long)
+    max_queue_time: 1s
+  red_flag_reminder:
+    file: red-flag-reminder.ogg
+    track: voice
+  replay:
+    file: replay.ogg
+    track: voice
+  tune_up:
+    file: tune-up.ogg
+    track: voice
+  ball_saves1:
+    file: ball-saves1.ogg
+    track: voice
+  ball_saves2:
+    file: ball-saves2.ogg
+    track: voice
+  ball_saves3:
+    file: ball-saves3.ogg
+    track: voice
+  racing_gods_safety_car:
+    file: racing-gods-safety-car.ogg
+    track: voice
+  racing_gods_sponsor:
+    file: racing-gods-sponsor.ogg
+    track: voice
+  racing_gods_slipstream:
+    file: racing-gods-slipstream.ogg
+    track: voice
+  racing_gods_lucky_charm:
+    file: racing-gods-lucky-charm.ogg
+    track: voice
+
+  ######## Steve #########
+
+  bad_luck_blow_out1:
+    file: bad-luck-blow-out-1.ogg
+    track: voice
+  bad_luck_blow_out2:
+    file: bad-luck-blow-out-2.ogg
+    track: voice
+  bad_luck_blow_out3:
+    file: bad-luck-blow-out-3.ogg
+    track: voice
+  bad_luck_seized_up1:
+    file: bad-luck-seized-up-1.ogg
+    track: voice
+  bad_luck_seized_up2:
+    file: bad-luck-seized-up-2.ogg
+    track: voice
+  bad_luck_seized_up3:
+    file: bad-luck-seized-up-3.ogg
+    track: voice
+  bad_luck_seized_up4:
+    file: bad-luck-seized-up-4.ogg
+    track: voice
+  bad_luck_seized_up5:
+    file: bad-luck-seized-up-5.ogg
+    track: voice
+  bad_luck_seized_up6:
+    file: bad-luck-seized-up-6.ogg
+    track: voice
+  bad_luck_fuel_line1:
+    file: bad-luck-fuel-line-1.ogg
+    track: voice
+  bad_luck_fuel_line2:
+    file: bad-luck-fuel-line-2.ogg
+    track: voice
+  bad_luck_fuel_line3:
+    file: bad-luck-fuel-line-3.ogg
+    track: voice
+  bad_luck_fuel_line4:
+    file: bad-luck-fuel-line-4.ogg
+    track: voice
+  blackout1:
+    file: blackout-1.ogg
+    track: voice
+  blackout2:
+    file: blackout-2.ogg
+    track: voice
+  blackout3:
+    file: blackout-3.ogg
+    track: voice
+  blackout4:
+    file: blackout-4.ogg
+    track: voice
+  blackout5:
+    file: blackout-5.ogg
+    track: voice
+  blackout6:
+    file: blackout-6.ogg
+    track: voice
+  diss1:
+    file: diss-1.ogg
+    track: voice
+  diss2:
+    file: diss-2.ogg
+    track: voice
+  diss3:
+    file: diss-3.ogg
+    track: voice
+  good01:
+    file: good-01.ogg
+    track: voice
+  good02:
+    file: good-02.ogg
+    track: voice
+  good03:
+    file: good-03.ogg
+    track: voice
+  good04:
+    file: good-04.ogg
+    track: voice
+  good05:
+    file: good-05.ogg
+    track: voice
+  good06:
+    file: good-06.ogg
+    track: voice
+  good07:
+    file: good-07.ogg
+    track: voice
+  good08:
+    file: good-08.ogg
+    track: voice
+  good09:
+    file: good-09.ogg
+    track: voice
+  good10:
+    file: good-10.ogg
+    track: voice
+  good11:
+    file: good-11.ogg
+    track: voice
+  good12:
+    file: good-12.ogg
+    track: voice
+  good13:
+    file: good-13.ogg
+    track: voice
+  good14:
+    file: good-14.ogg
+    track: voice
+  fuel1:
+    file: fuel-1.ogg
+    track: voice
+  grand_prix_start1:
+    file: grand-prix-start-1.ogg
+    track: voice
+  grand_prix_start2:
+    file: grand-prix-start-2.ogg
+    track: voice
+  grand_prix_start3:
+    file: grand-prix-start-3.ogg
+    track: voice
+  grand_prix_start4:
+    file: grand-prix-start-4.ogg
+    track: voice
+  grooveline1:
+    file: grooveline-1.ogg
+    track: voice
+  grooveline2:
+    file: grooveline-2.ogg
+    track: voice
+  grooveline3:
+    file: grooveline-3.ogg
+    track: voice
+  grooveline_progress1:
+    file: grooveline-progress-1.ogg
+    track: voice
+  grooveline_progress2:
+    file: grooveline-progress-2.ogg
+    track: voice
+  grooveline_progress3:
+    file: grooveline-progress-3.ogg
+    track: voice
+  luxury1:
+    file: luxury-1.ogg
+    track: voice
+  luxury2:
+    file: luxury-2.ogg
+    track: voice
+  luxury_progress1:
+    file: luxury-progress-1.ogg
+    track: voice
+  luxury_progress2:
+    file: luxury-progress-2.ogg
+    track: voice
+  luxury_start1:
+    file: luxury-start-1.ogg
+    track: voice
+  luxury_start2:
+    file: luxury-start-2.ogg
+    track: voice
+  mistake01:
+    file: mistake-01.ogg
+    track: voice
+  mistake02:
+    file: mistake-02.ogg
+    track: voice
+  mistake03:
+    file: mistake-03.ogg
+    track: voice
+  mistake04:
+    file: mistake-04.ogg
+    track: voice
+  mistake05:
+    file: mistake-05.ogg
+    track: voice
+  mistake06:
+    file: mistake-06.ogg
+    track: voice
+  mistake07:
+    file: mistake-07.ogg
+    track: voice
+  mistake08:
+    file: mistake-08.ogg
+    track: voice
+  mistake09:
+    file: mistake-09.ogg
+    track: voice
+  mistake10:
+    file: mistake-10.ogg
+    track: voice
+  mistake11:
+    file: mistake-11.ogg
+    track: voice
+  mistake12:
+    file: mistake-12.ogg
+    track: voice
+  mistake13:
+    file: mistake-13.ogg
+    track: voice
+  pit1:
+    file: pit-1.ogg
+    track: voice
+  pit2:
+    file: pit-2.ogg
+    track: voice
+  pit3:
+    file: pit-3.ogg
+    track: voice
+  pit4:
+    file: pit-4.ogg
+    track: voice
+  pit_done1:
+    file: pit-done-1.ogg
+    track: voice
+  pit_done2:
+    file: pit-done-2.ogg
+    track: voice
+  pit_done3:
+    file: pit-done-3.ogg
+    track: voice
+  pit_done4:
+    file: pit-done-4.ogg
+    track: voice
+  pit_done5:
+    file: pit-done-5.ogg
+    track: voice
+  pit_done6:
+    file: pit-done-6.ogg
+    track: voice
+  pit_done7:
+    file: pit-done-7.ogg
+    track: voice
+  quote1:
+    file: quote-1.ogg
+    track: voice
+  quote2:
+    file: quote-2.ogg
+    track: voice
+  quote3:
+    file: quote-3.ogg
+    track: voice
+  start1:
+    file: start-1.ogg
+    track: voice
+  tires1:
+    file: tires-1.ogg
+    track: voice
+  tires2:
+    file: tires-2.ogg
+    track: voice
+  tires3:
+    file: tires-3.ogg
+    track: voice
+
+sound_pools:
+  green_flag_notes:
+    type: random
+    track: effects
+    sounds:
+    - fn
+    - gn
+    - bb
+    - cn
+  # Every ball save (see sound_player.yaml)
+  ball_saves:
+    type: random   # MPF: random_force_all
+    track: voice
+    sounds:
+    - ball_saves1
+    - ball_saves2
+    - ball_saves3
+  # Lap of Luxury's pops
+  coins:
+    type: random   # MPF: random_force_all
+    track: effects
+    sounds:
+    - coin1
+    - coin2
+    - coin3
+  boing:
+    type: random   # MPF: random_force_all
+    track: effects
+    sounds:
+    - boing1
+    - boing2
+  bonus:
+    type: random
+    track: voice
+    sounds:
+    - bonus1
+    - bonus2
+    - bonus3
+  bonus_laps:
+    type: random
+    track: voice
+    sounds:
+    - bonus_laps1
+    - bonus_laps2
+    - bonus_laps3
+  player_up:
+    type: random   # MPF: random_force_all
+    track: voice
+    sounds:
+    - player_up1
+    - player_up2
+    - player_up3
+    - player_up4
+    - player_up5
+    - player_up6
+  # every 10s during Pure Evil (each once before repeating)
+  pure_evil_taunt:
+    type: random   # MPF: random_force_all
+    track: voice
+    sounds:
+    - pure_evil_taunt1
+    - pure_evil_taunt2
+    - pure_evil_taunt3
+    - pure_evil_taunt4
+    - pure_evil_taunt5
+    - pure_evil_taunt6
+  late:
+    type: random
+    track: voice
+    sounds:
+    - late1
+    - late2
+    - late3
+  compliment:
+    type: random
+    track: voice
+    sounds:
+    - compliment1
+    - compliment2
+    - compliment3
+    - compliment4
+    - compliment5
+    - compliment6
+  swerve:
+    type: random   # MPF: random_force_all
+    track: effects
+    sounds:
+    - swerve1
+    - swerve2
+    - swerve3
+  backfire:
+    type: random   # MPF: random_force_all
+    track: effects
+    sounds:
+    - backfire1
+    - backfire2
+    - backfire3
+    - backfire4
+    - backfire5
+  bad_luck_blow_out:
+    type: random
+    track: voice
+    sounds:
+    - bad_luck_blow_out1
+    - bad_luck_blow_out2
+    - bad_luck_blow_out3
+  bad_luck_seized_up:
+    type: random
+    track: voice
+    sounds:
+    - bad_luck_seized_up1
+    - bad_luck_seized_up2
+    - bad_luck_seized_up3
+    - bad_luck_seized_up4
+    - bad_luck_seized_up5
+    - bad_luck_seized_up6
+  bad_luck_fuel_line:
+    type: random
+    track: voice
+    sounds:
+    - bad_luck_fuel_line1
+    - bad_luck_fuel_line2
+    - bad_luck_fuel_line3
+    - bad_luck_fuel_line4
+  blackout:
+    type: random
+    track: voice
+    sounds:
+    - blackout1
+    - blackout2
+    - blackout3
+    - blackout4
+    - blackout5
+    - blackout6
+  diss:
+    type: random
+    track: voice
+    sounds:
+    - diss1
+    - diss2
+    - diss3
+  good:
+    type: random
+    track: voice
+    sounds:
+    - good01
+    - good02
+    - good03
+    - good04
+    - good05
+    - good06
+    - good07
+    - good08
+    - good09
+    - good10
+    - good11
+    - good12
+    - good13
+    - good14
+  fuel:
+    type: random
+    track: voice
+    sounds:
+    - fuel1
+  grand_prix_start:
+    type: random
+    track: voice
+    sounds:
+    - grand_prix_start1
+    - grand_prix_start2
+    - grand_prix_start3
+    - grand_prix_start4
+  grooveline_progress:
+    type: random
+    track: voice
+    sounds:
+    - grooveline_progress1
+    - grooveline_progress2
+    - grooveline_progress3
+  grooveline:
+    type: random
+    track: voice
+    sounds:
+    - grooveline1
+    - grooveline2
+    - grooveline3
+  luxury_progress:
+    type: random
+    track: voice
+    sounds:
+    - luxury_progress1
+    - luxury_progress2
+  luxury_start:
+    type: random
+    track: voice
+    sounds:
+    - luxury_start1
+    - luxury_start2
+  luxury:
+    type: random
+    track: voice
+    sounds:
+    - luxury1
+    - luxury2
+  mistake:
+    type: random
+    track: voice
+    sounds:
+    - mistake01
+    - mistake02
+    - mistake03
+    - mistake04
+    - mistake05
+    - mistake06
+    - mistake07
+    - mistake08
+    - mistake09
+    - mistake10
+    - mistake11
+    - mistake12
+    - mistake13
+  pit:
+    type: random
+    track: voice
+    sounds:
+    - pit1
+    - pit2
+    - pit3
+    - pit4
+  pit_done:
+    type: random
+    track: voice
+    sounds:
+    - pit_done1
+    - pit_done2
+    - pit_done3
+    - pit_done4
+    - pit_done5
+    - pit_done6
+    - pit_done7
+  quote:
+    type: random
+    track: voice
+    sounds:
+    - quote1
+    - quote2
+    - quote3
+  start:
+    type: random
+    track: voice
+    sounds:
+    - start1
+  tires:
+    type: random
+    track: voice
+    sounds:
+    - tires1
+    - tires2
+    - tires3
+  # (synth, until there's a Steve call out)
+  lube:
+    type: random
+    track: voice
+    sounds:
+    - lube1
+    - lube2
+  # Wear and Tear's nothing burger (synth for now)
+  smooth_sailing:
+    type: random
+    track: voice
+    sounds:
+    - smooth_sailing1
+    - smooth_sailing2
+    - smooth_sailing3
+  # Under Red's wreck
+  crash:
+    type: random
+    track: effects
+    sounds:
+    - crash1
+    - crash2
+  # Under Red (synth for now)
+  red_flag:
+    type: random
+    track: voice
+    sounds:
+    - red_flag1
+    - red_flag2
+  # Grand Prix's every lap (synth for now)
+  leader_bonus:
+    type: random
+    track: voice
+    sounds:
+    - leader_bonus1
+    - leader_bonus2
+  fly_by:
+    type: random
+    track: effects
+    sounds:
+    - fly_by_full_long
+    - fly_by_full_mid
+    - fly_by_short1
+    - fly_by_short2
+    - fly_by_short3
+  rev:
+    type: random   # MPF: random_force_all
+    track: effects
+    sounds:
+    - rev1
+    - rev2
+    - rev3
+    - rev4
+  at_the_track:
+    type: random   # MPF: random_force_all
+    track: ambience
+    sounds:
+    - at_the_track1
+    - at_the_track2
+    - at_the_track3
+    - at_the_track4

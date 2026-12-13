@@ -1,0 +1,14 @@
+# Merged over config/*.yaml when VUK_ENV=production: the real machine.
+#
+# It doesn't start yet: vukery has no platform for these boards (MIGRATION.md). The boards:
+#   chain 0, /dev/ttyOPP0: four OPP Cypress boards
+#   chain 1, /dev/ttyOPP1: the CobraPin satellite
+#   /dev/ttyMYPB: the MyPinballs score displays
+
+hardware:
+  platform: cobrapin
+
+machine_vars:
+  is_left_lanes_working:        # bridged: they fire together, with no ball, after coils fire
+    initial_value: 0
+    persist: false
