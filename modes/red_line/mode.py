@@ -9,8 +9,9 @@ balls, and a minute of ball save.
 - **Fifth gear:** the Grooveline lane, the Pot Hole and the Oil Slick are the checkered flag. Then
   it's first gear again.
 
-There's no music: an engine, breathing, a heartbeat (in the shaker too) and the crowd. Green Flag
-keeps its sounds to itself while this runs.
+There's no music: an engine, breathing, a heartbeat (in the shaker too) and the crowd. The breathing
+gets a little louder with every switch that gets the driver closer to a shift, and settles down
+after it. Green Flag keeps its sounds to itself while this runs.
 """
 
 from typing import Any
@@ -44,6 +45,9 @@ FIRST_LUB = 0.5714
 DUB_AFTER = 0.22
 LUB_MS = 60
 DUB_MS = 35
+
+BREATHING = 0.65              # how loud it is in a new gear
+LOUDER_BY = 0.02              # with each step closer to the next one
 
 PIT_SCORE = 10
 SWITCHES = (
@@ -101,7 +105,9 @@ class RedLine(MultiballMode):
 
         super().mode_start()
         self.publish(shift="")
-        for sound in ("red_line_breathing", "red_line_heartbeat", "red_line_at_the_track"):
+        self.steps = 0                                 # since the last shift
+        self.play_sound("red_line_breathing", loops=-1, volume=BREATHING)
+        for sound in ("red_line_heartbeat", "red_line_at_the_track"):
             self.play_sound(sound, loops=-1)
 
         self.started_at = self.machine.clock.now()
@@ -132,6 +138,7 @@ class RedLine(MultiballMode):
 
     def rev(self) -> None:
         self.tach += 1
+        self.breathe(self.steps + 1)
         self.play_sound("rev")
         self.post("red_line_rev", tach=self.tach)
         if self.tach < len(TACH):
@@ -164,6 +171,7 @@ class RedLine(MultiballMode):
 
         self.gear += 1
         self.tach = 0
+        self.breathe(0)
         if self.gear == TOP_GEAR:
             self.run = set()
             self.post("red_line_final_run")
@@ -171,8 +179,9 @@ class RedLine(MultiballMode):
     def final_run(self, switch: str) -> None:
         self.play_sound("rev")
         self.post("red_line_rev", tach=len(TACH))
-        if switch in FINAL_RUN:
+        if switch in FINAL_RUN and switch not in self.run:
             self.run.add(switch)
+            self.breathe(self.steps + 1)
         if len(self.run) == len(FINAL_RUN):
             self.checkered_flag()
 
@@ -185,6 +194,15 @@ class RedLine(MultiballMode):
         self.gear = 1
         self.tach = 0
         self.run = set()
+        self.breathe(0)
+
+    # --- the breathing
+
+    def breathe(self, steps: int) -> None:
+        """As loud as it is this many steps after a shift. The tach losing one doesn't calm it."""
+        self.steps = steps
+        volume = min(BREATHING + LOUDER_BY * steps, 1.0)
+        self.set_sound_volume("red_line_breathing", volume)
 
     # --- the heartbeat, in the shaker
 

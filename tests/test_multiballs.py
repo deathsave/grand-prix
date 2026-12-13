@@ -293,6 +293,35 @@ def describe_red_line():
         expect(game.lights("l_signal2")).to_be_off()
         expect(looping(game)).not_to_contain("red_line_drums")
 
+    def it_breathes_louder_until_the_shift(game):
+        def breathing():
+            playing = game.machine.media.playing()
+            return next(s["volume"] for s in playing if s["sound"] == "red_line_breathing")
+
+        _red_line(game)
+        calm = breathing()
+        game.switch("s_slingshot1")
+        one_step = breathing()
+        expect(one_step).to_be_greater_than(calm)
+
+        game.advance(10)                          # the tach loses one, but it doesn't calm down
+        expect(breathing()).to_equal(one_step)
+
+        _rev_up(game)
+        at_the_red_line = breathing()
+        expect(at_the_red_line).to_be_greater_than(one_step)
+        game.switch("s_slingshot1", times=5)      # the bell: no closer to a shift
+        expect(breathing()).to_equal(at_the_red_line)
+
+        game.switch("s_hole_backfire")
+        expect(breathing()).to_equal(calm)
+
+    def it_keeps_breathing_however_long_it_takes(game):
+        _red_line(game)
+        game.switch("s_slingshot1", times=250)
+        game.advance(120)
+        expect(looping(game)).to_contain("red_line_breathing")
+
     def it_ends_in_the_checkered_flag(game):
         _red_line(game)
         for _ in range(4):

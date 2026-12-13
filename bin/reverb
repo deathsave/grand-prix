@@ -34,6 +34,7 @@ RATE = 44100
 WET = -9
 DECAY = 2.5
 CEILING = -1
+LOW_HZ = 110
 
 
 def parse_args():
@@ -151,7 +152,19 @@ def make(dest, settings, tmp):
         - lufs(wet, tmp)) / 20)
     mixed = dry + wet
     mixed *= 10 ** ((dry_lufs - lufs(mixed, tmp)) / 20)
+    if settings.get("low"):
+        mixed = boost_low(mixed, settings["low"])
     return finish(mixed, dest, tmp, settings.get("mono"))
+
+
+def boost_low(samples, db):
+    """Turn up the lows a cabinet's speakers can play: a bell around LOW_HZ, about 2 octaves wide.
+    It goes around the whole file at once, so a loop stays seamless."""
+    spectrum = np.fft.rfft(samples, axis=0)
+    hz = np.maximum(np.fft.rfftfreq(len(samples), 1 / RATE), 1)
+    octaves = np.log2(hz / LOW_HZ)
+    gain = 10 ** (db * np.exp(-(octaves / 0.8) ** 2 / 2) / 20)
+    return np.fft.irfft(spectrum * gain[:, None], len(samples), axis=0)
 
 
 def finish(mixed, dest, tmp, mono=False):
