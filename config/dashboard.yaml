@@ -1,9 +1,19 @@
 # vuk me's dashboard. vuk me rewrites this file when you resize a pane or drag
-# a switch or light into place, unless arrangement_lock is true.
+# a switch or light into place, unless arrangement_lock is true. Hand edits are
+# fine, too.
 
 dashboard:
-  arrangement_lock: false
-  backbox:
+  arrangement_lock: false  # true: vuk me can't change the layout
+  # Pane sizes, as a % of the window. The playfield is as wide as its 1:2 shape
+  # needs (at most 33%); the backbox and displays take the rest.
+  panes:
+    list:
+      width: 35.3
+    backbox:
+      height: 55.0
+    apron:
+      height: 45.0
+  backbox:  # switches and lights placed in the backbox: [x, y], each 0 to 1
     l_backbox_ball1: [0.226, 0.078]
     l_backbox_ball2: [0.267, 0.078]
     l_backbox_ball3: [0.308, 0.079]
@@ -30,7 +40,7 @@ dashboard:
     l_backbox_tilt: [0.883, 0.077]
     l_mode_backbox: [0.401, 0.079]
     l_tach: [0.442, 0.518]
-  playfield:
+  playfield:  # switches and lights placed in the playfield: [x, y], each 0 to 1
     s_hole_backfire: [0.452, 0.891]
     s_target_bonus: [0.82, 0.472]
     s_disqualifier: [0.395, 0.546]
