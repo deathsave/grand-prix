@@ -1,7 +1,7 @@
 """The apron between games: the high scores, then the Pit Crew's tips, over and over.
 
-The right flipper goes on to the next one, and the left flipper back. A tip's words come up one at
-a time, as if someone were typing them.
+The right flipper goes on to the next one, and the left flipper back: each slides in from its
+flipper's side. A tip's words come up one at a time, as if someone were typing them.
 """
 
 import re
@@ -43,32 +43,33 @@ class Tips(Mode):
     def turn(self, pages: int) -> None:
         self.page = (self.page + pages) % (1 + len(TIPS))
         self.play_sound("whoosh")
-        self.show_page()
+        self.show_page(enters="right" if pages > 0 else "left")
 
-    def show_page(self) -> None:
+    def show_page(self, enters: str | None = None) -> None:
         self.cancel_delay("word")
         if self.page == 0:
-            self.only(splash)
+            self.only(splash, enters)
         else:
-            self.show_tip(TIPS[self.page - 1])
+            self.show_tip(TIPS[self.page - 1], enters)
 
         seconds = TIP_FOR if self.page else SPLASH_FOR
         self.delay("page", seconds, self.next_page)
 
-    def show_tip(self, shown: Tip) -> None:
+    def show_tip(self, shown: Tip, enters: str | None) -> None:
+        # shown first, so the tip that's leaving keeps its own words
+        self.only(evil_tip if shown.is_evil else tip, enters)
         texts = dict.fromkeys(TEXTS, "")
         self.publish(picture=shown.picture, color=shown.color, **texts)
-        self.only(evil_tip if shown.is_evil else tip)
 
         words = [text.format(**self.replay()) for text in (shown.title, *shown.lines)]
         self.to_type = list(zip(TEXTS, words, strict=False))
         self.type_word(1)
 
-    def only(self, scene: Any) -> None:
+    def only(self, scene: Any, enters: str | None) -> None:
+        self.show_scene(scene, enters=enters)
         for other in self.scenes:
             if other is not scene:
                 self.remove_scene(other)
-        self.show_scene(scene)
 
     def type_word(self, count: int) -> None:
         """Show the first ``count`` words of the line being typed, then go on to the next word."""

@@ -1,13 +1,13 @@
 Between Games
 =============
 
-    Updated 12/12/26.
+    Updated 12/13/26.
 
 Three modes run with vukery's attract mode, and stop as a game starts.
 
 | Mode | What it does |
 |---|---|
-| `tips` | The apron: the high scores for 15 seconds, then the Pit Crew's tips for 10 each. The right flipper goes on to the next, the left flipper back |
+| `tips` | The apron: the high scores for 15 seconds, then the Pit Crew's tips for 10 each. The right flipper goes on to the next, the left flipper back. Each slides in from the right, or from the left for the left flipper |
 | `attract_music` | The Distance, twice, then again every 24 minutes |
 | `attract_lights` | The light show, 42 seconds, over and over |
 

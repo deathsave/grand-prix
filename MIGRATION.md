@@ -41,7 +41,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | the shaker in each `coil_player.yaml` | mode `shaker` | |
 | `backfire`, `under_red`, `pure_evil` | the same, and `backfire_hurry_up` | |
 | `grooveline`, `luxury`, `grand_prix`, `red_line` | the same, and `multiballs`, `grand_prix_locks` | the locks are ball holds |
-| `attract`, `tips`, `bin/attract-lights` | modes `tips`, `attract_music`, `attract_lights` | the light show is worked out as the machine starts, from the dashboard's positions. Slides change without sliding in |
+| `attract`, `tips`, `bin/attract-lights` | modes `tips`, `attract_music`, `attract_lights` | the light show is worked out as the machine starts, from the dashboard's positions |
 | `bonus` | `bonus` (vukery's) and `results_board` | lines appear without sliding in |
 | `match` | `match` (vukery's) and `rev_match` | |
 | `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
