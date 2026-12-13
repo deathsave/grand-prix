@@ -1,15 +1,12 @@
 """Every light, and where it is, so a show can sweep across the machine.
 
 The places are the dashboard's (`config/dashboard.yaml`): drag a light there in `vuk me` and the
-show follows. Its picture has the backbox on the left and the playfield on the right.
+show follows.
 """
 
 import re
 from dataclasses import dataclass
 from typing import Any
-
-PLAYFIELD = (0.5375, 0.0, 1.0, 1.0)               # left, bottom, right, top, in the picture
-BACKBOX = (0.025, 0.454, 0.525, 0.973)
 
 # these mean something between games too, so the show leaves them alone
 NOT_IN_THE_SHOW = {
@@ -32,21 +29,25 @@ class Lamp:
 
 
 def lamps(machine: Any) -> list[Lamp]:
-    places = machine.config.section("dashboard")["playfield"]
+    dashboard = machine.config.section("dashboard")
+    backbox = dashboard["backbox"]
+    places = dashboard["playfield"] | backbox
     leds = {light.name for light in machine.light_groups["tag_rgb"]}
     leds |= {light.name for light in machine.light_groups["tag_lights_player_up"]}
     return [
-        _lamp(name, places[name], name in leds)
+        _lamp(name, places[name], name in leds, name in backbox)
         for name in sorted(machine.lights)
         if name in places and name not in NOT_IN_THE_SHOW
     ]
 
 
-def _lamp(name: str, place: tuple[float, float], in_color: bool) -> Lamp:
-    in_backbox = place[0] < PLAYFIELD[0]
-    left, bottom, right, top = BACKBOX if in_backbox else PLAYFIELD
-    x = (place[0] - left) / (right - left)
-    y = (place[1] - bottom) / (top - bottom)
+def _lamp(
+    name: str,
+    place: tuple[float, float],
+    in_color: bool,
+    in_backbox: bool,
+) -> Lamp:
+    x, y = place
 
     numbered = re.fullmatch(r"l_(.*?)_?(\d+)", name)
     group, number = numbered.groups() if numbered else (name.removeprefix("l_"), 0)
