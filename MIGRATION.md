@@ -60,7 +60,7 @@ boards (`opp: true`, legacy) and the CobraPin satellite. It finds their ports, c
 keep after a restart (what `code/flippers.py` did), and can fire the slingshots and pop bumpers from
 the game too.
 
-This branch needs vukery 0.0.72. To set it up:
+This branch needs vukery 0.0.75. To set it up:
 
 1. Turn the coils' power off.
 2. Stop MPF: `sudo systemctl disable --now grand-prix`, and
