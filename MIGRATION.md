@@ -99,7 +99,7 @@ Waiting on vukery:
 - **Fades** (`fade_in`, `fade_out`): the engine sounds, `backfire_loop`.
 - **`random_force_all` pools** (nine of them): `random` for now, so a sound can repeat before the
   others have played.
-- **Events as a sound plays or stops:** `jackpot`, `jackpot_double`.
+- **Events as a sound plays or stops:** `jackpot`, `super_jackpot`.
 - **Video:** `dspc-animation`, the 12 second intro before the high scores.
 
 Not moved yet:

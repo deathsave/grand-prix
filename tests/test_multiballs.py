@@ -105,7 +105,7 @@ def describe_grooveline():
         expect(game.screen()).to_equal(["SUPER JACKPOT!"])
         expect(game.player.is_grooveline_super).to_equal(1)
         game.advance(2)
-        expect(game).to_have_played("jackpot_double")
+        expect(game).to_have_played("super_jackpot")
 
         game.switch("s_target_multiball")
         expect(game).to_have_posted("grooveline_super_jackpot", times=1)

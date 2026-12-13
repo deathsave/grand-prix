@@ -53,7 +53,6 @@ callouts:
   grooveline-completed: "You shoot that thing very nicely. I'm impressed." # check
   grooveline-multiball-ready: "Grooveline multi ball is ready!" # check
   grooveline-starting: "Show-em how we do it now!"
-  jackpot-double: "Double jackpot!"
   jackpot: "Jackpot!"
   late1: "Too late!"
   late2: "You took too long!"
@@ -75,6 +74,7 @@ callouts:
   player-up5: "Go get it!"
   player-up6: "Make me proud!"
   skill-shot: "Wow. You got some skills!"
+  super-jackpot: "Super jackpot!"
   tilt1: "No!"
   tilt2: "I said no!"
   tilt3: "Get better at playing pinball!"

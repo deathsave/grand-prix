@@ -159,4 +159,4 @@ class Multiballs(Mode):
 
     @on.event("super_jackpot_chimes_done")
     def super_jackpot_callout(self, **_: Any) -> None:
-        self.play_sound("jackpot_double")
+        self.play_sound("super_jackpot")
