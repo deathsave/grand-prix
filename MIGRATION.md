@@ -42,7 +42,9 @@ CobraPin satellite. It finds their ports, clears the rules they keep after a res
    `rm ~/.config/autostart/mpf.desktop`: that link starts it again at every login.
 3. Put this branch in a folder of its own, so `~/grand-prix` stays as it is for going back:
    `git clone -b feat/vukery-migration git@github.com:deathsave/grand-prix.git ~/grand-prix-vukery`
-4. In it: `uv sync`, then `VUK_ENV=production uv run vuk us`. The log lists five boards.
+4. If they're missing: `sudo apt install ffmpeg`, and uv
+   (`curl -LsSf https://astral.sh/uv/install.sh | sh`, then open a new terminal). In the new folder:
+   `uv sync`, then `DISPLAY=:0 VUK_ENV=production uv run vuk us`. The log lists five boards.
 5. Try every switch, then the lamps and the LEDs, in the maintenance mode.
 6. Turn the coils' power on, and try each coil there. Then a game: flippers, slingshots, pop
    bumpers. End a ball with a flipper button held: the flipper has to drop.
