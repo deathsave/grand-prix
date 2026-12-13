@@ -1,7 +1,7 @@
 Lap of Luxury Multiball
 =======================
 
-    Updated 12/12/26.
+    Updated 12/13/26.
 
 2 balls, with 10 seconds of ball save, once a game: `modes/luxury/mode.py`.
 
@@ -22,7 +22,8 @@ comes from:
 1. Either skill shot.
 1. Completing Backfire Pops.
 
-With all 10 lit, hit `s_target_multiball` under green.
+With all 10 lit, hit `s_target_multiball` under green. One of the `luxury_start` callouts plays, then
+`luxury_starting` once it's done.
 
 ![Multiball Target](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/multiball.jpeg)
 

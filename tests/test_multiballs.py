@@ -145,6 +145,13 @@ def describe_luxury():
         game.advance(2)
         expect(game.mode("luxury")).to_be_stopped()
 
+    def it_calls_out_its_start_then_the_money(game):
+        _start(game, "luxury")
+        starts = [sound for sound in game.sounds() if sound.startswith("luxury_start")]
+        first, second = starts
+        expect(["luxury_start1", "luxury_start2"]).to_contain(first)
+        expect(second).to_equal("luxury_starting")
+
     def it_shows_a_jackpot_over_its_picture(game):
         _start(game, "luxury")
         game.switch("s_spinner")

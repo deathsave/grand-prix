@@ -46,7 +46,8 @@ class Luxury(MultiballMode):
     def mode_start(self, **_: Any) -> None:
         self.collected: set[str] = set()
         super().mode_start()
-        self.play_sound("luxury_starting")
+        self.play_sound("luxury_start")
+        self.play_sound("luxury_starting")             # the voice track waits for the first to end
         self.play_show(unlit("tag_lights_state"))
         self.play_show(lit("l_luxury"), key="sign")
         for insert in SHOTS.values():
