@@ -1,0 +1,482 @@
+"""Green Flag, and what goes on around it: the skill shots, the Racing Gods, the multiplier, the
+outlane save and the extra ball."""
+
+import pytest
+from playing import (
+    drop_in,
+    flashes,
+    in_lane,
+    in_the_pit,
+    lap,
+    looping,
+    lose_ball,
+    plunge,
+    plunged,
+    racing,
+)
+from vukery.testing import expect
+
+RED = "ff003b"
+
+
+def _crowd(game):
+    """One of the at_the_track pool is playing."""
+    return any(sound.startswith("at_the_track") for sound in looping(game))
+
+
+def describe_green_flag():
+    def it_starts_once_the_car_is_full(game):
+        in_the_pit(game)
+        expect(game.mode("green_flag")).to_be_stopped()
+        game.switch("s_pit_fuel")
+        expect(game.mode("green_flag")).to_be_running()
+        expect(looping(game)).not_to_contain("pit_ambience")
+
+    def it_starts_on_ball_2_for_a_player_who_hasnt_raced(game):
+        in_the_pit(game)
+        lose_ball(game)
+        expect(game.player.ball).to_equal(2)
+        expect(game.mode("green_flag")).to_be_running()
+
+    def it_carries_over_to_the_next_ball(game):
+        racing(game)
+        lose_ball(game)
+        expect(game.player.ball).to_equal(2)
+        expect(game.mode("green_flag")).to_be_running()
+
+    def it_doesnt_carry_over_from_the_pit(game):
+        racing(game)
+        game.post("pit_required_fuel")
+        lose_ball(game)
+        expect(game.mode("green_flag")).to_be_stopped()
+
+    @pytest.mark.parametrize(
+        ("switch", "points"),
+        [
+            ("s_pop1", 50),
+            ("s_pop2", 50),
+            ("s_grooveline", 500),
+            ("s_hole_backfire", 2500),
+            ("s_hole_prix", 500),
+            ("s_hole_grand", 500),
+            ("s_spinner", 50),
+            ("s_target_save", 50),
+            ("s_target_bonus", 50),
+            ("s_swerve1", 50),
+            ("s_swerve2", 50),
+            ("s_slingshot1", 50),
+            ("s_slingshot2", 50),
+            ("s_inlane1", 150),
+            ("s_inlane2", 150),
+            ("s_outlane1", 250),
+            ("s_outlane2", 250),
+            ("s_pit_fuel", 100),
+            ("s_pit_lube", 100),
+            ("s_pit_tires", 100),
+        ],
+    )
+    def it_scores(game, switch, points):
+        racing(game)
+        before = game.player.score
+        game.switch(switch)
+        expect(game.player.score - before).to_equal(points)
+
+    def describe_the_countdown():
+        def it_counts_down_to_the_race(game):
+            in_the_pit(game)
+            game.switch("s_pit_fuel")
+            shown = []
+            for _ in range(130):
+                if game.scene() != "green_flag" and game.screen() not in shown:
+                    shown.append(game.screen())
+                game.advance(0.05)
+            expect(shown).to_equal([["Get Ready"], ["3"], ["2"], ["1"], ["Race!"]])
+            expect(game.scene()).to_equal("green_flag")
+
+        def it_chimes_along(game):
+            in_the_pit(game)
+            before = game.machine.coils["c_chime1"].pulses
+            game.switch("s_pit_fuel")
+            game.advance(5)
+            expect(game.machine.coils["c_chime1"].pulses - before).to_equal(3)
+
+        def it_brings_in_the_music_and_the_crowd(game):
+            in_the_pit(game)
+            game.switch("s_pit_fuel")
+            game.advance(5)
+            expect(looping(game)).not_to_contain("blinding_lights")
+            game.advance(3)
+            expect(looping(game)).to_contain("blinding_lights")
+            expect(_crowd(game)).to_be_true()
+
+        def it_never_plays_the_music_into_the_next_ball(game):
+            in_the_pit(game)
+            game.switch("s_pit_fuel")
+            game.advance(1)
+            game.post("pit_required_fuel")
+            game.advance(10)
+            expect(looping(game)).not_to_contain("blinding_lights")
+
+    def describe_laps():
+        def it_takes_the_spinner_then_the_grooveline_lane(game):
+            racing(game)
+            game.switch("s_grooveline")
+            expect(game.player.lap_count).to_equal(0)
+
+            before = game.player.score
+            lap(game)
+            expect(game.player.lap_count).to_equal(1)
+            expect(game.player.grooveline_counter_count).to_equal(1)
+            expect(game.player.luxury_counter_count).to_equal(1)
+            expect(game.player.score - before).to_equal(50 + 500 + 5000)
+
+        def it_opens_the_loop_gate(game):
+            racing(game)
+            game.switch("s_spinner")
+            expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+            game.switch("s_grooveline")
+            expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+
+        def it_goes_around_on_20_pops(game):
+            racing(game)
+            game.switch("s_pop1", "s_pop2", times=9)
+            game.switch("s_pop1")
+            expect(game.player.grooveline_counter_count).to_equal(0)
+            game.switch("s_pop2")
+            expect(game.player.grooveline_counter_count).to_equal(1)
+            expect(game.player.lap_count).to_equal(0)
+
+        def it_keeps_grooveline_through_the_pit_and_the_next_ball(game):
+            racing(game)
+            lap(game)
+            game.post("pit_required_fuel")
+            game.advance(1)
+            expect(game.player.grooveline_counter_count).to_equal(1)
+            lose_ball(game)
+            expect(game.player.grooveline_counter_count).to_equal(1)
+            expect(game.player.luxury_counter_count).to_equal(1)
+
+        def it_lights_the_chains(game):
+            racing(game)
+            lap(game)
+            game.advance(2)
+            expect(game.lights("l_grooveline01")).to_be_on()
+            expect(game.lights("l_grooveline02")).to_be_off()
+            expect(game.lights("l_bonus01")).to_be_on()
+            expect(game.lights("l_bonus02")).to_be_off()
+
+    def describe_spins():
+        def it_takes_8_for_a_luxury_step(game):
+            racing(game)
+            game.switch("s_spinner", times=6)
+            game.switch("s_swerve1")
+            expect(game.player.luxury_counter_count).to_equal(0)
+            game.switch("s_spinner")
+            expect(game.player.luxury_counter_count).to_equal(1)
+            expect(game.player.spin_counter_count).to_equal(0)
+
+        def it_counts_double_at_2x(game):
+            racing(game)
+            game.player.multiplier = 2
+            game.switch("s_spinner", times=3)
+            expect(game.player.spin_counter_count).to_equal(6)
+
+    def describe_wear_and_tear():
+        @pytest.mark.parametrize("resource", ["fuel", "lube", "tires"])
+        def it_needs_the_pit_once_something_wears_out(game, resource):
+            racing(game)
+            game.post(f"green_flag_degrade_{resource}")
+            expect(game.player.get(f"level_{resource}")).to_equal(1)
+            expect(game.mode("green_flag")).to_be_running()
+
+            game.post(f"green_flag_degrade_{resource}")
+            expect(game.player.get(f"level_{resource}")).to_equal(0)
+            expect(game.mode("green_flag")).to_be_stopped()
+            expect(looping(game)).to_contain("pit_ambience")
+
+        def it_can_wear_out_everything(game):
+            racing(game)
+            game.post("green_flag_degrade_all")
+            expect(game.mode("green_flag")).to_be_running()
+            game.post("green_flag_degrade_all")
+            expect(game.player.level_fuel).to_equal(0)
+            expect(game.player.level_lube).to_equal(0)
+            expect(game.player.level_tires).to_equal(0)
+            expect(game.mode("green_flag")).to_be_stopped()
+
+        def it_costs_something_to_hit_the_drop_target(game):
+            racing(game)
+            game.random("lube")
+            game.switch("s_disqualifier")
+            expect(game.player.level_lube).to_equal(1)
+
+
+def describe_the_racing_gods():
+    def it_has_100_tickets(game):
+        in_lane(game)
+        module = __import__("sys").modules[type(game.mode("racing_gods")).__module__]
+        expect(len(module.DRAW)).to_equal(100)
+
+    def it_decides_every_third_time_around(game):
+        racing(game)
+        lap(game)
+        lap(game)
+        game.random("racing_gods_sponsor")
+        expect(game).not_to_have_posted("racing_gods_sponsor")
+        lap(game)
+        expect(game).to_have_posted("racing_gods_sponsor", times=1)
+
+    def it_pays_the_sponsor_money(game):
+        racing(game)
+        before = game.player.score
+        game.post("racing_gods_sponsor")
+        expect(game.player.score - before).to_equal(25000)
+        expect(game).to_have_played("cash_register")
+
+    def it_sends_a_safety_car(game):
+        racing(game)
+        game.post("racing_gods_safety_car")
+        game.drain()
+        expect(game.player.ball).to_equal(1)
+        expect(game.machine.ball_saves["safety_car"].enabled).to_be_false()
+
+    def it_slipstreams_to_2x(game):
+        racing(game)
+        game.post("racing_gods_slipstream")
+        expect(game.player.multiplier).to_equal(2)
+        game.advance(20)
+        game.post("racing_gods_slipstream")       # the 30 seconds start over
+        game.advance(20)
+        expect(game.player.multiplier).to_equal(2)
+        game.advance(11)
+        expect(game.player.multiplier).to_equal(1)
+
+    def it_lights_the_outlane_save_with_a_lucky_charm(game):
+        racing(game)
+        game.post("racing_gods_lucky_charm")
+        expect(game.player.is_outlane_save_lit).to_equal(1)
+        expect(game.lights("l_outlane_bottom1")).to_be_on()
+
+    def it_kills_the_flippers_on_bad_luck(game):
+        racing(game)
+        game.post("green_flag_bad_luck")
+        expect(game.mode("green_flag")).to_be_stopped()
+        expect(game.machine.flippers["left_flipper"].enabled).to_be_false()
+        for light in ("l_loop01", "l_pit_fuel"):
+            expect(game.lights(light)).to_have_color(RED)
+
+        lose_ball(game)
+        expect(game.machine.flippers["left_flipper"].enabled).to_be_true()
+        expect(game.machine.lights["l_loop01"].current_color()).not_to_equal((255, 0, 59))
+
+
+def describe_the_backfire_skill_shot():
+    def it_fills_everything_and_drops_the_green_flag(game):
+        plunged(game)
+        expect(flashes(game, "l_swerve1")).to_be_true()
+        game.switch("s_hole_backfire")
+        expect(game.player.score).to_equal(25000)
+        expect(game.player.level_fuel).to_equal(2)
+        expect(game.player.luxury_counter_count).to_equal(1)
+        expect(game.mode("green_flag")).to_be_running()
+
+    def it_lasts_7_seconds(game):
+        plunged(game)
+        game.advance(7)
+        game.switch("s_hole_backfire")
+        expect(game.player.score).to_equal(10)
+        expect(game.mode("green_flag")).to_be_stopped()
+
+
+def describe_off_the_line():
+    def _to_the_window(game):
+        """Ball 2, in the shooter lane under green, as the window opens."""
+        racing(game)
+        lose_ball(game)
+        opened = game.times_posted("off_the_line_open")
+        while game.times_posted("off_the_line_open") == opened:
+            game.advance(0.05)
+
+    def it_pays_for_a_plunge_on_the_ding(game):
+        _to_the_window(game)
+        before = game.player.score
+        game.advance(0.3)
+        plunge(game)
+        expect(game.player.score - before).to_equal(25000)
+        expect(game.player.luxury_counter_count).to_equal(1)
+        expect(game.screen()).to_equal(["Off the line!", "SKILL SHOT  25,000"])
+
+        game.advance(3.5)
+        expect(game.scene()).to_equal("green_flag")
+        expect(game).not_to_have_posted("off_the_line_late")
+
+    def it_calls_a_late_one(game):
+        _to_the_window(game)
+        game.advance(1)
+        expect(game).to_have_posted("off_the_line_late", times=1)
+        before = game.player.score
+        plunge(game)
+        expect(game.player.score).to_equal(before)
+
+    def it_says_nothing_about_an_early_one(game):
+        racing(game)
+        lose_ball(game)
+        game.settle()
+        plunge(game)
+        game.advance(6)
+        expect(game).not_to_have_posted("off_the_line_hit")
+        expect(game).not_to_have_posted("off_the_line_late")
+
+
+def describe_the_multiplier():
+    def it_lights_2x_for_two_quick_laps(game):
+        racing(game)
+        lap(game)
+        game.advance(13)
+        before = game.player.score
+        lap(game)
+        expect(game.player.score - before).to_equal(50 + 500 + 5000)   # this one still paid 1X
+        expect(game.player.multiplier).to_equal(2)
+        expect(game.lights("l_multiplier2")).to_be_on()
+        expect(game.lights("l_multiplier1")).to_be_off()
+
+        lap(game)                                 # and at 2X a lap counts twice
+        expect(game.player.lap_count).to_equal(4)
+        expect(game.player.grooveline_counter_count).to_equal(4)
+
+    def it_doesnt_for_a_slow_one(game):
+        racing(game)
+        lap(game)
+        game.advance(17)
+        lap(game)
+        expect(game.player.multiplier).to_equal(1)
+
+    def it_lasts_30_seconds(game):
+        racing(game)
+        game.post("multiplier_step")
+        game.advance(29)
+        expect(game.player.multiplier).to_equal(2)
+        game.advance(2)
+        expect(game.player.multiplier).to_equal(1)
+        expect(game).to_have_played("multiplier_lost")
+
+    def it_steps_to_5x_and_starts_the_time_over(game):
+        racing(game)
+        game.post("multiplier_step")
+        game.advance(20)
+        game.post("red_line_checkered_flag")
+        expect(game.player.multiplier).to_equal(5)
+        game.advance(20)
+        expect(game.player.multiplier).to_equal(5)
+        game.advance(11)
+        expect(game.player.multiplier).to_equal(1)
+
+    def it_ends_in_the_pit(game):
+        racing(game)
+        game.post("multiplier_step")
+        game.post("pit_required_fuel")
+        expect(game.player.multiplier).to_equal(1)
+
+    def it_lights_2x_for_5_swerves_in_a_multiball(game):
+        racing(game)
+        game.switch("s_swerve1", times=5)
+        expect(game.player.multiplier).to_equal(1)
+        game.post("luxury_qualifier_hit")
+        game.switch("s_swerve1", times=4)
+        expect(game.player.multiplier).to_equal(1)
+        game.switch("s_swerve2")
+        expect(game.player.multiplier).to_equal(2)
+
+
+def describe_the_outlane_save():
+    def it_lights_when_grand_completes(game):
+        racing(game)
+        game.switch("s_target_save", times=5)
+        expect(game.player.is_outlane_save_lit).to_equal(1)
+
+    @pytest.mark.parametrize("outlane", ["s_outlane1", "s_outlane2"])
+    def it_kicks_out_another_ball(game, outlane):
+        racing(game)
+        game.player.is_outlane_save_lit = 1
+        game.switch(outlane)
+        expect(game).to_have_posted("outlane_save_redeemed", times=1)
+        expect(game.player.is_outlane_save_lit).to_equal(0)
+
+        game.advance(5)
+        game.drain()                              # the one that went down the outlane
+        expect(game.player.ball).to_equal(1)
+        game.drain()
+        expect(game.player.ball).to_equal(2)
+
+    def it_keeps_for_another_day_on_a_center_drain(game):
+        racing(game)
+        game.player.is_outlane_save_lit = 1
+        lose_ball(game)
+        expect(game.player.ball).to_equal(2)
+        expect(game.player.is_outlane_save_lit).to_equal(1)
+
+    def it_keeps_while_something_else_saves_the_ball(game):
+        racing(game)
+        game.player.is_outlane_save_lit = 1
+        game.post("racing_gods_safety_car")
+        game.switch("s_outlane2")
+        expect(game.player.is_outlane_save_lit).to_equal(1)
+
+    def it_ignores_the_left_outlane_while_its_switch_is_broken(game):
+        racing(game)
+        game.machine.variables.set("is_left_lanes_working", 0)
+        game.player.is_outlane_save_lit = 1
+        game.switch("s_outlane1")
+        expect(game.player.is_outlane_save_lit).to_equal(1)
+
+
+def describe_tune_up():
+    def it_fills_something_low(game):
+        in_the_pit(game)
+        game.player.level_lube = 1
+        game.random("lube")
+        game.switch("s_inlane1")
+        expect(game.player.level_lube).to_equal(2)
+        expect(game.mode("green_flag")).to_be_stopped()
+        game.switch("s_inlane1")                  # and the last one is racing
+        expect(game.mode("green_flag")).to_be_running()
+
+    def it_waits_for_its_switch_to_be_fixed(game):
+        in_the_pit(game)
+        game.machine.variables.set("is_left_lanes_working", 0)
+        game.switch("s_inlane1")
+        expect(game.player.level_fuel).to_equal(1)
+
+
+def describe_the_extra_ball():
+    def it_lights_with_4_more_hits_once_prix_is_lit(game):
+        racing(game)
+        game.switch("s_target_bonus", times=4)
+        expect(game.player.prix_counter_count).to_equal(4)
+        expect(game.player.awareness_counter_count).to_equal(0)
+        expect(game.lights("l_prix1")).to_be_on()
+
+        game.switch("s_target_bonus", times=3)
+        expect(game.lights("l_prix3")).to_be_off()
+        expect(game.lights("l_prix4")).to_be_on()
+        game.switch("s_inlane2")
+        expect(game.player.extra_balls).to_equal(0)
+
+        game.switch("s_target_bonus")
+        expect(game.scene()).to_equal("extra_ball")
+        game.switch("s_inlane2")
+        expect(game.player.extra_balls).to_equal(1)
+        expect(game).to_have_played("extra_ball")
+
+    def it_starts_over_in_the_oil_slick(game):
+        racing(game)
+        game.switch("s_target_bonus", times=7)
+        drop_in(game, "prix")
+        expect(game.player.awareness_counter_count).to_equal(0)
+
+    def it_comes_once_a_game(game):
+        racing(game)
+        for _ in range(2):
+            game.switch("s_target_bonus", times=8)
+            game.switch("s_inlane2")
+        expect(game.player.extra_balls).to_equal(1)

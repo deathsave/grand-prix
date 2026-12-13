@@ -108,8 +108,7 @@ flippers:
     use_eos: false
     label: Right Flipper
 
-# GOTCHA: Seems like autofire coils cannot be ALSO fired
-# from MPF - or at least not OPP?
+# The boards fire these on their own. The game can too.
 autofire_coils:
   pop1:
     coil: c_pop1

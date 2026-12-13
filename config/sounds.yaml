@@ -182,6 +182,11 @@ sounds:
   civil_siren:
     file: civil-siren.ogg
     track: effects
+    ducking:                    # Pure Evil: just the sirens, no music
+      target: music
+      attack: 0.5s
+      attenuation: 0
+      release: 1s
   # (reverbed by bin/reverb, see misc/reverb.yaml)
   red_line_breathing:
     file: red-line-breathing.wav

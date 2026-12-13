@@ -22,20 +22,32 @@ Play what's here with `uv run vuk me`, and run the specs with `uv run vuk you`.
 | `images/`, `sounds/`, `videos/`, `fonts/` | `assets/` | one folder each, without `preload/` and what was under it |
 | `pit`: scoring, resources, driver names, pit inserts and arrows | mode `pit` | a pit target fills its resource if it's low; all three full posts `green_flag` |
 | `timed_switches.yaml` (`shooter_lane_plunged`), `shooter_lane_rolled_back` | mode `pit` | 80 ms open is a plunge; back within 3 s, having hit nothing, is a rollback |
-| `diverters.yaml` (`loop_gate`) | mode `loop_gate` | opens for the first plunge, for 5 s. Not yet: opening on a lap under Green Flag, and the 1 s cool down |
+| `diverters.yaml` (`loop_gate`) | mode `loop_gate` | opens for the first plunge and for each lap under green, for 5 s at most, with the 1 s cool down |
 | `pit`: the engine sounds | mode `engine_sounds` | starts, idles, laps the pit. It cuts where MPF crossfaded |
 | `sound_player.yaml`: names, player up, radio noise, quotes, the ball save callout | mode `race_radio` | and the chimes as a player joins (`chime_default`) |
-| `pit_slide` | scene `pit` | coloured words stand in for the gauges |
+| `pit_slide` | scene `pit` | the gauges' pictures follow their levels |
+| `pit`: Tune Up, carrying green over, ball 2's green flag, the evil lap | mode `pit` | |
+| `green_flag`: laps, chains, wear and tear, the countdown, sounds | mode `green_flag` | the counters are player variables (`chains.py`), and carry across balls |
+| `random_event_player.yaml` | mode `racing_gods` | the same odds |
+| the skill shots | mode `skill_shots` | Backfire and Off the Line |
+| the multiplier, outlane save, extra ball | modes `multiplier`, `outlane_save`, `awareness` | |
+| `light_player.yaml`, `update_progress` | mode `progress_lights` | on as the counts change, not once a second |
+| the shaker in each `coil_player.yaml` | mode `shaker` | |
+| `backfire`, `under_red`, `pure_evil` | the same, and `backfire_hurry_up` | |
+| `grooveline`, `luxury`, `grand_prix`, `red_line` | the same, and `multiballs`, `grand_prix_locks` | the locks are ball holds |
 | `pit`: the ball save as a ball starts | `config/game.yaml` `ball_saves:` | 10 s, 5 s hurry-up, 2 s grace |
 
 ## What's left
 
 ### To run on the machine
 
-vukery 0.0.70 runs both kinds of board: the four OPP Cypress boards (`opp: true`, legacy) and the
-CobraPin satellite. It finds their ports, clears the rules they keep after a restart (what
-`code/flippers.py` did), and can fire the slingshots and pop bumpers from the game too.
-**It hasn't run on the real boards yet.** The first time, on the machine:
+It runs there: all five boards answer, and the switches, the display and a launched ball work. Not
+every coil and lamp has been checked yet. vukery runs both kinds of board, the four OPP Cypress
+boards (`opp: true`, legacy) and the CobraPin satellite. It finds their ports, clears the rules they
+keep after a restart (what `code/flippers.py` did), and can fire the slingshots and pop bumpers from
+the game too.
+
+This branch needs vukery 0.0.71. To set it up:
 
 1. Turn the coils' power off.
 2. Stop MPF: `sudo systemctl disable --now grand-prix`, and
@@ -62,30 +74,24 @@ Still to do here:
 
 ### Rules
 
-In the order they build on each other:
-
-1. `green_flag`: laps, wear, the counters that qualify everything else, bad luck, the Racing Gods.
-   Out of the pit: Off the Line and the Backfire skill shot.
-2. The pit's progress lights, the multiplier, the outlane save, Tune Up, the extra ball.
-3. `backfire` and `under_red`.
-4. The multiballs: `grooveline`, `luxury`, `grand_prix`; then `red_line`.
-5. `pure_evil`.
-6. Around the game: `bonus`, `match`, `high_score`, `tilt`, `replay`, `attract`, `tips`.
-7. `credits`: vukery has no credits mode yet. With it, start + a flipper for free play.
-8. The shaker, start + a flipper to shut down, and the backbox lights (ball, players, player up,
-   match, game over).
+1. Around the game: `attract`, `bonus`, `match`, `high_score`, `tilt`, `replay`, `tips`. Until
+   attract is here the display is black between games.
+2. `credits`: vukery has no credits mode yet. With it, start + a flipper for free play.
+3. Start + a flipper to shut down, and the backbox lights (ball, players, player up, match, game
+   over).
 
 ### Media
 
 Waiting on vukery:
 
-- **Images that follow a value:** the fuel, lube and tires gauges.
 - **Loop points** (`loop_start_at`): `the_distance`, `favourite_game`, `groove_thing`.
 - **Fades** (`fade_in`, `fade_out`): the engine sounds, `backfire_loop`.
 - **`random_force_all` pools** (nine of them): `random` for now, so a sound can repeat before the
   others have played.
 - **Events as a sound plays or stops:** `jackpot`, `jackpot_double`.
 - **Video:** `dspc-animation`.
+- **See-through colors:** a jackpot covers the multiball's picture with its color, where MPF's was
+  60% over it. So do the countdown's numbers.
 
 Not moved yet: the voice track turns the music down by 16 dB while it plays (MPF: `ducking` on the
 track; vukery: on each sound).
@@ -93,5 +99,5 @@ track; vukery: on each sound).
 ### Tools
 
 `bin/cash`, `bin/voice-callout`, `bin/voice-crush` and `bin/attract-lights` still use the MPF
-folders (`sounds/preload/`, `shows/`, `config/common/`). The docs site (`docs/`) still describes
-the MPF version.
+folders (`sounds/preload/`, `shows/`, `config/common/`). In the docs site (`docs/`), credits and
+replay still describe the MPF version.

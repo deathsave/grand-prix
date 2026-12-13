@@ -3,6 +3,8 @@ Replay
 
     Updated 11/22/26 by unrared.
 
+**Not in the vukery version yet:** this page describes the MPF one.
+
 MPF has no replay mode, so it's `./code/replay.py` (custom code, see
 `./config/common/custom_code.yaml`) with `./config/common/replay.yaml`.
 

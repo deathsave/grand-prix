@@ -345,6 +345,35 @@ lights:                         # MPF's light tags are light groups (light_group
     number: 1-0-43
 
 light_groups:
+  # the chains, in the order they light up
+  grooveline_chain:
+    - l_grooveline01
+    - l_grooveline02
+    - l_grooveline03
+    - l_grooveline04
+    - l_grooveline05
+    - l_grooveline06
+    - l_grooveline07
+    - l_grooveline08
+    - l_grooveline09
+    - l_grooveline10
+  luxury_chain:
+    - l_bonus01
+    - l_bonus02
+    - l_bonus03
+    - l_bonus04
+    - l_bonus05
+    - l_bonus06
+    - l_bonus07
+    - l_bonus08
+    - l_bonus09
+    - l_bonus10
+  grand_letters:
+    - l_grand1
+    - l_grand2
+    - l_grand3
+    - l_grand4
+    - l_grand5
   tag_lights_match:
     - l_backbox_match00
     - l_backbox_match10

@@ -1,22 +1,17 @@
 Awareness Bonus (Extra Ball)
 ============================
 
-    Updated 6/2/26 by unrared.
+    Updated 12/12/26.
 
-The bonus target doubles as an awareness bonus once "P R I X" is fully lit.
+The bonus target doubles as an awareness bonus once "P R I X" is fully lit. It's
+`modes/awareness/mode.py`.
 
 ![Extra Ball](https://github.com/deathsave/grand-prix/raw/main/images/preload/extra-ball.png)
 
-Activation
-----------
+1. Under green, the **Advance Awareness Bonus** target (`s_target_bonus`) lights P-R-I-X.
+1. With all four lit, each more hit puts a letter out.
+1. Hit it 4 times without falling into the Oil Slick (`s_hole_prix`) beside it, and the extra ball
+   is lit. The hole, or Grand Prix Multiball starting, lights all four letters again.
+1. Roll through the right inlane (`s_inlane2`) to collect it.
 
-### 1. P-R-I-X Lock
-
-1. The **Advance Awareness Bonus** target `s_target_bonus` increments the 
-   `prix_counter`.
-1. With "P R I X" lit, additional hits to the same target reverse the sequence
-   per the `awareness_counter` in `./modes/green_flag/config/counters.yaml`.
-1. **Carefully** hitting the target 4 times without entering the `s_hole_prix`
-   will light the Extra Ball per `./modes/pit/config/light_player.yaml`.
-1. Claim the extra ball by entering the right-side inline via the
-   `s_top_inlane2` switch.
+There's one a game.

@@ -1,0 +1,333 @@
+"""The multiballs: what lights them, how they take turns, and their shots."""
+
+import pytest
+from playing import drop_in, flashes, lap, looping, lose_ball, racing
+from vukery.testing import expect
+
+
+def _start(game, multiball, balls=2):
+    """Start one, with all its balls out and its ball save over."""
+    racing(game)
+    game.post(f"{multiball}_qualifier_hit")
+    game.advance(8)
+    game.machine.multiballs[multiball].stop()
+    expect(game.machine.game.balls_in_play).to_equal(balls)
+
+
+def describe_the_multiball_target():
+    def it_starts_grooveline_once_its_chain_is_full(game):
+        racing(game)
+        game.player.is_luxury_played = 1
+        game.switch("s_target_multiball")
+        expect(game.mode("grooveline")).to_be_stopped()
+
+        game.random(*["green_flag_smooth_sailing"] * 3)
+        for _ in range(10):
+            lap(game)
+            game.advance(16)                      # too slow for 2X
+        expect(game.player.grooveline_counter_count).to_equal(10)
+        expect(flashes(game, "l_multiball")).to_be_true()
+        game.switch("s_target_multiball")
+        expect(game.mode("grooveline")).to_be_running()
+        expect(game.player.grooveline_counter_count).to_equal(0)
+        expect(flashes(game, "l_multiball")).to_be_true()      # it's one of the shots
+
+    def it_keeps_what_is_lit_through_the_pit(game):
+        racing(game)
+        game.player.grooveline_counter_count = 10
+        game.post("pit_required_fuel")
+        game.switch("s_target_multiball")
+        expect(game.mode("grooveline")).to_be_stopped()
+        game.post("green_flag")
+        game.switch("s_target_multiball")
+        expect(game.mode("grooveline")).to_be_running()
+
+    def it_plays_luxury_first_then_grooveline(game):
+        racing(game)
+        game.player.luxury_counter_count = 10
+        game.player.grooveline_counter_count = 10
+        game.switch("s_target_multiball")
+        expect(game.mode("luxury")).to_be_running()
+        expect(game.mode("grooveline")).to_be_stopped()
+
+        game.advance(14)
+        game.drain()
+        expect(game.mode("luxury")).to_be_stopped()
+        expect(game.mode("grooveline")).to_be_running()
+        expect(game.machine.game.balls_in_play).to_equal(2)
+
+    def it_plays_luxury_once(game):
+        racing(game)
+        game.player.luxury_counter_count = 10
+        game.player.is_luxury_played = 1
+        game.switch("s_target_multiball")
+        expect(game.mode("luxury")).to_be_stopped()
+
+
+def describe_every_multiball():
+    @pytest.mark.parametrize("name", ["grooveline", "luxury", "grand_prix"])
+    def it_ends_with_one_ball_left(game, name):
+        balls = 3 if name == "grand_prix" else 2
+        _start(game, name, balls)
+        expect(looping(game)).not_to_contain("blinding_lights")
+        for _ in range(balls - 1):
+            game.drain()
+        expect(game.mode(name)).to_be_stopped()
+        expect(game.player.get(f"is_{name}_played")).to_equal(1)
+        expect(game.machine.game.balls_in_play).to_equal(1)
+        expect(game.player.ball).to_equal(1)
+        game.advance(7)
+        expect(looping(game)).to_contain("blinding_lights")
+
+    def it_gives_balls_back_at_first(game):
+        racing(game)
+        game.post("luxury_qualifier_hit")
+        game.advance(5)
+        game.drain()
+        expect(game.mode("luxury")).to_be_running()
+        expect(game).to_have_posted("multiball_luxury_shoot_again", times=1)
+
+
+def describe_grooveline():
+    def it_pays_more_each_time_then_a_super_jackpot(game):
+        _start(game, "grooveline")
+        for hit in range(9):
+            before = game.player.score
+            game.switch("s_target_multiball")
+            expect(game.player.score - before).to_equal(30000 + 5000 * hit)
+            expect(game.scene()).to_equal("grooveline_jackpot")
+        expect(game.lights("l_grooveline10")).to_be_on()
+
+        before = game.player.score
+        game.switch("s_target_multiball")
+        expect(game.player.score - before).to_equal(250000)
+        expect(game.screen()).to_equal(["SUPER JACKPOT!"])
+        expect(game.player.is_grooveline_super).to_equal(1)
+        game.advance(2)
+        expect(game).to_have_played("jackpot_double")
+
+        game.switch("s_target_multiball")
+        expect(game).to_have_posted("grooveline_super_jackpot", times=1)
+
+    def it_holds_the_multiplier_until_it_ends(game):
+        _start(game, "grooveline")
+        game.switch("s_target_multiball", times=10)
+        game.advance(40)
+        expect(game.player.multiplier).to_equal(2)
+        game.drain()
+        expect(game.player.multiplier).to_equal(1)
+        expect(game.player.is_grooveline_boosted).to_equal(0)
+
+
+def describe_luxury():
+    def it_collects_six_shots(game):
+        _start(game, "luxury")
+        for switch in ("s_target_bonus", "s_hole_prix", "s_spinner", "s_hole_grand"):
+            before = game.player.score
+            game.switch(switch)
+            expect(game.player.score - before).to_equal(75000)
+            game.switch(switch)                   # only once each, and nothing else
+            expect(game.player.score - before).to_equal(75000)
+
+        before = game.player.score
+        game.switch("s_grooveline")               # a lap too, after the spinner
+        expect(game.player.score - before).to_equal(75000 + 5000)
+
+        before = game.player.score
+        game.switch("s_target_save")
+        expect(game.player.score - before).to_equal(300000)
+        expect(game.player.is_luxury_super).to_equal(1)
+        expect(game.player.multiplier).to_equal(2)
+        game.advance(4)
+        expect(game.mode("luxury")).to_be_running()
+        game.advance(2)
+        expect(game.mode("luxury")).to_be_stopped()
+
+    def it_rains_coins_on_the_pops(game):
+        _start(game, "luxury")
+        before = game.player.score
+        game.switch("s_pop1")
+        expect(game.player.score - before).to_equal(500)
+
+
+def describe_grand_prix():
+    def _lock_both(game):
+        racing(game)
+        game.switch("s_target_save", times=5)
+        drop_in(game, "grand")
+        game.advance(4)
+        game.switch("s_target_bonus", times=4)
+        drop_in(game, "prix")
+        game.advance(4)
+
+    def it_locks_a_ball_for_grand_and_one_for_prix(game):
+        _lock_both(game)
+        expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(1)
+        expect(game.machine.ball_devices["bd_hole_prix"].balls).to_equal(1)
+        expect(game.machine.game.balls_in_play).to_equal(1)
+        expect(game.mode("grand_prix")).to_be_stopped()
+
+    def it_starts_in_the_backfire_hole_with_all_three(game):
+        _lock_both(game)
+        drop_in(game, "backfire")
+        game.advance(4)
+        expect(game.mode("grand_prix")).to_be_running()
+        expect(game.machine.game.balls_in_play).to_equal(3)
+        expect(game.machine.playfield.balls).to_equal(3)
+        expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(0)
+
+    def it_keeps_the_locks_but_not_the_balls_for_the_next_ball(game):
+        _lock_both(game)
+        game.drain()
+        game.advance(1)
+        game.drain(2)                             # the two the holes let go of
+        game.advance(5)
+        expect(game.player.ball).to_equal(2)
+        expect(game.player.is_grand_locked).to_equal(1)
+        expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(0)
+
+    def it_doesnt_lock_before_grand_is_lit(game):
+        racing(game)
+        drop_in(game, "grand")
+        game.advance(3)
+        expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(0)
+        expect(game.player.is_grand_locked).to_equal(0)
+
+    def it_pays_for_each_ball_held(game):
+        _start(game, "grand_prix", balls=3)
+        drop_in(game, "grand")
+        expect(game).to_have_posted("grand_prix_jackpot", times=1)
+        expect(game.lights("l_grand3")).to_be_on()
+        drop_in(game, "prix")
+        expect(game).to_have_posted("grand_prix_jackpot", times=2)
+        before = game.player.score
+        drop_in(game, "backfire")
+        expect(game.player.score - before).to_equal(2500 + 500000)
+        expect(game).to_have_posted("grand_prix_super_jackpot", times=1)
+
+        game.advance(3)
+        for hole in ("grand", "prix", "backfire"):
+            expect(game.machine.ball_devices[f"bd_hole_{hole}"].balls).to_equal(0)
+
+    def it_kicks_the_last_one_out_after_30_seconds(game):
+        _start(game, "grand_prix", balls=3)
+        drop_in(game, "grand")
+        game.advance(20)
+        drop_in(game, "prix")
+        game.advance(31)
+        expect(game.machine.ball_devices["bd_hole_prix"].balls).to_equal(0)
+        expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(1)
+        expect(game).to_have_played("grand_prix_position_lost")
+
+        game.advance(3)
+        drop_in(game, "prix")                     # no second jackpot for it
+        expect(game).to_have_posted("grand_prix_jackpot", times=2)
+
+    def it_empties_the_holes_on_a_drain(game):
+        _start(game, "grand_prix", balls=3)
+        drop_in(game, "grand")
+        game.drain()
+        game.advance(1)
+        expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(0)
+        expect(game.mode("grand_prix")).to_be_running()
+
+    def it_pays_the_leader_every_lap(game):
+        _start(game, "grand_prix", balls=3)
+        game.random(*["green_flag_smooth_sailing"] * 2)
+        paid = []
+        for _ in range(6):
+            lap(game)
+            paid.append(game.last_posted("grand_prix_leader_bonus")["value"])
+        expect(paid).to_equal([20000, 40000, 60000, 80000, 100000, 100000])
+        expect(game.screen()).to_equal(["Leader Bonus!", "100,000"])
+
+
+def describe_red_line():
+    def _red_line(game):
+        racing(game)
+        for name in ("grooveline", "luxury", "grand_prix"):
+            setattr(game.player, f"is_{name}_played", 1)
+        expect(flashes(game, "l_multiball")).to_be_true()
+        game.switch("s_hole_grand")
+        game.advance(5)
+        expect(game.mode("red_line")).to_be_running()
+
+    def _rev_up(game):
+        game.switch("s_slingshot1", times=10 - game.mode("red_line").tach)
+
+    def it_takes_three_balls_and_no_music(game):
+        _red_line(game)
+        expect(game.machine.game.balls_in_play).to_equal(3)
+        expect(looping(game)).to_contain("red_line_heartbeat")
+        expect([s for s in looping(game) if s.startswith("at_the_track")]).to_equal([])
+        expect(looping(game)).not_to_contain("blinding_lights")
+
+    def it_revs_on_every_switch_and_drains(game):
+        _red_line(game)
+        game.switch("s_spinner")
+        game.switch("s_pit_fuel")
+        expect(game.lights("l_backbox_match20")).to_be_on()
+        expect(game.lights("l_backbox_match30")).to_be_off()
+        game.advance(10)
+        expect(game.lights("l_backbox_match20")).to_be_off()
+
+    def it_scores_like_the_pit_at_the_red_line(game):
+        _red_line(game)
+        _rev_up(game)
+        expect(game.screen()).to_contain("SHIFT!")
+        expect(flashes(game, "l_backbox_match50")).to_be_true()
+        before = game.player.score
+        game.switch("s_slingshot1")
+        game.switch("s_spinner")
+        game.switch("s_grooveline")               # a lap, for nothing
+        expect(game.player.score - before).to_equal(30)
+
+    def it_shifts_in_the_backfire_hole(game):
+        _red_line(game)
+        _rev_up(game)
+        game.switch("s_hole_backfire")
+        expect(game.last_posted("red_line_shift")["value"]).to_equal(250000)
+        expect(game.player.shift_count).to_equal(1)
+        expect(game.lights("l_signal1")).to_be_on()
+        expect(game.lights("l_signal2")).to_be_off()
+        expect(looping(game)).not_to_contain("red_line_drums")
+
+    def it_ends_in_the_checkered_flag(game):
+        _red_line(game)
+        for _ in range(4):
+            _rev_up(game)
+            game.switch("s_hole_backfire")
+        expect(game.last_posted("red_line_shift")["value"]).to_equal(1_000_000)
+        expect(game.lights("l_signal4")).to_be_on()
+
+        game.switch("s_grooveline")
+        game.switch("s_hole_grand")
+        expect(game).not_to_have_posted("red_line_checkered_flag")
+        before = game.player.score
+        game.switch("s_hole_prix")
+        expect(game.player.score - before).to_equal(500 + 2_000_000)
+        expect(game.lights("l_signal1")).to_be_off()
+
+    def it_beats_in_the_shaker(game):
+        _red_line(game)
+        shaker = game.machine.coils["c_shaker_motor"]
+        before = shaker.pulses
+        game.advance(1.4286 * 6)
+        expect(shaker.pulses - before).to_equal(12)
+
+    def it_sends_the_driver_back_for_another_go(game):
+        _red_line(game)
+        game.machine.multiballs["red_line"].stop()
+        game.drain(2)
+        expect(game.mode("red_line")).to_be_stopped()
+        expect(game.player.is_red_line_played).to_equal(1)
+        expect(game.player.is_luxury_played).to_equal(1)
+        expect(game.player.is_grooveline_played).to_equal(0)
+        expect(game.player.is_grand_prix_played).to_equal(0)
+
+    def it_ends_with_the_ball(game):
+        _red_line(game)
+        game.machine.multiballs["red_line"].stop()
+        game.drain(2)
+        lose_ball(game)
+        expect(game.player.ball).to_equal(2)

@@ -1,54 +1,30 @@
 Multiplier
 ==========
 
-    Updated 5/23/26 by unrared.
+    Updated 12/12/26.
 
-The multiplier is NOT a mode, but a player variable called `multiplier`.
+A player variable, `multiplier` (1, 2 or 5), run by the mode in `modes/multiplier/mode.py`. It
+lasts 30 seconds, and each change starts them again. Leaving Green Flag puts it back to 1X.
 
-Activation
-----------
+What raises it
+--------------
 
-### During Green Flag
+- **Two quick laps**, within 15 seconds of each other: 2X (`quick_lap` in
+  `modes/green_flag/mode.py`).
+- **5 swerves during a multiball:** 2X.
+- **Slipstream**, from the Racing Gods: 2X, or 30 more seconds of what's already there.
+- **A step up** (1X to 2X, 2X to 5X) for completing Backfire Pops and for each super jackpot: Lap of
+  Luxury's, Grand Prix's and Red Line's Checkered Flag.
 
-1. Lap made. 
-1. 15s `lap_to_lap` timer in `./modes/green_flag/config/timers.yaml` begins.
-1. Another lap made (before timer expires).
-1. `multiplier` set to `2` from `./modes/pit/config/variable_player.yaml`
-   on `logicblock_seq_lap_complete`.
+Grooveline's super jackpot steps it up too, then holds it: `is_grooveline_boosted` stops the 30
+seconds, and leaving Green Flag doesn't reset it. It goes back to 1X as Grooveline ends.
 
-### During Multiball(s)
+What it multiplies
+------------------
 
-1. Multiball begins.
-1. `tag_swerve` switches increment `swerve_counter` in `./modes/green_flag/config/counters.yaml`.
-1. 5 `tag_swerve` switches hit.
-1. `multiplier` set to `2` from `./modes/green_flag/config/variable_player.yaml` on `logicblock_swerve_counter_complete`.
+- The switches, laps and Backfire Pops.
+- The regular jackpots, and not the super jackpots.
+- Spins toward a Luxury insert: each counts that many times.
+- At 2X, a lap counts twice, for the laps and for Grooveline.
 
-The multiplier will reset back to 1 after 30s per the `multiplier` timer in `./modes/pit/config/timers.yaml`.
-
-### Stepping Up
-
-`multiplier_step` steps it up (1 to 2, 2 to 5, no higher) per
-`step_multiplier` in `./modes/pit/code/pit.py` (set as the pit, for the 2X
-callout). `./modes/pit/config/event_player.yaml` posts it for completing
-Backfire Pops (`logicblock_backfire_counter_complete`, carried into the Green
-Flag it resumes) and the super jackpots: `grand_prix_super_jackpot`,
-`luxury_complete` (only when its shots are `claimed`: the shot group also posts
-it as it starts) and `red_line_checkered_flag`. Each step restarts the 30s
-timer.
-
-### Grooveline Super Jackpot
-
-Completing the Grooveline Multiball shots bumps the multiplier (1 to 2, or 2 to
-5) per `./modes/grooveline/code/grooveline.py`. It sets `is_grooveline_boosted`,
-which stops the 30s timer and keeps Green Flag stopping from resetting it, so
-it lasts until the Grooveline mode ends (back to 1).
-
-Application
------------
-
-- Inserts are lit per `handle_multiplier` in `./modes/pit/code/pit.py`.
-- Most/all switch hit scoring and laps are multiplied per `./modes/green_flag/config/variable_player.yaml`.
-- The regular jackpots are multiplied (Grooveline, Lap of Luxury, Grand Prix and
-  Red Line's shifts, in their `variable_player.yaml`), the super jackpots aren't.
-- The `grooveline_counter` in `./modes/green_flag/config/counters.yaml/` is incremented once more per the `multiplier_lap` event.
-- The `lap_count` player variable is incremented once more per the `multiplier_lap` event in `./modes/green_flag/config/variable_player.yaml`.
+The multiplier inserts are lit by `modes/progress_lights/mode.py`.

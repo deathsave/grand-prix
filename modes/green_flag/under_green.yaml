@@ -1,0 +1,29 @@
+# The green flag: three dings count down with the signal lights, then the flag drops on the fourth.
+# The events count down on the display, and open the Off the Line skill shot's window.
+- time: 0
+  lights:
+    tag_lights_signal: off
+- time: "+0.5s"
+  lights:
+    l_signal1: on
+  coils: c_chime1
+  events: off_the_line_countdown3
+- time: "+1.0s"
+  lights:
+    l_signal2: on
+  coils: c_chime1
+  events: off_the_line_countdown2
+- time: "+1.0s"
+  lights:
+    l_signal3: on
+  coils: c_chime1
+  events: off_the_line_countdown1
+- time: "+0.6s"
+  events: off_the_line_open     # 0.4s before the final ding
+- time: "+0.4s"
+  lights:
+    tag_lights_signal: off
+    l_signal4: on
+  coils: c_chime3
+  events: green_flag_dropped
+- duration: 3s                  # the last light stays on a bit longer

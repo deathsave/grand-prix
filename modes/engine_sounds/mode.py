@@ -1,5 +1,6 @@
 """The car's engine: it starts as the ball first reaches the shooter lane, idles there, and laps
-the pit from the plunge until the ball ends."""
+the pit from the plunge until the green flag drops (the track has its own sounds), or the ball
+ends."""
 
 from typing import Any
 
@@ -14,6 +15,7 @@ class EngineSounds(Mode):
 
     def mode_start(self, **_: Any) -> None:
         self.started = False
+        self.racing = False
 
     def mode_stop(self, **_: Any) -> None:
         self.silence()
@@ -38,7 +40,22 @@ class EngineSounds(Mode):
     def pace(self, **_: Any) -> None:
         self.cancel_delay("idle")
         self.silence()
-        self.play_sound("engine_pace", loops=-1)
+        if not self.racing:
+            self.play_sound("engine_pace", loops=-1)
+
+    @on.event("green_flag_dropped")
+    def race(self, **_: Any) -> None:
+        self.racing = True
+        self.stop_sound("engine_pace")
+
+    @on.event("mode_green_flag_stopped")
+    def pit_stop(self, **_: Any) -> None:
+        self.racing = False
+        in_lane = self.machine.switches.is_active("s_shooter_lane")
+        game = self.machine.game
+        if not in_lane and game and game.balls_in_play > 0:
+            self.stop_sound("engine_pace")
+            self.play_sound("engine_pace", loops=-1)
 
     def silence(self) -> None:
         for sound in ("engine_start", "engine_idle", "engine_pace"):

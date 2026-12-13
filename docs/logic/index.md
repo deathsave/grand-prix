@@ -4,13 +4,13 @@ Overview
 Running the Game
 ----------------
 
-- **Development** - `bin/dev` will run both `mpf` and `mpf-mc`
-  without the console GUI. It will also run `mpf monitor` so you can
-  interact with it.
-- **Production** - `bin/run` will run for production using the real
-  hardware devices and the console GUI.
-- **Test** - Run a test with `bin/test tests/test_something.py` or
-  simply `bin/test` to run all tests from the `./tests` folder.
+- **Development:** `uv run vuk me` runs the game on this computer, with a picture of the playfield
+  to click and the display beside it.
+- **Production:** `VUK_ENV=production uv run vuk us` runs it on the machine, and `uv run vuk on`
+  starts it with the machine.
+- **Specs:** `uv run vuk you` runs all of them. Add a file (`tests/test_multiballs.py`) to run one.
+
+**The tools below** (`bin/`) still write to the MPF version's folders (see `MIGRATION.md`).
 
 Synthesis Call outs
 -------------------
@@ -95,7 +95,7 @@ graph TD
   PIT == fuel up ==> GREEN_FLAG[/"Green Flag Mode"/]
   GREEN_FLAG == make 3 laps ==> RANDOM1{"Random<br>Event"}
   GREEN_FLAG ==> IS_LAP_EVIL{"Is Lap<br>the root of<br>all Evil?"}
-  GREEN_FLAG == 10 laps on 1 ball,<br>multiball target ==> GL_MODE[/"Grooveline Mode"/]
+  GREEN_FLAG == 10 laps,<br>multiball target ==> GL_MODE[/"Grooveline Mode"/]
   GREEN_FLAG == 100 spins,<br>multiball target ==> LUX_MODE[/"Lap of Luxury Mode"/]
   GREEN_FLAG == grand prix sequence ==> GP_MODE[/"Grand Prix Mode"/]
   RANDOM1 == fuel ==>

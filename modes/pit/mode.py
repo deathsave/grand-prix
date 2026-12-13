@@ -1,13 +1,15 @@
 """The pit: Grand Prix's base mode. It runs under everything else, for as long as a ball is in play.
 
 The car needs fuel, lube and tires to race. A pit target fills its resource if it's low, and once
-all three are full the green flag drops (`green_flag`).
+all three are full the green flag drops (`green_flag`). The left inlane's Tune Up fills a low one
+too. Under a red flag (`under_red`) filling up isn't enough.
 """
 
 from typing import Any
 
 from vukery import Mode, on
 
+from ..multiballs.running import is_running
 from .scenes import pit
 from .theme import AQUA, CYAN, LIME, MAGENTA, ORANGE, PINK, RED, WHITE, YELLOW
 
@@ -26,6 +28,9 @@ PLUNGED_AFTER = 0.08          # the shooter lane switch bounces open for a momen
                               # ball rolls in: it's a plunge once it has stayed open this long
 ROLLED_BACK_WITHIN = 3        # a ball back this soon, having hit nothing, was a soft plunge
 FUEL_REMINDER_EVERY = 45
+
+PURE_EVIL_WITHIN = 10         # laps: up to lap 10 x the ball, or 10 more once past that
+NOT_AGAIN = 999999            # Pure Evil has been, this ball
 
 # The driver's first job is getting out of the pit, so nothing else is worth much in here.
 TEN_POINTS = (
@@ -62,12 +67,46 @@ class Pit(Mode):
 
     def mode_start(self, **_: Any) -> None:
         self.in_lane = False
+        self.ball_ending = False
         self.plunged_at: float | None = None
         self.player.name = DRIVERS[self.player.number - 1]
         self.player.is_playfield_active = 0
 
+        # this ball's evil lap
+        first = max(self.player.lap_count, 1)
+        last = max(first + PURE_EVIL_WITHIN, self.player.ball * PURE_EVIL_WITHIN)
+        self.player.evil_number = self.machine.random.randint(first, last)
+
         self.show_scene(pit)
         self.show_levels()
+        self.back_in_the_pit()
+        self.remind_about_fuel()
+
+    def mode_stop(self, **_: Any) -> None:
+        self.stop_sound("pit_ambience")
+
+    # --- in and out of the pit
+
+    @on.event("ball_started")
+    def race_on(self, ball: int = 1, **_: Any) -> None:
+        """A ball that ended under green starts the next one there, and ball 2 always does if the
+        player hasn't raced yet."""
+        never_raced = ball == 2 and not self.player.is_green_flag_completed
+        if self.player.resume_green_flag or never_raced:
+            self.post("green_flag")
+
+    @on.event("ball_will_end")
+    def ball_over(self, **_: Any) -> None:
+        self.player.is_playfield_active = 0
+        self.ball_ending = True
+        self.machine.coils["c_disqualifier_down"].pulse()     # Pure Evil's target
+
+    @on.event("mode_green_flag_stopped")
+    @on.event("mode_backfire_stopped")
+    def back_in_the_pit(self, **_: Any) -> None:
+        elsewhere = ("green_flag", "backfire", "under_red")
+        if self.ball_ending or any(is_running(self.machine, mode) for mode in elsewhere):
+            return
         self.play_show(
             "flash_color",
             speed=ARROW_FLASH_SPEED,
@@ -75,10 +114,37 @@ class Pit(Mode):
             key="arrows",
         )
         self.play_sound("pit_ambience", loops=-1)
-        self.remind_about_fuel()
 
-    def mode_stop(self, **_: Any) -> None:
+    @on.event("mode_green_flag_started")
+    @on.event("mode_backfire_started")
+    @on.event("mode_under_red_started")
+    def left_the_pit(self, **_: Any) -> None:
+        self.stop_show("arrows")
         self.stop_sound("pit_ambience")
+
+    @on.event("pit_required")
+    def pit_stop(self, **_: Any) -> None:
+        self.play_sound("pit")
+
+    @on.event("pit_required_fuel")
+    def needs_fuel(self, **_: Any) -> None:
+        self.play_sound("fuel")
+
+    @on.event("pit_required_lube")
+    def needs_lube(self, **_: Any) -> None:
+        self.play_sound("lube")
+
+    @on.event("pit_required_tires")
+    def needs_tires(self, **_: Any) -> None:
+        self.play_sound("tires")
+
+    @on.event("lap_complete")
+    def evil_lap(self, **_: Any) -> None:
+        if is_running(self.machine, "red_line"):      # it has a mood of its own
+            return
+        if self.player.lap_count >= self.player.evil_number:
+            self.player.evil_number = NOT_AGAIN
+            self.post("pure_evil_enters")
 
     # --- fuel, lube and tires
 
@@ -95,16 +161,40 @@ class Pit(Mode):
         self.fill("tires")
 
     def fill(self, resource: str) -> None:
-        if self.level(resource) == FULL:
-            self.play_sound("bell")
+        if is_running(self.machine, "green_flag"):
+            if not is_running(self.machine, "red_line"):
+                self.play_sound("bell")
             return
 
+        if self.level(resource) == FULL:
+            self.play_sound("bell")
+        else:
+            self.top_up(resource)
+        self.race_if_full()
+
+    def top_up(self, resource: str) -> None:
         setattr(self.player, f"level_{resource}", FULL)
         self.post(f"pit_{resource}_filled")
         self.play_sound(f"pit_{resource}")
 
-        if all(self.level(each) == FULL for each in LEVEL_COLORS):
+    def race_if_full(self) -> None:
+        full = all(self.level(resource) == FULL for resource in LEVEL_COLORS)
+        if full and not is_running(self.machine, "under_red"):
             self.post("green_flag")
+
+    @on.switch("s_inlane1")
+    def tune_up(self) -> None:
+        """The left inlane fills a low one, picked at random."""
+        if not self.machine.variables.get("is_left_lanes_working"):
+            return
+        low = [resource for resource in LEVEL_COLORS if self.level(resource) < FULL]
+        if not low or is_running(self.machine, "green_flag"):
+            return
+
+        self.play_sound("tune_up")
+        self.post("tune_up")
+        self.top_up(self.machine.random.choice(low))
+        self.race_if_full()
 
     def level(self, resource: str) -> int:
         return self.player.get(f"level_{resource}", 0)
@@ -119,7 +209,6 @@ class Pit(Mode):
             low = self.level(resource) < FULL
 
             self.light(f"l_pit_{resource}", color, flashing=low)
-            self.publish(**{f"{resource}_color": color})
 
         low_fuel = self.level("fuel") < FULL
         self.light("l_pit_shoot_fuel", WHITE if low_fuel else "off", flashing=low_fuel)

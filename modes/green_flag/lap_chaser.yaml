@@ -1,0 +1,76 @@
+# Once around the track: a light chases around the loop
+- time: 0
+  lights:
+    tag_lights_loop: off
+    l_loop01: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop02: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop03: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop04: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop05: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop06: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop07: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop08: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop09: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop10: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop11: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop12: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop13: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop14: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop15: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop16: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop17: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off
+    l_loop18: (color)
+- time: "+0.05s"
+  lights:
+    tag_lights_loop: off

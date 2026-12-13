@@ -1,56 +1,49 @@
 Pit Mode
 ========
 
-    Updated 11/22/26 by unrared.
+    Updated 12/12/26.
 
-This is the base mode a game begins with on ball 1. Much of the default/global
-config lives here.
+The base mode, `modes/pit/mode.py`. It runs under everything else for as long as a ball is in play.
 
 ![Pit Mode](https://github.com/deathsave/grand-prix/raw/main/misc/images/screens/pit.png)
 
-Custom Pit Class
-----------------
+What it does
+------------
 
-The file `./modes/pit/code/pit.py` contains some custom code.
+- Names the driver (Juan, Deuce, Trey or Ford) by player number.
+- Picks the ball's evil lap (see Pure Evil).
+- Scores 10 for nearly every switch, and 100 for the pit targets.
+- Fills fuel, lube and tires: a pit target fills its resource if it's low. All three full starts
+  Green Flag, except under a red flag.
+- **Tune Up:** the left inlane fills a low one, picked at random.
+- Starts Green Flag with the ball if the last one ended under green, or on ball 2 if the player
+  hasn't raced yet.
+- Says what a plunge is, for the other modes. `shooter_lane_plunged` is the lane's switch open for
+  80 ms (it bounces as a ball rolls in). `shooter_lane_rolled_back` is the ball back within 3
+  seconds, having hit nothing.
 
-When the `pit` mode starts:
+The display is the view from the driver's seat. The gauges' pictures follow the levels: 2 is full,
+1 is partial and 0 is empty.
 
-1. All 4 segments are cleared.
-1. The method `update_progress` is hooked into the event
-   `player_pit_eternal_tick` handling the indication of state on playfield
-   inserts for common patterns.
-1. Sets the `name` player variable (Juan, Deuce, etc.) per the player `number`.
-1. Randomly assigns the `evil_number` for the `pure_evil` mode.
+Around it
+---------
 
-`update_progress` also:
+Modes of their own, that start with the pit:
 
-- Flashes the pit insert of each resource below full (in its level's color)
-  until it's filled, and the "shoot" insert for fuel, at ball start and after
-  leaving Green Flag.
-- Blinks the multiball lamp in Green Flag while a multiball (other than Grand
-  Prix) or Red Line is ready. (A show_player on the eternal tick replayed the
-  blink every second, which could leave it steady on.)
-
-And the engine: it starts up (`engine_start`) when the ball first reaches the
-shooter lane on a turn, then crossfades (over its last 0.75s) into idling
-(`engine_idle`, a loop) there until the
-plunge (`engine_off`). Back in the lane later in the turn (after a ball save)
-it goes straight to idling.
-
-From the plunge it's at pace around the pit (`engine_pace`, a loop), through
-Off the Line's countdown until the green flag drops (`green_flag_dropped`), and back at pace when Green Flag ends for a pit stop (through Backfire), until
-the ball ends (`engine_pace_off`).
-
-Base Functionality
-------------------
-
-- Base scoring is here from `./modes/pit/config/variable_player.yaml`.
-- A pit target tops up its resource only if it's low: `event_player` posts
-  `pit_fuel_filled` (lube, tires) and the level is set on that, so the fill
-  sound can tell it happened. Otherwise (full, or in Green Flag) it posts
-  `pit_resource_full` for the bell.
-- The `ball_start` ball save lasts 10s with a2s grace period.
-- Shows for the ball save, the pit arrow, swerve and fuel are from `./modes/pit/config/show_player.yaml`.
+| Mode | What it does |
+|---|---|
+| `loop_gate` | Opens the loop gate for the first plunge, and for each lap under green |
+| `engine_sounds` | The engine starts in the shooter lane, idles, and paces the pit until the flag drops |
+| `race_radio` | Who's up, radio noise, quotes and the ball save callouts |
+| `progress_lights` | The inserts for the chains, multiplier, multiballs played, outlane save and shoot again |
+| `skill_shots` | Backfire and Off the Line |
+| `outlane_save` | The heart, and the ball it gives back |
+| `awareness` | The extra ball |
+| `multiplier` | 1X, 2X and 5X |
+| `racing_gods` | Every third time around |
+| `multiballs` | Which multiball is ready, and what starts it |
+| `grand_prix_locks` | The balls locked for Grand Prix |
+| `shaker` | The shaker motor |
 
 ![Fuel](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/fuel.jpeg)
 ![Lube](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/lube.jpeg)

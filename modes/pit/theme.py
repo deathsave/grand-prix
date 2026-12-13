@@ -9,4 +9,5 @@ MAGENTA = "c661ed"    # low tires
 ORANGE = "ff7f35"     # low lube; Backfire
 RED = "ff003b"        # empty, bad things; Red Line
 YELLOW = "ffe600"
+GOLD = "ffb000"         # an award
 WHITE = "ffffff"

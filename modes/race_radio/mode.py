@@ -44,5 +44,10 @@ class RaceRadio(Mode):
             self.play_sound("quote", volume=0.9)
 
     @on.event("ball_save_ball_start_saving_ball")
+    @on.event("ball_save_safety_car_saving_ball")
+    @on.event("multiball_grooveline_shoot_again")
+    @on.event("multiball_luxury_shoot_again")
+    @on.event("multiball_grand_prix_shoot_again")
+    @on.event("multiball_red_line_shoot_again")
     def ball_saved(self, **_: Any) -> None:
         self.play_sound("ball_saves", max_queue_time=1)

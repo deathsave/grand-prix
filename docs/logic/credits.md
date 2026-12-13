@@ -3,6 +3,8 @@ Credits
 
     Updated 11/22/26 by unrared.
 
+**Not in the vukery version yet:** this page describes the MPF one.
+
 MPF's built-in `credits` mode (in `./config/common/modes.yaml`), set up in
 `./config/common/credits.yaml`:
 

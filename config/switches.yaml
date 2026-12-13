@@ -182,3 +182,28 @@ switches:
   # unused:
   # 1-0-30,
   # 1-0-31
+
+switch_groups:
+  race_switches:                # Red Line: every one of these revs the engine
+    - s_grooveline
+    - s_hole_grand
+    - s_hole_prix
+    - s_hole_backfire
+    - s_target_multiball
+    - s_target_save
+    - s_target_bonus
+    - s_disqualifier
+    - s_inlane1
+    - s_inlane2
+    - s_outlane1
+    - s_outlane2
+    - s_slingshot1
+    - s_slingshot2
+    - s_pop1
+    - s_pop2
+    - s_spinner
+    - s_swerve1
+    - s_swerve2
+    - s_pit_fuel
+    - s_pit_lube
+    - s_pit_tires
