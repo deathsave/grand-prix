@@ -15,7 +15,7 @@ Moving to vukery
 
 This branch moves the game from MPF to [vukery](https://github.com/vukery/vukery). It
 runs on the machine. `uv run vuk me` plays it on a computer, and `uv run vuk you` runs the specs.
-[MIGRATION.md](MIGRATION.md) lists what's here and what's left.
+[MIGRATION.md](https://github.com/deathsave/grand-prix/blob/main/MIGRATION.md) lists what's here and what's left.
 
 Physical Build
 --------------

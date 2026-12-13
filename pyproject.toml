@@ -11,6 +11,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.8.2",
     "pytest",
     "pytest-cov>=7.1.0",
     "pytest-describe",
