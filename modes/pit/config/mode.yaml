@@ -1,6 +1,0 @@
-#config_version=6
-
-mode:
-  start_events: ball_starting
-  priority: 100
-  code: pit.Pit
