@@ -13,8 +13,9 @@ by Williams.
 Moving to vukery
 ----------------
 
-This branch moves the game from MPF to [vukery](https://github.com/vukery/vukery). It only runs
-simulated so far: `uv run vuk me` to play it, `uv run vuk you` for the specs.
+This branch moves the game from MPF to [vukery](https://github.com/vukery/vukery). It's ready
+to try on the machine, but has only run simulated so far: `uv run vuk me` to play it,
+`uv run vuk you` for the specs.
 [MIGRATION.md](MIGRATION.md) lists what's here and what's left.
 
 Physical Build

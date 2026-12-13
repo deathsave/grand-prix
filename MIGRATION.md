@@ -32,15 +32,31 @@ Play what's here with `uv run vuk me`, and run the specs with `uv run vuk you`.
 
 ### To run on the machine
 
-vukery has no platform for these boards, so this branch only runs simulated.
+vukery 0.0.70 runs both kinds of board: the four OPP Cypress boards (`opp: true`, legacy) and the
+CobraPin satellite. It finds their ports, clears the rules they keep after a restart (what
+`code/flippers.py` did), and can fire the slingshots and pop bumpers from the game too.
+**It hasn't run on the real boards yet.** The first time, on the machine:
 
-- **Four OPP Cypress boards** (chain 0, firmware 0.3.0.1) and **the CobraPin satellite** (chain 1,
-  firmware 3.0.0.0): they speak the same protocol. The single-color lamps are on the Cypress
-  boards' incandescent wings.
+1. Turn the coils' power off.
+2. Stop MPF: `sudo systemctl disable --now grand-prix`, and
+   `rm ~/.config/autostart/mpf.desktop`: that link starts it again at every login.
+3. Put this branch in a folder of its own, so `~/grand-prix` stays as it is for going back:
+   `git clone -b feat/vukery-migration git@github.com:deathsave/grand-prix.git ~/grand-prix-vukery`
+4. In it: `uv sync`, then `VUK_ENV=production uv run vuk us`. The log lists five boards.
+5. Try every switch, then the lamps and the LEDs, in the maintenance mode.
+6. Turn the coils' power on, and try each coil there. Then a game: flippers, slingshots, pop
+   bumpers. End a ball with a flipper button held: the flipper has to drop.
+7. `uv run vuk on` starts it with the machine.
+
+To go back to MPF: `uv run vuk off --remove`, then `sudo systemctl enable --now grand-prix`, and
+`ln -s ~/grand-prix/.xubuntu/mpf.desktop ~/.config/autostart/`.
+
+These boards have no watchdog: a coil that's held on stays on if the computer freezes.
+
+Still to do here:
+
 - **The MyPinballs score displays:** a mode here, writing to vukery's `serial_ports:`.
-- `code/flippers.py`: the boards keep their flipper rules after a restart, so they're cleared as
-  the machine starts.
-- The start-up service (`.xubuntu/`) still starts MPF.
+- `.xubuntu/` is MPF's setup. `vuk on` takes its place; the two can't run at once.
 
 ### Rules
 
