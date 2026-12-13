@@ -1,4 +1,4 @@
-# grand-prix-vukery: lights and light groups.
+# grand-prix: lights and light groups.
 # vuk it --organize keeps each config section in its file.
 
 lights:                         # MPF's light tags are light groups (light_groups: below)

@@ -1,4 +1,4 @@
-# grand-prix-vukery: the playfield and what balls go through: ball devices.
+# grand-prix: the playfield and what balls go through: ball devices.
 # vuk it --organize keeps each config section in its file.
 
 ball_devices:
