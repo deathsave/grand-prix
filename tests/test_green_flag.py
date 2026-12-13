@@ -468,6 +468,16 @@ def describe_the_extra_ball():
         expect(game.player.extra_balls).to_equal(1)
         expect(game).to_have_played("extra_ball")
 
+    def it_says_so_when_its_collected(game):
+        racing(game)
+        game.switch("s_target_bonus", times=8)
+        game.switch("s_inlane2")
+        expect(game.scene()).to_equal("extra_ball_collected")
+        expect(game.screen()).to_equal(["Extra Ball!"])
+
+        game.advance(3)                           # and the lit one doesn't come back
+        expect(game.scene()).to_equal("green_flag")
+
     def it_starts_over_in_the_oil_slick(game):
         racing(game)
         game.switch("s_target_bonus", times=7)
