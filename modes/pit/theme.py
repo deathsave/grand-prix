@@ -14,4 +14,4 @@ WHITE = "ffffff"
 LIGHT_RED = "ff6b6b"  # Pure Evil's tip
 DIMMED = "000000cc"     # over a picture, so words stand out
 
-READABLE = "default"    # plain text, where the game's own font is hard to read
+READABLE = "aldrich"    # paragraphs and numbers, where still-time is hard to read
