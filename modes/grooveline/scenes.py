@@ -14,7 +14,7 @@ def grooveline():
 
 @scene
 def grooveline_jackpot():
-    return jackpot_on(CYAN)
+    return jackpot_on(CYAN, "grooveline-shot")
 
 
 @scene

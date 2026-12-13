@@ -97,6 +97,7 @@ def describe_grooveline():
             game.switch("s_target_multiball")
             expect(game.player.score - before).to_equal(30000 + 5000 * hit)
             expect(game.scene()).to_equal("grooveline_jackpot")
+            expect(game.images()).to_equal(["grooveline-shot"])
         expect(game.lights("l_grooveline10")).to_be_on()
 
         before = game.player.score

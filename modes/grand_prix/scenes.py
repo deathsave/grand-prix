@@ -14,7 +14,7 @@ def grand_prix():
 
 @scene
 def grand_prix_jackpot():
-    return jackpot_on(PINK)
+    return jackpot_on(PINK, "grand-prix-shot")
 
 
 @scene
