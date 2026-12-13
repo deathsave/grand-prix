@@ -234,5 +234,6 @@ Beware the "Pure Evil" straight from James Cameron's nitemarish dreams. It shows
 
 - Every second costs you 1% of your score, for up to 40 seconds
 - Hit the drop target to stop the bleeding
+- If the target is stuck and won't come up, it's over in 10 seconds
 
 ![Grand Prix Pinball Machine](https://github.com/deathsave/grand-prix/raw/main/misc/grand-prix-front.png)

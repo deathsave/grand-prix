@@ -1,5 +1,6 @@
 """Backfire Pops, Under Red and Pure Evil."""
 
+import pytest
 from playing import drop_in, in_the_pit, lap, looping, lose_ball, racing
 from vukery.testing import expect
 
@@ -141,6 +142,47 @@ def describe_pure_evil():
         game.switch("s_disqualifier")
         expect(game.mode("pure_evil")).to_be_stopped()
         expect(looping(game)).not_to_contain("civil_siren")
+
+    def describe_a_target_that_wont_come_up():
+        @pytest.fixture
+        def raises(game):
+            """How many times its coil has fired. The target's down as the mode starts."""
+            game.switch("s_disqualifier", state="active")
+            _evil_lap(game)
+            return lambda: game.machine.coils["c_disqualifier_up"].pulses
+
+        def it_tries_three_times_a_second_apart(game, raises):
+            expect(raises()).to_equal(1)
+            game.advance(1)
+            expect(raises()).to_equal(2)
+            game.advance(1)
+            expect(raises()).to_equal(3)
+            game.advance(5)
+            expect(raises()).to_equal(3)
+
+        def it_leaves_after_a_quarter_of_the_time(game, raises):
+            game.advance(9.5)
+            expect(game.mode("pure_evil")).to_be_running()
+            game.advance(1)
+            expect(game.mode("pure_evil")).to_be_stopped()
+
+        def it_goes_on_as_ever_once_a_try_works(game, raises):
+            game.advance(1.5)
+            game.switch("s_disqualifier", state="inactive")      # up, on the second
+            game.advance(20)
+            expect(raises()).to_equal(2)
+            expect(game.mode("pure_evil")).to_be_running()
+            game.switch("s_disqualifier")
+            expect(game.mode("pure_evil")).to_be_stopped()
+
+        def it_wears_nothing_down_as_it_falls_back(game, raises):
+            levels = [game.player.get(f"level_{name}") for name in ("fuel", "lube", "tires")]
+            game.advance(0.2)
+            game.switch("s_disqualifier", state="inactive")
+            game.switch("s_disqualifier", state="active")
+            after = [game.player.get(f"level_{name}") for name in ("fuel", "lube", "tires")]
+            expect(after).to_equal(levels)
+            expect(game.mode("pure_evil")).to_be_running()
 
     def it_leaves_after_40_seconds(game):
         _evil_lap(game)

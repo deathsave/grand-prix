@@ -1,7 +1,7 @@
 Pure Evil Mode
 ==============
 
-    Updated 12/12/26.
+    Updated 12/13/26.
 
 A random problem the player needs to deal with: `modes/pure_evil/mode.py`.
 
@@ -17,7 +17,8 @@ ball, and never during Red Line.
 Function
 --------
 
-- The drop target comes up.
+- The drop target comes up. Its switch (`s_disqualifier`) is closed while it's down, so a second
+  later the mode checks. Still down? It tries again, up to 3 times, a second apart.
 - Every second costs 1% of the score, for up to 40 seconds.
 - Only the siren plays, with the music turned down. A taunt comes 5 seconds in, then every 10.
 
@@ -25,5 +26,6 @@ Deactivation
 ------------
 
 1. Hitting the drop target (`s_disqualifier`).
-1. 40 seconds.
+1. 40 seconds, or 10 (a quarter) if the target never came up: there's nothing to hit. The log says
+   so ("The drop target didn't come up in 3 tries").
 1. The ball ending.
