@@ -14,7 +14,7 @@ def luxury():
 
 @scene
 def luxury_jackpot():
-    return jackpot_on(PURPLE)
+    return jackpot_on(PURPLE, "luxury-shot")
 
 
 @scene

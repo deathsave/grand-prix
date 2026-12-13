@@ -38,3 +38,6 @@ Six blinking inserts, collected once each in any order:
 
 Each is a **Jackpot** (75,000 × the multiplier). The 6th is the **Super Jackpot** (300,000)
 instead: it steps the multiplier up, and the mode ends 5 seconds later.
+
+A jackpot shows over the `luxury-shot` picture, tinted purple. For another multiball's, give its
+`jackpot_on` a picture too: `jackpot_on(CYAN, "grooveline-shot")` in its `scenes.py`.

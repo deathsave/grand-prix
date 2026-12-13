@@ -144,6 +144,13 @@ def describe_luxury():
         game.advance(2)
         expect(game.mode("luxury")).to_be_stopped()
 
+    def it_shows_a_jackpot_over_its_picture(game):
+        _start(game, "luxury")
+        game.switch("s_spinner")
+        expect(game.scene()).to_equal("luxury_jackpot")
+        expect(game.images()).to_equal(["luxury-shot"])
+        expect(game.screen()).to_equal(["Jackpot!"])
+
     def it_rains_coins_on_the_pops(game):
         _start(game, "luxury")
         before = game.player.score
