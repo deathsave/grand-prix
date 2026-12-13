@@ -28,6 +28,8 @@ Out of the gate, try to get into the Backfire Hole with a skillful plunge. This 
 
 **Outlane Save:** completing GRAND lights the heart on the driver's chest. While it's lit, the next ball down either outlane kicks out another ball, and you keep playing. It stays lit across balls until it's used, and completing GRAND again relights it.
 
+**Lost out there?** Hold both flippers for 5 seconds and the Pit Crew shows you what to do in the mode you're playing. Let go to get back to the race.
+
 #### Skill Shots
 
 **Backfire Skill Shot** (Ball 1 launch)

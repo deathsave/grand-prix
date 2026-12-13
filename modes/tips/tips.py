@@ -12,6 +12,7 @@ class Tip:
     color: str                # the title's
     lines: tuple[str, ...]    # up to 4. {replay_score} and {replay_award} are filled in
     is_evil: bool = False
+    modes: tuple[str, ...] = ()     # the ones it explains: it's their tip while they're played
 
 
 TIPS = (
@@ -25,6 +26,18 @@ TIPS = (
             "3. Backfire: hit the Spinner, then the",
             "    Backfire Hole, then 10 pop bumpers",
         ),
+        modes=("pit",),
+    ),
+    Tip(
+        "Lost out there?",
+        "pit-background",
+        CYAN,
+        (
+            "Hold both flippers for 5 seconds as you play",
+            "and the Pit Crew shows you what to do",
+            "It works in every mode, so just ask!",
+            "Let go to get back to the race",
+        ),
     ),
     Tip(
         "Back... Fire... Pops! Alright?",
@@ -36,6 +49,7 @@ TIPS = (
             "Pops score 1K, 2K, 3K... up to 10K",
             "10 pops and you're back under green",
         ),
+        modes=("backfire", "backfire_hurry_up"),
     ),
     Tip(
         "The Racing Gods",
@@ -47,6 +61,7 @@ TIPS = (
             "(a safety car, sponsor money, a slipstream",
             "or a lucky charm)... or plain bad luck!",
         ),
+        modes=("green_flag",),
     ),
     Tip(
         "Grooveline Multiball",
@@ -58,6 +73,7 @@ TIPS = (
             "Blinking shots relight them from the bottom:",
             "growing Jackpots, then Super Jackpot + 2X",
         ),
+        modes=("grooveline",),
     ),
     Tip(
         "Lap of Luxury",
@@ -69,6 +85,7 @@ TIPS = (
             "shots & Backfire Pops. It never resets!",
             "Light all 10, then hit the multiball target",
         ),
+        modes=("luxury",),
     ),
     Tip(
         "Grand Prix Multiball",
@@ -80,6 +97,7 @@ TIPS = (
             "3. Shoot the Backfire Hole to start the race",
             "4. Fill all 3 holes again for the Super Jackpot",
         ),
+        modes=("grand_prix",),
     ),
     Tip(
         "Extra Ball & 2X",
@@ -102,6 +120,7 @@ TIPS = (
             "shift in the Backfire Hole for a Jackpot!",
             "5th gear: Grooveline, Grand & Prix to win",
         ),
+        modes=("red_line",),
     ),
     Tip(
         "Pure Evil",
@@ -112,6 +131,7 @@ TIPS = (
             "Hit the drop target to stop the bleeding",
         ),
         is_evil=True,
+        modes=("pure_evil",),
     ),
     Tip(
         "Replay",
@@ -125,3 +145,21 @@ TIPS = (
         ),
     ),
 )
+
+UNDER_RED = Tip(
+    "Red Flag",
+    "red-flag",
+    RED,
+    (
+        "A wreck stopped the race!",
+        "Shoot the Pot Hole, where GRAND is flashing,",
+        "for a fresh green flag",
+        "Drain, and the next ball starts in the pit",
+    ),
+    modes=("under_red",),
+)
+
+
+def tip_for(mode: str) -> Tip | None:
+    """The tip that explains a mode, if it has one."""
+    return next((tip for tip in (*TIPS, UNDER_RED) if mode in tip.modes), None)

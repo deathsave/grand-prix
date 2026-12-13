@@ -48,25 +48,44 @@ def _champ(label: str, category: str, unit: str, y: float) -> tuple[Text, Text]:
 
 @scene
 def tip():
-    title = Text("{tips.title}", x=0.05, y=0.74, size=0.125, color="{tips.color}", anchor="left")
-    return _tip(_header(PINK), title)
+    return tip_page("tips")
 
 
 @scene
 def evil_tip():
+    return evil_tip_page("tips")
+
+
+def tip_page(mode: str) -> Scene:
+    """A tip, with the words, color and picture that ``mode`` publishes."""
+    return _tip(mode, _header(PINK), _title(mode))
+
+
+def evil_tip_page(mode: str) -> Scene:
     """Pure Evil's flashes."""
-    title = Text("{tips.title}", x=0.05, y=0.74, size=0.125, color="{tips.color}", anchor="left")
-    return _tip(_header(WHITE).blinks(every=0.125), title.blinks(every=0.125))
+    header = _header(WHITE).blinks(every=0.125)
+    return _tip(mode, header, _title(mode).blinks(every=0.125))
 
 
 def _header(color: str) -> Text:
     return Text("Pit Crew Tip", x=0.05, y=0.88, size=0.067, color=color, anchor="left")
 
 
-def _tip(header: Text, title: Text) -> Scene:
+def _title(mode: str) -> Text:
+    return Text(
+        f"{{{mode}.title}}",
+        x=0.05,
+        y=0.74,
+        size=0.125,
+        color=f"{{{mode}.color}}",
+        anchor="left",
+    )
+
+
+def _tip(mode: str, header: Text, title: Text) -> Scene:
     lines = [
         Text(
-            f"{{tips.line{number}}}",
+            f"{{{mode}.line{number}}}",
             x=0.05,
             y=0.65 - 0.11 * number,
             size=0.046,
@@ -78,4 +97,4 @@ def _tip(header: Text, title: Text) -> Scene:
     ]
     dimmed = Scene(background=DIMMED)
 
-    return Scene(Image("{tips.picture}"), dimmed.placed(), header, title, *lines)
+    return Scene(Image(f"{{{mode}.picture}}"), dimmed.placed(), header, title, *lines)

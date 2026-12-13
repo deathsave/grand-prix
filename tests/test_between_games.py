@@ -38,7 +38,7 @@ def describe_the_apron():
         expect(game).to_have_played("whoosh")
         expect(_typed(game)).to_contain("Get Under Green")
         game.switch("s_flipper2")
-        expect(_typed(game)).to_contain("Back... Fire... Pops! Alright?")
+        expect(_typed(game)).to_contain("Lost out there?")
 
         game.switch("s_flipper1", times=3)
         expect(_typed(game)).to_contain("Replay")

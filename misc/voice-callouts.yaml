@@ -78,6 +78,13 @@ callouts:
   tilt1: "No!"
   tilt2: "I said no!"
   tilt3: "Get better at playing pinball!"
+  tip-callout1: "Here's a tip!"
+  tip-callout2: "Here's how to do it!"
+  tip-callout3: "Let me show you!"
+  tip-callout4: "Listen up, driver!"
+  tip-callout5: "The pit crew has you covered!"
+  tip-callout6: "Try this!"
+  tip-callout7: "Need a hand? Here you go!"
   you-matched: "You match-making motherfucker!" # check
 
   # Pure Evil taunts (the pure_evil_taunt pool, 5s in then every 10s in the
