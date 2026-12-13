@@ -1,5 +1,6 @@
 """Attract: the apron, the lights and the music while the machine waits for a driver."""
 
+import pytest
 from vukery.testing import expect
 
 from modes.tips.tips import TIPS
@@ -8,6 +9,10 @@ from modes.tips.tips import TIPS
 def _typed(game):
     game.advance(9)
     return game.screen()
+
+
+def _words(page):
+    return [item.text for item in page.draws if hasattr(item, "text")]
 
 
 def describe_the_apron():
@@ -37,6 +42,28 @@ def describe_the_apron():
 
         game.switch("s_flipper1", times=3)
         expect(_typed(game)).to_contain("Replay")
+
+    @pytest.mark.parametrize(("flipper", "side"), [("s_flipper2", 1), ("s_flipper1", -1)])
+    def it_slides_in_from_the_flippers_side(game, flipper, side):
+        game.advance(1)
+        game.switch(flipper)
+        game.advance(9)
+
+        game.switch(flipper)
+        game.advance(0.1)
+        old, new = game.display.pages("apron")
+        expect(old.dx * side).to_be_less_than(0)
+        expect(new.dx * side).to_be_greater_than(0)
+        expect(_words(old)).not_to_equal(_words(new))
+
+        game.advance(0.3)
+        expect(len(game.display.pages("apron"))).to_equal(1)
+
+    def it_slides_in_from_the_right_on_its_own(game):
+        game.advance(15.1)
+        splash, tip = game.display.pages("apron")
+        expect(splash.dx).to_be_less_than(0)
+        expect(tip.dx).to_be_greater_than(0)
 
     def it_types_a_word_at_a_time(game):
         game.advance(1)
