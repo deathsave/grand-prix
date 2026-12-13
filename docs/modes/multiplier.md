@@ -1,8 +1,6 @@
 Multiplier
 ==========
 
-    Updated 12/12/26.
-
 A player variable, `multiplier` (1, 2 or 5), run by the mode in `modes/multiplier/mode.py`. It
 lasts 30 seconds, and each change starts them again. Leaving Green Flag puts it back to 1X.
 

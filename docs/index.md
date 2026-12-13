@@ -3,26 +3,41 @@ Grand Prix '86
 
 ![Display](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/display.jpeg)
 
-<span class="gh-only">[Read the Documentation](https://grandprix.bham.diy)</span>
+<span class="gh-only">[Read the documentation](https://grandprix.bhamdiy.com)</span>
 
-Grand Prix '86 is an attempt at a solid-state conversion / re-theme
-of the 1976
-[EM Pinball Machine](http://www.ipdb.org/machine.cgi?id=1072)
-by Williams.
+Grand Prix '86 is Williams' 1976 electromechanical pinball machine
+[Grand Prix](http://www.ipdb.org/machine.cgi?id=1072), converted to solid state and sent ten years into the
+future by [Death Save Pinball Cult](https://github.com/deathsave).
 
-Moving to vukery
-----------------
+It runs on [vukery](https://vukery.com).
 
-This branch moves the game from MPF to [vukery](https://github.com/vukery/vukery). It
-runs on the machine. `uv run vuk me` plays it on a computer, and `uv run vuk you` runs the specs.
-[MIGRATION.md](https://github.com/deathsave/grand-prix/blob/main/MIGRATION.md) lists what's here and what's left.
+<span class="gh-only">[**Learn how to play**](https://grandprix.bhamdiy.com/how-to-play/)</span>
 
-Physical Build
---------------
+Play it on your computer
+------------------------
 
-- [Mini 5" HDMI Display](https://www.amazon.com/dp/B0CP3DH3LN)
-- [MLLSE M2 Mini PC](https://www.newegg.com/mllse-m2/p/2SW-00A4-00007)
-- [OPP "Cypress" Pinball Interface](https://pinballmakers.com/wiki/index.php?title=OPP-Cypress)
-- [CobraPin Satellite Board](https://pinside.com/pinball/shops/shop/1254-cobra-amusements/05354-cobrapin-satellite-board)
-- [My Pinballs Segment Display](https://missionpinball.org/latest/hardware/mypinballs/wiring/)
-- [Shaker Motor, lol](https://www.amazon.com/dp/B0BNT5SHBS)
+With [uv](https://docs.astral.sh/uv/) installed:
+
+```console
+git clone https://github.com/deathsave/grand-prix.git
+cd grand-prix
+uv run vuk me
+```
+
+That's a picture of the playfield to click, with the game's display beside it. `s` starts a game, `l` is the
+shooter lane, and `f` fuels up.
+
+What's here
+-----------
+
+| | |
+|---|---|
+| `modes/` | the rules, a folder for each mode |
+| `config/` | the hardware, the displays and the sound settings |
+| `assets/` | sounds, images, videos and fonts |
+| `tests/` | the specs: `uv run vuk you` |
+| `docs/` | this site |
+
+The game came over from the [Mission Pinball Framework](https://missionpinball.org), which brought it back to life.
+[MIGRATION.md](https://github.com/deathsave/grand-prix/blob/main/MIGRATION.md) lists what isn't here yet, like
+credits and the score displays.

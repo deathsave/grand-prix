@@ -111,5 +111,4 @@ Not moved yet:
 
 `bin/cash`, `bin/voice-callout`, `bin/voice-crush` and `bin/attract-lights` still use the MPF
 folders (`sounds/preload/`, `shows/`, `config/common/`) and file names (`at-the-track-1`, where the
-game now has `at_the_track1`). In the docs site (`docs/`), credits and
-replay still describe the MPF version.
+game now has `at_the_track1`).

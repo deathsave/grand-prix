@@ -1,10 +1,23 @@
 site_name: Grand Prix '86 Homebrew
 site_description: Homebrew solid-state conversion of a 1976 Williams EM pinball machine
+site_url: https://grandprix.bhamdiy.com/
 repo_url: https://github.com/deathsave/grand-prix
 repo_name: deathsave/grand-prix
 
+validation:
+  anchors: warn   # a link to a heading that isn't there fails --strict
+
 theme:
   name: material
+  features:             # the same menu as vukery's docs
+    - content.code.copy
+    - navigation.indexes
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
   palette:
     scheme: slate
     primary: deep purple
@@ -12,6 +25,66 @@ theme:
   font:
     text: Exo 2
     code: JetBrains Mono
+
+nav:
+  - Home: index.md
+  - How to play: how-to-play.md
+  - Modes:
+      - modes/index.md
+      - Pit: modes/pit.md
+      - Green Flag: modes/green-flag.md
+      - Backfire Pops: modes/backfire-pops.md
+      - Red flag: modes/under-red.md
+      - Pure Evil: modes/pure-evil.md
+      - Multiplier: modes/multiplier.md
+      - Multiballs:
+          - modes/multiballs/index.md
+          - Grooveline: modes/multiballs/grooveline.md
+          - Lap of Luxury: modes/multiballs/lap-of-luxury.md
+          - Grand Prix: modes/multiballs/grand-prix.md
+          - Red Line: modes/multiballs/red-line.md
+      - Extra ball and saves: modes/extra-ball.md
+      - Replay: modes/replay.md
+      - End of ball, end of game: modes/end-of-ball.md
+      - Between games: modes/between-games.md
+  - Shows, displays and sound:
+      - media/index.md
+      - The display: media/displays.md
+      - Shows: media/shows.md
+      - Sound: media/sound.md
+  - The machine:
+      - machine/index.md
+      - Switches: machine/switches.md
+      - Lights: machine/lights.md
+      - Coils: machine/coils.md
+  - Running it:
+      - running/index.md
+      - Working on the game: running/development.md
+
+plugins:
+  - search
+  - redirects:          # the pages that moved: old links still land
+      redirect_maps:
+        build/index.md: machine/index.md
+        build/switches.md: machine/switches.md
+        build/lights.md: machine/lights.md
+        build/coils.md: machine/coils.md
+        logic/index.md: modes/index.md
+        logic/global.md: modes/index.md
+        logic/credits.md: running/index.md
+        logic/extra-ball.md: modes/extra-ball.md
+        logic/multiplier.md: modes/multiplier.md
+        logic/replay.md: modes/replay.md
+        logic/modes/pit.md: modes/pit.md
+        logic/modes/green-flag.md: modes/green-flag.md
+        logic/modes/under-red.md: modes/under-red.md
+        logic/modes/pure-evil.md: modes/pure-evil.md
+        logic/modes/red-line.md: modes/multiballs/red-line.md
+        logic/modes/end-of-ball.md: modes/end-of-ball.md
+        logic/modes/between-games.md: modes/between-games.md
+        logic/modes/multiballs/grooveline.md: modes/multiballs/grooveline.md
+        logic/modes/multiballs/lap-of-luxury.md: modes/multiballs/lap-of-luxury.md
+        logic/modes/multiballs/grand-prix.md: modes/multiballs/grand-prix.md
 
 extra_css:
   - stylesheets/mkdocs.css
@@ -22,5 +95,8 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.snippets
+  - pymdownx.snippets:
+      check_paths: true   # a file that isn't there fails the build
   - attr_list
+  - admonition
+  - tables

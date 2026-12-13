@@ -1,16 +1,11 @@
 Grooveline Multiball
 ====================
 
-    Updated 12/12/26.
-
 2 balls, with 10 seconds of ball save: `modes/grooveline/mode.py`.
 
-What every multiball shares is in `modes/multiballs/`: `mode.py` decides which one is ready and
-what starts it, and `base.py` is what each is built on.
+![Grooveline Multiball](../../images/screens/grooveline.jpg)
 
-![Grooveline Multiball](../../../images/screens/grooveline.jpg)
-
-![A Grooveline jackpot](../../../images/screens/grooveline-jackpot.jpg)
+![A Grooveline jackpot](../../images/screens/grooveline-jackpot.jpg)
 
 Activation
 ----------

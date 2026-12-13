@@ -1,8 +1,6 @@
 End of Ball, End of Game
 ========================
 
-    Updated 12/12/26.
-
 Bonus
 -----
 
@@ -15,11 +13,12 @@ Bonus
 | Multiballs | 10,000 for each one played |
 | Super Jackpots | 30,000 for each one completed |
 
-Only what was earned gets a line, 4 seconds apart, then the total goes to the score. A ball that
+Each ball's bonus counts the whole game so far, so what you build early pays again every ball. Only
+what was earned gets a line, 4 seconds apart, then the total goes to the score. A ball that
 earned nothing has no bonus. The Luxury inserts go out one a second to the chimes, as the 1976
 game's bonus did. Both flippers together hurry it along. A tilted ball has none.
 
-![The results board](../../images/screens/bonus.jpg)
+![The results board](../images/screens/bonus.jpg)
 
 High Scores
 -----------
@@ -32,7 +31,7 @@ Rev Match
 
 `modes/rev_match/mode.py`. The backbox's match lamps are a tach: it revs to the red line twice, then
 settles on the match number. Each different number the players have has a 10% chance of coming up.
-Whoever matched is called out by name. vukery has no credits yet, so a match is for show.
+Whoever matched is called out by name. There are no credits yet, so a match is for show.
 
 Tilt
 ----

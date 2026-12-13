@@ -1,8 +1,6 @@
 Between Games
 =============
 
-    Updated 12/13/26.
-
 Three modes run with vukery's attract mode, and stop as a game starts.
 
 | Mode | What it does |
@@ -11,12 +9,12 @@ Three modes run with vukery's attract mode, and stop as a game starts.
 | `attract_music` | The Distance, twice, then again every 24 minutes |
 | `attract_lights` | The light show, 42 seconds, over and over |
 
-![The high scores](../../images/screens/attract.jpg)
+![The high scores](../images/screens/attract.jpg)
 
 Tips
 ----
 
-![A tip between games](../../images/screens/tip.jpg)
+![A tip between games](../images/screens/tip.jpg)
 
 They're in `modes/tips/tips.py`: a title, its color, a picture and up to 4 lines (about 48
 characters each). The words come up one at a time. The Replay tip says the score to beat now.
@@ -26,7 +24,7 @@ the right, with a callout (the `tip_callout` pool). Let go of either flipper and
 It's `modes/hold_for_tip/`. Each tip lists the `modes` it explains, and the highest mode that's
 running wins. Green Flag's is The Racing Gods. Under Red has a tip of its own that only shows there.
 
-![A tip held up during Grooveline Multiball](../../images/screens/hold-for-tip.jpg)
+![A tip held up during Grooveline Multiball](../images/screens/hold-for-tip.jpg)
 
 Light Show
 ----------

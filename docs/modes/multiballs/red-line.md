@@ -1,8 +1,6 @@
 Red Line (Wizard) Mode
 ======================
 
-    Updated 12/12/26.
-
 `modes/red_line/mode.py`. Any hole starts it once Grooveline, Lap of Luxury and Grand Prix have all
 been played, with none of them running. The multiball lamp blinks while it's ready. It has 3 balls,
 with 60 seconds of ball save.

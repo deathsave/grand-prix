@@ -1,18 +1,13 @@
 Lap of Luxury Multiball
 =======================
 
-    Updated 12/13/26.
-
 2 balls, with 10 seconds of ball save, once a game: `modes/luxury/mode.py`.
-
-What every multiball shares is in `modes/multiballs/`: `mode.py` decides which one is ready and
-what starts it, and `base.py` is what each is built on.
 
 ![Luxury](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/luxury.jpeg)
 
-![Lap of Luxury Multiball](../../../images/screens/luxury.jpg)
+![Lap of Luxury Multiball](../../images/screens/luxury.jpg)
 
-![A Lap of Luxury jackpot](../../../images/screens/luxury-jackpot.jpg)
+![A Lap of Luxury jackpot](../../images/screens/luxury-jackpot.jpg)
 
 Activation
 ----------

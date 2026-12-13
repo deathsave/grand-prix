@@ -1,9 +1,7 @@
 Under Red (Red Flag) Mode
 =========================
 
-    Updated 12/13/26.
-
-![The red flag](../../images/screens/red-flag.jpg)
+![The red flag](../images/screens/red-flag.jpg)
 
 A multi-car wreck: `modes/under_red/mode.py`. The Racing Gods call it 5% of the time, though never
 during a multiball.

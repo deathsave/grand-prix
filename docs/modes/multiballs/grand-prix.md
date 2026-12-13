@@ -1,17 +1,12 @@
 Grand Prix Multiball
 ====================
 
-    Updated 12/12/26.
-
 3 balls, with 20 seconds of ball save: `modes/grand_prix/mode.py`. Its locks are
 `modes/grand_prix_locks/mode.py`.
 
-What every multiball shares is in `modes/multiballs/`: `mode.py` decides which one is ready and
-what starts it, and `base.py` is what each is built on.
+![Grand Prix Multiball](../../images/screens/grand-prix.jpg)
 
-![Grand Prix Multiball](../../../images/screens/grand-prix.jpg)
-
-![A Grand Prix jackpot](../../../images/screens/grand-prix-jackpot.jpg)
+![A Grand Prix jackpot](../../images/screens/grand-prix-jackpot.jpg)
 
 Activation
 ----------
@@ -46,7 +41,7 @@ Get the balls back into the same three holes. The ball hold is `holes` in
 1. However it ends, GRAND and PRIX go out, so it has to be earned again.
 1. Every lap is a **Leader Bonus**: 20,000 more each lap, up to 100,000.
 
-![The leader bonus](../../../images/screens/leader-bonus.jpg)
+![The leader bonus](../../images/screens/leader-bonus.jpg)
 
 Lights
 ------
