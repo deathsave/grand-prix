@@ -1,0 +1,211 @@
+"""What happens once the ball, or the game, is over."""
+
+from playing import in_the_pit, looping, lose_ball, plunge
+from vukery.testing import expect
+
+
+def _end_game(game, score=0, players=1, match=None):
+    """The game's cut short, with nothing for the bonus. ``match``: what the match draws."""
+    game.start_game(players=players)
+    if match:
+        game.random(*match)
+    for player in game.machine.game.players:
+        player.score = score
+    game.machine.game.end_game()
+
+
+def describe_the_bonus():
+    def _drain(game, **earned):
+        in_the_pit(game)
+        for name, value in earned.items():
+            setattr(game.player, name, value)
+        before = game.player.score
+        lose_ball(game)
+        return before
+
+    def it_puts_up_a_line_for_each_thing_earned(game):
+        _drain(game, luxury_counter_count=3, lap_count=7, is_grooveline_played=1)
+        expect(game.scene()).to_equal("results_board")
+        expect(game).to_have_played("bonus")
+        expect(looping(game)).to_contain("pit_ambience")
+        expect(looping(game)).not_to_contain("engine_pace")
+
+        game.advance(13)
+        board = ["Luxury  x3", "30,000", "Laps  x7", "7,000", "Multiballs  x1", "10,000"]
+        for text in board:
+            expect(game.screen()).to_contain(text)
+        expect(game.screen()).not_to_contain("Super Jackpots  x0")
+
+    def it_adds_the_total_then_goes_on(game):
+        before = _drain(game, lap_count=7, is_red_line_played=1, is_red_line_super=1)
+        player = game.player
+        game.advance(16)
+        expect(game.screen()).to_contain("47,000")
+        expect(player.score - before).to_equal(47000)
+        game.advance(5)
+        expect(game.player.ball).to_equal(2)
+
+    def it_counts_the_luxury_inserts_out(game):
+        _drain(game, luxury_counter_count=3)
+        game.advance(3.5)
+        expect(game.lights("l_bonus03")).to_be_off()
+        expect(game.lights("l_bonus02")).to_be_on()
+        game.advance(1)
+        expect(game.lights("l_bonus02")).to_be_off()
+
+    def it_hurries_with_both_flippers(game):
+        _drain(game, lap_count=7)
+        game.switch("s_flipper1", "s_flipper2", state="active")
+        game.advance(4)
+        expect(game.player.ball).to_equal(2)
+
+    def it_skips_a_ball_that_earned_nothing(game):
+        _drain(game)
+        expect(game).not_to_have_posted("bonus_start")
+        game.advance(1)
+        expect(game.player.ball).to_equal(2)
+
+    def it_starts_the_next_one_with_a_clean_board(game):
+        _drain(game, lap_count=7)
+        game.advance(15)
+        expect(game.player.ball).to_equal(2)
+        game.settle()
+        plunge(game)
+        game.advance(8)
+        lose_ball(game)
+        expect([text for text in game.screen() if text]).to_equal(["End of Ball Bonus"])
+
+
+def describe_rev_match():
+    def it_revs_twice_then_settles_on_the_number(game):
+        _end_game(game, score=10, match=(False, 40))
+        game.advance(0.1)
+        expect(game.scene()).to_equal("rev_match")
+        expect(game).to_have_played("rev", times=1)
+        game.advance(0.5)
+        expect(game.images()).not_to_contain("match-none")
+
+        game.advance(5)
+        expect(game).to_have_played("rev", times=3)
+        expect(game.images()).to_contain("match-40")
+        expect(game.screen()).to_equal(["40"])
+        expect(game.lights("l_backbox_match40")).to_be_on()
+        expect(game.lights("l_backbox_match50")).to_be_off()
+        expect(game).not_to_have_played("you_matched")
+
+        game.advance(5)
+        expect(game.machine.game).to_be_none()
+
+    def it_calls_out_who_matched(game):
+        _end_game(game, score=120, players=2, match=(True, 20))
+        game.advance(7)
+        expect(game.images()).to_contain("match-20")
+        said = [sound for sound in game.sounds() if sound.startswith(("you_matched", "name"))]
+        expect(said[-3:]).to_equal(["you_matched", "name1", "name2"])
+
+    def it_goes_all_the_way_up_for_00(game):
+        _end_game(game, score=100, match=(True, 0))
+        game.advance(6)
+        expect(game.images()).to_contain("match-00")
+        expect(game.lights("l_backbox_match00")).to_be_on()
+
+
+def describe_high_scores():
+    def it_asks_a_new_champion_for_initials(game):
+        _end_game(game, score=2000000)
+        game.advance(0.1)
+        expect(game.scene()).to_equal("driver_initials")
+        expect(game.screen()).to_contain("Grand Champion")
+        game.switch("s_start", times=3)
+        game.advance(0.5)
+        expect(game.scene()).to_equal("driver_award")
+        expect(game.screen()).to_contain("2,000,000")
+
+
+def describe_replay():
+    def _score(game, points):
+        game.player.score = points
+        game.advance(0.1)
+
+    def it_gives_an_extra_ball_once_a_game(game):
+        in_the_pit(game)
+        _score(game, 499990)
+        expect(game.player.extra_balls).to_equal(0)
+        _score(game, 500000)
+        expect(game.player.extra_balls).to_equal(1)
+        expect(game.screen()).to_equal(["Replay!"])
+        expect(game).to_have_played("replay")
+        _score(game, 900000)
+        expect(game.player.extra_balls).to_equal(1)
+
+    def it_raises_the_next_one(game):
+        in_the_pit(game)
+        _score(game, 612340)
+        game.machine.game.end_game()
+        game.advance(1)
+        expect(game.mode("replay").replay_score).to_equal(920000)
+
+    def it_halves_after_50_games_without_one(game):
+        game.machine.variables.set("replay_games_without", 49)
+        _end_game(game)
+        game.advance(1)
+        expect(game.mode("replay").replay_score).to_equal(250000)
+
+    def it_never_goes_below_150000(game):
+        game.machine.variables.set("replay_score", 200000)
+        game.machine.variables.set("replay_games_without", 49)
+        _end_game(game)
+        game.advance(1)
+        expect(game.mode("replay").replay_score).to_equal(150000)
+
+
+def describe_tilt():
+    def it_warns_twice_then_ends_the_ball(game):
+        in_the_pit(game)
+        for scene, sound in (("danger", "tilt1"), ("danger_danger", "tilt2")):
+            game.switch("s_tilt")
+            expect(game.scene()).to_equal(scene)
+            expect(game).to_have_played(sound)
+            game.advance(2)
+
+        game.switch("s_tilt")
+        expect(game.screen()).to_equal(["TILT"])
+        expect(game.lights("l_backbox_tilt")).to_be_on()
+
+    def it_pays_no_bonus(game):
+        in_the_pit(game)
+        game.player.lap_count = 7
+        game.switch("s_tilt", times=3, every=1)
+        game.drain()
+        game.advance(8)
+        expect(game.player.ball).to_equal(2)
+        expect(game).not_to_have_posted("bonus_start")
+        expect(game.lights("l_backbox_tilt")).to_be_off()
+
+
+def describe_the_backbox():
+    def it_says_game_over_between_games(game):
+        expect(game.lights("l_backbox_game_over")).to_be_on()
+        game.start_game()
+        expect(game.lights("l_backbox_game_over")).to_be_off()
+
+    def it_shows_the_ball_and_whos_playing(game):
+        game.start_game(players=2)
+        for light in ("ball1", "players_in1", "players_in2", "player_up1"):
+            expect(game.lights(f"l_backbox_{light}")).to_be_on()
+        expect(game.lights("l_backbox_player_up2")).to_be_off()
+
+    def it_lights_shoot_again_for_an_extra_ball(game):
+        in_the_pit(game)
+        game.player.extra_balls = 1
+        game.advance(0.1)
+        expect(game.lights("l_backbox_shoot_again")).to_be_on()
+
+
+def describe_the_team_radio():
+    def it_says_the_name_first(game):
+        game.start_game()
+        game.advance(2)
+        said = [sound for sound in game.sounds() if sound.startswith(("name", "player_up"))]
+        expect(said[0]).to_equal("name1")
+        expect(said[1]).to_start_with("player_up")

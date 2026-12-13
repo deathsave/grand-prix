@@ -26,8 +26,11 @@ class Multiballs(Mode):
     player_vars = {
         # the first three played light Red Line
         **{f"is_{name}_played": 0 for name in MULTIBALLS},
-        # completed, with a super jackpot: for the bonus
+        # completed, with a super jackpot
         **{f"is_{name}_super": 0 for name in MULTIBALLS},
+        # how many of each as the ball ends: for the bonus
+        "multiballs_played": 0,
+        "multiballs_completed": 0,
     }
 
     def mode_start(self, **_: Any) -> None:
@@ -37,6 +40,11 @@ class Multiballs(Mode):
     @on.event("ball_will_end")
     def ball_over(self, **_: Any) -> None:
         self.ball_ending = True
+        self.player.multiballs_played = self.count("played")
+        self.player.multiballs_completed = self.count("super")
+
+    def count(self, what: str) -> int:
+        return sum(self.player.get(f"is_{name}_{what}") for name in MULTIBALLS)
 
     # --- what's ready
 

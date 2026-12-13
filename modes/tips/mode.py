@@ -1,0 +1,93 @@
+"""The apron between games: the high scores, then the Pit Crew's tips, over and over.
+
+The right flipper goes on to the next one, and the left flipper back. A tip's words come up one at
+a time, as if someone were typing them.
+"""
+
+import re
+from typing import Any
+
+from vukery import Mode, on
+
+from .scenes import evil_tip, splash, tip
+from .tips import TIPS, Tip
+
+SPLASH_FOR = 15
+TIP_FOR = 10
+WORD_EVERY = 0.15             # the longest tip takes about 7.5 s
+LINE_AFTER = 0.3
+CURSOR = "_"
+TEXTS = ("title", "line1", "line2", "line3", "line4")
+
+
+class Tips(Mode):
+    priority = 110
+    start_on = "mode_attract_started"
+    stop_on = "mode_attract_will_stop"
+    game_mode = False         # it runs between games
+    stop_on_ball_end = False
+    scenes = (splash, tip, evil_tip)
+
+    def mode_start(self, **_: Any) -> None:
+        self.page = 0         # 0 is the splash, then a page for each tip
+        self.show_page()
+
+    @on.event("sw_right_flipper")
+    def next_page(self, **_: Any) -> None:
+        self.turn(1)
+
+    @on.event("sw_left_flipper")
+    def last_page(self, **_: Any) -> None:
+        self.turn(-1)
+
+    def turn(self, pages: int) -> None:
+        self.page = (self.page + pages) % (1 + len(TIPS))
+        self.play_sound("whoosh")
+        self.show_page()
+
+    def show_page(self) -> None:
+        self.cancel_delay("word")
+        if self.page == 0:
+            self.only(splash)
+        else:
+            self.show_tip(TIPS[self.page - 1])
+
+        seconds = TIP_FOR if self.page else SPLASH_FOR
+        self.delay("page", seconds, self.next_page)
+
+    def show_tip(self, shown: Tip) -> None:
+        texts = dict.fromkeys(TEXTS, "")
+        self.publish(picture=shown.picture, color=shown.color, **texts)
+        self.only(evil_tip if shown.is_evil else tip)
+
+        words = [text.format(**self.replay()) for text in (shown.title, *shown.lines)]
+        self.to_type = list(zip(TEXTS, words, strict=False))
+        self.type_word(1)
+
+    def only(self, scene: Any) -> None:
+        for other in self.scenes:
+            if other is not scene:
+                self.remove_scene(other)
+        self.show_scene(scene)
+
+    def type_word(self, count: int) -> None:
+        """Show the first ``count`` words of the line being typed, then go on to the next word."""
+        name, text = self.to_type[0]
+        words = re.findall(r"\s*\S+", text)           # with the spaces before them: indents stay
+        line_done = count >= len(words)
+        self.publish(**{name: "".join(words[:count]) + ("" if line_done else CURSOR)})
+
+        if not line_done:
+            self.delay("word", WORD_EVERY, lambda: self.type_word(count + 1))
+            return
+        self.to_type.pop(0)
+        if self.to_type:
+            self.delay("word", LINE_AFTER, lambda: self.type_word(1))
+
+    def replay(self) -> dict[str, str]:
+        """What the Replay tip says: the score to beat now, and what it's worth."""
+        free_play = self.machine.settings.get("free_play")
+        return {
+            "replay_score": f"{self.machine.modes['replay'].replay_score:,}",
+            "replay_award": "an extra ball" if free_play else "a free game",
+        }

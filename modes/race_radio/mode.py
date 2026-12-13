@@ -23,8 +23,12 @@ class RaceRadio(Mode):
 
     @on.event("ball_starting")
     def call_driver(self, **_: Any) -> None:
-        self.play_sound(f"name{self.player.number}", delay=CHIMES_FIRST)
-        self.play_sound("player_up", delay=CHIMES_FIRST)
+        self.delay("call", CHIMES_FIRST, self.call)
+
+    def call(self) -> None:
+        """One sentence: the driver's name, then why. The voice track plays them in turn."""
+        self.play_sound(f"name{self.player.number}")
+        self.play_sound("player_up")
 
     @on.event("shooter_lane_plunged")
     def open_channel(self, **_: Any) -> None:

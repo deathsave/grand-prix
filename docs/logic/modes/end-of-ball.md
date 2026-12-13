@@ -1,0 +1,39 @@
+End of Ball, End of Game
+========================
+
+    Updated 12/12/26.
+
+Bonus
+-----
+
+`modes/bonus/mode.py` says what pays, and `modes/results_board/` is what it looks and sounds like.
+
+| Line | Points |
+|---|---|
+| Luxury | 10,000 for each insert lit |
+| Laps | 1,000 each |
+| Multiballs | 10,000 for each one played |
+| Super Jackpots | 30,000 for each one completed |
+
+Only what was earned gets a line, 4 seconds apart, then the total goes to the score. A ball that
+earned nothing has no bonus. The Luxury inserts go out one a second to the chimes, as the 1976
+game's bonus did. Both flippers together hurry it along. A tilted ball has none.
+
+High Scores
+-----------
+
+`modes/high_score/mode.py`: the Grand Champion and three places, the Laps Champ, and the Shift Champ
+(Red Line's shifts). The flippers pick a letter and Start takes it.
+
+Rev Match
+---------
+
+`modes/rev_match/mode.py`. The backbox's match lamps are a tach: it revs to the red line twice, then
+settles on the match number. Each different number the players have has a 10% chance of coming up.
+Whoever matched is called out by name. vukery has no credits yet, so a match is for show.
+
+Tilt
+----
+
+`modes/tilt/mode.py`: "Danger", "Danger, Danger", then tilt. The bob closing again within half a
+second is the same warning, and the next ball waits until it's been still for 5 seconds.

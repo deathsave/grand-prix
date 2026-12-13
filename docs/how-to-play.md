@@ -96,7 +96,7 @@ At the end of each ball, the bonus is tallied on a results board and added to yo
 - **Laps**: 1,000 points per lap
 - **Multiballs**: 10,000 points for each multiball you've played
 - **Super Jackpots**: 30,000 points for each multiball you've completed (its super jackpot, or Red Line's checkered flag)
-- Hold both flippers to skip through it
+- Press both flippers together to hurry through it
 
 No bonus is awarded if nothing was earned that ball.
 
@@ -120,7 +120,7 @@ Beat the replay score for a **free game** (or an **extra ball** on free play), o
 
 ### Match
 
-At the end of the game, the backbox lamps and the score displays spin for a match. If the last two digits of your score match, it's a **free game** (in credit play), and your score blinks.
+At the end of the game, the Rev Match lamps in the backbox rev to the red line twice, then settle on a number. If the last two digits of your score match it, you're called out by name.
 
 ### Special Modes
 
@@ -191,6 +191,7 @@ It's the name of the game!
 - After lighting all 4 of PRIX, entering the Oil Slick:
   - Locks a second ball
   - Lights the multiball
+- Nothing locks while another multiball is running
 - Enter the **Backfire Hole** to release both locks and start Grand Prix Multiball (3 balls, with 20 seconds of ball save)
 - Playing it (once it ends) marks it done and advances Red Line progress
 - The mode can be qualified and played again after completion
@@ -208,7 +209,7 @@ Slick and the Backfire Hole):
   a hole and refilling it doesn't pay that jackpot again
 - Fill all 3 for the **Super Jackpot** (500,000) instead! All 3 balls are released and
   the sequence starts over
-- Draining a ball empties all the holes
+- Draining a ball empties all the holes, and so does holding every ball you have left
 - Every lap is a **Leader Bonus**: 20,000, then 40,000, 60,000... up to 100,000 a lap
 
 #### Red Line (Wizard Mode)

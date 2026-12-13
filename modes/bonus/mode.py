@@ -1,0 +1,16 @@
+"""The end of ball bonus: what each line pays. `results_board` is what it looks and sounds like."""
+
+from vukery.modes import Bonus, Entry
+
+
+class GrandPrixBonus(Bonus):
+    entries = (
+        Entry("bonus_luxury", 10000, player_variable="luxury_counter_count"),
+        Entry("bonus_laps", 1000, player_variable="lap_count"),
+        Entry("bonus_multiballs", 10000, player_variable="multiballs_played"),
+        Entry("bonus_supers", 30000, player_variable="multiballs_completed"),
+    )
+    skip_if_zero = True       # a ball that earned nothing goes straight to the next one
+    display_seconds = 4
+    hurry_up_seconds = 1      # with both flippers
+    look = Bonus.Look(scene=None)

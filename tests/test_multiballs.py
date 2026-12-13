@@ -91,6 +91,7 @@ def describe_every_multiball():
 def describe_grooveline():
     def it_pays_more_each_time_then_a_super_jackpot(game):
         _start(game, "grooveline")
+        game.player.has_replay = 1        # or it would cover the last one
         for hit in range(9):
             before = game.player.score
             game.switch("s_target_multiball")
@@ -329,5 +330,8 @@ def describe_red_line():
         _red_line(game)
         game.machine.multiballs["red_line"].stop()
         game.drain(2)
+        game.player.extra_balls = 0       # a replay's
         lose_ball(game)
+        expect(game.scene()).to_equal("results_board")
+        game.advance(20)
         expect(game.player.ball).to_equal(2)

@@ -3,6 +3,13 @@
 #
 # Game logic lives in Python, in modes/.
 
+modes:                          # vukery's own that this game turns on. The rest are found in modes/
+  - bonus
+  - high_score
+  - match
+  - replay
+  - tilt
+
 machine_vars:
   # The left inlane and outlane switches work. On the machine they're bridged and fire with no
   # ball after coils, so it's 0 there (environments/production.yaml).

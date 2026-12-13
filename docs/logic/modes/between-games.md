@@ -1,0 +1,29 @@
+Between Games
+=============
+
+    Updated 12/12/26.
+
+Three modes run with vukery's attract mode, and stop as a game starts.
+
+| Mode | What it does |
+|---|---|
+| `tips` | The apron: the high scores for 15 seconds, then the Pit Crew's tips for 10 each. The right flipper goes on to the next, the left flipper back |
+| `attract_music` | The Distance, twice, then again every 24 minutes |
+| `attract_lights` | The light show, 42 seconds, over and over |
+
+Tips
+----
+
+They're in `modes/tips/tips.py`: a title, its color, a picture and up to 4 lines (about 48
+characters each). The words come up one at a time. The Replay tip says the score to beat now.
+
+Light Show
+----------
+
+The acts are in `modes/attract_lights/acts.py`: the signals count down, comets race with the Rev
+Match lamps as their tach, a bar sweeps across, rings spread from the middle, and a finale. Each is
+a function of the time and a light, and where the light is, so they move across the playfield and up
+into the backbox.
+
+The places are the dashboard's. Drag a light in `uv run vuk me` and the show follows. Only the LEDs
+have colors; the other lights are on or off. Game over, tilt and shoot again aren't in it.

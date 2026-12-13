@@ -41,6 +41,12 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | the shaker in each `coil_player.yaml` | mode `shaker` | |
 | `backfire`, `under_red`, `pure_evil` | the same, and `backfire_hurry_up` | |
 | `grooveline`, `luxury`, `grand_prix`, `red_line` | the same, and `multiballs`, `grand_prix_locks` | the locks are ball holds |
+| `attract`, `tips`, `bin/attract-lights` | modes `tips`, `attract_music`, `attract_lights` | the light show is worked out as the machine starts, from the dashboard's positions. Slides change without sliding in |
+| `bonus` | `bonus` (vukery's) and `results_board` | lines appear without sliding in |
+| `match` | `match` (vukery's) and `rev_match` | |
+| `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
+| `code/replay.py` | mode `replay` | |
+| the backbox lights | mode `backbox_lights` | |
 | `shows/` | `shows.py` in the mode that plays them | Python |
 | `pit`: the ball save as a ball starts | mode `pit`: `ball_save` | 10 s, 5 s hurry-up, 2 s grace |
 
@@ -54,7 +60,7 @@ boards (`opp: true`, legacy) and the CobraPin satellite. It finds their ports, c
 keep after a restart (what `code/flippers.py` did), and can fire the slingshots and pop bumpers from
 the game too.
 
-This branch needs vukery 0.0.71. To set it up:
+This branch needs vukery 0.0.72. To set it up:
 
 1. Turn the coils' power off.
 2. Stop MPF: `sudo systemctl disable --now grand-prix`, and
@@ -81,11 +87,9 @@ Still to do here:
 
 ### Rules
 
-1. Around the game: `attract`, `bonus`, `match`, `high_score`, `tilt`, `replay`, `tips`. Until
-   attract is here the display is black between games.
-2. `credits`: vukery has no credits mode yet. With it, start + a flipper for free play.
-3. Start + a flipper to shut down, and the backbox lights (ball, players, player up, match, game
-   over).
+1. `credits`: vukery has no credits mode yet, so it's always free play. With it, a free game for a
+   match or a replay, and start + a flipper for free play.
+2. Start + a flipper to shut down.
 
 ### Media
 
@@ -96,14 +100,12 @@ Waiting on vukery:
 - **`random_force_all` pools** (nine of them): `random` for now, so a sound can repeat before the
   others have played.
 - **Events as a sound plays or stops:** `jackpot`, `jackpot_double`.
-- **Video:** `dspc-animation`.
+- **Video:** `dspc-animation`, the 12 second intro before the high scores.
 
 Not moved yet:
 
 - **See-through colors** (vukery 0.0.71 has them): a jackpot covers the multiball's picture with its
   color, where MPF's was 60% over it. So do the countdown's numbers.
-- The voice track turns the music down by 16 dB while it plays (MPF: `ducking` on the
-  track; vukery: on each sound).
 
 ### Tools
 

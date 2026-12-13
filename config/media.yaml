@@ -14,9 +14,14 @@ sound_system:
   frequency: 44100
   channels: 2
   tracks:
-    voice:                      # MPF: it also turns the music down while it plays (MIGRATION.md)
-      simultaneous_sounds: 1
+    voice:                      # the music makes way for it
+      simultaneous_sounds: 1    # one at a time: a driver's name, then what it's about
       volume: 0.9
+      ducking:
+        target: music
+        attack: 0.1s
+        attenuation: -16db
+        release: 0.5s
     effects:
       simultaneous_sounds: 10
       volume: 0.5

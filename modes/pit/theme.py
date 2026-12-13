@@ -11,3 +11,7 @@ RED = "ff003b"        # empty, bad things; Red Line
 YELLOW = "ffe600"
 GOLD = "ffb000"         # an award
 WHITE = "ffffff"
+LIGHT_RED = "ff6b6b"  # Pure Evil's tip
+DIMMED = "000000cc"     # over a picture, so words stand out
+
+READABLE = "default"    # plain text, where the game's own font is hard to read

@@ -44,6 +44,7 @@ Modes of their own, that start with the pit:
 | `multiballs` | Which multiball is ready, and what starts it |
 | `grand_prix_locks` | The balls locked for Grand Prix |
 | `shaker` | The shaker motor |
+| `replay` | The replay score, and what beating it gives |
 
 ![Fuel](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/fuel.jpeg)
 ![Lube](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/lube.jpeg)
