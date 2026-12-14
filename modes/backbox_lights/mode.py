@@ -9,6 +9,7 @@ from vukery.shows import flash
 from ..pit.theme import WHITE
 
 KEY = "backbox"
+GAME_OVER = "l_backbox_game_over"
 
 
 class BackboxLights(Mode):
@@ -22,13 +23,18 @@ class BackboxLights(Mode):
         self.update()
 
     @on.event("game_started")
-    @on.event("game_ended")
     @on.event("player_added")
     @on.event("ball_starting")
     @on.event("player_extra_balls")
     @on.event("ball_ended")
     def update(self, **_: Any) -> None:
-        lights = self.lights_on()
+        self.show(self.lights_on())
+
+    @on.event("game_ended")               # the machine still has the game at that moment
+    def game_over(self, **_: Any) -> None:
+        self.show({GAME_OVER})
+
+    def show(self, lights: set[str]) -> None:
         for light in self.lit - lights:
             self.machine.lights[light].remove(KEY)
         for light in lights - self.lit:
@@ -38,7 +44,7 @@ class BackboxLights(Mode):
     def lights_on(self) -> set[str]:
         game = self.machine.game
         if not game or not game.player or not game.player.ball:
-            return {"l_backbox_game_over"}
+            return {GAME_OVER}
 
         player = game.player
         lights = {

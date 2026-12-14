@@ -239,6 +239,13 @@ def describe_the_backbox():
         game.start_game()
         expect(game.lights("l_backbox_game_over")).to_be_off()
 
+    def it_says_game_over_again_after_a_game(game):
+        game.start_game()
+        game.machine.game.end_game()
+        game.advance(30)
+        expect(game.lights("l_backbox_game_over")).to_be_on()
+        expect(game.lights("l_backbox_ball1")).to_be_off()
+
     def it_shows_the_ball_and_whos_playing(game):
         game.start_game(players=2)
         for light in ("ball1", "players_in1", "players_in2", "player_up1"):
