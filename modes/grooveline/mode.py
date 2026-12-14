@@ -58,8 +58,7 @@ class Grooveline(MultiballMode):
             value = JACKPOT + GROWS_BY * (self.hits - 1)
             self.score(value * self.player.multiplier, "grooveline_jackpot")
             self.post("grooveline_jackpot", hits=self.hits, value=value)
-            self.play_sound("jackpot")
-            self.show_jackpot()
+            self.call_jackpot()
         else:
             self.score(SUPER_JACKPOT, "grooveline_super_jackpot")
             self.player.is_grooveline_super = 1

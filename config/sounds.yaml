@@ -33,10 +33,14 @@ sounds:
   # the car
   engine_start:
     volume: 0.15
+    fade_out: 0.2s
   engine_idle:
     volume: 0.1
+    fade_in: 0.2s
+    fade_out: 0.3s
   engine_pace:
     volume: 0.05
+    fade_out: 0.5s
   max_rev_end:
     volume: 0.6
 
@@ -59,3 +63,24 @@ sounds:
     max_queue_time: 1s
   leader_bonus2:
     max_queue_time: 1s
+
+# the pools that play every sound before repeating one (the others are random)
+sound_pools:
+  at_the_track:
+    type: random_force_all
+  backfire:
+    type: random_force_all
+  ball_saves:
+    type: random_force_all
+  boing:
+    type: random_force_all
+  coins:
+    type: random_force_all
+  player_up:
+    type: random_force_all
+  pure_evil_taunt:
+    type: random_force_all
+  rev:
+    type: random_force_all
+  swerve:
+    type: random_force_all

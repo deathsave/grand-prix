@@ -165,9 +165,9 @@ class RedLine(MultiballMode):
         value = JACKPOT * self.gear
         self.score(value * self.player.multiplier, "red_line_shift")
         self.post("red_line_shift", gear=self.gear, value=value)
-        for sound in ("max_rev_end", "backfire", "jackpot"):
+        for sound in ("max_rev_end", "backfire"):
             self.play_sound(sound)
-        self.show_jackpot()
+        self.call_jackpot()
 
         self.gear += 1
         self.tach = 0

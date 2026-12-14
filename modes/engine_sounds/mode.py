@@ -7,6 +7,7 @@ from typing import Any
 from vukery import Mode, on
 
 ENGINE_STARTS_FOR = 2.5       # then it idles
+CROSSFADE = 0.75              # from starting up to idling
 
 
 class EngineSounds(Mode):
@@ -32,9 +33,9 @@ class EngineSounds(Mode):
         self.delay("idle", ENGINE_STARTS_FOR, self.idle)
 
     def idle(self) -> None:
-        self.stop_sound("engine_start")
-        self.stop_sound("engine_idle")
-        self.play_sound("engine_idle", loops=-1)
+        for sound in ("engine_start", "engine_idle"):
+            self.stop_sound(sound, fade_out=CROSSFADE)
+        self.play_sound("engine_idle", loops=-1, fade_in=CROSSFADE)
 
     @on.event("shooter_lane_plunged")
     def pace(self, **_: Any) -> None:

@@ -17,11 +17,15 @@ The tracks are set up in `config/media.yaml` (`music: volume:` turns every song 
 `the_distance`, `favourite_game` and `groove_thing` have a `loop_start_at`: each time around goes back to
 there, so the introduction is only heard once.
 
+Nine pools play every sound they have before repeating one, like `rev` and `player_up`: they're in `sound_pools:`,
+as `random_force_all`. The others pick at random.
+
 The engine and the radio
 ------------------------
 
 Two modes make the sounds that run through the whole game. `engine_sounds` starts the car in the shooter lane and
-paces the pit until the green flag drops. `race_radio` calls the driver up, hisses from the plunge to the end of
+paces the pit until the green flag drops. Starting crossfades into idling, and each sound fades out as it stops.
+`race_radio` calls the driver up, hisses from the plunge to the end of
 the ball, and says when a ball is saved.
 
 Making the call outs

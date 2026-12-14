@@ -87,8 +87,7 @@ class GrandPrix(MultiballMode):
             self.jackpots = total_balls_held
             self.score(JACKPOT * self.player.multiplier, "grand_prix_jackpot")
             self.post("grand_prix_jackpot", holes=total_balls_held)
-            self.play_sound("jackpot")
-            self.show_jackpot()
+            self.call_jackpot()
 
         if total_balls_held >= self.machine.game.balls_in_play:
             self.empty_holes()

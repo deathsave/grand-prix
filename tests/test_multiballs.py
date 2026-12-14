@@ -159,6 +159,23 @@ def describe_luxury():
         expect(game.images()).to_equal(["luxury-shot"])
         expect(game.screen()).to_equal(["Jackpot!"])
 
+    def it_says_its_done_after_the_super_jackpot(game):
+        _start(game, "luxury")
+        for switch in (
+            "s_target_bonus",
+            "s_hole_prix",
+            "s_spinner",
+            "s_hole_grand",
+            "s_grooveline",
+            "s_target_save",
+        ):
+            game.switch(switch)
+        game.advance(2)                           # the chimes
+        expect(game).to_have_played("super_jackpot")
+        expect(game).not_to_have_played("luxury_completed")
+        game.finish_sound("super_jackpot")
+        expect(game).to_have_played("luxury_completed", times=1)
+
     def it_rains_coins_on_the_pops(game):
         _start(game, "luxury")
         before = game.player.score

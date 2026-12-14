@@ -29,7 +29,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `pit`: scoring, resources, driver names, pit inserts and arrows | mode `pit` | a pit target fills its resource if it's low; all three full posts `green_flag` |
 | `timed_switches.yaml` (`shooter_lane_plunged`), `shooter_lane_rolled_back` | mode `pit` | 80 ms open is a plunge; back within 3 s, having hit nothing, is a rollback |
 | `diverters.yaml` (`loop_gate`) | mode `loop_gate` | opens for the first plunge and for each lap under green, for 5 s at most, with the 1 s cool down |
-| `pit`: the engine sounds | mode `engine_sounds` | starts, idles, laps the pit. It cuts where MPF crossfaded |
+| `pit`: the engine sounds | mode `engine_sounds` | starts, idles, laps the pit |
 | `sound_player.yaml`: names, player up, radio noise, quotes, the ball save callout | mode `race_radio` | and the chimes as a player joins (`chime_default`) |
 | `pit_slide` | scene `pit` | the gauges' pictures follow their levels |
 | `pit`: Tune Up, carrying green over, ball 2's green flag, the evil lap | mode `pit` | |
@@ -61,7 +61,7 @@ boards (`opp: true`, legacy) and the CobraPin satellite. It finds their ports, c
 keep after a restart (what `code/flippers.py` did), and can fire the slingshots and pop bumpers from
 the game too.
 
-This branch needs vukery 0.0.75. To set it up:
+This branch needs vukery 0.0.82. To set it up:
 
 1. Turn the coils' power off.
 2. Stop MPF: `sudo systemctl disable --now grand-prix`, and
@@ -94,13 +94,6 @@ Still to do here:
 2. Start + a flipper to shut down.
 
 ### Media
-
-Waiting on vukery:
-
-- **Fades** (`fade_in`, `fade_out`): the engine sounds, `backfire_loop`.
-- **`random_force_all` pools** (nine of them): `random` for now, so a sound can repeat before the
-  others have played.
-- **Events as a sound plays or stops:** `jackpot`, `super_jackpot`.
 
 Not moved yet:
 

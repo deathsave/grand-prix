@@ -88,8 +88,7 @@ class Luxury(MultiballMode):
         if len(self.collected) < len(SHOTS):
             self.score(JACKPOT * self.player.multiplier, "luxury_jackpot")
             self.post("luxury_jackpot")
-            self.play_sound("jackpot")
-            self.show_jackpot()
+            self.call_jackpot()
         else:
             self.complete()
 
@@ -100,6 +99,11 @@ class Luxury(MultiballMode):
         self.post("luxury_super_jackpot")              # the multiplier steps up
         self.show_super_jackpot()
         self.delay("finished", FINISHED_AFTER, lambda: self.post("luxury_finished"))
+
+    @on.event("super_jackpot_callout_stopped")
+    def say_completed(self, **_: Any) -> None:
+        if len(self.collected) == len(SHOTS):          # not another multiball's
+            self.play_sound("luxury_completed")
 
     @on.event("sw_tag_pops")
     def coins(self, **_: Any) -> None:
