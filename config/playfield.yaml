@@ -31,7 +31,7 @@ ball_devices:
     ball_switches: s_hole_backfire
     eject_coil: c_hole_backfire
     eject_timeouts: 2s
-    eject_coil_retry_pulse: 15ms   # the MPF config says 15s
+    eject_coil_retry_pulse: 10ms   # a bit harder, if the ball's still there after a few tries
 
 playfields:
   playfield:

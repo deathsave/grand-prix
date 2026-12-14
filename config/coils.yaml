@@ -69,7 +69,7 @@ coils:
   # 1-0-3 Unused (maybe burnt)?
   c_hole_backfire:
     number: 1-0-4
-    default_pulse_ms: 10
+    default_pulse_ms: 8           # how hard it kicks (10 was too strong)
   c_hole_prix:
     number: 1-0-5
     default_pulse_ms: 18

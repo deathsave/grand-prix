@@ -21,7 +21,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `switches.yaml` | `config/switches.yaml` | all of them, numbers and NC types unchanged. Not `s_activate_playfield`, which was only for tests |
 | `coils.yaml`, `flippers.yaml`, `autofire_coils.yaml` | `config/coils.yaml` | all 18 coils, pulse times and hold powers unchanged |
 | `lights.yaml`, `rgb_leds.yaml` | `config/lights.yaml` | all 100, numbers unchanged; the light tags are light groups with the same names |
-| `ball_devices.yaml`, `playfields.yaml` | `config/playfield.yaml` | as is, but for the Backfire hole's `eject_coil_retry_pulse`: `15ms`, where MPF's said `15s` |
+| `ball_devices.yaml`, `playfields.yaml` | `config/playfield.yaml` | as is, but for the Backfire hole, which kicks less: 8 ms (MPF's said 10), and `10ms` after a few tries (MPF's said `15s`) |
 | `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` | `config/sounds.yaml`, `config/media.yaml` | 240 sounds, in a folder for each track, and numbered files are the pools. Only the 18 with a setting are listed; see [Media](#media) for the settings left out |
 | `keyboard.yaml` | `config/keyboard.yaml` | as is. The `ctrl` keys that fire coils do nothing: `vuk me` never fires a coil |
 | `monitor/` | `config/dashboard.yaml`, `assets/images/{playfield,backbox}.jpg` | 129 positions, replotted for a picture each. `s_tilt` and `s_credit` are in the cabinet, so they're only in the list |
