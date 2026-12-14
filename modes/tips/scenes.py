@@ -24,6 +24,15 @@ def splash():
         anchor="left",
         font=READABLE,
     )
+    credits = Text(
+        "{credits.text}",
+        x=0.87,
+        y=0.06,
+        size=0.05,
+        color=WHITE,
+        anchor="right",
+        font=READABLE,
+    )
     places = [_place(place, y) for place, y in (("1st", 0.69), ("2nd", 0.62), ("3rd", 0.55))]
 
     return Scene(
@@ -33,7 +42,7 @@ def splash():
         *places,
         *_champ("Shift Champ", "shift_champ", y=0.26),
         *_champ("Laps Champ", "laps_champ", y=0.12),
-        Text("FREE PLAY", x=0.97, y=0.06, size=0.05, color=WHITE, anchor="right", font=READABLE),
+        credits,
     )
 
 

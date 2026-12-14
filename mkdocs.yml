@@ -45,6 +45,7 @@ nav:
           - Red Line: modes/multiballs/red-line.md
       - Extra ball and saves: modes/extra-ball.md
       - Replay: modes/replay.md
+      - Credits: modes/credits.md
       - End of ball, end of game: modes/end-of-ball.md
       - Between games: modes/between-games.md
   - Shows, displays and sound:
@@ -75,6 +76,7 @@ plugins:
         logic/extra-ball.md: modes/extra-ball.md
         logic/multiplier.md: modes/multiplier.md
         logic/replay.md: modes/replay.md
+        logic/credits.md: modes/credits.md
         logic/modes/pit.md: modes/pit.md
         logic/modes/green-flag.md: modes/green-flag.md
         logic/modes/under-red.md: modes/under-red.md

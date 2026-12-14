@@ -32,7 +32,7 @@ Rev Match
 
 `modes/rev_match/mode.py`. The backbox's match lamps are a tach: it revs to the red line twice, then
 settles on the match number. Each different number the players have has a 10% chance of coming up.
-Whoever matched is called out by name. There are no credits yet, so a match is for show.
+Whoever matched is called out by name. On credit play each of them gets a [credit](credits.md); on free play it's for show.
 
 Tilt
 ----

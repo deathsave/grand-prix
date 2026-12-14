@@ -15,7 +15,7 @@ import pyglet
 GAME = Path(__file__).parents[1]
 sys.path[:0] = [str(GAME / "tests")]
 
-from playing import in_the_pit, lap, lose_ball, racing
+from playing import in_the_pit, lap, racing
 from vukery.mc.app import FontBook, ImageBook, draw
 from vukery.testing import GameRig
 
@@ -68,6 +68,25 @@ def tip(game):
         game.switch("s_flipper2")
         game.advance(1)
     game.advance(7.2)                 # the words type themselves
+
+
+def on_credit_play(game):
+    game.machine.settings.set("free_play", 0)
+    game.advance(13)
+
+
+@moment
+def credits_added(game):
+    on_credit_play(game)
+    game.switch("s_credit", times=3)
+    game.advance(0.5)
+
+
+@moment
+def credits_needed(game):
+    on_credit_play(game)
+    game.switch("s_start")
+    game.advance(0.5)
 
 
 @moment
@@ -214,7 +233,7 @@ def bonus(game):
     play(game, score=263_400, laps=11)
     game.player.luxury_chain = 6
     game.player.is_grooveline_played = 1
-    lose_ball(game)
+    game.drain(saves=False)
     game.advance(16.5)
 
 

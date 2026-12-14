@@ -5,6 +5,7 @@
 
 modes:                          # vukery's own that this game turns on. The rest are found in modes/
   - bonus
+  - credits
   - high_score
   - match
   - replay
