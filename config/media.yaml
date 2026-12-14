@@ -27,7 +27,7 @@ sound_system:
       volume: 0.5
     music:
       simultaneous_sounds: 1
-      volume: 0.3
+      volume: 0.345             # every song at once
     ambience:
       simultaneous_sounds: 3
       volume: 0.2
