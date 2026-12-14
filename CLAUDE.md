@@ -23,7 +23,8 @@ vuk me                  # play it here, simulated
 
 - **What the game does is Python, in modes:** `modes/<name>/mode.py`, named for
   what it does, with its `scenes.py` and `shows.py` next to it. Multiballs, ball
-  saves, ball holds and player variables are declared on their mode.
+  saves, ball holds and player variables (`player_vars`; any other is an error)
+  are declared on their mode.
 - **What several modes use goes in `modes/shared/`** (`theme.py` for the
   colors). A mode doesn't import from another mode: it reacts to its events, and
   asks `self.is_running("multiball")`.
