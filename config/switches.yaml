@@ -48,19 +48,19 @@ switches:
     - playfield_active
     - tag_bell
   # N/C 0-2-18 -> 0-2-25
-  s_flipper2:
+  s_flipper1:                   # the left button: MPF's config had the two the other way around
     number: 0-3-24
     tags:
-    - right_flipper
+    - left_flipper
   s_slingshot2:
     number: 0-2-1 # direct
     tags:
     - tag_bell
     - tag_slings
-  s_flipper1:
+  s_flipper2:
     number: 0-2-24
     tags:
-    - left_flipper
+    - right_flipper
   s_shooter_lane:
     number: 0-2-28
   s_inlane1:

@@ -34,7 +34,7 @@ coils:
   c_slingshot2:
     number: 0-2-1
     default_pulse_ms: 20
-  c_flipper1:
+  c_flipper2:
     number: 0-2-2
     default_pulse_ms: 32
     #see note on c_flipper1
@@ -45,7 +45,7 @@ coils:
 
   # Playfield (opp cypress)
   # Board index 3 - Wing index 0
-  c_flipper2:
+  c_flipper1:
     number: 0-3-0
     default_pulse_ms: 32
     #technically the coils mechanically handle

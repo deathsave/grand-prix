@@ -14,9 +14,7 @@ class GrandPrixHighScore(HighScore):
     }
     defaults = {              # about a game with a multiball or two: one jackpot doesn't win it
         "score": [("DS", 1000000), ("GRA", 650000), ("NDP", 350000), ("RIX", 150000)],
-        "lap_count": [("DS", 3)],
-        "shift_count": [("DS", 2)],
-    }
+    }                         # nobody's the Laps or the Shift Champ until someone is
     enter_initials_seconds = 90
     award_seconds = 5
     look = HighScore.Look(enter_initials=driver_initials, award=driver_award)

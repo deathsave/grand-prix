@@ -30,8 +30,8 @@ def splash():
         Text("Grand Champion", x=0.03, y=0.92, size=0.125, color=CYAN, anchor="left"),
         best,
         *places,
-        *_champ("Shift Champ", "shift_count", "Shifts", y=0.26),
-        *_champ("Laps Champ", "lap_count", "Laps", y=0.12),
+        *_champ("Shift Champ", "shift_champ", y=0.26),
+        *_champ("Laps Champ", "laps_champ", y=0.12),
         Text("FREE PLAY", x=0.97, y=0.06, size=0.05, color=WHITE, anchor="right", font=READABLE),
     )
 
@@ -43,9 +43,8 @@ def _place(place: str, y: float) -> Text:
     return Text(words, x=0.03, y=y, size=0.058, color=WHITE, anchor="left", font=READABLE)
 
 
-def _champ(label: str, category: str, unit: str, y: float) -> tuple[Text, Text]:
-    entry = f"high_score.{category}1"
-    words = f"{{{entry}_name}}: {{{entry}_value}} {unit}"
+def _champ(label: str, champ: str, y: float) -> tuple[Text, Text]:
+    words = f"{{tips.{champ}}}"           # the mode says who, or that nobody is
     return (
         Text(label, x=0.03, y=y, size=0.042, color=PINK, anchor="left", font=READABLE),
         Text(words, x=0.03, y=y - 0.06, size=0.038, color=WHITE, anchor="left", font=READABLE),

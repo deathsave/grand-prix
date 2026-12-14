@@ -21,8 +21,8 @@ parts became hard to find.
 |---|---|---|
 | `0-0` | OPP Cypress, in the cabinet | the chimes, the shaker and the backbox lamps |
 | `0-1` | OPP Cypress, back of the playfield | the drop target, the Pot Hole, Grooveline and Start |
-| `0-2` | OPP Cypress, middle of the playfield | the left flipper, the right slingshot, the lanes and the kicker |
-| `0-3` | OPP Cypress, near the Pot Hole | the right flipper, the left slingshot and the trough |
+| `0-2` | OPP Cypress, middle of the playfield | the right flipper, the right slingshot, the lanes and the kicker |
+| `0-3` | OPP Cypress, near the Pot Hole | the left flipper, the left slingshot and the trough |
 | `1-0` | CobraPin satellite | the pops, the holes' coils, the spinner, the pit targets, the LEDs and the loop gate |
 
 A number is the chain, the board, then the pin. `config/environments/production.yaml` says which chain is which, and

@@ -18,8 +18,8 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 
 | MPF | vukery | Notes |
 |---|---|---|
-| `switches.yaml` | `config/switches.yaml` | all of them, numbers and NC types unchanged. Not `s_activate_playfield`, which was only for tests |
-| `coils.yaml`, `flippers.yaml`, `autofire_coils.yaml` | `config/coils.yaml` | all 18 coils, pulse times and hold powers unchanged |
+| `switches.yaml` | `config/switches.yaml` | all of them, numbers and NC types unchanged, but for the flippers: the left button is `0-3-24`, and `0-2-24` the right (MPF's had them the other way around, and its coils). Not `s_activate_playfield`, which was only for tests |
+| `coils.yaml`, `flippers.yaml`, `autofire_coils.yaml` | `config/coils.yaml` | all 18 coils, pulse times and hold powers unchanged (the two flippers' numbers swapped, with their switches) |
 | `lights.yaml`, `rgb_leds.yaml` | `config/lights.yaml` | all 100, numbers unchanged; the light tags are light groups with the same names |
 | `ball_devices.yaml`, `playfields.yaml` | `config/playfield.yaml` | as is, but for the Backfire hole, which kicks less: 8 ms (MPF's said 10), and `10ms` after a few tries (MPF's said `15s`) |
 | `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` | `config/sounds.yaml`, `config/media.yaml` | 240 sounds, in a folder for each track, and numbered files are the pools. Only the 20 with a setting are listed; see [Media](#media) for the settings left out |

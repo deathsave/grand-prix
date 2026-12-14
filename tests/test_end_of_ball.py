@@ -156,6 +156,22 @@ def describe_high_scores():
         expect(game.screen()).to_contain("2,000,000")
 
 
+    def it_picks_a_letter_the_way_of_the_flipper(game):
+        _end_game(game, score=2000000)
+        game.advance(0.1)
+        game.switch("s_flipper2", times=2)
+        expect(game.screen()).to_contain("C")
+        game.switch("s_flipper1")
+        expect(game.screen()).to_contain("B")
+
+    def it_crowns_the_first_laps_champ(game):
+        game.start_game()
+        game.player.lap_count = 1
+        game.machine.game.end_game()
+        game.advance(15)   # the bonus for the lap comes first
+        expect(game.screen()).to_contain("Laps Champ")
+
+
 def describe_replay():
     def _score(game, points):
         game.player.score = points

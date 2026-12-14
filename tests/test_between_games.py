@@ -41,7 +41,14 @@ def describe_the_apron():
         expect(game.scene()).to_equal("splash")
         expect(game.screen()).to_contain("DS: 1,000,000")
         expect(game.screen()).to_contain("3rd: RIX (150,000)")
-        expect(game.screen()).to_contain("DS: 2 Shifts")
+        expect(game.screen().count("Nobody yet")).to_equal(2)     # laps, and shifts
+
+    def it_names_the_champs_once_there_are_any(game):
+        tables = game.machine.modes["high_score"].tables
+        tables["lap_count"], tables["shift_count"] = [("RYE", 12)], [("DS", 4)]
+        _high_scores(game)
+        expect(game.screen()).to_contain("RYE: 12 Laps")
+        expect(game.screen()).to_contain("DS: 4 Shifts")
 
     def it_goes_on_to_the_tips_and_round_again(game):
         _high_scores(game)

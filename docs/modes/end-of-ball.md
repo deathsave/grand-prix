@@ -24,7 +24,8 @@ High Scores
 -----------
 
 `modes/high_score/mode.py`: the Grand Champion and three places, the Laps Champ, and the Shift Champ
-(Red Line's shifts). The flippers pick a letter and Start takes it.
+(Red Line's shifts). The flippers pick a letter and Start takes it. Nobody's the Laps or the Shift Champ to
+begin with: the first lap, or shift, takes it.
 
 Rev Match
 ---------

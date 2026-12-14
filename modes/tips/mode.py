@@ -51,12 +51,24 @@ class Tips(Mode):
     def show_page(self, enters: str | None = None) -> None:
         self.cancel_delay("word")
         if self.page == 0:
+            self.publish(
+                laps_champ=self.champ("lap_count", "Laps"),
+                shift_champ=self.champ("shift_count", "Shifts"),
+            )
             self.only(splash, enters)
         else:
             self.show_tip(TIPS[self.page - 1], enters)
 
         seconds = TIP_FOR if self.page else SPLASH_FOR
         self.delay("page", seconds, self.next_page)
+
+    def champ(self, category: str, unit: str) -> str:
+        table = self.machine.modes["high_score"].tables[category]
+        if not table:
+            return "Nobody yet"
+
+        name, count = table[0]
+        return f"{name}: {count} {unit}"
 
     def show_tip(self, shown: Tip, enters: str | None) -> None:
         # shown first, so the tip that's leaving keeps its own words
