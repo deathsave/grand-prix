@@ -153,6 +153,15 @@ wheels = [
 ]
 
 [[package]]
+name = "execnet"
+version = "2.1.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/89/780e11f9588d9e7128a3f87788354c7946a9cbb1401ad38a48c4db9a4f07/execnet-2.1.2.tar.gz", hash = "sha256:63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd", size = 166622, upload-time = "2025-11-12T09:56:37.75Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ab/84/02fc1827e8cdded4aa65baef11296a9bbe595c474f0d6d758af082d849fd/execnet-2.1.2-py3-none-any.whl", hash = "sha256:67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec", size = 40708, upload-time = "2025-11-12T09:56:36.333Z" },
+]
+
+[[package]]
 name = "ghp-import"
 version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -181,6 +190,7 @@ dev = [
     { name = "pytest-cov" },
     { name = "pytest-describe" },
     { name = "pytest-spec" },
+    { name = "pytest-xdist" },
     { name = "ruff" },
 ]
 
@@ -196,6 +206,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-describe" },
     { name = "pytest-spec" },
+    { name = "pytest-xdist" },
     { name = "ruff" },
 ]
 
@@ -529,6 +540,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/b5/1b/b6375805e7201f1b865e59ce978d16ce067a36a7862e6f266f6f9ac65216/pytest_spec-6.1.0.tar.gz", hash = "sha256:0168ebebd8ef2050d94876698204066d491d1b46c2408b588a898421d533d573", size = 1195289, upload-time = "2026-05-17T20:46:15.911Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/91/79/978f3a60e35d9ef9393912c18ef3d881b62685b6576c5451e816285fb236/pytest_spec-6.1.0-py3-none-any.whl", hash = "sha256:1b29dde53b5a17b311329ff9bb7bb5c7591a4688e52c518f1ea0197bba544c37", size = 15879, upload-time = "2026-05-17T20:46:14.365Z" },
+]
+
+[[package]]
+name = "pytest-xdist"
+version = "3.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "execnet" },
+    { name = "pluggy" },
+    { name = "pytest" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c4/b3/4ffa3bf16345aa32a161d0cc68de837fb9a01824e37d855d6bedbe5ee57c/pytest_xdist-3.9.0.tar.gz", hash = "sha256:be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8", size = 95780, upload-time = "2026-12-11T10:54:03.92Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/65/9e/9993bf7c539a34201a31328348358bab41816f938a448eb59f25b31a2f73/pytest_xdist-3.9.0-py3-none-any.whl", hash = "sha256:e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186", size = 48406, upload-time = "2026-12-11T10:54:02.553Z" },
 ]
 
 [[package]]
