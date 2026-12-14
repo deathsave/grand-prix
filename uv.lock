@@ -641,8 +641,8 @@ wheels = [
 
 [[package]]
 name = "vukery"
-version = "0.0.75"
-source = { git = "https://github.com/vukery/vukery?rev=main#d0b5ce9faeea1fe3bffa3add81a82affd98c68a7" }
+version = "0.0.77"
+source = { git = "https://github.com/vukery/vukery?rev=main#713ff388b38ce77da5a024574ab0667744b58e05" }
 dependencies = [
     { name = "pyglet" },
     { name = "pyserial" },
