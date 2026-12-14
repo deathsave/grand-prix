@@ -124,7 +124,7 @@ def pure_evil(game):
 @moment
 def extra_ball_lit(game):
     play(game, score=143_700, laps=8)
-    game.player.prix_counter_count = 4
+    game.player.prix_chain = 4
     for _ in range(4):
         game.switch("s_target_bonus")
     game.advance(1)
@@ -212,7 +212,7 @@ def replay(game):
 @moment
 def bonus(game):
     play(game, score=263_400, laps=11)
-    game.player.luxury_counter_count = 6
+    game.player.luxury_chain = 6
     game.player.is_grooveline_played = 1
     lose_ball(game)
     game.advance(16.5)

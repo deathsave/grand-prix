@@ -1,10 +1,8 @@
-"""The player's progress, as counts kept in player variables (MPF's counters).
+"""The player's progress, as counts kept in player variables: `player.luxury_chain` and so on.
 
 Any mode may step a chain: the skill shots earn a Luxury step from the pit, say. A full one stays
 full until something empties it.
 """
-
-from typing import Any
 
 FULL = {
     "grooveline": 10,         # laps, across balls: Grooveline Multiball
@@ -15,21 +13,21 @@ FULL = {
 }
 
 
-def count(player: Any, chain: str) -> int:
-    return player.get(f"{chain}_counter_count", 0)
+def count(player, chain):
+    return player.get(f"{chain}_chain", 0)
 
 
-def is_full(player: Any, chain: str) -> bool:
+def is_full(player, chain):
     return count(player, chain) >= FULL[chain]
 
 
-def step(player: Any, chain: str) -> bool:
+def step(player, chain):
     """One more, up to full. True if this one filled it."""
     if is_full(player, chain):
         return False
-    setattr(player, f"{chain}_counter_count", count(player, chain) + 1)
+    setattr(player, f"{chain}_chain", count(player, chain) + 1)
     return is_full(player, chain)
 
 
-def empty(player: Any, chain: str) -> None:
-    setattr(player, f"{chain}_counter_count", 0)
+def empty(player, chain):
+    setattr(player, f"{chain}_chain", 0)

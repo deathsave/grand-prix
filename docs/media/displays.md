@@ -6,7 +6,7 @@ The apron
 
 A 5" HDMI LCD on the apron, 800 × 480. It's the `apron` display in `config/media.yaml`.
 
-What's on it is a scene, a function in its mode's `scenes.py`. The colors are in `modes/pit/theme.py`. Titles are
+What's on it is a scene, a function in its mode's `scenes.py`. The colors are in `modes/shared/theme.py`. Titles are
 in Still Time, like the playfield, and paragraphs and numbers are in Aldrich.
 
 ![Pit Mode](../images/screens/pit.jpg)

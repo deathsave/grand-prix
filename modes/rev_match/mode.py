@@ -2,8 +2,6 @@
 the match number. Whoever's score ends in it is called out by name. The players' score displays spin
 along, every digit the same."""
 
-from typing import Any
-
 from vukery import Mode
 
 from .shows import match_chimes, tach
@@ -12,7 +10,6 @@ RED_LINE = 10                 # 10, 20… 90, and 00 is the tenth
 REVS = ((0.0, 1.0), (1.8, 0.7))                   # when each starts, and the seconds it climbs
 SETTLES_AT = 3.0
 SETTLES_FOR = 2.0
-LASTS = 8.0
 NAMES_AFTER = 1
 
 SPINS = ((0.0, 1.8), (1.8, 1.2))                  # of the score displays: when, and for how long
@@ -24,9 +21,8 @@ class RevMatch(Mode):
     start_on = ("match_has_match", "match_no_match")
     stop_on = "mode_match_stopped"
     game_mode = False         # it runs as the game ends
-    stop_on_ball_end = False
 
-    def mode_start(self, winner_number: int = 0, **numbers: Any) -> None:
+    def mode_start(self, winner_number=0, **numbers):
         self.number = winner_number
         players = range(1, self.machine.game.max_players + 1)
         theirs = {player: numbers.get(f"match_number{player - 1}") for player in players}
@@ -40,25 +36,25 @@ class RevMatch(Mode):
             self.spin(start, seconds)
         self.settle()
 
-    def rev(self, start: float, seconds: float, up_to: int) -> None:
+    def rev(self, start, seconds, up_to):
         """Climb to a reading, with the engine and a kick from the shaker."""
         self.delay(f"rev{start}", start, self.engine)
         for reading in range(up_to + 1):
             self.read_at(start + seconds * reading / up_to, reading)
 
-    def mode_stop(self, **_: Any) -> None:
+    def mode_stop(self):
         self.displays.remove("match")
 
-    def spin(self, start: float, seconds: float) -> None:
+    def spin(self, start, seconds):
         for step, digit in enumerate(UP_AND_DOWN):
             at = start + seconds * step / len(UP_AND_DOWN)
             self.delay(f"spin{at}", at, lambda digit=digit: self.show_digit(digit))
 
-    def show_digit(self, digit: int) -> None:
+    def show_digit(self, digit):
         playing = [player.number for player in self.machine.game.players]
         self.displays.show("match", str(digit) * 7, on=playing)
 
-    def settle(self) -> None:
+    def settle(self):
         """Climb to the match number, slowing down on the way."""
         self.delay("settling", SETTLES_AT, self.engine)
         last = self.number // 10 or RED_LINE
@@ -68,18 +64,18 @@ class RevMatch(Mode):
             self.delay(f"digit{at}", at, lambda digit=reading % 10: self.show_digit(digit))
         self.delay("settled", SETTLES_AT + SETTLES_FOR, self.settled)
 
-    def read_at(self, at: float, reading: int) -> None:
+    def read_at(self, at, reading):
         self.delay(f"read{at}", at, lambda: self.read(reading))
 
-    def read(self, reading: int) -> None:
+    def read(self, reading):
         self.publish(reading=f"{reading * 10 % 100:02}" if reading else "none")
         self.play_show(tach(reading), key="tach")
 
-    def engine(self) -> None:
+    def engine(self):
         self.play_sound("rev")
         self.machine.coils["c_shaker_motor"].pulse()
 
-    def settled(self) -> None:
+    def settled(self):
         self.publish(number=f"{self.number:02}")
         if not self.matched:
             self.displays.remove("match")             # the scores again, the winner's blinking
@@ -92,6 +88,6 @@ class RevMatch(Mode):
         self.play_sound("you_matched")
         self.delay("names", NAMES_AFTER, self.call_names)
 
-    def call_names(self) -> None:
+    def call_names(self):
         for player in self.matched:
             self.play_sound(f"name{player}")

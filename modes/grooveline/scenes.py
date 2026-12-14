@@ -2,9 +2,8 @@
 
 from vukery.media.scenes import scene
 
-from ..multiballs.scenes import jackpot_on, super_jackpot_on
-from ..pit.scenes import mode_slide
-from ..pit.theme import CYAN
+from ..shared.scenes import jackpot_on, mode_slide, super_jackpot_on
+from ..shared.theme import CYAN
 
 
 @scene

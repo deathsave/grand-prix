@@ -17,7 +17,7 @@ Tips
 
 ![A tip between games](../images/screens/tip.jpg)
 
-They're in `modes/tips/tips.py`: a title, its color, a picture and up to 4 lines (about 48
+They're in `modes/shared/tips.py`: a title, its color, a picture and up to 4 lines (about 48
 characters each). The words come up one at a time. The Replay tip says the score to beat now.
 
 **In a game, hold both flippers for 5 seconds** and the tip for what's being played slides in from

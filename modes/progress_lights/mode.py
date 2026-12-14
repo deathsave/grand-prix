@@ -1,12 +1,10 @@
 """The inserts that show how the player's doing: the chains, the multiplier, the multiballs played,
 the outlane save and the ball save. The pit's own inserts are the pit's."""
 
-from typing import Any
-
 from vukery import Mode, on
 from vukery.shows import flash
 
-from ..green_flag.chains import count
+from ..shared.chains import count
 
 CHAINS = {
     "grooveline": "grooveline_chain",
@@ -22,41 +20,36 @@ ONE_EACH = {                  # a player variable, and the light that's on while
     "is_red_line_played": "l_signal4",
     "is_outlane_save_lit": "l_outlane_bottom1",
 }
-KEY = "progress"
 
 
 class ProgressLights(Mode):
     priority = 100
     start_on = "mode_pit_started"
 
-    def mode_start(self, **_: Any) -> None:
-        self.lit: set[str] = set()
+    def mode_start(self):
+        self.lit = set()
         self.update()
 
-    def mode_stop(self, **_: Any) -> None:
-        for light in self.lit:
-            self.machine.lights[light].remove(KEY)
-
-    @on.event("player_multiplier")
-    @on.event("player_grooveline_counter_count")
-    @on.event("player_luxury_counter_count")
-    @on.event("player_grand_counter_count")
-    @on.event("player_prix_counter_count")
-    @on.event("player_awareness_counter_count")
-    @on.event("player_is_grooveline_played")
-    @on.event("player_is_luxury_played")
-    @on.event("player_is_grand_prix_played")
-    @on.event("player_is_red_line_played")
-    @on.event("player_is_outlane_save_lit")
-    def update(self, **_: Any) -> None:
+    @on.event(
+        "player_multiplier",
+        "player_grooveline_chain",
+        "player_luxury_chain",
+        "player_grand_chain",
+        "player_prix_chain",
+        "player_awareness_chain",
+        "player_is_grooveline_played",
+        "player_is_luxury_played",
+        "player_is_grand_prix_played",
+        "player_is_red_line_played",
+        "player_is_outlane_save_lit",
+    )
+    def update(self):
         on = self.lights_on()
-        for light in on - self.lit:
-            self.machine.lights[light].on(priority=self.priority, key=KEY)
-        for light in self.lit - on:
-            self.machine.lights[light].remove(KEY)
+        self.light(on - self.lit)
+        self.light(self.lit - on, None)
         self.lit = on
 
-    def lights_on(self) -> set[str]:
+    def lights_on(self):
         lights = {MULTIPLIERS[self.player.multiplier]}
         lights |= {light for variable, light in ONE_EACH.items() if self.player.get(variable) == 1}
         for chain, group in CHAINS.items():
@@ -66,23 +59,22 @@ class ProgressLights(Mode):
         prix = self.names(PRIX)[:count(self.player, "prix")]
         return lights | set(prix[count(self.player, "awareness"):])
 
-    def names(self, group: str) -> list[str]:
+    def names(self, group):
         return [light.name for light in self.machine.light_groups[group]]
 
     # --- shoot again, while the ball start's save is on
 
     @on.event("ball_save_ball_start_timer_start")
-    def save_on(self, **_: Any) -> None:
+    def save_on(self):
         self.flash_shoot_again(0.25)
 
     @on.event("ball_save_ball_start_hurry_up")
-    def save_ending(self, **_: Any) -> None:
+    def save_ending(self):
         self.flash_shoot_again(0.125)
 
-    @on.event("ball_save_ball_start_grace_period")
-    @on.event("ball_save_ball_start_disabled")
-    def save_off(self, **_: Any) -> None:
+    @on.event("ball_save_ball_start_grace_period", "ball_save_ball_start_disabled")
+    def save_off(self):
         self.stop_show(flash)
 
-    def flash_shoot_again(self, every: float) -> None:
+    def flash_shoot_again(self, every):
         self.play_show(flash("tag_shoot_again", every=every))

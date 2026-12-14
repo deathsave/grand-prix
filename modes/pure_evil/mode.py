@@ -5,13 +5,10 @@ won't come up, there's nothing to hit, so it's over in a quarter of that. Each b
 lap. It stays out of Red Line, which has a mood of its own.
 """
 
-from typing import Any
-
 from vukery import BLOCK, Mode, on
 from vukery.shows import flash
 
-from ..pit.theme import RED
-from ..score_displays.mode import NUMBERS
+from ..shared.theme import RED
 from .scenes import pure_evil
 
 LASTS = 40
@@ -32,8 +29,8 @@ class PureEvil(Mode):
     stop_on = ("pure_evil_exits", "ball_will_end")     # no laughing through the bonus
     scenes = (pure_evil,)
 
-    def mode_start(self, **_: Any) -> None:
-        self.started_at = self.machine.clock.now()
+    def mode_start(self):
+        self.started_at = self.machine.now()
         self.raising = True
         self.raise_target(1)
 
@@ -41,25 +38,30 @@ class PureEvil(Mode):
         self.play_show(flash("tag_rgb", RED, every=0.125))
         self.play_sound("pure_evil_enters")
         self.play_sound("civil_siren", loops=-1)
-        others = [number for number in NUMBERS if number != self.player.number]
+
+        others = [number for number in self.score_displays.displays if number != self.player.number]
         for step, number in enumerate(others):
             self.possess(number, step, EVIL_EVERY[step])
 
-        self.delay("bleed", 1, self.bleed)
+        self.every("bleed", 1, self.bleed)
         self.delay("taunt", FIRST_TAUNT, self.taunt)
         self.delay("over", LASTS, self.leave)
 
-    def mode_stop(self, **_: Any) -> None:
+    def mode_stop(self):
         self.stop_sound("civil_siren")
-        self.machine.modes["score_displays"].remove("evil")
+        self.score_displays.remove("evil")
+
+    @property
+    def score_displays(self):
+        return self.machine.modes["score_displays"]
 
     # --- the drop target
 
-    def raise_target(self, attempt: int) -> None:
+    def raise_target(self, attempt):
         self.machine.coils["c_disqualifier_up"].pulse()
         self.delay("target", TRY_FOR, lambda: self.check_target(attempt))
 
-    def check_target(self, attempt: int) -> None:
+    def check_target(self, attempt):
         is_down = self.machine.switches[TARGET].state
         if is_down and attempt < TRIES:
             self.raise_target(attempt + 1)
@@ -68,31 +70,30 @@ class PureEvil(Mode):
         self.raising = False
         if is_down:
             self.warning_log("The drop target didn't come up in %s tries", TRIES)
-            so_far = self.machine.clock.now() - self.started_at
+            so_far = self.machine.now() - self.started_at
             self.delay("over", LASTS_WITHOUT_TARGET - so_far, self.leave)
 
     @on.switch(TARGET)
-    def target_hit(self) -> Any:
+    def target_hit(self):
         if self.raising:
             return BLOCK              # it fell back down, or bounced: nobody hit it
         self.leave()
         return None
 
-    def leave(self) -> None:
+    def leave(self):
         self.post("pure_evil_exits")
 
     # --- what it does to you
 
-    def bleed(self) -> None:
+    def bleed(self):
         self.player.score -= self.player.score // 100
-        self.delay("bleed", 1, self.bleed)
 
-    def possess(self, number: int, step: int, every: float) -> None:
+    def possess(self, number, step, every):
         """666 wanders across another player's score."""
         text = EVIL[step % len(EVIL)]
-        self.machine.modes["score_displays"].show("evil", text, on=[number])
+        self.score_displays.show("evil", text, on=[number])
         self.delay(f"evil{number}", every, lambda: self.possess(number, step + 1, every))
 
-    def taunt(self) -> None:
+    def taunt(self):
         self.play_sound("pure_evil_taunt")
         self.delay("taunt", TAUNT_EVERY, self.taunt)

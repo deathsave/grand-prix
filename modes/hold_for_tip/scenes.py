@@ -2,7 +2,7 @@
 
 from vukery.media.scenes import scene
 
-from ..tips.scenes import evil_tip_page, tip_page
+from ..shared.tip_pages import evil_tip_page, tip_page
 
 
 @scene

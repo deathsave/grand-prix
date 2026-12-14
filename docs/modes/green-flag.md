@@ -28,7 +28,7 @@ count as once around: they step both chains, without the lap's points.
 The chains
 ----------
 
-The counts are in `modes/green_flag/chains.py`. They carry over from ball to ball:
+The counts are in `modes/shared/chains.py`, as player variables: `luxury_chain` and so on. They carry over from ball to ball:
 
 | Chain | Full at | What fills it | What it's for |
 |---|---|---|---|

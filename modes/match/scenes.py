@@ -1,8 +1,8 @@
-"""The match, on the apron."""
+"""The match, on the apron, with the tach and the number from `rev_match`."""
 
 from vukery.media.scenes import Image, Scene, Text, scene
 
-from ..pit.theme import CYAN, READABLE
+from ..shared.theme import CYAN, READABLE
 
 
 @scene

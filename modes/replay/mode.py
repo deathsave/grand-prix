@@ -4,8 +4,6 @@ The replay score sets itself. A game with a replay makes it 1.5x the best score 
 50 games in a row without one halve it. It stays through a restart.
 """
 
-from typing import Any
-
 from vukery import Mode, on
 
 from .scenes import replay
@@ -29,11 +27,11 @@ class Replay(Mode):
     player_vars = {"has_replay": 0}
 
     @property
-    def replay_score(self) -> int:
+    def replay_score(self):
         return int(self.machine.variables.get(SCORE) or STARTS_AT)
 
     @on.event("player_score")
-    def scored(self, value: int, player_num: int, **_: Any) -> None:
+    def scored(self, value, player_num):
         player = self.machine.game.players[player_num - 1]
         if player.has_replay or value < self.replay_score:
             return
@@ -50,14 +48,13 @@ class Replay(Mode):
         )
         self.celebrate()
 
-    def celebrate(self) -> None:
+    def celebrate(self):
         self.play_sound("replay")
         self.play_show(replay_chimes, loops=0)
-        self.show_scene(replay)
-        self.delay("scene", SHOWN_FOR, lambda: self.remove_scene(replay))
+        self.show_scene(replay, seconds=SHOWN_FOR)
 
     @on.event("game_will_end")
-    def set_next(self, **_: Any) -> None:
+    def set_next(self):
         self.remove_scene(replay)                 # the high scores are next
         replayed = [player.score for player in self.machine.game.players if player.has_replay]
         without = 0 if replayed else int(self.machine.variables.get(WITHOUT) or 0) + 1
@@ -69,6 +66,6 @@ class Replay(Mode):
             without = 0
         self.machine.variables.set(WITHOUT, without, persist=True)
 
-    def save_score(self, score: float) -> None:
+    def save_score(self, score):
         rounded = round(score / ROUNDED_TO) * ROUNDED_TO
         self.machine.variables.set(SCORE, max(NEVER_BELOW, rounded), persist=True)

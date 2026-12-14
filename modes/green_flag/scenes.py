@@ -2,8 +2,8 @@
 
 from vukery.media.scenes import Scene, Text, scene
 
-from ..pit.scenes import drivers_seat
-from ..pit.theme import LIME, WHITE
+from ..shared.scenes import drivers_seat
+from ..shared.theme import LIME, WHITE
 
 
 @scene

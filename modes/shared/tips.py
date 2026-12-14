@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from ..pit.theme import CYAN, GOLD, LIGHT_RED, LIME, ORANGE, PINK, RED, YELLOW
+from .theme import CYAN, GOLD, LIGHT_RED, LIME, ORANGE, PINK, RED, YELLOW
 
 
 @dataclass(frozen=True)
@@ -160,6 +160,6 @@ UNDER_RED = Tip(
 )
 
 
-def tip_for(mode: str) -> Tip | None:
+def tip_for(mode):
     """The tip that explains a mode, if it has one."""
     return next((tip for tip in (*TIPS, UNDER_RED) if mode in tip.modes), None)

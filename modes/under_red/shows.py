@@ -2,7 +2,7 @@
 
 from vukery.shows import frames, show
 
-from ..pit.theme import RED, WHITE
+from ..shared.theme import RED, WHITE
 
 PIT = ("l_pit_arrow2", "l_pit_arrow1", "l_pit_fuel", "l_pit_lube", "l_pit_tires")
 

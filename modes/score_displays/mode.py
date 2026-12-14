@@ -8,7 +8,6 @@ tree), `pure_evil` and `rev_match`.
 """
 
 from dataclasses import dataclass
-from typing import Any
 
 from vukery import Mode, on
 
@@ -34,55 +33,52 @@ class ScoreDisplays(Mode):
     priority = 50
     start_on = "reset_complete"
     game_mode = False         # between games too
-    stop_on_ball_end = False
 
-    def __init__(self, machine: Any) -> None:
+    def __init__(self, machine):
         super().__init__(machine)
         port = self.serial_port("score_displays")
         self.displays = {number: ScoreDisplay(port, number) for number in NUMBERS}
-        self.rolls: dict[int, Roll] = {}
+        self.rolls = {}
         self.yet_to_score = 0         # the player up, until they do
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         for display in self.displays.values():
             display.start()
 
     # --- for the other modes
 
-    def show(self, layer: str, text: str, *, on: Any = NUMBERS, blinking: bool = False) -> None:
+    def show(self, layer, text, *, on=NUMBERS, blinking=False):
         """Put digits on displays, all four unless `on` says which. See `display.py`'s layers."""
         for number in on:
             self.displays[number].show(layer, text, blinking)
 
-    def remove(self, layer: str) -> None:
+    def remove(self, layer):
         for display in self.displays.values():
             display.remove(layer)
 
     # --- the scores
 
-    @on.event("game_starting")
-    @on.event("game_ended")
-    def start_over(self, **_: Any) -> None:
+    @on.event("game_starting", "game_ended")
+    def start_over(self):
         self.yet_to_score = 0
         self.stop_rolling()
         for display in self.displays.values():
             display.clear()
 
-    @on.event("game_started")
-    @on.event("player_added")
-    def update(self, **_: Any) -> None:
+    @on.event("game_started", "player_added")
+    def update(self):
         game = self.machine.game
         for player in game.players if game else ():
             blinking = player.number == self.yet_to_score
             self.displays[player.number].show("score", str(player.score), blinking)
 
     @on.event("ball_started")
-    def player_up(self, **_: Any) -> None:
+    def player_up(self):
         self.yet_to_score = self.machine.game.player.number
         self.update()
 
     @on.event("player_score")
-    def score_changed(self, value: int, change: int, player_num: int, **_: Any) -> None:
+    def score_changed(self, value, change, player_num):
         if player_num == self.yet_to_score:
             self.yet_to_score = 0
         self.update()
@@ -95,7 +91,7 @@ class ScoreDisplays(Mode):
         elif rolling:
             rolling.to = value
 
-    def roll(self, number: int) -> None:
+    def roll(self, number):
         """Quick at first, then settling onto the total."""
         roll = self.rolls[number]
         roll.step += 1
@@ -109,7 +105,7 @@ class ScoreDisplays(Mode):
         self.displays[number].show("roll", str(roll.now))
         self.delay(f"roll{number}", ROLL_FOR / ROLL_STEPS, lambda: self.roll(number))
 
-    def stop_rolling(self) -> None:
+    def stop_rolling(self):
         for number in self.rolls:
             self.cancel_delay(f"roll{number}")
         self.rolls.clear()
@@ -118,7 +114,7 @@ class ScoreDisplays(Mode):
     # --- the end of a game
 
     @on.event("game_ending", priority=1000)           # before the initials and the match
-    def blink_winners(self, **_: Any) -> None:
+    def blink_winners(self):
         self.stop_rolling()
         players = self.machine.game.players
         if len(players) == 1:

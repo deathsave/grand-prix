@@ -6,12 +6,10 @@ theirs as the player's ball ends, or when another multiball needs them, but the 
 Grand Prix takes what it's missing from the trough.
 """
 
-from typing import Any
-
 from vukery import BallHold, Mode, on
 
-from ..green_flag.chains import is_full
-from ..multiballs.running import is_running, multiball_running
+from ..shared.chains import is_full
+from ..shared.multiballs import MULTIBALLS
 
 
 class GrandPrixLocks(Mode):
@@ -23,20 +21,22 @@ class GrandPrixLocks(Mode):
     pot_hole = BallHold("bd_hole_grand", balls_to_hold=1, name="grand_hole", with_mode=False)
     oil_slick = BallHold("bd_hole_prix", balls_to_hold=1, name="prix_hole", with_mode=False)
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.locks = {"grand": self.pot_hole, "prix": self.oil_slick}      # by chain
         self.update()
 
-    @on.event("player_grand_counter_count")
-    @on.event("player_prix_counter_count")
-    @on.event("player_is_grand_locked")
-    @on.event("player_is_prix_locked")
-    @on.event("mode_green_flag_started")
-    @on.event("mode_green_flag_stopped")
-    @on.event("multiball_started")
-    @on.event("multiball_stopped")
+    @on.event(
+        "player_grand_chain",
+        "player_prix_chain",
+        "player_is_grand_locked",
+        "player_is_prix_locked",
+        "mode_green_flag_started",
+        "mode_green_flag_stopped",
+        "multiball_started",
+        "multiball_stopped",
+    )
     @on.event("ball_drain", priority=-2000)      # once it's been counted
-    def update(self, **_: Any) -> None:
+    def update(self):
         """Each hole holds a ball only while its lock is lit."""
         for chain, hole in self.locks.items():
             if self.is_lit(chain):
@@ -44,10 +44,10 @@ class GrandPrixLocks(Mode):
             else:
                 hole.disable()
 
-    def is_lit(self, chain: str) -> bool:
-        racing = is_running(self.machine, "green_flag")
+    def is_lit(self, chain):
+        racing = self.is_running("green_flag")
         # the balls are all busy: a multiball's on, or still has two of them out
-        busy = multiball_running(self.machine) or self.machine.game.balls_in_play > 1
+        busy = self.is_running(*MULTIBALLS) or self.machine.game.balls_in_play > 1
         # any hole starts Red Line when it's ready
         red_line_next = self.machine.modes["multiballs"].red_line_ready()
         if not racing or busy or red_line_next:
@@ -55,20 +55,20 @@ class GrandPrixLocks(Mode):
         return is_full(self.player, chain) and not self.player.get(f"is_{chain}_locked")
 
     @on.event("ball_hold_grand_hole_held_ball")
-    def grand_locked(self, **_: Any) -> None:
+    def grand_locked(self):
         self.lock("grand")
 
     @on.event("ball_hold_prix_hole_held_ball")
-    def prix_locked(self, **_: Any) -> None:
+    def prix_locked(self):
         self.lock("prix")
 
-    def lock(self, chain: str) -> None:
+    def lock(self, chain):
         setattr(self.player, f"is_{chain}_locked", 1)
         self.machine.playfield.add_ball(balls=1, player_controlled=False)
         callout = "ball_two_locked" if self.is_ready() else "grand_prix_ball_locked"
         self.play_sound(callout, delay=0.5)
 
-    def release(self) -> int:
+    def release(self):
         """Let the locked balls go. How many there were."""
         released = 0
         for hole in self.locks.values():
@@ -76,10 +76,10 @@ class GrandPrixLocks(Mode):
             released += hole.release_all()
         return released
 
-    def is_ready(self) -> bool:
+    def is_ready(self):
         return bool(self.player.is_grand_locked and self.player.is_prix_locked)
 
     @on.event("balldevice_bd_hole_backfire_ball_entered")
-    def backfire_hole(self, **_: Any) -> None:
-        if self.is_ready() and not is_running(self.machine, "red_line"):
+    def backfire_hole(self):
+        if self.is_ready() and not self.is_running("red_line"):
             self.post("grand_prix_qualifier_hit")

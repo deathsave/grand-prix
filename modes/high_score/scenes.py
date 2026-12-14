@@ -2,7 +2,7 @@
 
 from vukery.media.scenes import Scene, Text, scene
 
-from ..pit.theme import CYAN, PINK, READABLE, WHITE
+from ..shared.theme import CYAN, PINK, READABLE, WHITE
 
 
 @scene

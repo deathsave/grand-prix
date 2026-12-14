@@ -4,12 +4,10 @@ outlane save and the extra ball."""
 import pytest
 from playing import (
     drop_in,
-    flashes,
     in_lane,
     in_the_pit,
     lap,
     looping,
-    lose_ball,
     plunge,
     plunged,
     racing,
@@ -30,24 +28,24 @@ def describe_green_flag():
         expect(game.mode("green_flag")).to_be_stopped()
         game.switch("s_pit_fuel")
         expect(game.mode("green_flag")).to_be_running()
-        expect(looping(game)).not_to_contain("pit_ambience")
+        expect(game).not_to_be_playing("pit_ambience")
 
     def it_starts_on_ball_2_for_a_player_who_hasnt_raced(game):
         in_the_pit(game)
-        lose_ball(game)
+        game.drain(saves=False)
         expect(game.player.ball).to_equal(2)
         expect(game.mode("green_flag")).to_be_running()
 
     def it_carries_over_to_the_next_ball(game):
         racing(game)
-        lose_ball(game)
+        game.drain(saves=False)
         expect(game.player.ball).to_equal(2)
         expect(game.mode("green_flag")).to_be_running()
 
     def it_doesnt_carry_over_from_the_pit(game):
         racing(game)
         game.post("pit_required_fuel")
-        lose_ball(game)
+        game.drain(saves=False)
         expect(game.mode("green_flag")).to_be_stopped()
 
     @pytest.mark.parametrize(
@@ -104,9 +102,9 @@ def describe_green_flag():
             in_the_pit(game)
             game.switch("s_pit_fuel")
             game.advance(5)
-            expect(looping(game)).not_to_contain("blinding_lights")
+            expect(game).not_to_be_playing("blinding_lights")
             game.advance(3)
-            expect(looping(game)).to_contain("blinding_lights")
+            expect(game).to_be_playing("blinding_lights")
             expect(_crowd(game)).to_be_true()
 
         def it_never_plays_the_music_into_the_next_ball(game):
@@ -115,7 +113,7 @@ def describe_green_flag():
             game.advance(1)
             game.post("pit_required_fuel")
             game.advance(10)
-            expect(looping(game)).not_to_contain("blinding_lights")
+            expect(game).not_to_be_playing("blinding_lights")
 
     def describe_laps():
         def it_takes_the_spinner_then_the_grooveline_lane(game):
@@ -126,8 +124,8 @@ def describe_green_flag():
             before = game.player.score
             lap(game)
             expect(game.player.lap_count).to_equal(1)
-            expect(game.player.grooveline_counter_count).to_equal(1)
-            expect(game.player.luxury_counter_count).to_equal(1)
+            expect(game.player.grooveline_chain).to_equal(1)
+            expect(game.player.luxury_chain).to_equal(1)
             expect(game.player.score - before).to_equal(50 + 500 + 5000)
 
         def it_opens_the_loop_gate(game):
@@ -141,9 +139,9 @@ def describe_green_flag():
             racing(game)
             game.switch("s_pop1", "s_pop2", times=9)
             game.switch("s_pop1")
-            expect(game.player.grooveline_counter_count).to_equal(0)
+            expect(game.player.grooveline_chain).to_equal(0)
             game.switch("s_pop2")
-            expect(game.player.grooveline_counter_count).to_equal(1)
+            expect(game.player.grooveline_chain).to_equal(1)
             expect(game.player.lap_count).to_equal(0)
 
         def it_keeps_grooveline_through_the_pit_and_the_next_ball(game):
@@ -151,10 +149,10 @@ def describe_green_flag():
             lap(game)
             game.post("pit_required_fuel")
             game.advance(1)
-            expect(game.player.grooveline_counter_count).to_equal(1)
-            lose_ball(game)
-            expect(game.player.grooveline_counter_count).to_equal(1)
-            expect(game.player.luxury_counter_count).to_equal(1)
+            expect(game.player.grooveline_chain).to_equal(1)
+            game.drain(saves=False)
+            expect(game.player.grooveline_chain).to_equal(1)
+            expect(game.player.luxury_chain).to_equal(1)
 
         def it_lights_the_chains(game):
             racing(game)
@@ -170,16 +168,16 @@ def describe_green_flag():
             racing(game)
             game.switch("s_spinner", times=6)
             game.switch("s_swerve1")
-            expect(game.player.luxury_counter_count).to_equal(0)
+            expect(game.player.luxury_chain).to_equal(0)
             game.switch("s_spinner")
-            expect(game.player.luxury_counter_count).to_equal(1)
-            expect(game.player.spin_counter_count).to_equal(0)
+            expect(game.player.luxury_chain).to_equal(1)
+            expect(game.player.spins_counted).to_equal(0)
 
         def it_counts_double_at_2x(game):
             racing(game)
             game.player.multiplier = 2
             game.switch("s_spinner", times=3)
-            expect(game.player.spin_counter_count).to_equal(6)
+            expect(game.player.spins_counted).to_equal(6)
 
     def describe_wear_and_tear():
         @pytest.mark.parametrize("resource", ["fuel", "lube", "tires"])
@@ -192,7 +190,7 @@ def describe_green_flag():
             game.post(f"green_flag_degrade_{resource}")
             expect(game.player.get(f"level_{resource}")).to_equal(0)
             expect(game.mode("green_flag")).to_be_stopped()
-            expect(looping(game)).to_contain("pit_ambience")
+            expect(game).to_be_playing("pit_ambience")
 
         def it_can_wear_out_everything(game):
             racing(game)
@@ -265,7 +263,7 @@ def describe_the_racing_gods():
         for light in ("l_loop01", "l_pit_fuel"):
             expect(game.lights(light)).to_have_color(RED)
 
-        lose_ball(game)
+        game.drain(saves=False)
         expect(game.machine.flippers["left_flipper"].enabled).to_be_true()
         expect(game.machine.lights["l_loop01"].current_color()).not_to_equal((255, 0, 59))
 
@@ -273,11 +271,11 @@ def describe_the_racing_gods():
 def describe_the_backfire_skill_shot():
     def it_fills_everything_and_drops_the_green_flag(game):
         plunged(game)
-        expect(flashes(game, "l_swerve1")).to_be_true()
+        expect(game).to_be_flashing("l_swerve1")
         game.switch("s_hole_backfire")
         expect(game.player.score).to_equal(25000)
         expect(game.player.level_fuel).to_equal(2)
-        expect(game.player.luxury_counter_count).to_equal(1)
+        expect(game.player.luxury_chain).to_equal(1)
         expect(game.mode("green_flag")).to_be_running()
 
     def it_lasts_7_seconds(game):
@@ -292,7 +290,7 @@ def describe_off_the_line():
     def _to_the_window(game):
         """Ball 2, in the shooter lane under green, as the window opens."""
         racing(game)
-        lose_ball(game)
+        game.drain(saves=False)
         opened = game.times_posted("off_the_line_open")
         while game.times_posted("off_the_line_open") == opened:
             game.advance(0.05)
@@ -303,7 +301,7 @@ def describe_off_the_line():
         game.advance(0.3)
         plunge(game)
         expect(game.player.score - before).to_equal(25000)
-        expect(game.player.luxury_counter_count).to_equal(1)
+        expect(game.player.luxury_chain).to_equal(1)
         expect(game.screen()).to_equal(["Off the line!", "SKILL SHOT  25,000"])
 
         game.advance(3.5)
@@ -320,7 +318,7 @@ def describe_off_the_line():
 
     def it_says_nothing_about_an_early_one(game):
         racing(game)
-        lose_ball(game)
+        game.drain(saves=False)
         game.settle()
         plunge(game)
         game.advance(6)
@@ -342,7 +340,7 @@ def describe_the_multiplier():
 
         lap(game)                                 # and at 2X a lap counts twice
         expect(game.player.lap_count).to_equal(4)
-        expect(game.player.grooveline_counter_count).to_equal(4)
+        expect(game.player.grooveline_chain).to_equal(4)
 
     def it_doesnt_for_a_slow_one(game):
         racing(game)
@@ -411,7 +409,7 @@ def describe_the_outlane_save():
     def it_keeps_for_another_day_on_a_center_drain(game):
         racing(game)
         game.player.is_outlane_save_lit = 1
-        lose_ball(game)
+        game.drain(saves=False)
         expect(game.player.ball).to_equal(2)
         expect(game.player.is_outlane_save_lit).to_equal(1)
 
@@ -452,8 +450,8 @@ def describe_the_extra_ball():
     def it_lights_with_4_more_hits_once_prix_is_lit(game):
         racing(game)
         game.switch("s_target_bonus", times=4)
-        expect(game.player.prix_counter_count).to_equal(4)
-        expect(game.player.awareness_counter_count).to_equal(0)
+        expect(game.player.prix_chain).to_equal(4)
+        expect(game.player.awareness_chain).to_equal(0)
         expect(game.lights("l_prix1")).to_be_on()
 
         game.switch("s_target_bonus", times=3)
@@ -482,7 +480,7 @@ def describe_the_extra_ball():
         racing(game)
         game.switch("s_target_bonus", times=7)
         drop_in(game, "prix")
-        expect(game.player.awareness_counter_count).to_equal(0)
+        expect(game.player.awareness_chain).to_equal(0)
 
     def it_comes_once_a_game(game):
         racing(game)

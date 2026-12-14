@@ -5,7 +5,7 @@ Specs are RSpec-style: describe_ blocks group them, it_ functions are the specs.
 """
 
 import pytest
-from playing import flashes, in_lane, in_the_pit, looping, lose_ball, plunge, plunged
+from playing import in_lane, in_the_pit, plunge, plunged
 from vukery.testing import expect
 
 AQUA = (1, 255, 242)
@@ -28,7 +28,7 @@ def describe_the_machine():
         game.advance(5)
         game.switch(f"s_hole_{hole}", state="active")
         game.advance(1)
-        expect(game.machine.coils[f"c_hole_{hole}"].pulses).to_equal(1)
+        expect(game.coils(f"c_hole_{hole}")).to_have_pulsed(times=1)
 
 
 def describe_the_pit():
@@ -37,7 +37,7 @@ def describe_the_pit():
         names = []
         for _ in range(4):
             names.append(game.player.name)
-            lose_ball(game)
+            game.drain(saves=False)
         expect(names).to_equal(["Juan", "Deuce", "Trey", "Ford"])
 
     def it_shows_the_driver_and_the_ball(game):
@@ -109,20 +109,20 @@ def describe_the_pit():
 
         def it_flashes_what_is_low(game):   # MPF: test_low_resources_flash
             plunged(game)
-            expect(flashes(game, "l_pit_fuel")).to_be_true()
-            expect(flashes(game, "l_pit_shoot_fuel")).to_be_true()
-            expect(flashes(game, "l_pit_lube")).to_be_false()
+            expect(game).to_be_flashing("l_pit_fuel")
+            expect(game).to_be_flashing("l_pit_shoot_fuel")
+            expect(game).not_to_be_flashing("l_pit_lube")
             expect(game.machine.lights["l_pit_lube"].current_color()).to_equal(CYAN)
 
             game.switch("s_pit_fuel")
-            expect(flashes(game, "l_pit_fuel")).to_be_false()
-            expect(flashes(game, "l_pit_shoot_fuel")).to_be_false()
+            expect(game).not_to_be_flashing("l_pit_fuel")
+            expect(game).not_to_be_flashing("l_pit_shoot_fuel")
             expect(game.machine.lights["l_pit_fuel"].current_color()).to_equal(AQUA)
 
         def it_keeps_them_for_the_next_ball(game):
             plunged(game)
             game.switch("s_pit_fuel")
-            lose_ball(game)
+            game.drain(saves=False)
             expect(game.player.ball).to_equal(2)
             expect(game.player.level_fuel).to_equal(2)
 
@@ -172,7 +172,7 @@ def describe_the_loop_gate():
 
     def it_shuts_when_the_ball_ends(game):
         plunged(game)
-        lose_ball(game)
+        game.drain(saves=False)
         expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
 
     def it_opens_again_for_a_plunge_that_rolled_back(game):   # MPF: test_soft_plunge_rolls_back
@@ -195,7 +195,8 @@ def describe_the_loop_gate():
         game.advance(1)
         game.switch("s_shooter_lane", state="active")
         game.advance(1)
-        plunge(game)
+        game.switch("s_shooter_lane", state="inactive")
+        game.advance(0.1)
         expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
 
 
@@ -204,30 +205,30 @@ def describe_the_engine():
         in_lane(game)
         expect(game).to_have_played("engine_start", times=1)
         game.advance(3)
-        expect(looping(game)).to_contain("engine_idle")
-        expect(looping(game)).not_to_contain("engine_start")
+        expect(game).to_be_playing("engine_idle")
+        expect(game).not_to_be_playing("engine_start")
 
     def it_laps_the_pit_until_the_ball_ends(game):
         plunged(game)
-        expect(looping(game)).to_contain("engine_pace")
-        expect(looping(game)).not_to_contain("engine_idle")
-        lose_ball(game)
-        expect(looping(game)).not_to_contain("engine_pace")
+        expect(game).to_be_playing("engine_pace")
+        expect(game).not_to_be_playing("engine_idle")
+        game.drain(saves=False)
+        expect(game).not_to_be_playing("engine_pace")
 
 
 def describe_the_race_radio():
     def it_chimes_and_calls_the_driver(game):
         game.start_game()
         game.advance(1)
-        expect(game.machine.coils["c_chime1"].pulses).to_equal(5)
+        expect(game.coils("c_chime1")).to_have_pulsed(times=5)
         expect(game).to_have_played("name1", times=1)
 
     def it_hisses_from_the_plunge_to_the_end_of_the_ball(game):
         plunged(game)
         game.advance(2)
-        expect(looping(game)).to_contain("comm_noise_loop")
-        lose_ball(game)
-        expect(looping(game)).not_to_contain("comm_noise_loop")
+        expect(game).to_be_playing("comm_noise_loop")
+        game.drain(saves=False)
+        expect(game).not_to_be_playing("comm_noise_loop")
 
     def it_never_hisses_after_a_ball_lost_straight_away(game):
         plunged(game)
@@ -237,7 +238,7 @@ def describe_the_race_radio():
         game.advance(0.5)
         expect(game.player.ball).to_equal(2)
         game.advance(2)
-        expect(looping(game)).not_to_contain("comm_noise_loop")
+        expect(game).not_to_be_playing("comm_noise_loop")
 
     def it_calls_a_saved_ball(game):
         plunged(game)

@@ -6,8 +6,10 @@ pages are for working on it.
 
 Every rule is a mode: a folder in `modes/`, with the mode in `mode.py`. Its scores and times are at the
 top, with its player variables, ball saves and ball holds. `scenes.py` is what it puts on the display,
-and `shows.py` its light and chime shows. vukery's docs explain
-[how a mode works](https://vukery.com/modes/).
+and `shows.py` its light and chime shows. What several modes use (the colors, the chains, what the
+multiballs are built on) is in `modes/shared/`. vukery's docs explain
+[how a mode works](https://vukery.com/modes/) and
+[how games are written](https://vukery.com/getting-started/conventions/).
 
 The race
 --------

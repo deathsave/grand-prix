@@ -10,7 +10,7 @@ CHAINS = {"grooveline": 10, "luxury": 10, "grand": 5, "prix": 4}
 
 def _fill(game, *chains):
     for chain in chains:
-        setattr(game.player, f"{chain}_counter_count", CHAINS[chain])
+        setattr(game.player, f"{chain}_chain", CHAINS[chain])
     game.advance(0.1)
 
 
@@ -109,8 +109,8 @@ def describe_grand_prix():
         game.advance(2)
         expect(game.mode("grand_prix")).to_be_stopped()
         expect(game.machine.game.balls_in_play).to_equal(1)
-        expect(game.player.grand_counter_count).to_equal(0)
-        expect(game.player.prix_counter_count).to_equal(0)
+        expect(game.player.grand_chain).to_equal(0)
+        expect(game.player.prix_chain).to_equal(0)
 
         for hole in ("grand", "prix", "backfire"):
             drop_in(game, hole)
@@ -125,7 +125,7 @@ def describe_grand_prix():
         game.advance(20)
         game.drain(2)
         expect(game.mode("grand_prix")).to_be_stopped()
-        expect(game.player.grand_counter_count).to_equal(0)
+        expect(game.player.grand_chain).to_equal(0)
 
 
 @pytest.mark.parametrize("seed", range(12))

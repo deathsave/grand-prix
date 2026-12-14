@@ -16,13 +16,11 @@ from .colors import (
     SUN,
     SUNSET,
     VIOLET,
-    Color,
     add,
     dim,
     gradient,
     mix,
 )
-from .lamps import Lamp
 
 LOOP = 18                     # lights around the track
 CHAIN = 10                    # Grooveline's, and Luxury's
@@ -30,25 +28,25 @@ GEAR = 2.0                    # seconds the tach takes to climb through one
 PIT = {"l_pit_fuel": CYAN, "l_pit_lube": PURPLE, "l_pit_tires": HOT_PINK}
 
 
-def band(value: float, center: float, width: float) -> float:
+def band(value, center, width):
     """1 at the middle of a band, down to 0 at its edges."""
     return max(0.0, 1.0 - abs(value - center) / width)
 
 
-def comet(head: float, length: float, place: float, around: int) -> float:
+def comet(head, length, place, around):
     """How bright a light is as a comet goes by, its tail fading behind it."""
     behind = (head - place) % around
     return max(0.0, 1.0 - behind / length)
 
 
-def when(condition: bool) -> Color:
+def when(condition):
     return ON if condition else BLACK
 
 
 # --- 1: the signals count down, then a cyan burst
 
 
-def start_lights(t: float, lamp: Lamp) -> Color:
+def start_lights(t, lamp):
     if lamp.group == "signal":
         return when(t >= 0.5 and lamp.number <= int(t))
     if t < 4:
@@ -64,7 +62,7 @@ def start_lights(t: float, lamp: Lamp) -> Color:
 # --- 2: comets lap the track faster and faster, and the tach climbs through the gears
 
 
-def race(t: float, lamp: Lamp) -> Color:
+def race(t, lamp):
     travelled = 6 * t + 124.8 * (t / 12) ** 2.5          # 6 lights a second, up to 32
     rpm = (t % GEAR / GEAR) ** 0.7
     flick = int(t * 8) % 2
@@ -120,7 +118,7 @@ SWEEPS = (                    # along, from, to
 )
 
 
-def sweeps(t: float, lamp: Lamp) -> Color:
+def sweeps(t, lamp):
     along, start, end, color = SWEEPS[min(int(t / 3), 3)]
     progress = 0.5 - 0.5 * cos(t % 3 / 3 * pi)           # easing in and out
     center = start + (end - start) * progress
@@ -138,7 +136,7 @@ def sweeps(t: float, lamp: Lamp) -> Color:
 RINGS = (CYAN, HOT_PINK, SUN, PURPLE, BLUE)
 
 
-def shockwaves(t: float, lamp: Lamp) -> Color:
+def shockwaves(t, lamp):
     distance = hypot(lamp.x - 0.5, (lamp.y - 0.45) * 1.4)
     if lamp.in_backbox:
         distance = 0.85 + (lamp.y - 1.0) * 0.6           # the rings get there last
@@ -154,7 +152,7 @@ def shockwaves(t: float, lamp: Lamp) -> Color:
 # --- 5: a spinning beacon, everything on, a strobe, and it fades away
 
 
-def finale(t: float, lamp: Lamp) -> Color:
+def finale(t, lamp):
     angle = atan2(lamp.y - 0.5, lamp.x - 0.5) / (2 * pi)
     if t < 3:
         beam = max(0.0, 1 - (angle - t * 0.7) % 1.0 / 0.3)

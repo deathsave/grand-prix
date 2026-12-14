@@ -2,7 +2,7 @@
 
 from vukery.media.scenes import Image, Scene, Text, scene
 
-from ..pit.theme import GOLD, WHITE
+from ..shared.theme import GOLD, WHITE
 
 
 @scene

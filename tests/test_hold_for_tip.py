@@ -4,7 +4,7 @@ import pytest
 from playing import in_the_pit, racing
 from vukery.testing import expect
 
-from modes.tips.tips import tip_for
+from modes.shared.tips import tip_for
 
 
 def _hold(game, seconds=5.5):

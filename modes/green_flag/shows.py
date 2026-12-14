@@ -2,7 +2,7 @@
 
 from vukery.shows import show, step
 
-from ..pit.theme import CYAN
+from ..shared.theme import CYAN
 
 SIGNAL = "tag_lights_signal"
 LOOP = "tag_lights_loop"

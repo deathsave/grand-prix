@@ -8,7 +8,7 @@ def in_lane(game, players=1):
 
 
 def plunge(game):
-    game.switch("s_shooter_lane", state="inactive")
+    game.plunge()
     game.advance(0.1)
 
 
@@ -44,20 +44,6 @@ def drop_in(game, hole):
     game.advance(1)
 
 
-def lose_ball(game):
-    game.machine.ball_saves["ball_start"].disable()
-    game.drain()
-
-
 def looping(game):
     """The sounds still going (game.sounds() lists every sound ever played)."""
     return [message["sound"] for message in game.machine.media.playing()]
-
-
-def flashes(game, light):
-    """The light changes, within two seconds."""
-    seen = set()
-    for _ in range(40):
-        game.advance(0.05)
-        seen.add(game.machine.lights[light].current_color())
-    return len(seen) > 1

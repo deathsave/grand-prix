@@ -8,13 +8,11 @@
 - Every lap is a leader bonus, worth more each time.
 """
 
-from typing import Any
-
 from vukery import BallHold, Multiball, on
 
-from ..green_flag.chains import empty
-from ..multiballs.base import OVER, MultiballMode
-from ..pit.theme import PINK
+from ..shared.chains import empty
+from ..shared.multiballs import OVER, MultiballMode
+from ..shared.theme import PINK
 from .scenes import grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus
 from .shows import grand_chase, prix_chase, swerves
 
@@ -31,7 +29,6 @@ AREAS = {                     # a hole, and the lights that stay on while it hol
     "bd_hole_prix": [f"l_prix{number}" for number in range(1, 5)],
     "bd_hole_backfire": ["l_swerve1", "l_swerve2"],
 }
-KEY = "grand_prix"
 
 
 class GrandPrix(MultiballMode):
@@ -47,7 +44,7 @@ class GrandPrix(MultiballMode):
     multiball = Multiball(ball_count=3, shoot_again=20, with_mode=False)
     holes = BallHold(tuple(AREAS))
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.jackpots = 0     # balls held at once, the most so far
         self.laps = 0
 
@@ -58,14 +55,14 @@ class GrandPrix(MultiballMode):
         for chase in (grand_chase, prix_chase, swerves):
             self.play_show(chase)
 
-    def mode_stop(self, **_: Any) -> None:
+    def mode_stop(self):
         super().mode_stop()
         self.empty_holes()
         # here and not in the race, which may have ended first: GRAND and PRIX are earned again
         empty(self.player, "grand")
         empty(self.player, "prix")
 
-    def release_locks(self) -> None:
+    def release_locks(self):
         """The locked balls join in. They weren't in play, so the multiball counts them now and
         takes the rest from the trough."""
         locks = self.machine.modes["grand_prix_locks"]
@@ -77,7 +74,7 @@ class GrandPrix(MultiballMode):
     # --- the holes
 
     @on.event("ball_hold_grand_prix_held_ball")
-    def ball_held(self, total_balls_held: int = 0, **_: Any) -> None:
+    def ball_held(self, total_balls_held=0):
         self.show_held()
         if total_balls_held == len(AREAS):
             self.win()
@@ -94,7 +91,7 @@ class GrandPrix(MultiballMode):
         else:
             self.delay("hurry_up", HURRY_UP, self.too_late)
 
-    def win(self) -> None:
+    def win(self):
         self.jackpots = 0
         self.score(SUPER_JACKPOT, "grand_prix_super_jackpot")
         self.player.is_grand_prix_super = 1
@@ -102,7 +99,7 @@ class GrandPrix(MultiballMode):
         self.show_super_jackpot()
         self.empty_holes()
 
-    def too_late(self) -> None:
+    def too_late(self):
         self.holes.release_one()                       # the last one in
         self.show_held()
         self.post("grand_prix_hole_lost")
@@ -111,28 +108,23 @@ class GrandPrix(MultiballMode):
             self.delay("hurry_up", HURRY_UP, self.too_late)
 
     @on.event("ball_drain")
-    def drained(self, balls: int = 0, **_: Any) -> None:
+    def drained(self, balls=0):
         if balls > 0:
             self.empty_holes()
 
-    def empty_holes(self) -> None:
+    def empty_holes(self):
         self.cancel_delay("hurry_up")
         self.holes.release_all()
         self.show_held()
 
-    def show_held(self) -> None:
+    def show_held(self):
         for hole, lights in AREAS.items():
-            for light in lights:
-                lamp = self.machine.lights[light]
-                if self.holes.is_holding(hole):
-                    lamp.on(priority=self.priority + 10, key=KEY)
-                else:
-                    lamp.remove(KEY)
+            self.light(lights, "on" if self.holes.is_holding(hole) else None, priority=10)
 
     # --- laps
 
     @on.event("lap_complete")
-    def lap(self, **_: Any) -> None:
+    def lap(self):
         self.laps += 1
         value = min(LEADER_BONUS * self.laps, LEADER_BONUS_MOST)
         self.score(value, "grand_prix_leader_bonus")
@@ -140,5 +132,4 @@ class GrandPrix(MultiballMode):
         self.play_sound("leader_bonus")
 
         self.publish(leader_bonus=value)
-        self.show_scene(leader_bonus, priority=OVER)
-        self.delay("bonus_scene", BONUS_SCENE_FOR, lambda: self.remove_scene(leader_bonus))
+        self.show_scene(leader_bonus, priority=OVER, seconds=BONUS_SCENE_FOR)

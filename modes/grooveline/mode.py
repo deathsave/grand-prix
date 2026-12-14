@@ -5,13 +5,11 @@ jackpot, worth more every time, and light the next Grooveline insert from the bo
 is the super jackpot instead, and holds a step of the multiplier until the multiball ends.
 """
 
-from typing import Any
-
 from vukery import Multiball, on
 from vukery.shows import flash
 
-from ..multiballs.base import MultiballMode
-from ..pit.theme import CYAN
+from ..shared.multiballs import MultiballMode
+from ..shared.theme import CYAN
 from .scenes import grooveline, grooveline_jackpot, grooveline_super_jackpot
 
 JACKPOT = 30000
@@ -20,7 +18,6 @@ SUPER_JACKPOT = 250000
 
 SHOTS = ("l_grooveline01", "l_multiball", "l_grand1")
 INSERTS = [f"l_grooveline{number:02}" for number in range(10, 0, -1)]      # from the bottom up
-KEY = "grooveline"
 
 
 class Grooveline(MultiballMode):
@@ -33,22 +30,14 @@ class Grooveline(MultiballMode):
 
     multiball = Multiball(ball_count=2, shoot_again=10)
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.hits = 0
         super().mode_start()
         self.play_sound("grooveline_starting")
         self.show_shots()
 
-    def mode_stop(self, **_: Any) -> None:
-        super().mode_stop()
-        for light in INSERTS:
-            self.machine.lights[light].remove(KEY)
-
-    @on.switch("s_grooveline")
-    @on.switch("s_target_multiball")
-    @on.switch("s_hole_grand")
-    @on.switch("s_target_save")
-    def shot(self) -> None:
+    @on.switch("s_grooveline", "s_target_multiball", "s_hole_grand", "s_target_save")
+    def shot(self):
         if self.hits >= len(INSERTS):
             return
         self.hits += 1
@@ -65,14 +54,10 @@ class Grooveline(MultiballMode):
             self.post("grooveline_super_jackpot")      # the multiplier steps up, and holds
             self.show_super_jackpot()
 
-    def show_shots(self) -> None:
+    def show_shots(self):
         """The inserts lit so far, over the chain's progress, and the shots blinking."""
-        for number, light in enumerate(INSERTS):
-            lamp = self.machine.lights[light]
-            if number < self.hits:
-                lamp.on(priority=self.priority + 10, key=KEY)
-            else:
-                lamp.off(priority=self.priority + 10, key=KEY)
+        self.light(INSERTS[:self.hits], priority=10)
+        self.light(INSERTS[self.hits:], "off", priority=10)
 
         for light in SHOTS:
             if self.hits >= len(INSERTS):
