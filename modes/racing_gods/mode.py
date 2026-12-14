@@ -7,7 +7,6 @@ rarely it's plain bad luck, which kills the flippers.
 from vukery import BallSave, Mode, on
 from vukery.shows import lit
 
-from ..shared.multiballs import MULTIBALLS
 from ..shared.theme import RED
 
 EVERY = 3                     # times around
@@ -82,7 +81,7 @@ class RacingGods(Mode):
 
     @on.event("green_flag_under_red")
     def wreck(self):
-        if not self.is_running(*MULTIBALLS):
+        if not self.is_running("multiball"):
             self.post("red_flag")
 
     @on.event("green_flag_bad_luck")             # the flippers die on it too (coils.yaml)

@@ -9,7 +9,6 @@ Grand Prix takes what it's missing from the trough.
 from vukery import BallHold, Mode, on
 
 from ..shared.chains import is_full
-from ..shared.multiballs import MULTIBALLS
 
 
 class GrandPrixLocks(Mode):
@@ -47,7 +46,7 @@ class GrandPrixLocks(Mode):
     def is_lit(self, chain):
         racing = self.is_running("green_flag")
         # the balls are all busy: a multiball's on, or still has two of them out
-        busy = self.is_running(*MULTIBALLS) or self.machine.game.balls_in_play > 1
+        busy = self.is_running("multiball") or self.machine.game.balls_in_play > 1
         # any hole starts Red Line when it's ready
         red_line_next = self.machine.modes["multiballs"].red_line_ready()
         if not racing or busy or red_line_next:

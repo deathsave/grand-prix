@@ -9,7 +9,6 @@ from vukery import BLOCK, Mode, Score, on
 from vukery.shows import flash
 
 from ..shared.chains import FULL, count, is_full, step
-from ..shared.multiballs import MULTIBALLS
 from ..shared.theme import LIME, ORANGE, RED, YELLOW
 from .scenes import countdown, get_ready, green_flag, race
 from .shows import grooveline_run, lap_chaser, under_green
@@ -195,7 +194,7 @@ class GreenFlag(Mode):
 
     @on.event("player_grooveline_chain", "multiball_started", "multiball_stopped")
     def show_grooveline_ready(self):
-        if is_full(self.player, "grooveline") and not self.is_running(*MULTIBALLS):
+        if is_full(self.player, "grooveline") and not self.is_running("multiball"):
             self.play_show(grooveline_run)
         else:
             self.stop_show(grooveline_run)
@@ -254,7 +253,7 @@ class GreenFlag(Mode):
     # --- music
 
     def play_music(self):
-        if not self.is_running(*MULTIBALLS):
+        if not self.is_running("multiball"):
             self.play_sound("blinding_lights", loops=-1)
 
     def play_crowd(self):
