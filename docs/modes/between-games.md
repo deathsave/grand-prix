@@ -36,5 +36,5 @@ a function of the time and a light, and where the light is, so they move across 
 into the backbox.
 
 The places are the dashboard's. Drag a light in `uv run vuk me` and the show follows. Only the LEDs
-have colors; the other lights are on or off. The player up lights are always cyan, in games too:
-they're behind cyan on the translite. Game over, tilt and shoot again aren't in it.
+have colors; the other lights are on or off. The player up lights are always white, in games too:
+the translite in front of them makes them cyan. Game over, tilt and shoot again aren't in it.

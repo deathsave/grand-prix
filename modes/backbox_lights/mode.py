@@ -6,10 +6,9 @@ from typing import Any
 from vukery import Mode, on
 from vukery.shows import flash
 
-from ..pit.theme import CYAN, WHITE
+from ..pit.theme import WHITE
 
 KEY = "backbox"
-PLAYER_UP = "l_backbox_player_up"         # behind cyan on the translite: always cyan
 
 
 class BackboxLights(Mode):
@@ -33,8 +32,7 @@ class BackboxLights(Mode):
         for light in self.lit - lights:
             self.machine.lights[light].remove(KEY)
         for light in lights - self.lit:
-            color = CYAN if light.startswith(PLAYER_UP) else WHITE
-            self.machine.lights[light].color(color, priority=self.priority, key=KEY)
+            self.machine.lights[light].color(WHITE, priority=self.priority, key=KEY)
         self.lit = lights
 
     def lights_on(self) -> set[str]:
@@ -45,7 +43,7 @@ class BackboxLights(Mode):
         player = game.player
         lights = {
             f"l_backbox_ball{player.ball}",
-            f"{PLAYER_UP}{player.number}",
+            f"l_backbox_player_up{player.number}",        # the translite makes it cyan
             *(f"l_backbox_players_in{other.number}" for other in game.players),
         }
         return lights | {"l_backbox_shoot_again"} if player.extra_balls else lights

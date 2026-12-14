@@ -324,23 +324,20 @@ lights:                         # MPF's light tags are light groups (light_group
     type: grb
     subtype: led
     number: 1-0-38
+  # the backbox's LEDs are rgb, unlike most of the playfield's
   l_mode_backbox:
     subtype: led
     number: 1-0-39
   l_backbox_player_up4:
-    type: grb
     subtype: led
     number: 1-0-40
   l_backbox_player_up3:
-    type: grb
     subtype: led
     number: 1-0-41
   l_backbox_player_up2:
-    type: grb
     subtype: led
     number: 1-0-42
   l_backbox_player_up1:
-    type: grb
     subtype: led
     number: 1-0-43
 

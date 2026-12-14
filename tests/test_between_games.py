@@ -149,7 +149,7 @@ def describe_the_lights():
         alone = {"l_shoot_again", "l_backbox_shoot_again", "l_backbox_tilt", "l_backbox_game_over"}
         expect(rest).to_equal(alone)
 
-    def it_only_shows_cyan_on_the_player_up_lights(game):
+    def it_keeps_the_player_up_lights_white(game):       # the translite makes them cyan
         show = game.mode("attract_lights").show
         colors = {
             change.color
@@ -157,9 +157,8 @@ def describe_the_lights():
             for change in step.lights
             if change.target.startswith("l_backbox_player_up") and change.color != "off"
         }
-        expect({color[:2] for color in colors}).to_equal({"00"})      # no red
-        expect(colors).to_contain("00f0ff")
-        expect(colors).not_to_contain("3060ff")                       # nor the show's blue
+        expect(colors).to_contain("ffffff")
+        expect({color for color in colors if color != color[:2] * 3}).to_equal(set())
 
     def it_hands_them_back_to_the_game(game):
         game.advance(6)

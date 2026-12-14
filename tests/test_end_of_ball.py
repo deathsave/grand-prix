@@ -243,8 +243,12 @@ def describe_the_backbox():
         game.start_game(players=2)
         for light in ("ball1", "players_in1", "players_in2", "player_up1"):
             expect(game.lights(f"l_backbox_{light}")).to_be_on()
-        expect(game.lights("l_backbox_player_up1")).to_have_color("00e9ff")
+        expect(game.lights("l_backbox_player_up1")).to_have_color("ffffff")
         expect(game.lights("l_backbox_player_up2")).to_be_off()
+
+    def it_has_rgb_leds_for_whos_up(game):
+        order = list(game.machine.lights["l_backbox_player_up1"].hw_drivers)
+        expect(order).to_equal(["red", "green", "blue"])
 
     def it_lights_shoot_again_for_an_extra_ball(game):
         in_the_pit(game)

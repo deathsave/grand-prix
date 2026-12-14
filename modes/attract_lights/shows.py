@@ -3,7 +3,7 @@
 from vukery.shows import show, step
 
 from .acts import ACTS
-from .colors import CYAN, Color, dim
+from .colors import ON, Color, dim
 from .lamps import Lamp
 
 FRAMES = 10                   # a second: more is more serial traffic than the boards need
@@ -35,7 +35,7 @@ def shown(lamp: Lamp, color: Color) -> str:
     if not lamp.in_color:
         return "on" if max(color) >= 0.5 else "off"
     if lamp.group == "backbox_player_up":
-        color = dim(CYAN, max(color))         # they're behind cyan on the translite
+        color = dim(ON, max(color))           # white: the translite makes it cyan
 
     steps = [min(255, round(part * 255 / COLOR_STEP) * COLOR_STEP) for part in color]
     return "".join(f"{part:02x}" for part in steps) if any(steps) else "off"
