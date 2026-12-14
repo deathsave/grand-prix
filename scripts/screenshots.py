@@ -58,12 +58,12 @@ def hold_flippers(game, seconds=6.5):
 
 @moment
 def attract(game):
-    game.advance(2)
+    game.advance(14)                  # Death Save's animation is first
 
 
 @moment
 def tip(game):
-    game.advance(1)
+    game.advance(13)
     for _ in range(2):
         game.switch("s_flipper2")
         game.advance(1)

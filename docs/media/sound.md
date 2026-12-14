@@ -12,7 +12,10 @@ files are a pool: `rev1` and `rev2` play as `rev`, picked at random.
 | `ambience` | the pit and the crowd |
 | `chimebox` | recorded chimes |
 
-The tracks are set up in `config/media.yaml`, and the few sounds that need a setting are in `config/sounds.yaml`.
+The tracks are set up in `config/media.yaml` (`music: volume:` turns every song up or down), and the few sounds that need a setting are in `config/sounds.yaml`.
+
+`the_distance`, `favourite_game` and `groove_thing` have a `loop_start_at`: each time around goes back to
+there, so the introduction is only heard once.
 
 The engine and the radio
 ------------------------

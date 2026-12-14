@@ -15,15 +15,36 @@ def _words(page):
     return [item.text for item in page.draws if hasattr(item, "text")]
 
 
+def _high_scores(game):
+    """Past the animation, to the first page."""
+    game.advance(12.1)
+
+
 def describe_the_apron():
-    def it_shows_the_high_scores_first(game):
+    def it_begins_with_death_saves_animation_and_the_music(game):
+        expect(game.scene()).to_equal("death_save")
+        expect(game).to_have_played("the_distance", times=1)
+        game.advance(11)
+        expect(game.scene()).to_equal("death_save")
+        game.advance(2)
+        expect(game.scene()).to_equal("splash")
+
+    def it_lets_a_flipper_skip_the_animation(game):
         game.advance(1)
+        game.switch("s_flipper2")
+        expect(game.scene()).to_equal("tip")
+        game.advance(12)
+        expect(game.scene()).to_equal("tip")              # the next one
+
+    def it_shows_the_high_scores_next(game):
+        _high_scores(game)
         expect(game.scene()).to_equal("splash")
         expect(game.screen()).to_contain("DS: 1,000,000")
         expect(game.screen()).to_contain("3rd: RIX (150,000)")
         expect(game.screen()).to_contain("DS: 2 Shifts")
 
     def it_goes_on_to_the_tips_and_round_again(game):
+        _high_scores(game)
         game.advance(16)
         expect(game.scene()).to_equal("tip")
         expect(game.images()).to_contain("green-flag-background")
@@ -33,7 +54,7 @@ def describe_the_apron():
         expect(game.scene()).to_equal("splash")
 
     def it_turns_with_the_flippers(game):
-        game.advance(1)
+        _high_scores(game)
         game.switch("s_flipper2")
         expect(game).to_have_played("whoosh")
         expect(_typed(game)).to_contain("Get Under Green")
@@ -45,7 +66,7 @@ def describe_the_apron():
 
     @pytest.mark.parametrize(("flipper", "side"), [("s_flipper2", 1), ("s_flipper1", -1)])
     def it_slides_in_from_the_flippers_side(game, flipper, side):
-        game.advance(1)
+        _high_scores(game)
         game.switch(flipper)
         game.advance(9)
 
@@ -60,13 +81,14 @@ def describe_the_apron():
         expect(len(game.display.pages("apron"))).to_equal(1)
 
     def it_slides_in_from_the_right_on_its_own(game):
-        game.advance(15.1)
+        _high_scores(game)
+        game.advance(15)
         splash, tip = game.display.pages("apron")
         expect(splash.dx).to_be_less_than(0)
         expect(tip.dx).to_be_greater_than(0)
 
     def it_types_a_word_at_a_time(game):
-        game.advance(1)
+        _high_scores(game)
         game.switch("s_flipper2")
         expect(game.screen()).to_contain("Get_")
         game.advance(0.15)
@@ -74,12 +96,12 @@ def describe_the_apron():
 
     def it_says_what_a_replay_takes_now(game):
         game.machine.variables.set("replay_score", 720000)
-        game.advance(1)
+        _high_scores(game)
         game.switch("s_flipper1")
         expect(_typed(game)).to_contain("Beat 720,000 for an extra ball!")
 
     def it_flashes_for_pure_evil(game):
-        game.advance(1)
+        _high_scores(game)
         game.switch("s_flipper1", times=2)
         expect(game.scene()).to_equal("evil_tip")
 
@@ -88,7 +110,7 @@ def describe_the_apron():
         expect(game.scene()).to_equal("pit")
         game.machine.game.end_game()
         game.advance(15)
-        expect(game.scene()).to_equal("splash")
+        expect(game.scene()).to_equal("death_save")
 
 
 def describe_the_music():

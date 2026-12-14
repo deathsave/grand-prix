@@ -2,6 +2,14 @@
 # is, on its folder's track, and numbered ones (rev1, rev2…) are a pool (rev).
 
 sounds:
+  # the music: each introduction is only heard once
+  the_distance:
+    loop_start_at: 10.52s
+  favourite_game:
+    loop_start_at: 6.7s
+  groove_thing:
+    loop_start_at: 7.27s
+
   # the team radio
   comm_noise_on:
     volume: 0.1

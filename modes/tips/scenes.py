@@ -1,8 +1,14 @@
 """The apron between games."""
 
-from vukery.media.scenes import Image, Scene, Text, scene
+from vukery.media.scenes import Image, Scene, Text, Video, scene
 
 from ..pit.theme import CYAN, DIMMED, PINK, READABLE, WHITE
+
+
+@scene
+def death_save():
+    """Death Save Pinball Cult's animation, as attract begins."""
+    return Scene(Video("death_save"))
 
 
 @scene

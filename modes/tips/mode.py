@@ -1,4 +1,5 @@
-"""The apron between games: the high scores, then the Pit Crew's tips, over and over.
+"""The apron between games: Death Save's animation, then the high scores and the Pit Crew's tips,
+over and over.
 
 The right flipper goes on to the next one, and the left flipper back: each slides in from its
 flipper's side. A tip's words come up one at a time, as if someone were typing them.
@@ -9,9 +10,10 @@ from typing import Any
 
 from vukery import Mode, on
 
-from .scenes import evil_tip, splash, tip
+from .scenes import death_save, evil_tip, splash, tip
 from .tips import TIPS, Tip
 
+DEATH_SAVE_FOR = 12           # the animation's 10 seconds, and a look at the last of it
 SPLASH_FOR = 15
 TIP_FOR = 10
 WORD_EVERY = 0.15             # the longest tip takes about 7.5 s
@@ -26,11 +28,12 @@ class Tips(Mode):
     stop_on = "mode_attract_will_stop"
     game_mode = False         # it runs between games
     stop_on_ball_end = False
-    scenes = (splash, tip, evil_tip)
+    scenes = (death_save, splash, tip, evil_tip)
 
     def mode_start(self, **_: Any) -> None:
         self.page = 0         # 0 is the splash, then a page for each tip
-        self.show_page()
+        self.show_scene(death_save)
+        self.delay("page", DEATH_SAVE_FOR, self.show_page)
 
     @on.event("sw_right_flipper")
     def next_page(self, **_: Any) -> None:

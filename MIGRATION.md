@@ -22,7 +22,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `coils.yaml`, `flippers.yaml`, `autofire_coils.yaml` | `config/coils.yaml` | all 18 coils, pulse times and hold powers unchanged |
 | `lights.yaml`, `rgb_leds.yaml` | `config/lights.yaml` | all 100, numbers unchanged; the light tags are light groups with the same names |
 | `ball_devices.yaml`, `playfields.yaml` | `config/playfield.yaml` | as is, but for the Backfire hole, which kicks less: 8 ms (MPF's said 10), and `10ms` after a few tries (MPF's said `15s`) |
-| `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` | `config/sounds.yaml`, `config/media.yaml` | 240 sounds, in a folder for each track, and numbered files are the pools. Only the 18 with a setting are listed; see [Media](#media) for the settings left out |
+| `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` | `config/sounds.yaml`, `config/media.yaml` | 240 sounds, in a folder for each track, and numbered files are the pools. Only the 20 with a setting are listed; see [Media](#media) for the settings left out |
 | `keyboard.yaml` | `config/keyboard.yaml` | as is. The `ctrl` keys that fire coils do nothing: `vuk me` never fires a coil |
 | `monitor/` | `config/dashboard.yaml`, `assets/images/{playfield,backbox}.jpg` | 129 positions, replotted for a picture each. `s_tilt` and `s_credit` are in the cabinet, so they're only in the list |
 | `images/`, `sounds/`, `videos/`, `fonts/` | `assets/` | one folder each, without `preload/` and what was under it. `aldrich` (its license is next to it) is for paragraphs and numbers |
@@ -41,8 +41,8 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | the shaker in each `coil_player.yaml` | mode `shaker` | |
 | `backfire`, `under_red`, `pure_evil` | the same, and `backfire_hurry_up` | |
 | `grooveline`, `luxury`, `grand_prix`, `red_line` | the same, and `multiballs`, `grand_prix_locks` | the locks are ball holds |
-| `attract`, `tips`, `bin/attract-lights` | modes `tips`, `attract_music`, `attract_lights` | the light show is worked out as the machine starts, from the dashboard's positions |
-| `bonus` | `bonus` (vukery's) and `results_board` | lines appear without sliding in |
+| `attract`, `tips`, `bin/attract-lights` | modes `tips`, `attract_music`, `attract_lights` | `dspc-animation` is `assets/videos/death_save.mov`, shown in proportion; the light show is worked out as the machine starts, from the dashboard's positions |
+| `bonus` | `bonus` (vukery's) and `results_board` | lines appear without sliding in. The board ends the bonus, once the inserts are out (MPF's `bonus_end` show waited for them) |
 | `match` | `match` (vukery's) and `rev_match` | |
 | `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
 | `code/replay.py` | mode `replay` | |
@@ -95,12 +95,10 @@ Still to do here:
 
 Waiting on vukery:
 
-- **Loop points** (`loop_start_at`): `the_distance`, `favourite_game`, `groove_thing`.
 - **Fades** (`fade_in`, `fade_out`): the engine sounds, `backfire_loop`.
 - **`random_force_all` pools** (nine of them): `random` for now, so a sound can repeat before the
   others have played.
 - **Events as a sound plays or stops:** `jackpot`, `super_jackpot`.
-- **Video:** `dspc-animation`, the 12 second intro before the high scores.
 
 Not moved yet:
 
