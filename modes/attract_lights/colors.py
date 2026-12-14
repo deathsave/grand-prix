@@ -22,7 +22,6 @@ SUN = _color("ffd319")
 
 NEON = (HOT_PINK, PINK, PURPLE, VIOLET, BLUE, CYAN)
 SUNSET = (SUN, ORANGE, HOT_PINK, PINK, PURPLE)
-PLAYER_UP = (ON, CYAN, BLUE)
 
 
 def dim(color: Color, amount: float) -> Color:
