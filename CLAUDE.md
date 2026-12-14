@@ -1,0 +1,67 @@
+# Grand Prix '86: notes for agents
+
+A 1976 Williams Grand Prix, rebuilt with [vukery](https://vukery.com). Its docs say how
+everything here works; start with
+[Conventions](https://vukery.com/getting-started/conventions/) and
+[Modes](https://vukery.com/modes/).
+
+```console
+vuk you                 # the specs: run them before and after every change
+vuk you -k scoring      # some of them
+uv run ruff check       # the code's layout
+vuk me                  # play it here, simulated
+```
+
+## Safety
+
+- Work in development. Never start the real machine (`VUK_ENV=production`,
+  `vuk us`, `--hardware`) unless you're asked to.
+- Coil pulse and hold limits in `config/coils.yaml` protect the hardware.
+  Don't raise one unless you're asked to.
+
+## Where things go
+
+- **What the game does is Python, in modes:** `modes/<name>/mode.py`, named for
+  what it does, with its `scenes.py` and `shows.py` next to it. Multiballs, ball
+  saves, ball holds and player variables (`player_vars`; any other is an error)
+  are declared on their mode.
+- **What several modes use goes in `modes/shared/`** (`theme.py` for the
+  colors). A mode doesn't import from another mode: it reacts to its events, and
+  asks `self.is_running("multiball")`.
+- **YAML, in `config/`, is for the hardware,** displays, sounds' settings and
+  operator settings, each section in its own file.
+- **Assets** are used by file name: `assets/sounds/voice/jackpot.ogg` is
+  `self.play_sound("jackpot")`.
+
+## How it's written
+
+- A handler takes only the arguments it uses, and one decorator takes several
+  names: `@on.switch("s_left_hole", "s_right_hole")`.
+- No type hints in game code.
+- A mode's lights (`self.light`), shows, scenes and delays end with it. Don't
+  clean them up by hand.
+- Numbers have names at the top of the file (`LASTS = 15`), and a mode's
+  docstring says its rule as you'd tell a player.
+- One argument per line, with a trailing comma, once a call doesn't fit on one
+  line. A blank line between the steps of a function. Lines of 100 at most.
+
+## Specs
+
+- Every rule has one, in `tests/`, a file for each feature: `describe_` and
+  `it_` functions that take `game`.
+- `expect(...)` only, never a bare `assert`.
+- Fix what chance picks with `game.random(...)`. Game code picks with
+  `self.machine.random`.
+
+## Grand Prix
+
+- **The numbers of a pair are sides: 1 is left, 2 is right,** for switches, coils
+  and lights alike (`s_slingshot1`, `c_slingshot1`). If a side is wrong on the
+  machine, it's the number in the config.
+- **The rules are written down twice, so change both:** `docs/how-to-play.md` for
+  players, and `docs/modes/` for how each one works.
+- Four legacy OPP boards and a CobraPin run it, and a board of its own the score
+  displays (`modes/score_displays/`). Other modes put things on those with
+  `self.machine.modes["score_displays"].show(...)`.
+- What came from MPF, and what's left out, is in `MIGRATION.md`.
+- The `bin/`, `debug/`, `misc/` and `web/` folders are from before vukery.

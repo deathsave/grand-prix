@@ -1,7 +1,7 @@
 """The multiballs: what lights them, how they take turns, and their shots."""
 
 import pytest
-from playing import drop_in, flashes, lap, looping, lose_ball, racing
+from playing import drop_in, lap, looping, racing
 from vukery.testing import expect
 
 
@@ -25,16 +25,16 @@ def describe_the_multiball_target():
         for _ in range(10):
             lap(game)
             game.advance(16)                      # too slow for 2X
-        expect(game.player.grooveline_counter_count).to_equal(10)
-        expect(flashes(game, "l_multiball")).to_be_true()
+        expect(game.player.grooveline_chain).to_equal(10)
+        expect(game).to_be_flashing("l_multiball")
         game.switch("s_target_multiball")
         expect(game.mode("grooveline")).to_be_running()
-        expect(game.player.grooveline_counter_count).to_equal(0)
-        expect(flashes(game, "l_multiball")).to_be_true()      # it's one of the shots
+        expect(game.player.grooveline_chain).to_equal(0)
+        expect(game).to_be_flashing("l_multiball")      # it's one of the shots
 
     def it_keeps_what_is_lit_through_the_pit(game):
         racing(game)
-        game.player.grooveline_counter_count = 10
+        game.player.grooveline_chain = 10
         game.post("pit_required_fuel")
         game.switch("s_target_multiball")
         expect(game.mode("grooveline")).to_be_stopped()
@@ -44,8 +44,8 @@ def describe_the_multiball_target():
 
     def it_plays_luxury_first_then_grooveline(game):
         racing(game)
-        game.player.luxury_counter_count = 10
-        game.player.grooveline_counter_count = 10
+        game.player.luxury_chain = 10
+        game.player.grooveline_chain = 10
         game.switch("s_target_multiball")
         expect(game.mode("luxury")).to_be_running()
         expect(game.mode("grooveline")).to_be_stopped()
@@ -58,7 +58,7 @@ def describe_the_multiball_target():
 
     def it_plays_luxury_once(game):
         racing(game)
-        game.player.luxury_counter_count = 10
+        game.player.luxury_chain = 10
         game.player.is_luxury_played = 1
         game.switch("s_target_multiball")
         expect(game.mode("luxury")).to_be_stopped()
@@ -69,7 +69,7 @@ def describe_every_multiball():
     def it_ends_with_one_ball_left(game, name):
         balls = 3 if name == "grand_prix" else 2
         _start(game, name, balls)
-        expect(looping(game)).not_to_contain("blinding_lights")
+        expect(game).not_to_be_playing("blinding_lights")
         for _ in range(balls - 1):
             game.drain()
         expect(game.mode(name)).to_be_stopped()
@@ -77,7 +77,7 @@ def describe_every_multiball():
         expect(game.machine.game.balls_in_play).to_equal(1)
         expect(game.player.ball).to_equal(1)
         game.advance(7)
-        expect(looping(game)).to_contain("blinding_lights")
+        expect(game).to_be_playing("blinding_lights")
 
     def it_gives_balls_back_at_first(game):
         racing(game)
@@ -280,7 +280,7 @@ def describe_red_line():
         racing(game)
         for name in ("grooveline", "luxury", "grand_prix"):
             setattr(game.player, f"is_{name}_played", 1)
-        expect(flashes(game, "l_multiball")).to_be_true()
+        expect(game).to_be_flashing("l_multiball")
         game.switch("s_hole_grand")
         game.advance(5)
         expect(game.mode("red_line")).to_be_running()
@@ -291,9 +291,9 @@ def describe_red_line():
     def it_takes_three_balls_and_no_music(game):
         _red_line(game)
         expect(game.machine.game.balls_in_play).to_equal(3)
-        expect(looping(game)).to_contain("red_line_heartbeat")
+        expect(game).to_be_playing("red_line_heartbeat")
         expect([s for s in looping(game) if s.startswith("at_the_track")]).to_equal([])
-        expect(looping(game)).not_to_contain("blinding_lights")
+        expect(game).not_to_be_playing("blinding_lights")
 
     def it_revs_on_every_switch_and_drains(game):
         _red_line(game)
@@ -308,7 +308,7 @@ def describe_red_line():
         _red_line(game)
         _rev_up(game)
         expect(game.screen()).to_contain("SHIFT!")
-        expect(flashes(game, "l_backbox_match50")).to_be_true()
+        expect(game).to_be_flashing("l_backbox_match50")
         before = game.player.score
         game.switch("s_slingshot1")
         game.switch("s_spinner")
@@ -323,7 +323,7 @@ def describe_red_line():
         expect(game.player.shift_count).to_equal(1)
         expect(game.lights("l_signal1")).to_be_on()
         expect(game.lights("l_signal2")).to_be_off()
-        expect(looping(game)).not_to_contain("red_line_drums")
+        expect(game).not_to_be_playing("red_line_drums")
 
     def it_breathes_louder_until_the_shift(game):
         def breathing():
@@ -352,7 +352,7 @@ def describe_red_line():
         _red_line(game)
         game.switch("s_slingshot1", times=250)
         game.advance(120)
-        expect(looping(game)).to_contain("red_line_breathing")
+        expect(game).to_be_playing("red_line_breathing")
 
     def it_ends_in_the_checkered_flag(game):
         _red_line(game)
@@ -392,7 +392,7 @@ def describe_red_line():
         game.machine.multiballs["red_line"].stop()
         game.drain(2)
         game.player.extra_balls = 0       # a replay's
-        lose_ball(game)
+        game.drain(saves=False)
         expect(game.scene()).to_equal("results_board")
         game.advance(20)
         expect(game.player.ball).to_equal(2)

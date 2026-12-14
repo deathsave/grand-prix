@@ -6,7 +6,6 @@ show follows.
 
 import re
 from dataclasses import dataclass
-from typing import Any
 
 # these mean something between games too, so the show leaves them alone
 NOT_IN_THE_SHOW = {
@@ -28,7 +27,7 @@ class Lamp:
     number: int
 
 
-def lamps(machine: Any) -> list[Lamp]:
+def lamps(machine):
     dashboard = machine.config.section("dashboard")
     backbox = dashboard["backbox"]
     places = dashboard["playfield"] | backbox
@@ -42,11 +41,11 @@ def lamps(machine: Any) -> list[Lamp]:
 
 
 def _lamp(
-    name: str,
-    place: tuple[float, float],
-    in_color: bool,
-    in_backbox: bool,
-) -> Lamp:
+    name,
+    place,
+    in_color,
+    in_backbox,
+):
     x, y = place
 
     numbered = re.fullmatch(r"l_(.*?)_?(\d+)", name)

@@ -4,14 +4,11 @@ Each blinking insert is a jackpot. The sixth is the super jackpot instead, and e
 It's played once a game.
 """
 
-from typing import Any
-
 from vukery import Multiball, Score, on
 from vukery.shows import flash, lit, unlit
 
-from ..multiballs.base import MultiballMode
-from ..multiballs.running import is_running
-from ..pit.theme import PURPLE
+from ..shared.multiballs import MultiballMode
+from ..shared.theme import PURPLE
 from .scenes import luxury, luxury_jackpot, luxury_super_jackpot
 from .shows import collected
 
@@ -43,8 +40,8 @@ class Luxury(MultiballMode):
     # the shots only pay their jackpots
     scoring = dict.fromkeys(SHOTS, Score(0, block=True))
 
-    def mode_start(self, **_: Any) -> None:
-        self.collected: set[str] = set()
+    def mode_start(self):
+        self.collected = set()
         super().mode_start()
         self.play_sound("luxury_start")
         self.play_sound("luxury_starting")             # the voice track waits for the first to end
@@ -53,35 +50,12 @@ class Luxury(MultiballMode):
         for insert in SHOTS.values():
             self.play_show(flash(insert, every=1), key=insert, priority=20)
 
-    @on.switch("s_target_bonus")
-    def bonus_target(self) -> None:
-        self.collect("s_target_bonus")
-
-    @on.switch("s_hole_prix")
-    def oil_slick(self) -> None:
-        self.collect("s_hole_prix")
-
-    @on.switch("s_spinner")
-    def spinner(self) -> None:
-        self.collect("s_spinner")
-
-    @on.switch("s_grooveline")
-    def grooveline_lane(self) -> None:
-        self.collect("s_grooveline")
-
-    @on.switch("s_hole_grand")
-    def pot_hole(self) -> None:
-        self.collect("s_hole_grand")
-
-    @on.switch("s_target_save")
-    def save_target(self) -> None:
-        self.collect("s_target_save")
-
-    def collect(self, shot: str) -> None:
-        if shot in self.collected:
+    @on.switch(*SHOTS)
+    def collect(self, switch):
+        if switch in self.collected:
             return
-        self.collected.add(shot)
-        insert = SHOTS[shot]
+        self.collected.add(switch)
+        insert = SHOTS[switch]
         self.play_show(collected(insert), key=insert, priority=20)
         self.play_sound("cash_register")
 
@@ -92,7 +66,7 @@ class Luxury(MultiballMode):
         else:
             self.complete()
 
-    def complete(self) -> None:
+    def complete(self):
         self.multiball.stop()                          # no more ball save
         self.score(SUPER_JACKPOT, "luxury_super_jackpot")
         self.player.is_luxury_super = 1
@@ -101,11 +75,11 @@ class Luxury(MultiballMode):
         self.delay("finished", FINISHED_AFTER, lambda: self.post("luxury_finished"))
 
     @on.event("super_jackpot_callout_stopped")
-    def say_completed(self, **_: Any) -> None:
+    def say_completed(self):
         if len(self.collected) == len(SHOTS):          # not another multiball's
             self.play_sound("luxury_completed")
 
     @on.event("sw_tag_pops")
-    def coins(self, **_: Any) -> None:
-        if not is_running(self.machine, "backfire"):   # which has its own sound
+    def coins(self):
+        if not self.is_running("backfire"):   # which has its own sound
             self.play_sound("coins")

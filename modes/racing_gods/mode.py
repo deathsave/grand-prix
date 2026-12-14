@@ -4,13 +4,11 @@ Usually something wears out. One time in five they're kind. Now and then there's
 rarely it's plain bad luck, which kills the flippers.
 """
 
-from typing import Any
-
 from vukery import BallSave, Mode, on
 from vukery.shows import lit
 
-from ..multiballs.running import multiball_running
-from ..pit.theme import RED
+from ..shared.multiballs import MULTIBALLS
+from ..shared.theme import RED
 
 EVERY = 3                     # times around
 SPONSOR_MONEY = 25000
@@ -51,43 +49,43 @@ class RacingGods(Mode):
     )
 
     @on.event("went_around")
-    def decide(self, times: int = 0, **_: Any) -> None:
+    def decide(self, times=0):
         if times % EVERY == 0:
             self.post(self.machine.random.choice(DRAW))
 
     # --- their kindnesses. Slipstream's multiplier is the multiplier mode's
 
     @on.event("green_flag_smooth_sailing")
-    def smooth_sailing(self, **_: Any) -> None:
+    def smooth_sailing(self):
         self.play_sound("smooth_sailing")
 
     @on.event("racing_gods_safety_car")
-    def safety_car(self, **_: Any) -> None:
+    def safety_car(self):
         self.ball_save.enable()
         self.play_sound("racing_gods_safety_car")
 
     @on.event("racing_gods_sponsor")
-    def sponsor(self, **_: Any) -> None:
+    def sponsor(self):
         self.play_sound("racing_gods_sponsor")
         self.play_sound("cash_register")
 
     @on.event("racing_gods_slipstream")
-    def slipstream(self, **_: Any) -> None:
+    def slipstream(self):
         self.play_sound("racing_gods_slipstream")
 
     @on.event("racing_gods_lucky_charm")
-    def lucky_charm(self, **_: Any) -> None:
+    def lucky_charm(self):
         self.player.is_outlane_save_lit = 1
         self.play_sound("racing_gods_lucky_charm")
 
     # --- their wrath
 
     @on.event("green_flag_under_red")
-    def wreck(self, **_: Any) -> None:
-        if not multiball_running(self.machine):
+    def wreck(self):
+        if not self.is_running(*MULTIBALLS):
             self.post("red_flag")
 
     @on.event("green_flag_bad_luck")             # the flippers die on it too (coils.yaml)
-    def bad_luck(self, **_: Any) -> None:
+    def bad_luck(self):
         self.play_sound(self.machine.random.choice(BAD_LUCK))
         self.play_show(lit("tag_rgb", RED), priority=10000)

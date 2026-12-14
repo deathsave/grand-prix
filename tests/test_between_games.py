@@ -3,7 +3,7 @@
 import pytest
 from vukery.testing import expect
 
-from modes.tips.tips import TIPS
+from modes.shared.tips import TIPS
 
 
 def _typed(game):

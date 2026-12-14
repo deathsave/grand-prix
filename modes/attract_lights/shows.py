@@ -3,17 +3,16 @@
 from vukery.shows import show, step
 
 from .acts import ACTS
-from .colors import ON, Color, dim
-from .lamps import Lamp
+from .colors import ON, dim
 
 FRAMES = 10                   # a second: more is more serial traffic than the boards need
 COLOR_STEP = 16               # coarse colors, so a slow fade isn't a change every frame
 
 
 @show
-def attract(lamps: list[Lamp]):
-    showing: dict[str, str] = {}
-    changes: dict[str, str] = {}
+def attract(lamps):
+    showing = {}
+    changes = {}
     frames = 0                # since the last change
 
     for seconds, act in ACTS:
@@ -30,7 +29,7 @@ def attract(lamps: list[Lamp]):
     yield step(frames / FRAMES, lights=changes)
 
 
-def shown(lamp: Lamp, color: Color) -> str:
+def shown(lamp, color):
     """What a lamp can do with a color: an LED shows it, the others are on from half of it."""
     if not lamp.in_color:
         return "on" if max(color) >= 0.5 else "off"

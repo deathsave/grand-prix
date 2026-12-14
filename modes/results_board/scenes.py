@@ -2,7 +2,7 @@
 
 from vukery.media.scenes import Image, Scene, Text, scene
 
-from ..pit.theme import CYAN, DIMMED, GOLD, PINK, READABLE, WHITE
+from ..shared.theme import CYAN, DIMMED, GOLD, PINK, READABLE, WHITE
 
 LEFT, RIGHT = 0.06, 0.94
 
@@ -30,7 +30,7 @@ def results_board():
     )
 
 
-def _row(row: int) -> tuple[Text, Text]:
+def _row(row):
     y = 0.81 - 0.13 * row
     label = f"{{results_board.label{row}}}"
     points = f"{{results_board.points{row}}}"

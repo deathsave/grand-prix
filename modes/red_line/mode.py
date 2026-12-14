@@ -14,13 +14,11 @@ gets a little louder with every switch that gets the driver closer to a shift, a
 after it. Green Flag keeps its sounds to itself while this runs.
 """
 
-from typing import Any
-
 from vukery import Award, Multiball, Score, on
 from vukery.shows import flash
 
-from ..multiballs.base import MultiballMode
-from ..pit.theme import RED
+from ..shared.multiballs import MultiballMode
+from ..shared.theme import RED
 from .scenes import red_line, red_line_jackpot, red_line_super_jackpot
 
 JACKPOT = 250000              # x the gear
@@ -37,7 +35,6 @@ FINAL_RUN = {
     "s_hole_grand": "l_grand1",
     "s_hole_prix": "l_prix4",
 }
-KEY = "red_line"
 
 # The heartbeat's loop: six beats, each a lub and then a lighter dub
 BEAT_EVERY = 1.4286
@@ -71,7 +68,7 @@ SWITCHES = (
 )
 
 
-def at_the_red_line(points: int) -> Score:
+def at_the_red_line(points):
     """Only this many points at the red line. Below it, whatever the race pays."""
     return Score(
         lambda mode: points if mode.at_red_line else 0,
@@ -96,12 +93,12 @@ class RedLine(MultiballMode):
         "red_line_shift": Award(shift_count=1),
     }
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.gear = 1
         self.tach = 0
         self.at_red_line = False
-        self.run: set[str] = set()                     # the final run's shots made
-        self.blinking: set[str] = set()
+        self.run = set()                               # the final run's shots made
+        self.blinking = set()
 
         super().mode_start()
         self.publish(shift="")
@@ -110,19 +107,14 @@ class RedLine(MultiballMode):
         for sound in ("red_line_heartbeat", "red_line_at_the_track"):
             self.play_sound(sound, loops=-1)
 
-        self.started_at = self.machine.clock.now()
+        self.started_at = self.machine.now()
         self.next_beat(0)
-        self.delay("drain", DRAINS_EVERY, self.drain)
+        self.every("drain", DRAINS_EVERY, self.drain)
         self.update_lights()
-
-    def mode_stop(self, **_: Any) -> None:
-        super().mode_stop()
-        for light in [*TACH, *GEARS, SHIFT_LIGHT, *FINAL_RUN.values()]:
-            self.machine.lights[light].remove(KEY)
 
     # after the scoring: what a switch pays is what was lit when it was hit
     @on.switch("race_switches", priority=-1)
-    def hit(self, switch: str) -> None:
+    def hit(self, switch):
         if self.gear == TOP_GEAR:
             self.final_run(switch)
         elif self.at_red_line and switch == SHIFT:
@@ -136,7 +128,7 @@ class RedLine(MultiballMode):
 
     # --- the tach
 
-    def rev(self) -> None:
+    def rev(self):
         self.tach += 1
         self.breathe(self.steps + 1)
         self.play_sound("rev")
@@ -149,15 +141,14 @@ class RedLine(MultiballMode):
         self.play_sound("red_line_drums", loops=-1)
         self.post("red_line_redline", gear=self.gear)
 
-    def drain(self) -> None:
+    def drain(self):
         if self.tach and not self.at_red_line and self.gear < TOP_GEAR:
             self.tach -= 1
             self.update_lights()
-        self.delay("drain", DRAINS_EVERY, self.drain)
 
     # --- the gears
 
-    def shift(self) -> None:
+    def shift(self):
         self.at_red_line = False
         self.publish(shift="")
         self.stop_sound("red_line_drums")
@@ -176,7 +167,7 @@ class RedLine(MultiballMode):
             self.run = set()
             self.post("red_line_final_run")
 
-    def final_run(self, switch: str) -> None:
+    def final_run(self, switch):
         self.play_sound("rev")
         self.post("red_line_rev", tach=len(TACH))
         if switch in FINAL_RUN and switch not in self.run:
@@ -185,7 +176,7 @@ class RedLine(MultiballMode):
         if len(self.run) == len(FINAL_RUN):
             self.checkered_flag()
 
-    def checkered_flag(self) -> None:
+    def checkered_flag(self):
         self.score(CHECKERED_FLAG, "red_line_checkered_flag")
         self.player.is_red_line_super = 1
         self.post("red_line_checkered_flag")           # the multiplier steps up
@@ -198,7 +189,7 @@ class RedLine(MultiballMode):
 
     # --- the breathing
 
-    def breathe(self, steps: int) -> None:
+    def breathe(self, steps):
         """As loud as it is this many steps after a shift. The tach losing one doesn't calm it."""
         self.steps = steps
         volume = min(BREATHING + LOUDER_BY * steps, 1.0)
@@ -206,37 +197,36 @@ class RedLine(MultiballMode):
 
     # --- the heartbeat, in the shaker
 
-    def next_beat(self, beat: int) -> None:
+    def next_beat(self, beat):
         """Timed from the start, so it stays with the sound."""
         lub_at = self.started_at + FIRST_LUB + beat * BEAT_EVERY
-        wait = lub_at - self.machine.clock.now()
+        wait = lub_at - self.machine.now()
         self.delay("lub", wait, lambda: self.lub(beat))
 
-    def lub(self, beat: int) -> None:
+    def lub(self, beat):
         self.machine.coils["c_shaker_motor"].pulse(LUB_MS)
         self.delay("dub", DUB_AFTER, self.dub)
         self.next_beat(beat + 1)
 
-    def dub(self) -> None:
+    def dub(self):
         self.machine.coils["c_shaker_motor"].pulse(DUB_MS)
 
     # --- the lights
 
-    def update_lights(self) -> None:
+    def update_lights(self):
         final = self.gear == TOP_GEAR
         revs = len(TACH) if final else self.tach
         for number, light in enumerate(TACH):
-            self.light(light, on=number < revs, blinking=self.at_red_line)
+            self.show_light(light, on=number < revs, blinking=self.at_red_line)
         for number, light in enumerate(GEARS):
-            self.light(light, on=number < self.gear - 1)
+            self.show_light(light, on=number < self.gear - 1)
 
-        self.light(SHIFT_LIGHT, on=False, blinking=self.at_red_line)
+        self.show_light(SHIFT_LIGHT, on=False, blinking=self.at_red_line)
         for switch, light in FINAL_RUN.items():
             made = switch in self.run
-            self.light(light, on=final and made, blinking=final and not made)
+            self.show_light(light, on=final and made, blinking=final and not made)
 
-    def light(self, name: str, on: bool, blinking: bool = False) -> None:
-        lamp = self.machine.lights[name]
+    def show_light(self, name, on, blinking=False):
         if blinking:
             if name in self.blinking:
                 return                                 # in step, not from the start again
@@ -247,7 +237,4 @@ class RedLine(MultiballMode):
         if name in self.blinking:
             self.blinking.discard(name)
             self.stop_show(name)
-        if on:
-            lamp.on(priority=self.priority + 10, key=KEY)
-        else:
-            lamp.off(priority=self.priority + 10, key=KEY)
+        self.light(name, "on" if on else "off", priority=10)

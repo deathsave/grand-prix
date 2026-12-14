@@ -5,7 +5,7 @@ from vukery.modes import Bonus, Entry
 
 class GrandPrixBonus(Bonus):
     entries = (
-        Entry("bonus_luxury", 10000, player_variable="luxury_counter_count"),
+        Entry("bonus_luxury", 10000, player_variable="luxury_chain"),
         Entry("bonus_laps", 1000, player_variable="lap_count"),
         Entry("bonus_multiballs", 10000, player_variable="multiballs_played"),
         Entry("bonus_supers", 30000, player_variable="multiballs_completed"),

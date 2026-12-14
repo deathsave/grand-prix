@@ -2,7 +2,8 @@
 
 from vukery.media.scenes import Image, Scene, Text, Video, scene
 
-from ..pit.theme import CYAN, DIMMED, PINK, READABLE, WHITE
+from ..shared.theme import CYAN, PINK, READABLE, WHITE
+from ..shared.tip_pages import evil_tip_page, tip_page
 
 
 @scene
@@ -36,14 +37,14 @@ def splash():
     )
 
 
-def _place(place: str, y: float) -> Text:
+def _place(place, y):
     """1st place is the score table's second: the Grand Champion is over it."""
     entry = f"high_score.score{int(place[0]) + 1}"
     words = f"{place}: {{{entry}_name}} ({{{entry}_value:,}})"
     return Text(words, x=0.03, y=y, size=0.058, color=WHITE, anchor="left", font=READABLE)
 
 
-def _champ(label: str, champ: str, y: float) -> tuple[Text, Text]:
+def _champ(label, champ, y):
     words = f"{{tips.{champ}}}"           # the mode says who, or that nobody is
     return (
         Text(label, x=0.03, y=y, size=0.042, color=PINK, anchor="left", font=READABLE),
@@ -59,47 +60,3 @@ def tip():
 @scene
 def evil_tip():
     return evil_tip_page("tips")
-
-
-def tip_page(mode: str) -> Scene:
-    """A tip, with the words, color and picture that ``mode`` publishes."""
-    return _tip(mode, _header(PINK), _title(mode))
-
-
-def evil_tip_page(mode: str) -> Scene:
-    """Pure Evil's flashes."""
-    header = _header(WHITE).blinks(every=0.125)
-    return _tip(mode, header, _title(mode).blinks(every=0.125))
-
-
-def _header(color: str) -> Text:
-    return Text("Pit Crew Tip", x=0.05, y=0.88, size=0.067, color=color, anchor="left")
-
-
-def _title(mode: str) -> Text:
-    return Text(
-        f"{{{mode}.title}}",
-        x=0.05,
-        y=0.74,
-        size=0.125,
-        color=f"{{{mode}.color}}",
-        anchor="left",
-    )
-
-
-def _tip(mode: str, header: Text, title: Text) -> Scene:
-    lines = [
-        Text(
-            f"{{{mode}.line{number}}}",
-            x=0.05,
-            y=0.65 - 0.11 * number,
-            size=0.046,
-            color=WHITE,
-            anchor="left",
-            font=READABLE,
-        )
-        for number in (1, 2, 3, 4)
-    ]
-    dimmed = Scene(background=DIMMED)
-
-    return Scene(Image(f"{{{mode}.picture}}"), dimmed.placed(), header, title, *lines)

@@ -5,13 +5,10 @@ puts a PRIX light out, and the hole lights them all again. That lights the extra
 inlane. One a game.
 """
 
-from typing import Any
-
 from vukery import Mode, on
 from vukery.shows import flash, lit
 
-from ..green_flag.chains import empty, is_full, step
-from ..multiballs.running import is_running
+from ..shared.chains import empty, is_full, step
 from .scenes import extra_ball, extra_ball_collected
 
 LIT_FOR = 10                  # seconds on the display
@@ -28,13 +25,13 @@ class Awareness(Mode):
         "is_extra_ball_collected": 0,     # one a game
     }
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.show_lit()
 
     # before Green Flag lights the last letter of PRIX: that hit isn't awareness yet
     @on.switch("s_target_bonus")
-    def target(self) -> None:
-        racing = is_running(self.machine, "green_flag")
+    def target(self):
+        racing = self.is_running("green_flag")
         if not racing or not is_full(self.player, "prix"):
             return
         if not step(self.player, "awareness"):
@@ -47,16 +44,15 @@ class Awareness(Mode):
         self.post("extra_ball_awareness_lit")
         self.play_sound("extra_ball_lit", delay=2)
         self.show_lit()
-        self.show_scene(extra_ball)
-        self.delay("scene", LIT_FOR, lambda: self.remove_scene(extra_ball))
+        self.show_scene(extra_ball, seconds=LIT_FOR)
 
     @on.switch("s_hole_prix")
     @on.event("mode_grand_prix_started")
-    def fell_in(self, **_: Any) -> None:
+    def fell_in(self):
         empty(self.player, "awareness")
 
     @on.switch("s_inlane2")
-    def collect(self) -> None:
+    def collect(self):
         if not self.player.is_extra_ball_lit:
             return
         self.player.is_extra_ball_lit = 0
@@ -65,16 +61,11 @@ class Awareness(Mode):
         self.post("extra_ball_awarded")
         self.play_sound("extra_ball")
         self.show_lit()
-        self.show_collected()
 
-    def show_collected(self) -> None:
-        """It replaces the lit one, if that's still up."""
-        self.cancel_delay("scene")
-        self.remove_scene(extra_ball)
-        self.show_scene(extra_ball_collected)
-        self.delay("scene", COLLECTED_FOR, lambda: self.remove_scene(extra_ball_collected))
+        self.remove_scene(extra_ball)             # if it's still up
+        self.show_scene(extra_ball_collected, seconds=COLLECTED_FOR)
 
-    def show_lit(self) -> None:
+    def show_lit(self):
         if self.player.is_extra_ball_lit:
             self.play_show(lit("l_outlane_top2"))
             self.play_show(flash("tag_lights_prix"))

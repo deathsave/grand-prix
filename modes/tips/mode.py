@@ -6,12 +6,11 @@ flipper's side. A tip's words come up one at a time, as if someone were typing t
 """
 
 import re
-from typing import Any
 
 from vukery import Mode, on
 
+from ..shared.tips import TIPS
 from .scenes import death_save, evil_tip, splash, tip
-from .tips import TIPS, Tip
 
 DEATH_SAVE_FOR = 12           # the animation's 10 seconds, and a look at the last of it
 SPLASH_FOR = 15
@@ -27,28 +26,27 @@ class Tips(Mode):
     start_on = "mode_attract_started"
     stop_on = "mode_attract_will_stop"
     game_mode = False         # it runs between games
-    stop_on_ball_end = False
     scenes = (death_save, splash, tip, evil_tip)
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.page = 0         # 0 is the splash, then a page for each tip
         self.show_scene(death_save)
         self.delay("page", DEATH_SAVE_FOR, self.show_page)
 
     @on.event("sw_right_flipper")
-    def next_page(self, **_: Any) -> None:
+    def next_page(self):
         self.turn(1)
 
     @on.event("sw_left_flipper")
-    def last_page(self, **_: Any) -> None:
+    def last_page(self):
         self.turn(-1)
 
-    def turn(self, pages: int) -> None:
+    def turn(self, pages):
         self.page = (self.page + pages) % (1 + len(TIPS))
         self.play_sound("whoosh")
         self.show_page(enters="right" if pages > 0 else "left")
 
-    def show_page(self, enters: str | None = None) -> None:
+    def show_page(self, enters=None):
         self.cancel_delay("word")
         if self.page == 0:
             self.publish(
@@ -62,7 +60,7 @@ class Tips(Mode):
         seconds = TIP_FOR if self.page else SPLASH_FOR
         self.delay("page", seconds, self.next_page)
 
-    def champ(self, category: str, unit: str) -> str:
+    def champ(self, category, unit):
         table = self.machine.modes["high_score"].tables[category]
         if not table:
             return "Nobody yet"
@@ -70,7 +68,7 @@ class Tips(Mode):
         name, count = table[0]
         return f"{name}: {count} {unit}"
 
-    def show_tip(self, shown: Tip, enters: str | None) -> None:
+    def show_tip(self, shown, enters):
         # shown first, so the tip that's leaving keeps its own words
         self.only(evil_tip if shown.is_evil else tip, enters)
         texts = dict.fromkeys(TEXTS, "")
@@ -80,13 +78,13 @@ class Tips(Mode):
         self.to_type = list(zip(TEXTS, words, strict=False))
         self.type_word(1)
 
-    def only(self, scene: Any, enters: str | None) -> None:
+    def only(self, scene, enters):
         self.show_scene(scene, enters=enters)
         for other in self.scenes:
             if other is not scene:
                 self.remove_scene(other)
 
-    def type_word(self, count: int) -> None:
+    def type_word(self, count):
         """Show the first ``count`` words of the line being typed, then go on to the next word."""
         name, text = self.to_type[0]
         words = re.findall(r"\s*\S+", text)           # with the spaces before them: indents stay
@@ -100,7 +98,7 @@ class Tips(Mode):
         if self.to_type:
             self.delay("word", LINE_AFTER, lambda: self.type_word(1))
 
-    def replay(self) -> dict[str, str]:
+    def replay(self):
         """What the Replay tip says: the score to beat now, and what it's worth."""
         free_play = self.machine.settings.get("free_play")
         return {

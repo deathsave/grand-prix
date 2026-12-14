@@ -2,7 +2,7 @@
 
 from vukery.media.scenes import scene
 
-from ..pit.scenes import mode_slide
+from ..shared.scenes import mode_slide
 
 
 @scene

@@ -2,7 +2,7 @@
 
 from itertools import pairwise
 
-from playing import in_the_pit, looping, lose_ball, plunge
+from playing import in_the_pit, plunge
 from vukery.testing import expect
 
 
@@ -30,15 +30,15 @@ def describe_the_bonus():
         for name, value in earned.items():
             setattr(game.player, name, value)
         before = game.player.score
-        lose_ball(game)
+        game.drain(saves=False)
         return before
 
     def it_puts_up_a_line_for_each_thing_earned(game):
-        _drain(game, luxury_counter_count=3, lap_count=7, is_grooveline_played=1)
+        _drain(game, luxury_chain=3, lap_count=7, is_grooveline_played=1)
         expect(game.scene()).to_equal("results_board")
         expect(game).to_have_played("bonus")
-        expect(looping(game)).to_contain("pit_ambience")
-        expect(looping(game)).not_to_contain("engine_pace")
+        expect(game).to_be_playing("pit_ambience")
+        expect(game).not_to_be_playing("engine_pace")
 
         game.advance(13)
         board = ["Luxury  x3", "30,000", "Laps  x7", "7,000", "Multiballs  x1", "10,000"]
@@ -56,7 +56,7 @@ def describe_the_bonus():
         expect(game.player.ball).to_equal(2)
 
     def it_counts_the_luxury_inserts_out(game):
-        _drain(game, luxury_counter_count=3)
+        _drain(game, luxury_chain=3)
         game.advance(3.5)
         expect(game.lights("l_bonus03")).to_be_off()
         expect(game.lights("l_bonus02")).to_be_on()
@@ -64,7 +64,7 @@ def describe_the_bonus():
         expect(game.lights("l_bonus02")).to_be_off()
 
     def it_beats_five_chimes_and_a_breath_for_each_insert(game):
-        _drain(game, luxury_counter_count=3)
+        _drain(game, luxury_chain=3)
         hits = _chimes(game)
         game.advance(8)
         waits = [round(after - before, 2) for before, after in pairwise(hits)]
@@ -72,7 +72,7 @@ def describe_the_bonus():
         expect(waits).to_equal((beat * 3)[:-1])
 
     def it_counts_every_insert_out(game):
-        _drain(game, luxury_counter_count=10)
+        _drain(game, luxury_chain=10)
         hits = _chimes(game)
         game.advance(12.9)                  # until just before the next ball
         expect(len(hits)).to_equal(5 * 10)
@@ -80,7 +80,7 @@ def describe_the_bonus():
         expect(game.player.ball).to_equal(2)
 
     def it_goes_on_at_once_with_both_flippers_once_the_totals_up(game):
-        _drain(game, luxury_counter_count=10)
+        _drain(game, luxury_chain=10)
         game.advance(9)
         expect(game.screen()).to_contain("Total")
         game.switch("s_flipper1", "s_flipper2", state="active")
@@ -106,7 +106,7 @@ def describe_the_bonus():
         game.settle()
         plunge(game)
         game.advance(8)
-        lose_ball(game)
+        game.drain(saves=False)
         expect([text for text in game.screen() if text]).to_equal(["End of Ball Bonus"])
 
 

@@ -3,8 +3,6 @@ then the total. The Luxury inserts go out one a second to the chimes, as the 197
 and the bonus isn't over until the last one's out.
 """
 
-from typing import Any
-
 from vukery import Mode, on
 
 from .scenes import results_board
@@ -24,7 +22,7 @@ class ResultsBoard(Mode):
     stop_on_ball_end = False  # it runs once the ball's modes have stopped
     scenes = (results_board,)
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.rows = 0
         self.totaled = False
         self.in_a_hurry = False
@@ -33,33 +31,33 @@ class ResultsBoard(Mode):
         self.play_sound("pit_ambience", volume=0.6, loops=-1)
         self.play_sound("bonus")
 
-    def mode_stop(self, **_: Any) -> None:
+    def mode_stop(self):
         self.stop_sound("pit_ambience")
         blank = {f"label{row}": "" for row in range(1, ROWS + 1)}
         blank |= {f"points{row}": "" for row in range(1, ROWS + 1)}
         self.publish(total_label="", total="", **blank)
 
     @on.event("bonus_luxury")
-    def luxury(self, score: int, hits: int, **_: Any) -> None:
+    def luxury(self, score, hits):
         self.add_row("Luxury", score, hits)
         self.play_show(luxury_countdown(hits), loops=0)
         self.last_insert_at = self.machine.now() + hits      # one a second
 
     @on.event("bonus_laps")
-    def laps(self, score: int, hits: int, **_: Any) -> None:
+    def laps(self, score, hits):
         self.add_row("Laps", score, hits)
         self.play_sound("bonus_laps")
 
     @on.event("bonus_multiballs")
-    def multiballs(self, score: int, hits: int, **_: Any) -> None:
+    def multiballs(self, score, hits):
         self.add_row("Multiballs", score, hits)
 
     @on.event("bonus_supers")
-    def supers(self, score: int, hits: int, **_: Any) -> None:
+    def supers(self, score, hits):
         self.add_row("Super Jackpots", score, hits)
 
     @on.event("bonus_total")
-    def total(self, score: int, **_: Any) -> None:
+    def total(self, score):
         self.publish(total_label="Total")
         self.count_up("total", score)
         self.play_sound("start")
@@ -70,22 +68,22 @@ class ResultsBoard(Mode):
         self.delay("done", seconds, self.done)
 
     @on.event("flipper_cancel")
-    def hurry_up(self, **_: Any) -> None:
+    def hurry_up(self):
         self.in_a_hurry = True
         self.stop_show(luxury_countdown)
         if self.totaled:
             self.cancel_delay("done")
             self.done()
 
-    def done(self) -> None:
+    def done(self):
         self.post("results_board_done")                  # the bonus ends on it
 
-    def add_row(self, label: str, score: int, hits: int) -> None:
+    def add_row(self, label, score, hits):
         self.rows += 1
         self.publish(**{f"label{self.rows}": f"{label}  x{hits}"})
         self.count_up(f"points{self.rows}", score)
 
-    def count_up(self, name: str, score: int, step: int = 1) -> None:
+    def count_up(self, name, score, step=1):
         self.publish(**{name: f"{score * step // COUNT_STEPS:,}"})
         if step < COUNT_STEPS:
             self.delay(name, COUNT_EVERY, lambda: self.count_up(name, score, step + 1))

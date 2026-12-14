@@ -33,7 +33,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `sound_player.yaml`: names, player up, radio noise, quotes, the ball save callout | mode `race_radio` | and the chimes as a player joins (`chime_default`) |
 | `pit_slide` | scene `pit` | the gauges' pictures follow their levels |
 | `pit`: Tune Up, carrying green over, ball 2's green flag, the evil lap | mode `pit` | |
-| `green_flag`: laps, chains, wear and tear, the countdown, sounds | mode `green_flag` | the counters are player variables (`chains.py`), and carry across balls |
+| `green_flag`: laps, chains, wear and tear, the countdown, sounds | mode `green_flag` | the counters are player variables (`modes/shared/chains.py`), and carry across balls |
 | `random_event_player.yaml` | mode `racing_gods` | the same odds |
 | the skill shots | mode `skill_shots` | Backfire and Off the Line |
 | the multiplier, outlane save, extra ball | modes `multiplier`, `outlane_save`, `awareness` | |

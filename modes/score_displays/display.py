@@ -4,8 +4,6 @@ Several modes can have something on a display at once. Each uses its own layer, 
 shows.
 """
 
-from typing import Any
-
 DIGITS = 7
 LAYERS = (                    # lowest first
     "attract",
@@ -19,44 +17,44 @@ LAYERS = (                    # lowest first
 
 
 class ScoreDisplay:
-    def __init__(self, port: Any, number: int) -> None:
+    def __init__(self, port, number):
         self.port, self.number = port, number
-        self.layers: dict[str, tuple[str, bool]] = {}
+        self.layers = {}
         self.blank = f"3:{number}\n".encode()
         self.sent = b""               # what the board was told last
 
-    def start(self) -> None:
+    def start(self):
         """Blank, whatever the board had on."""
         self._tell(self.blank)
 
     @property
-    def text(self) -> str:
+    def text(self):
         return self._top()[0]
 
     @property
-    def is_blinking(self) -> bool:
+    def is_blinking(self):
         return self._top()[1]
 
-    def show(self, layer: str, text: str, blinking: bool = False) -> None:
+    def show(self, layer, text, blinking=False):
         """Digits and spaces, against the right. No text leaves it blank."""
         self.layers[layer] = (text, blinking)
         self._send()
 
-    def remove(self, layer: str) -> None:
+    def remove(self, layer):
         self.layers.pop(layer, None)
         self._send()
 
-    def clear(self) -> None:
+    def clear(self):
         self.layers.clear()
         self._send()
 
-    def _top(self) -> tuple[str, bool]:
+    def _top(self):
         return next(
             (self.layers[layer] for layer in reversed(LAYERS) if layer in self.layers),
             ("", False),
         )
 
-    def _send(self) -> None:
+    def _send(self):
         """Tell the board, if it's anything new: ``1:`` shows, ``2:`` blinks, ``3:`` blanks.
 
         Blank digits are spaces: with anything else in front of a number, the board shows 0.
@@ -68,6 +66,6 @@ class ScoreDisplay:
         if command != self.sent:
             self._tell(command)
 
-    def _tell(self, command: bytes) -> None:
+    def _tell(self, command):
         self.port.write(command)
         self.sent = command

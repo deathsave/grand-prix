@@ -1,7 +1,7 @@
 """Backfire Pops, Under Red and Pure Evil."""
 
 import pytest
-from playing import drop_in, in_the_pit, lap, looping, lose_ball, racing
+from playing import drop_in, in_the_pit, lap, racing
 from vukery.testing import expect
 
 
@@ -21,7 +21,7 @@ def describe_backfire_pops():
         _backfire(game)
         expect(game.mode("backfire")).to_be_running()
         expect(game.screen()).to_contain("Backfire Pops, Alright!")
-        expect(looping(game)).not_to_contain("pit_ambience")
+        expect(game).not_to_be_playing("pit_ambience")
 
     def it_needs_the_spinner(game):
         _back_to_the_pit(game)
@@ -50,7 +50,7 @@ def describe_backfire_pops():
         expect(game.mode("backfire")).to_be_running()
         game.advance(2)
         expect(game.mode("backfire")).to_be_stopped()
-        expect(looping(game)).to_contain("pit_ambience")
+        expect(game).to_be_playing("pit_ambience")
 
     def it_climbs_to_10_000_then_its_racing(game):
         _backfire(game)
@@ -62,9 +62,9 @@ def describe_backfire_pops():
         expect(game.mode("green_flag")).to_be_running()
         expect(game.mode("backfire")).to_be_stopped()
         expect(game.player.level_lube).to_equal(2)
-        expect(game.player.luxury_counter_count).to_equal(1)
+        expect(game.player.luxury_chain).to_equal(1)
         expect(game.player.multiplier).to_equal(2)
-        expect(looping(game)).not_to_contain("pit_ambience")
+        expect(game).not_to_be_playing("pit_ambience")
 
 
 def describe_under_red():
@@ -98,7 +98,7 @@ def describe_under_red():
 
     def it_doesnt_carry_over(game):
         _red_flag(game)
-        lose_ball(game)
+        game.drain(saves=False)
         expect(game.player.ball).to_equal(2)
         expect(game.mode("under_red")).to_be_stopped()
         expect(game.mode("green_flag")).to_be_stopped()
@@ -125,8 +125,8 @@ def describe_pure_evil():
     def it_shows_up_on_its_lap(game):
         _evil_lap(game)
         expect(game.mode("pure_evil")).to_be_running()
-        expect(game.machine.coils["c_disqualifier_up"].pulses).to_equal(1)
-        expect(looping(game)).to_contain("civil_siren")
+        expect(game.coils("c_disqualifier_up")).to_have_pulsed(times=1)
+        expect(game).to_be_playing("civil_siren")
 
     def it_eats_1_percent_a_second(game):
         _evil_lap(game)
@@ -141,7 +141,7 @@ def describe_pure_evil():
         game.advance(1.5)
         game.switch("s_disqualifier")
         expect(game.mode("pure_evil")).to_be_stopped()
-        expect(looping(game)).not_to_contain("civil_siren")
+        expect(game).not_to_be_playing("civil_siren")
 
     def describe_a_target_that_wont_come_up():
         @pytest.fixture

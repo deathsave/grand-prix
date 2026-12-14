@@ -1,5 +1,5 @@
 """What every multiball shares: what lights them, what starts them, and what their jackpots sound
-like. Each one is a mode of its own, built on `base.MultiballMode`.
+like. Each one is a mode of its own, built on `MultiballMode` (`shared/multiballs.py`).
 
 - **The multiball target** starts Lap of Luxury or Grooveline, once its chain is full. With both
   full it's Luxury first, then Grooveline the moment it's over.
@@ -7,13 +7,11 @@ like. Each one is a mode of its own, built on `base.MultiballMode`.
 - Grand Prix has its own way in: `grand_prix_locks`.
 """
 
-from typing import Any
-
 from vukery import Mode, on
 from vukery.shows import flash
 
-from ..green_flag.chains import empty, is_full
-from .running import MULTIBALLS, is_running, multiball_running
+from ..shared.chains import empty, is_full
+from ..shared.multiballs import MULTIBALLS
 from .shows import super_jackpot_chimes
 
 FOR_RED_LINE = ("grooveline", "luxury", "grand_prix")
@@ -33,45 +31,47 @@ class Multiballs(Mode):
         "multiballs_completed": 0,
     }
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.ball_ending = False
         self.show_ready()
 
     @on.event("ball_will_end")
-    def ball_over(self, **_: Any) -> None:
+    def ball_over(self):
         self.ball_ending = True
         self.player.multiballs_played = self.count("played")
         self.player.multiballs_completed = self.count("super")
 
-    def count(self, what: str) -> int:
+    def count(self, what):
         return sum(self.player.get(f"is_{name}_{what}") for name in MULTIBALLS)
 
     # --- what's ready
 
-    def luxury_ready(self) -> bool:     # once a game: its chain stays full, for the bonus
+    def luxury_ready(self):     # once a game: its chain stays full, for the bonus
         return is_full(self.player, "luxury") and not self.player.is_luxury_played
 
-    def grooveline_ready(self) -> bool:
+    def grooveline_ready(self):
         return is_full(self.player, "grooveline")
 
-    def red_line_ready(self) -> bool:
+    def red_line_ready(self):
         return all(self.player.get(f"is_{name}_played") for name in FOR_RED_LINE)
 
-    @on.event("player_luxury_counter_count")
-    @on.event("player_grooveline_counter_count")
-    @on.event("player_is_luxury_played")
-    @on.event("player_is_grooveline_played")
-    @on.event("player_is_grand_prix_played")
-    @on.event("mode_green_flag_started")
-    @on.event("mode_green_flag_stopped")
-    @on.event("multiball_started")
-    @on.event("multiball_stopped")
-    def show_ready(self, **_: Any) -> None:
+    @on.event(
+        "player_luxury_chain",
+        "player_grooveline_chain",
+        "player_is_luxury_played",
+        "player_is_grooveline_played",
+        "player_is_grand_prix_played",
+        "mode_green_flag_started",
+        "mode_green_flag_stopped",
+        "multiball_started",
+        "multiball_stopped",
+    )
+    def show_ready(self):
         """The multiball lamp blinks while one is ready."""
         ready = self.luxury_ready() or self.grooveline_ready() or self.red_line_ready()
-        racing = is_running(self.machine, "green_flag")
+        racing = self.is_running("green_flag")
 
-        if ready and racing and not multiball_running(self.machine):
+        if ready and racing and not self.is_running(*MULTIBALLS):
             self.play_show(flash("l_multiball", every=1))
         else:
             self.stop_show(flash)
@@ -79,8 +79,8 @@ class Multiballs(Mode):
     # --- starting them
 
     @on.switch("s_target_multiball")
-    def target(self) -> None:
-        if not is_running(self.machine, "green_flag") or multiball_running(self.machine):
+    def target(self):
+        if not self.is_running("green_flag") or self.is_running(*MULTIBALLS):
             return
         if self.luxury_ready():
             self.post("luxury_qualifier_hit")
@@ -88,77 +88,77 @@ class Multiballs(Mode):
             self.post("grooveline_qualifier_hit")
 
     @on.event("sw_tag_hole")
-    def hole(self, **_: Any) -> None:
-        if self.red_line_ready() and not multiball_running(self.machine):
+    def hole(self):
+        if self.red_line_ready() and not self.is_running(*MULTIBALLS):
             self.post("red_line_qualifier_hit")
 
     @on.event("mode_grooveline_started")
-    def play_grooveline(self, **_: Any) -> None:
+    def play_grooveline(self):
         empty(self.player, "grooveline")
         self.post("multiball_started")
 
-    @on.event("mode_luxury_started")
-    @on.event("mode_grand_prix_started")
-    @on.event("mode_red_line_started")
-    def play(self, **_: Any) -> None:
+    @on.event("mode_luxury_started", "mode_grand_prix_started", "mode_red_line_started")
+    def play(self):
         self.post("multiball_started")
 
     # --- played, and what's next
 
     @on.event("mode_grooveline_stopped")
-    def grooveline_over(self, **_: Any) -> None:
+    def grooveline_over(self):
         self.over("grooveline")
         if self.luxury_ready() and self.goes_on():
             self.post("luxury_qualifier_hit")
 
     @on.event("mode_luxury_stopped")
-    def luxury_over(self, **_: Any) -> None:
+    def luxury_over(self):
         self.over("luxury")
         if self.grooveline_ready() and self.goes_on():
             self.post("grooveline_qualifier_hit")
 
     @on.event("mode_grand_prix_stopped")
-    def grand_prix_over(self, **_: Any) -> None:
+    def grand_prix_over(self):
         self.over("grand_prix")
 
     @on.event("mode_red_line_stopped")
-    def red_line_over(self, **_: Any) -> None:
+    def red_line_over(self):
         """Back for another go at Grooveline and Grand Prix. Luxury stays played."""
         self.over("red_line")
         for name in ("grooveline", "grand_prix"):
             setattr(self.player, f"is_{name}_played", 0)
             setattr(self.player, f"is_{name}_super", 0)
 
-    def over(self, name: str) -> None:
+    def over(self, name):
         setattr(self.player, f"is_{name}_played", 1)
         self.post("multiball_stopped")
 
-    def goes_on(self) -> bool:
+    def goes_on(self):
         """The ball's still in play: it isn't ending, and the game isn't tilted."""
         game = self.machine.game
         return not self.ball_ending and game.balls_in_play > 0 and not game.tilted
 
     # --- what they sound like
 
-    @on.event("player_luxury_counter_count")
-    def luxury_lit(self, change: int = 0, **_: Any) -> None:
+    @on.event("player_luxury_chain")
+    def luxury_lit(self, change=0):
         if change > 0 and self.luxury_ready():
             self.play_sound("luxury_multiball_ready", delay=0.5)
 
-    @on.event("player_grooveline_counter_count")
-    def grooveline_lit(self, change: int = 0, **_: Any) -> None:
+    @on.event("player_grooveline_chain")
+    def grooveline_lit(self, change=0):
         if change > 0 and self.grooveline_ready():
             self.play_sound("grooveline_multiball_ready", delay=0.5)
 
-    @on.event("grooveline_super_jackpot")
-    @on.event("luxury_super_jackpot")
-    @on.event("grand_prix_super_jackpot")
-    @on.event("red_line_checkered_flag")
-    def super_jackpot(self, **_: Any) -> None:
+    @on.event(
+        "grooveline_super_jackpot",
+        "luxury_super_jackpot",
+        "grand_prix_super_jackpot",
+        "red_line_checkered_flag",
+    )
+    def super_jackpot(self):
         self.play_show(super_jackpot_chimes, loops=0)
 
     @on.event("super_jackpot_chimes_done")
-    def super_jackpot_callout(self, **_: Any) -> None:
+    def super_jackpot_callout(self):
         self.play_sound(
             "super_jackpot",
             events_when_stopped=("super_jackpot_callout_stopped",),

@@ -1,7 +1,7 @@
 """The four score displays in the backbox: the scores, and the games played with them."""
 
 import pytest
-from playing import in_lane, in_the_pit, lose_ball, racing
+from playing import in_lane, in_the_pit, racing
 from vukery.testing import expect
 
 ALL = (1, 2, 3, 4)
@@ -206,6 +206,6 @@ def describe_a_ball_that_drains():
     def it_leaves_the_score_up(game):
         in_the_pit(game)
         game.player.score = 1230
-        lose_ball(game)
+        game.drain(saves=False)
         game.advance(15)
         expect(int(shown(game)[0]) >= 1230).to_be_true()

@@ -2,11 +2,11 @@
 
 type Color = tuple[float, float, float]
 
-BLACK: Color = (0.0, 0.0, 0.0)
-ON: Color = (1.0, 1.0, 1.0)
+BLACK = (0.0, 0.0, 0.0)
+ON = (1.0, 1.0, 1.0)
 
 
-def _color(digits: str) -> Color:
+def _color(digits):
     red, green, blue = (int(digits[i : i + 2], 16) / 255 for i in (0, 2, 4))
     return (red, green, blue)
 
@@ -24,20 +24,20 @@ NEON = (HOT_PINK, PINK, PURPLE, VIOLET, BLUE, CYAN)
 SUNSET = (SUN, ORANGE, HOT_PINK, PINK, PURPLE)
 
 
-def dim(color: Color, amount: float) -> Color:
+def dim(color, amount):
     amount = max(0.0, min(1.0, amount))
     return (color[0] * amount, color[1] * amount, color[2] * amount)
 
 
-def add(a: Color, b: Color) -> Color:
+def add(a, b):
     return (min(1.0, a[0] + b[0]), min(1.0, a[1] + b[1]), min(1.0, a[2] + b[2]))
 
 
-def mix(a: Color, b: Color, amount: float) -> Color:
+def mix(a, b, amount):
     return add(dim(a, 1 - amount), dim(b, amount))
 
 
-def gradient(colors: tuple[Color, ...], place: float) -> Color:
+def gradient(colors, place):
     """Around the colors and back to the first, ``place`` going from 0 to 1."""
     place = place % 1.0 * len(colors)
     first = int(place)

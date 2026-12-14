@@ -2,8 +2,6 @@
 the pit from the plunge until the green flag drops (the track has its own sounds), or the ball
 ends."""
 
-from typing import Any
-
 from vukery import Mode, on
 
 ENGINE_STARTS_FOR = 2.5       # then it idles
@@ -14,15 +12,15 @@ class EngineSounds(Mode):
     priority = 100
     start_on = "mode_pit_started"
 
-    def mode_start(self, **_: Any) -> None:
+    def mode_start(self):
         self.started = False
         self.racing = False
 
-    def mode_stop(self, **_: Any) -> None:
+    def mode_stop(self):
         self.silence()
 
     @on.switch("s_shooter_lane")
-    def ball_in_lane(self) -> None:
+    def ball_in_lane(self):
         self.stop_sound("engine_pace")
         if self.started:
             self.idle()
@@ -32,25 +30,25 @@ class EngineSounds(Mode):
         self.play_sound("engine_start")
         self.delay("idle", ENGINE_STARTS_FOR, self.idle)
 
-    def idle(self) -> None:
+    def idle(self):
         for sound in ("engine_start", "engine_idle"):
             self.stop_sound(sound, fade_out=CROSSFADE)
         self.play_sound("engine_idle", loops=-1, fade_in=CROSSFADE)
 
     @on.event("shooter_lane_plunged")
-    def pace(self, **_: Any) -> None:
+    def pace(self):
         self.cancel_delay("idle")
         self.silence()
         if not self.racing:
             self.play_sound("engine_pace", loops=-1)
 
     @on.event("green_flag_dropped")
-    def race(self, **_: Any) -> None:
+    def race(self):
         self.racing = True
         self.stop_sound("engine_pace")
 
     @on.event("mode_green_flag_stopped")
-    def pit_stop(self, **_: Any) -> None:
+    def pit_stop(self):
         self.racing = False
         in_lane = self.machine.switches.is_active("s_shooter_lane")
         game = self.machine.game
@@ -58,6 +56,6 @@ class EngineSounds(Mode):
             self.stop_sound("engine_pace")
             self.play_sound("engine_pace", loops=-1)
 
-    def silence(self) -> None:
+    def silence(self):
         for sound in ("engine_start", "engine_idle", "engine_pace"):
             self.stop_sound(sound)
