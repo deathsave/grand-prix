@@ -20,6 +20,7 @@ Function
 - The drop target comes up. Its switch (`s_disqualifier`) is closed while it's down, so a second
   later the mode checks. Still down? It tries again, up to 3 times, a second apart.
 - Every second costs 1% of the score, for up to 40 seconds.
+- 666 wanders across the other three [score displays](../media/displays.md#the-score-displays).
 - Only the siren plays, with the music turned down. A taunt comes 5 seconds in, then every 10.
 
 Deactivation

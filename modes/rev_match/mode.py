@@ -1,5 +1,6 @@
 """Rev Match: the backbox's match lamps are a tach. It revs to the red line twice, then settles on
-the match number. Whoever's score ends in it is called out by name."""
+the match number. Whoever's score ends in it is called out by name. The players' score displays spin
+along, every digit the same."""
 
 from typing import Any
 
@@ -13,6 +14,9 @@ SETTLES_AT = 3.0
 SETTLES_FOR = 2.0
 LASTS = 8.0
 NAMES_AFTER = 1
+
+SPINS = ((0.0, 1.8), (1.8, 1.2))                  # of the score displays: when, and for how long
+UP_AND_DOWN = (*range(10), *range(8, 0, -1))
 
 
 class RevMatch(Mode):
@@ -28,9 +32,12 @@ class RevMatch(Mode):
         theirs = {player: numbers.get(f"match_number{player - 1}") for player in players}
         self.matched = [player for player, number in theirs.items() if number == winner_number]
 
+        self.displays = self.machine.modes["score_displays"]
         self.publish(number="")
         for start, seconds in REVS:
             self.rev(start, seconds, RED_LINE)
+        for start, seconds in SPINS:
+            self.spin(start, seconds)
         self.settle()
 
     def rev(self, start: float, seconds: float, up_to: int) -> None:
@@ -39,12 +46,26 @@ class RevMatch(Mode):
         for reading in range(up_to + 1):
             self.read_at(start + seconds * reading / up_to, reading)
 
+    def mode_stop(self, **_: Any) -> None:
+        self.displays.remove("match")
+
+    def spin(self, start: float, seconds: float) -> None:
+        for step, digit in enumerate(UP_AND_DOWN):
+            at = start + seconds * step / len(UP_AND_DOWN)
+            self.delay(f"spin{at}", at, lambda digit=digit: self.show_digit(digit))
+
+    def show_digit(self, digit: int) -> None:
+        playing = [player.number for player in self.machine.game.players]
+        self.displays.show("match", str(digit) * 7, on=playing)
+
     def settle(self) -> None:
         """Climb to the match number, slowing down on the way."""
         self.delay("settling", SETTLES_AT, self.engine)
         last = self.number // 10 or RED_LINE
         for reading in range(last + 1):
-            self.read_at(SETTLES_AT + SETTLES_FOR * (reading / last) ** 2, reading)
+            at = SETTLES_AT + SETTLES_FOR * (reading / last) ** 2
+            self.read_at(at, reading)
+            self.delay(f"digit{at}", at, lambda digit=reading % 10: self.show_digit(digit))
         self.delay("settled", SETTLES_AT + SETTLES_FOR, self.settled)
 
     def read_at(self, at: float, reading: int) -> None:
@@ -61,8 +82,12 @@ class RevMatch(Mode):
     def settled(self) -> None:
         self.publish(number=f"{self.number:02}")
         if not self.matched:
+            self.displays.remove("match")             # the scores again, the winner's blinking
             return
 
+        for player in self.machine.game.players:
+            matched = player.number in self.matched
+            self.displays.show("match", str(player.score), on=[player.number], blinking=matched)
         self.play_show(match_chimes, loops=0)
         self.play_sound("you_matched")
         self.delay("names", NAMES_AFTER, self.call_names)

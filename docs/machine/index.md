@@ -41,7 +41,7 @@ The parts
 - [MLLSE M2 mini PC](https://www.newegg.com/mllse-m2/p/2SW-00A4-00007)
 - [OPP Cypress boards](https://pinballmakers.com/wiki/index.php?title=OPP-Cypress)
 - [CobraPin satellite board](https://pinside.com/pinball/shops/shop/1254-cobra-amusements/05354-cobrapin-satellite-board)
-- [MyPinballs segment displays](https://missionpinball.org/latest/hardware/mypinballs/wiring/), not driven yet
+- [MyPinballs segment displays](https://missionpinball.org/latest/hardware/mypinballs/wiring/): [what's on them](../media/displays.md#the-score-displays)
 - [Shaker motor, lol](https://www.amazon.com/dp/B0BNT5SHBS)
 
 Flashing a Cypress board and loading its wing settings is in

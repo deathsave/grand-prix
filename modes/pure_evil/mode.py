@@ -11,6 +11,7 @@ from vukery import BLOCK, Mode, on
 from vukery.shows import flash
 
 from ..pit.theme import RED
+from ..score_displays.mode import NUMBERS
 from .scenes import pure_evil
 
 LASTS = 40
@@ -20,6 +21,9 @@ TAUNT_EVERY = 10
 TARGET = "s_disqualifier"     # closed while the target's down
 TRIES = 3                     # to raise it
 TRY_FOR = 1                   # seconds before looking: the switch bounces as it comes up
+
+EVIL = ("    666", "666 666", "666    ")          # on the score displays that aren't the player's
+EVIL_EVERY = (0.37, 0.43, 0.5)                    # each at its own pace, so they're never in step
 
 
 class PureEvil(Mode):
@@ -37,6 +41,9 @@ class PureEvil(Mode):
         self.play_show(flash("tag_rgb", RED, every=0.125))
         self.play_sound("pure_evil_enters")
         self.play_sound("civil_siren", loops=-1)
+        others = [number for number in NUMBERS if number != self.player.number]
+        for step, number in enumerate(others):
+            self.possess(number, step, EVIL_EVERY[step])
 
         self.delay("bleed", 1, self.bleed)
         self.delay("taunt", FIRST_TAUNT, self.taunt)
@@ -44,6 +51,7 @@ class PureEvil(Mode):
 
     def mode_stop(self, **_: Any) -> None:
         self.stop_sound("civil_siren")
+        self.machine.modes["score_displays"].remove("evil")
 
     # --- the drop target
 
@@ -78,6 +86,12 @@ class PureEvil(Mode):
     def bleed(self) -> None:
         self.player.score -= self.player.score // 100
         self.delay("bleed", 1, self.bleed)
+
+    def possess(self, number: int, step: int, every: float) -> None:
+        """666 wanders across another player's score."""
+        text = EVIL[step % len(EVIL)]
+        self.machine.modes["score_displays"].show("evil", text, on=[number])
+        self.delay(f"evil{number}", every, lambda: self.possess(number, step + 1, every))
 
     def taunt(self) -> None:
         self.play_sound("pure_evil_taunt")

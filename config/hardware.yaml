@@ -1,0 +1,6 @@
+# The game's own serial ports. The boards that run the playfield are in environments/production.yaml.
+
+serial_ports:
+  score_displays:               # the four MyPinballs displays in the backbox (an Arduino Uno)
+    port: /dev/ttyMYPB          # its udev rule's name for it: .xubuntu/opp.rules
+    baud: 115200

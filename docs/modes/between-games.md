@@ -1,13 +1,14 @@
 Between Games
 =============
 
-Three modes run with vukery's attract mode, and stop as a game starts.
+Four modes run with vukery's attract mode, and stop as a game starts.
 
 | Mode | What it does |
 |---|---|
 | `tips` | The apron: Death Save's animation for 12 seconds as attract begins, then the high scores for 15, then the Pit Crew's tips for 10 each. The right flipper goes on to the next, the left flipper back. Each slides in from the right, or from the left for the left flipper |
 | `attract_music` | The Distance, twice (its introduction only once), from the moment the animation starts, then again every 24 minutes |
 | `attract_lights` | The light show, 42 seconds, over and over |
+| `attract_displays` | The [score displays](../media/displays.md#the-score-displays): 1986, 15, 50 and 1337 turn up one at a time, then the four high scores, with the Grand Champion's blinking |
 
 ![The high scores](../images/screens/attract.jpg)
 

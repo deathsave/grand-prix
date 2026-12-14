@@ -108,6 +108,7 @@ class GreenFlag(Mode):
     def mode_stop(self, **_: Any) -> None:
         self.stop_sound("blinding_lights")
         self.stop_sound("at_the_track")
+        self.machine.modes["score_displays"].remove("countdown")
 
         game = self.machine.game
         if game and game.balls_in_play > 0 and not is_running(self.machine, "under_red"):
@@ -260,11 +261,16 @@ class GreenFlag(Mode):
         self.remove_scene(get_ready)
         self.publish(countdown=number, countdown_color=COUNTDOWN_COLORS[number])
         self.show_scene(countdown, priority=OVER_EVERYTHING)
-        self.delay("countdown", COUNTDOWN_FOR, lambda: self.remove_scene(countdown))
+        self.machine.modes["score_displays"].show("countdown", str(number) * 7)
+        self.delay("countdown", COUNTDOWN_FOR, self.end_countdown)
+
+    def end_countdown(self) -> None:
+        self.remove_scene(countdown)
+        self.machine.modes["score_displays"].remove("countdown")
 
     @on.event("green_flag_dropped")
     def go(self, **_: Any) -> None:
-        self.remove_scene(countdown)
+        self.end_countdown()
         self.show_scene(race, priority=OVER_EVERYTHING)
         self.delay("race", COUNTDOWN_FOR, lambda: self.remove_scene(race))
         self.play_sound("real_pit", delay=TRACK_SOUND_AFTER)

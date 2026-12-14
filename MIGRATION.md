@@ -46,6 +46,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `match` | `match` (vukery's) and `rev_match` | |
 | `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
 | `code/replay.py` | mode `replay` | |
+| `segment_display`, `code/segment_displays.py`, the displays in `attract` and `match` | modes `score_displays`, `attract_displays`, and `green_flag`, `pure_evil` and `rev_match` for theirs | on `serial_ports:` (`config/hardware.yaml`) |
 | the backbox lights | mode `backbox_lights` | |
 | `shows/` | `shows.py` in the mode that plays them | Python |
 | `pit`: the ball save as a ball starts | mode `pit`: `ball_save` | 10 s, 5 s hurry-up, 2 s grace |
@@ -82,7 +83,8 @@ These boards have no watchdog: a coil that's held on stays on if the computer fr
 
 Still to do here:
 
-- **The MyPinballs score displays:** a mode here, writing to vukery's `serial_ports:`.
+- Check the score displays on the machine: that the blank inside `666 666` shows as one, and that the roll-ups (13
+  updates a second) keep up. Display 4 needs solder work.
 - `.xubuntu/` is MPF's setup. `vuk on` takes its place; the two can't run at once.
 
 ### Rules

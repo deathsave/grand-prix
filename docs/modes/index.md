@@ -80,7 +80,7 @@ Every mode
 | `match`, `rev_match` | [Rev Match](end-of-ball.md#rev-match) |
 | `tilt` | [Danger, danger](end-of-ball.md#tilt) |
 | `replay` | [The replay score](replay.md) |
-| `tips`, `attract_music`, `attract_lights` | [Between games](between-games.md) |
+| `tips`, `attract_music`, `attract_lights`, `attract_displays` | [Between games](between-games.md) |
 | `hold_for_tip` | [A tip while you play](between-games.md#tips) |
 
 **The machine**
@@ -89,5 +89,6 @@ Every mode
 |---|---|
 | `loop_gate` | Opens the gate for the first plunge, and for each lap under green |
 | `engine_sounds`, `race_radio` | [The engine and the radio](../media/sound.md) |
+| `score_displays` | [The four score displays](../media/displays.md#the-score-displays) |
 | `progress_lights`, `backbox_lights` | [The inserts and the backbox](../machine/lights.md) |
 | `shaker` | The shaker motor |

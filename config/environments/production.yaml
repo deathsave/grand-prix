@@ -1,5 +1,4 @@
 # Merged over config/*.yaml when VUK_ENV=production: the real machine.
-# The MyPinballs score displays (/dev/ttyMYPB) aren't driven yet: MIGRATION.md.
 
 hardware:
   platform: cobrapin
