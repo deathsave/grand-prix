@@ -57,9 +57,12 @@ class ScoreDisplay:
         )
 
     def _send(self) -> None:
-        """Tell the board, if it's anything new: ``1:`` shows, ``2:`` blinks, ``3:`` blanks."""
+        """Tell the board, if it's anything new: ``1:`` shows, ``2:`` blinks, ``3:`` blanks.
+
+        Blank digits are spaces: with anything else in front of a number, the board shows 0.
+        """
         text, blinking = self._top()
-        digits = text.rjust(DIGITS)[-DIGITS:].replace(" ", "?")       # a blank digit, to the board
+        digits = text.rjust(DIGITS)[-DIGITS:]
         shows = f"{2 if blinking else 1}:{self.number}:{digits}\n".encode()
         command = shows if text.strip() else self.blank
         if command != self.sent:

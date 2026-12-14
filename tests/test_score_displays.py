@@ -27,15 +27,15 @@ def describe_the_board():
 
     def it_shows_digits_against_the_right(game):
         game.machine.modes["score_displays"].show("match", "1234", on=[2])
-        expect(_sent(game)[-1]).to_equal(b"1:2:???1234\n")
+        expect(_sent(game)[-1]).to_equal(b"1:2:   1234\n")
 
     def it_blinks(game):
         game.machine.modes["score_displays"].show("match", "50", on=[3], blinking=True)
-        expect(_sent(game)[-1]).to_equal(b"2:3:?????50\n")
+        expect(_sent(game)[-1]).to_equal(b"2:3:     50\n")
 
     def it_keeps_the_blanks_in_the_middle(game):
         game.machine.modes["score_displays"].show("match", "666 666", on=[4])
-        expect(_sent(game)[-1]).to_equal(b"1:4:666?666\n")
+        expect(_sent(game)[-1]).to_equal(b"1:4:666 666\n")
 
     def it_goes_blank_with_nothing_to_show(game):
         displays = game.machine.modes["score_displays"]
