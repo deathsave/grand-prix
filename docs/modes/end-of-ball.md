@@ -15,8 +15,8 @@ Bonus
 
 Each ball's bonus counts the whole game so far, so what you build early pays again every ball. Only
 what was earned gets a line, 4 seconds apart, then the total goes to the score. A ball that
-earned nothing has no bonus. The Luxury inserts go out one a second to the chimes, as the 1976
-game's bonus did. Both flippers together hurry it along. A tilted ball has none.
+earned nothing has no bonus. The Luxury inserts go out one a second, each to five quick
+chimes and a breath, as the 1976 game's bonus did, and the bonus waits for the last one. Both flippers together hurry it along. A tilted ball has none.
 
 ![The results board](../images/screens/bonus.jpg)
 

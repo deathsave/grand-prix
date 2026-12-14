@@ -1,5 +1,6 @@
 """The bonus, as a race's results board: a line for each thing that paid, its points counting up,
-then the total. The Luxury inserts go out one a second to the chimes, as the 1976 game's bonus did.
+then the total. The Luxury inserts go out one a second to the chimes, as the 1976 game's bonus did,
+and the bonus isn't over until the last one's out.
 """
 
 from typing import Any
@@ -10,6 +11,8 @@ from .scenes import results_board
 from .shows import luxury_countdown
 
 ROWS = 4
+TOTAL_FOR = 4
+TOTAL_FOR_IN_A_HURRY = 1      # with both flippers
 COUNT_STEPS = 12
 COUNT_EVERY = 0.04
 
@@ -23,6 +26,9 @@ class ResultsBoard(Mode):
 
     def mode_start(self, **_: Any) -> None:
         self.rows = 0
+        self.totaled = False
+        self.in_a_hurry = False
+        self.last_insert_at = self.machine.now()
         self.show_scene(results_board)
         self.play_sound("pit_ambience", volume=0.6, loops=-1)
         self.play_sound("bonus")
@@ -37,6 +43,7 @@ class ResultsBoard(Mode):
     def luxury(self, score: int, hits: int, **_: Any) -> None:
         self.add_row("Luxury", score, hits)
         self.play_show(luxury_countdown(hits), loops=0)
+        self.last_insert_at = self.machine.now() + hits      # one a second
 
     @on.event("bonus_laps")
     def laps(self, score: int, hits: int, **_: Any) -> None:
@@ -56,10 +63,22 @@ class ResultsBoard(Mode):
         self.publish(total_label="Total")
         self.count_up("total", score)
         self.play_sound("start")
+        self.totaled = True
+
+        left = self.last_insert_at - self.machine.now()
+        seconds = TOTAL_FOR_IN_A_HURRY if self.in_a_hurry else max(TOTAL_FOR, left)
+        self.delay("done", seconds, self.done)
 
     @on.event("flipper_cancel")
     def hurry_up(self, **_: Any) -> None:
+        self.in_a_hurry = True
         self.stop_show(luxury_countdown)
+        if self.totaled:
+            self.cancel_delay("done")
+            self.done()
+
+    def done(self) -> None:
+        self.post("results_board_done")                  # the bonus ends on it
 
     def add_row(self, label: str, score: int, hits: int) -> None:
         self.rows += 1

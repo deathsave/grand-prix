@@ -1,5 +1,7 @@
 """What happens once the ball, or the game, is over."""
 
+from itertools import pairwise
+
 from playing import in_the_pit, looping, lose_ball, plunge
 from vukery.testing import expect
 
@@ -12,6 +14,14 @@ def _end_game(game, score=0, players=1, match=None):
     for player in game.machine.game.players:
         player.score = score
     game.machine.game.end_game()
+
+
+def _chimes(game):
+    """When each chime rings from now on."""
+    hits = []
+    chime = game.machine.coils["c_chime1"].hw_driver
+    game.machine.platform.on_driver_fired(chime, lambda _driver: hits.append(game.clock.now()))
+    return hits
 
 
 def describe_the_bonus():
@@ -52,6 +62,30 @@ def describe_the_bonus():
         expect(game.lights("l_bonus02")).to_be_on()
         game.advance(1)
         expect(game.lights("l_bonus02")).to_be_off()
+
+    def it_beats_five_chimes_and_a_breath_for_each_insert(game):
+        _drain(game, luxury_counter_count=3)
+        hits = _chimes(game)
+        game.advance(8)
+        waits = [round(after - before, 2) for before, after in pairwise(hits)]
+        beat = [0.15, 0.15, 0.15, 0.15, 0.4]
+        expect(waits).to_equal((beat * 3)[:-1])
+
+    def it_counts_every_insert_out(game):
+        _drain(game, luxury_counter_count=10)
+        hits = _chimes(game)
+        game.advance(12.9)                  # until just before the next ball
+        expect(len(hits)).to_equal(5 * 10)
+        game.advance(0.5)
+        expect(game.player.ball).to_equal(2)
+
+    def it_goes_on_at_once_with_both_flippers_once_the_totals_up(game):
+        _drain(game, luxury_counter_count=10)
+        game.advance(9)
+        expect(game.screen()).to_contain("Total")
+        game.switch("s_flipper1", "s_flipper2", state="active")
+        game.advance(0.5)
+        expect(game.player.ball).to_equal(2)
 
     def it_hurries_with_both_flippers(game):
         _drain(game, lap_count=7)

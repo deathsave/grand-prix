@@ -13,4 +13,5 @@ class GrandPrixBonus(Bonus):
     skip_if_zero = True       # a ball that earned nothing goes straight to the next one
     display_seconds = 4
     hurry_up_seconds = 1      # with both flippers
+    end_bonus_event = "results_board_done"
     look = Bonus.Look(scene=None)
