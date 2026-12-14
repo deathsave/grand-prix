@@ -1,9 +1,7 @@
-"""Which multiballs there are, and what each is built on."""
+"""What each multiball is built on."""
 
 from vukery import Mode, on
 from vukery.shows import flash, lit
-
-MULTIBALLS = ("grooveline", "luxury", "grand_prix", "red_line")
 
 JACKPOT_FOR = 1.75            # seconds on the display
 SUPER_JACKPOT_FOR = 3.7       # through the chimes and the callout
@@ -20,6 +18,8 @@ def ball_will_return(machine):
 class MultiballMode(Mode):
     """A multiball's scene, its music and its color. `scenes` is its own scene, then its jackpot's
     and its super jackpot's. Each declares its balls as `multiball`."""
+
+    tags = "multiball"      # self.is_running("multiball"): is any of them on?
 
     color = None            # from shared/theme.py
     flash_every = 0.2       # seconds

@@ -8,6 +8,7 @@ everything here works; start with
 ```console
 vuk you                 # the specs: run them before and after every change
 vuk you -k scoring      # some of them
+vuk what smells         # what's unused, misspelled, copied or too big: before every commit
 uv run ruff check       # the code's layout
 vuk me                  # play it here, simulated
 ```
@@ -27,9 +28,13 @@ vuk me                  # play it here, simulated
   are declared on their mode.
 - **What several modes use goes in `modes/shared/`** (`theme.py` for the
   colors). A mode doesn't import from another mode: it reacts to its events, and
-  asks `self.is_running("multiball")`.
+  asks `self.is_running("multiball")`. Modes others list together share a tag
+  (`tags = "multiballs"`), which `is_running` takes too.
+- **Progress toward a mode lives with that mode,** in a small mode of its own,
+  not in base.
 - **YAML, in `config/`, is for the hardware,** displays, sounds' settings and
-  operator settings, each section in its own file.
+  operator settings, each section in its own file. A switch, coil or light that
+  isn't in the machine yet is `wired: false`: never make up a number.
 - **Assets** are used by file name: `assets/sounds/voice/jackpot.ogg` is
   `self.play_sound("jackpot")`.
 
@@ -39,7 +44,11 @@ vuk me                  # play it here, simulated
   names: `@on.switch("s_left_hole", "s_right_hole")`.
 - No type hints in game code.
 - A mode's lights (`self.light`), shows, scenes and delays end with it. Don't
-  clean them up by hand.
+  clean them up by hand. `outlasts_mode=True` keeps a mode's last scene or show up
+  until it's over.
+- What a scene says is published (`self.publish`), not kept in player variables.
+- A number is written once, and comments don't repeat it. The second copy of some
+  steps moves to `modes/shared/`.
 - Numbers have names at the top of the file (`LASTS = 15`), and a mode's
   docstring says its rule as you'd tell a player.
 - One argument per line, with a trailing comma, once a call doesn't fit on one

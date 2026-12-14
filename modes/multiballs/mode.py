@@ -11,10 +11,10 @@ from vukery import Mode, on
 from vukery.shows import flash
 
 from ..shared.chains import empty, is_full
-from ..shared.multiballs import MULTIBALLS
 from .shows import super_jackpot_chimes
 
 FOR_RED_LINE = ("grooveline", "luxury", "grand_prix")
+MULTIBALLS = (*FOR_RED_LINE, "red_line")       # each is kept track of for the bonus
 
 
 class Multiballs(Mode):
@@ -71,7 +71,7 @@ class Multiballs(Mode):
         ready = self.luxury_ready() or self.grooveline_ready() or self.red_line_ready()
         racing = self.is_running("green_flag")
 
-        if ready and racing and not self.is_running(*MULTIBALLS):
+        if ready and racing and not self.is_running("multiball"):
             self.play_show(flash("l_multiball", every=1))
         else:
             self.stop_show(flash)
@@ -80,7 +80,7 @@ class Multiballs(Mode):
 
     @on.switch("s_target_multiball")
     def target(self):
-        if not self.is_running("green_flag") or self.is_running(*MULTIBALLS):
+        if not self.is_running("green_flag") or self.is_running("multiball"):
             return
         if self.luxury_ready():
             self.post("luxury_qualifier_hit")
@@ -89,7 +89,7 @@ class Multiballs(Mode):
 
     @on.event("sw_tag_hole")
     def hole(self):
-        if self.red_line_ready() and not self.is_running(*MULTIBALLS):
+        if self.red_line_ready() and not self.is_running("multiball"):
             self.post("red_line_qualifier_hit")
 
     @on.event("mode_grooveline_started")

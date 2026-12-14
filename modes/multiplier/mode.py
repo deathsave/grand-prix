@@ -6,8 +6,6 @@ the super jackpots step it up. Grooveline's super jackpot holds its step until t
 
 from vukery import Mode, on
 
-from ..shared.multiballs import MULTIBALLS
-
 LASTS = 30
 SWERVES = 5
 NEXT = {1: 2, 2: 5, 5: 5}
@@ -59,7 +57,7 @@ class Multiplier(Mode):
 
     @on.switch("s_swerve1", "s_swerve2")
     def swerve(self):
-        if not self.is_running(*MULTIBALLS):
+        if not self.is_running("multiball"):
             return
         self.swerves += 1
         if self.swerves == SWERVES and self.player.multiplier == 1:
