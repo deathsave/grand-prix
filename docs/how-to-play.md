@@ -215,10 +215,10 @@ Both flippers together hurry it along. Tilt, and you lose it.
 Replay, match and champions
 ---------------------------
 
-- **Replay:** beat the replay score for an extra ball, once a game. Beat it, and the next one is 1.5x your final
+- **Replay:** beat the replay score for an extra ball, or a free game if you paid, once a game. Beat it, and the next one is 1.5x your final
   score. 50 games without one, and it's halved.
 - **Rev Match:** after the game, the backbox revs to the red line twice, then settles on a number. If your score
-  ends in it, you're called out by name.
+  ends in it, you're called out by name, and if you paid, it's a free game.
 - **High scores:** the Grand Champion and three places, plus the **Laps Champ** and the **Shift Champ**, for the
   most Red Line shifts in a game.
 

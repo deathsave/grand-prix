@@ -89,9 +89,10 @@ Still to do here:
 
 ### Rules
 
-1. `credits`: vukery has no credits mode yet, so it's always free play. With it, a free game for a
-   match or a replay, and start + a flipper for free play.
-2. Start + a flipper to shut down.
+1. Start + a flipper to shut down.
+
+Left out on purpose: start + a flipper, held, switched between free play and credits. Anyone could, so
+it's in maintenance's adjustments instead.
 
 ### Media
 

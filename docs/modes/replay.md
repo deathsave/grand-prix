@@ -4,7 +4,7 @@ Replay
 ![Replay!](../images/screens/replay.jpg)
 
 `modes/replay/mode.py`. A player whose score passes the replay score gets one, once a game: an extra
-ball on free play, or a credit (there's no credits mode yet, so for now it's always free play). The chimes roll down twice, "Replay!" is called out and shown for 3 seconds.
+ball on free play, or a [credit](credits.md) on credit play. The chimes roll down twice, "Replay!" is called out and shown for 3 seconds.
 
 The replay score sets itself, after each game:
 

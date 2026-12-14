@@ -39,5 +39,4 @@ What's here
 | `docs/` | this site |
 
 The game came over from the [Mission Pinball Framework](https://missionpinball.org), which brought it back to life.
-[MIGRATION.md](https://github.com/deathsave/grand-prix/blob/main/MIGRATION.md) lists what isn't here yet, like
-credits and the score displays.
+[MIGRATION.md](https://github.com/deathsave/grand-prix/blob/main/MIGRATION.md) lists what isn't here yet.

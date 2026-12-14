@@ -49,4 +49,4 @@ Settings for the real machine
 `config/environments/production.yaml` is merged over the rest when `VUK_ENV=production`: the boards, and the
 [left lanes' switches](../machine/switches.md#the-left-lanes) being off.
 
-The game is always on free play: there's no credits mode yet.
+The game starts on free play. [Credits](../modes/credits.md#free-play-or-credits) says how to change it.

@@ -38,6 +38,7 @@ class Replay(Mode):
         player.has_replay = 1
 
         free_play = bool(self.machine.settings.get("free_play"))
+        self.publish(award="Extra ball" if free_play else "Free game")
         if free_play:
             player.extra_balls += 1
         self.post(

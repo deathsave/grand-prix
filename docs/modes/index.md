@@ -82,6 +82,7 @@ Every mode
 | `match`, `rev_match` | [Rev Match](end-of-ball.md#rev-match) |
 | `tilt` | [Danger, danger](end-of-ball.md#tilt) |
 | `replay` | [The replay score](replay.md) |
+| `credits` | [Quarters](credits.md) |
 | `tips`, `attract_music`, `attract_lights`, `attract_displays` | [Between games](between-games.md) |
 | `hold_for_tip` | [A tip while you play](between-games.md#tips) |
 
