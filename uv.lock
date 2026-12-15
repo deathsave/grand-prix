@@ -695,8 +695,8 @@ wheels = [
 
 [[package]]
 name = "vukery"
-version = "0.0.92"
-source = { git = "https://github.com/vukery/vukery?rev=main#a7d02680683f13f88f3b3d5e1ba60f2646075b8c" }
+version = "0.0.94"
+source = { git = "https://github.com/vukery/vukery?rev=main#d5a09a01ef8504c4f95c96b158fcff9e6b6bcba5" }
 dependencies = [
     { name = "pillow" },
     { name = "pyglet" },
