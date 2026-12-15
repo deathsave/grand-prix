@@ -191,6 +191,17 @@ def describe_pure_evil():
         game.advance(1.5)
         expect(game.mode("pure_evil")).to_be_stopped()
 
+    def it_lowers_the_target_when_its_outlasted(game):
+        _evil_lap(game)
+        game.advance(40.5)
+        expect(game.coils("c_disqualifier_down")).to_have_pulsed(times=1)
+
+    def it_leaves_a_target_that_was_hit_alone(game):
+        _evil_lap(game)
+        game.advance(1.5)
+        game.switch("s_disqualifier", state="active")
+        expect(game.coils("c_disqualifier_down")).not_to_have_pulsed()
+
     def it_comes_once_a_ball(game):
         _evil_lap(game)
         game.post("pure_evil_exits")
