@@ -22,7 +22,7 @@ Laps
 1. The spinner (`s_spinner`) opens the loop gate.
 1. The ball comes around to the Grooveline lane (`s_grooveline`): that's a lap.
 
-A lap scores 5,000 (× the multiplier), and steps Grooveline and Luxury. 20 pop bumper hits also
+A lap scores 25,000 (× the multiplier), and steps Grooveline and Luxury. 20 pop bumper hits also
 count as once around: they step both chains, without the lap's points.
 
 The chains

@@ -8,13 +8,14 @@ Bonus
 
 | Line | Points |
 |---|---|
-| Luxury | 10,000 for each insert lit |
-| Laps | 1,000 each |
-| Multiballs | 10,000 for each one played |
-| Super Jackpots | 30,000 for each one completed |
+| Luxury | 10,000 for each insert lit this ball |
+| Laps | 5,000 for each lap this game |
+| Multiballs | 10,000 for each one played this ball |
+| Super Jackpots | 30,000 for each one completed this ball |
 
-Each ball's bonus counts the whole game so far, so what you build early pays again every ball. Only
-what was earned gets a line, 4 seconds apart, then the total goes to the score. A ball that
+Laps are the hard part, so they count the whole game so far, and pay again every ball. The other lines
+are only that ball's: `multiballs` counts them (`luxury_lit`, `multiballs_played`,
+`multiballs_completed`), from 0 as each ball starts. Only what was earned gets a line, 4 seconds apart, then the total goes to the score. A ball that
 earned nothing has no bonus. The Luxury inserts go out one a second, each to five quick
 chimes and a breath, as the 1976 game's bonus did, and the bonus waits for the last one. Both flippers together hurry it along. A tilted ball has none.
 

@@ -30,3 +30,6 @@ Deactivation
 1. 40 seconds, or 10 (a quarter) if the target never came up: there's nothing to hit. The log says
    so ("The drop target didn't come up in 3 tries").
 1. The ball ending.
+
+Whichever it was, the target doesn't stay up: after the time runs out, `c_disqualifier_down` knocks it
+down, and the ball ending does too.

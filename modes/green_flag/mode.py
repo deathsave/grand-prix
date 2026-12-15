@@ -13,7 +13,7 @@ from ..shared.theme import LIME, ORANGE, RED, YELLOW
 from .scenes import countdown, get_ready, green_flag, race
 from .shows import grooveline_run, lap_chaser, under_green
 
-LAP = 5000
+LAP = 25000
 SPINS_A_STEP = 8              # of the spinner, or swerves, for a Luxury step
 POPS_A_LAP = 20               # rubbing is racing
 QUICK_LAP = 15                # two laps this close together light 2X

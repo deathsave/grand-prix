@@ -26,23 +26,38 @@ class Multiballs(Mode):   # smells fine: picking which multiball goes is its job
         **{f"is_{name}_played": 0 for name in MULTIBALLS},
         # completed, with a super jackpot
         **{f"is_{name}_super": 0 for name in MULTIBALLS},
-        # how many of each as the ball ends: for the bonus
+        # this ball's, for the bonus: only its laps count the whole game
         "multiballs_played": 0,
-        "multiballs_completed": 0,
+        "multiballs_completed": 0,       # with a super jackpot
+        "luxury_lit": 0,                 # Luxury inserts
     }
 
     def mode_start(self):
         self.ball_ending = False
+        self.player.multiballs_played = 0
+        self.player.multiballs_completed = 0
+        self.player.luxury_lit = 0
         self.show_ready()
 
     @on.event("ball_will_end")
     def ball_over(self):
         self.ball_ending = True
-        self.player.multiballs_played = self.count("played")
-        self.player.multiballs_completed = self.count("super")
 
-    def count(self, what):
-        return sum(self.player.get(f"is_{name}_{what}") for name in MULTIBALLS)
+    # --- this ball's, for the bonus
+
+    @on.event(*(f"mode_{name}_started" for name in MULTIBALLS))
+    def played(self):
+        self.player.multiballs_played += 1
+
+    @on.event(*(f"player_is_{name}_super" for name in MULTIBALLS))
+    def completed(self, change=0):
+        if change > 0:
+            self.player.multiballs_completed += 1
+
+    @on.event("player_luxury_chain")
+    def luxury_counted(self, change=0):
+        if change > 0:
+            self.player.luxury_lit += change
 
     # --- what's ready
 

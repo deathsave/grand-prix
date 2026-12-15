@@ -120,7 +120,7 @@ def describe_green_flag():
             expect(game.player.lap_count).to_equal(1)
             expect(game.player.grooveline_chain).to_equal(1)
             expect(game.player.luxury_chain).to_equal(1)
-            expect(game.player.score - before).to_equal(50 + 500 + 5000)
+            expect(game.player.score - before).to_equal(50 + 500 + 25000)
 
         def it_opens_the_loop_gate(game):
             racing(game)
@@ -327,7 +327,7 @@ def describe_the_multiplier():
         game.advance(13)
         before = game.player.score
         lap(game)
-        expect(game.player.score - before).to_equal(50 + 500 + 5000)   # this one still paid 1X
+        expect(game.player.score - before).to_equal(50 + 500 + 25000)   # this one still paid 1X
         expect(game.player.multiplier).to_equal(2)
         expect(game.lights("l_multiplier2")).to_be_on()
         expect(game.lights("l_multiplier1")).to_be_off()
