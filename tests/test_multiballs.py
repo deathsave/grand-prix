@@ -133,7 +133,7 @@ def describe_luxury():
 
         before = game.player.score
         game.switch("s_grooveline")               # a lap too, after the spinner
-        expect(game.player.score - before).to_equal(75000 + 5000)
+        expect(game.player.score - before).to_equal(75000 + 25000)
 
         before = game.player.score
         game.switch("s_target_save")
@@ -265,6 +265,7 @@ def describe_grand_prix():
         expect(game.mode("grand_prix")).to_be_running()
 
     def it_pays_the_leader_every_lap(game):
+        game.machine.variables.set("replay_score", 10_000_000)     # no replay over the scene
         _start(game, "grand_prix", balls=3)
         game.random(*["green_flag_smooth_sailing"] * 2)
         paid = []

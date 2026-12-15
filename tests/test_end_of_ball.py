@@ -34,26 +34,39 @@ def describe_the_bonus():
         return before
 
     def it_puts_up_a_line_for_each_thing_earned(game):
-        _drain(game, luxury_chain=3, lap_count=7, is_grooveline_played=1)
+        _drain(game, luxury_lit=3, lap_count=7, multiballs_played=1)
         expect(game.scene()).to_equal("results_board")
         expect(game).to_have_played("bonus")
         expect(game).to_be_playing("pit_ambience")
         expect(game).not_to_be_playing("engine_pace")
 
         game.advance(13)
-        board = ["Luxury  x3", "30,000", "Laps  x7", "7,000", "Multiballs  x1", "10,000"]
+        board = ["Luxury  x3", "30,000", "Laps  x7", "35,000", "Multiballs  x1", "10,000"]
         for text in board:
             expect(game.screen()).to_contain(text)
         expect(game.screen()).not_to_contain("Super Jackpots  x0")
 
     def it_adds_the_total_then_goes_on(game):
-        before = _drain(game, lap_count=7, is_red_line_played=1, is_red_line_super=1)
+        before = _drain(game, lap_count=7, multiballs_played=1, multiballs_completed=1)
         player = game.player
         game.advance(16)
-        expect(game.screen()).to_contain("47,000")
-        expect(player.score - before).to_equal(47000)
+        expect(game.screen()).to_contain("75,000")
+        expect(player.score - before).to_equal(75000)
         game.advance(5)
         expect(game.player.ball).to_equal(2)
+
+    def it_pays_the_laps_every_ball_and_the_rest_once(game):
+        in_the_pit(game)
+        game.player.luxury_chain = 3              # three inserts lit, on this ball
+        game.player.lap_count = 2
+        game.advance(0.1)
+        expect(game.player.luxury_lit).to_equal(3)
+
+        game.drain(saves=False)
+        game.advance(30)
+        expect(game.player.ball).to_equal(2)
+        expect(game.player.luxury_lit).to_equal(0)
+        expect(game.player.lap_count).to_equal(2)
 
     def it_counts_the_luxury_inserts_out(game):
         _drain(game, luxury_chain=3)

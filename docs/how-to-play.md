@@ -42,7 +42,7 @@ Green Flag
 
 ![Racing under green](images/screens/green-flag.jpg)
 
-**A lap** is the spinner, then around to the Grooveline lane. It's worth 5,000.
+**A lap** is the spinner, then around to the Grooveline lane. It's worth 25,000.
 
 - Two laps within 15 seconds light **2X**.
 - Laps light the Grooveline inserts on the left and the Luxury inserts on the right.
@@ -199,14 +199,15 @@ End of ball bonus
 
 ![Bonus](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/bonus.jpeg)
 
-Everything you've done so far this game pays again at the end of every ball, so build it early:
+Laps are hard, so every lap so far this game pays again at the end of every ball. The rest is what you did on
+that ball:
 
 | | Each |
 |---|---|
-| Luxury inserts lit | 10,000 |
-| Laps | 1,000 |
-| Multiballs played | 10,000 |
-| Multiballs completed, with a super jackpot | 30,000 |
+| Laps, the whole game so far | 5,000 |
+| Luxury inserts lit, this ball | 10,000 |
+| Multiballs played, this ball | 10,000 |
+| Multiballs completed with a super jackpot, this ball | 30,000 |
 
 Both flippers together hurry it along. Tilt, and you lose it.
 
