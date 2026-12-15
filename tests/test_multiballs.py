@@ -1,7 +1,7 @@
 """The multiballs: what lights them, how they take turns, and their shots."""
 
 import pytest
-from playing import drop_in, lap, looping, racing
+from playing import drop_in, lap, racing
 from vukery.testing import expect
 
 
@@ -292,7 +292,7 @@ def describe_red_line():
         _red_line(game)
         expect(game.machine.game.balls_in_play).to_equal(3)
         expect(game).to_be_playing("red_line_heartbeat")
-        expect([s for s in looping(game) if s.startswith("at_the_track")]).to_equal([])
+        expect(game).not_to_be_playing("at_the_track")
         expect(game).not_to_be_playing("blinding_lights")
 
     def it_revs_on_every_switch_and_drains(game):
