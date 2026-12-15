@@ -17,7 +17,7 @@ FOR_RED_LINE = ("grooveline", "luxury", "grand_prix")
 MULTIBALLS = (*FOR_RED_LINE, "red_line")       # each is kept track of for the bonus
 
 
-class Multiballs(Mode):
+class Multiballs(Mode):   # smells fine: picking which multiball goes is its job
     priority = 2000
     start_on = "mode_pit_started"
 

@@ -7,7 +7,6 @@ from playing import (
     in_lane,
     in_the_pit,
     lap,
-    looping,
     plunge,
     plunged,
     racing,
@@ -15,11 +14,6 @@ from playing import (
 from vukery.testing import expect
 
 RED = "ff003b"
-
-
-def _crowd(game):
-    """One of the at_the_track pool is playing."""
-    return any(sound.startswith("at_the_track") for sound in looping(game))
 
 
 def describe_green_flag():
@@ -105,7 +99,7 @@ def describe_green_flag():
             expect(game).not_to_be_playing("blinding_lights")
             game.advance(3)
             expect(game).to_be_playing("blinding_lights")
-            expect(_crowd(game)).to_be_true()
+            expect(game).to_be_playing("at_the_track")    # one of the crowd's
 
         def it_never_plays_the_music_into_the_next_ball(game):
             in_the_pit(game)

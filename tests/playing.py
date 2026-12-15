@@ -44,6 +44,3 @@ def drop_in(game, hole):
     game.advance(1)
 
 
-def looping(game):
-    """The sounds still going (game.sounds() lists every sound ever played)."""
-    return [message["sound"] for message in game.machine.media.playing()]

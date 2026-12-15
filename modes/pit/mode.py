@@ -57,7 +57,7 @@ class Pit(Mode):
     scenes = (pit,)
 
     player_vars = {
-        "name": "",
+        "name": "",                   # smells fine: every mode's score scene shows it
         "is_playfield_active": 0,     # the ball has hit something since the plunge
         "level_fuel": 1,              # a game starts with a partly empty tank
         "level_lube": FULL,

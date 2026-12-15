@@ -30,15 +30,11 @@ class RaceRadio(Mode):
     @on.event("shooter_lane_plunged")
     def open_channel(self):
         self.play_sound("comm_noise_on")
-        self.delay("hiss", HISS_AFTER, self.hiss)
-
-    def hiss(self):
-        self.play_sound("comm_noise_loop", loops=-1)
+        self.play_sound("comm_noise_loop", loops=-1, delay=HISS_AFTER)
 
     @on.event("ball_ending")
     def close_channel(self):
-        self.cancel_delay("hiss")                  # a ball can end before it starts
-        self.stop_sound("comm_noise_loop")
+        self.stop_sound("comm_noise_loop")         # even if it hasn't started yet
         self.play_sound("comm_noise_off", delay=1.5)
 
         no_laps = self.player.get("lap_count", 0) == 0
