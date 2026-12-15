@@ -27,8 +27,8 @@ Four 7-digit MyPinballs displays in the backbox, a player each. They show 0 to 9
 | The scores | A game. Whoever's up has theirs blinking until they score | `score_displays` |
 | 1986, 15, 50, 1337 | [Between games](../modes/between-games.md), then the high scores | `attract_displays` |
 
-They're on an Arduino Uno, at `/dev/ttyMYPB` (`config/hardware.yaml`). That name comes from the udev rules in
-`.xubuntu/opp.rules`. **The game won't start without it**, and says so. `VUK_LOG=debug` logs every command. `vuk me`
+They're on an Arduino Uno, found by its USB ID (`usb_id: 2341:0043` in `config/hardware.yaml`), so no udev
+rule is needed. **The game won't start without it**, and says so. `VUK_LOG=debug` logs every command. `vuk me`
 doesn't draw them.
 
 Taking the pictures again

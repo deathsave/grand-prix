@@ -2,5 +2,6 @@
 
 serial_ports:
   score_displays:               # the four MyPinballs displays in the backbox (an Arduino Uno)
-    port: /dev/ttyMYPB          # its udev rule's name for it: .xubuntu/opp.rules
+    port: auto                  # found by its USB ID, on any computer: no udev rule
+    usb_id: 2341:0043           # Arduino Uno
     baud: 115200
