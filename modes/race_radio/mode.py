@@ -40,7 +40,7 @@ class RaceRadio(Mode):
         no_laps = self.player.get("lap_count", 0) == 0
         no_luxury = self.player.get("luxury_chain", 0) == 0
         if no_laps and no_luxury:
-            self.play_sound("quote", volume=0.9)
+            self.play_sound("quote", volume=0.54)     # Steve's: 40% under 0.9
 
     @on.event(
         "ball_save_ball_start_saving_ball",

@@ -64,6 +64,94 @@ sounds:
   leader_bonus2:
     max_queue_time: 1s
 
+  # Steve's recorded call outs (the others are synth), tagged &steve: 40% quieter than
+  # a sound's 0.5, since the toy walkie-talkies they were recorded on are shrill
+  bad_luck_blow_out1: &steve
+    volume: 0.3
+  bad_luck_blow_out2: *steve
+  bad_luck_blow_out3: *steve
+  bad_luck_fuel_line1: *steve
+  bad_luck_fuel_line2: *steve
+  bad_luck_fuel_line3: *steve
+  bad_luck_fuel_line4: *steve
+  bad_luck_seized_up1: *steve
+  bad_luck_seized_up2: *steve
+  bad_luck_seized_up3: *steve
+  bad_luck_seized_up4: *steve
+  bad_luck_seized_up5: *steve
+  bad_luck_seized_up6: *steve
+  blackout1: *steve
+  blackout2: *steve
+  blackout3: *steve
+  blackout4: *steve
+  blackout5: *steve
+  blackout6: *steve
+  diss1: *steve
+  diss2: *steve
+  diss3: *steve
+  fuel: *steve
+  good01: *steve
+  good02: *steve
+  good03: *steve
+  good04: *steve
+  good05: *steve
+  good06: *steve
+  good07: *steve
+  good08: *steve
+  good09: *steve
+  good10: *steve
+  good11: *steve
+  good12: *steve
+  good13: *steve
+  good14: *steve
+  grand_prix_start1: *steve
+  grand_prix_start2: *steve
+  grand_prix_start3: *steve
+  grand_prix_start4: *steve
+  grooveline1: *steve
+  grooveline2: *steve
+  grooveline3: *steve
+  grooveline_progress1: *steve
+  grooveline_progress2: *steve
+  grooveline_progress3: *steve
+  luxury1: *steve
+  luxury2: *steve
+  luxury_progress1: *steve
+  luxury_progress2: *steve
+  luxury_start1: *steve
+  luxury_start2: *steve
+  mistake01: *steve
+  mistake02: *steve
+  mistake03: *steve
+  mistake04: *steve
+  mistake05: *steve
+  mistake06: *steve
+  mistake07: *steve
+  mistake08: *steve
+  mistake09: *steve
+  mistake10: *steve
+  mistake11: *steve
+  mistake12: *steve
+  mistake13: *steve
+  pit1: *steve
+  pit2: *steve
+  pit3: *steve
+  pit4: *steve
+  pit_done1: *steve
+  pit_done2: *steve
+  pit_done3: *steve
+  pit_done4: *steve
+  pit_done5: *steve
+  pit_done6: *steve
+  pit_done7: *steve
+  quote1: *steve
+  quote2: *steve
+  quote3: *steve
+  start: *steve
+  tires1: *steve
+  tires2: *steve
+  tires3: *steve
+
 # the pools that play every sound before repeating one (the others are random)
 sound_pools:
   at_the_track:

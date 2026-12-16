@@ -49,6 +49,10 @@ bin/voice-callout jackpot --voice Ralph --play    # try another voice
 The recorded voices go through `bin/voice-crush`, from untouched copies in `misc/voice-originals/`. Both bring every
 call out to the same loudness, -15 LUFS, with peaks limited to -1 dBFS.
 
+Steve's recorded call outs were made on toy walkie-talkies on purpose, which is shrill, so they play 40% quieter than
+the synth ones: `config/sounds.yaml` tags each one `*steve`, a volume of 0.3 (a sound's is 0.5). A new recording gets
+the tag too.
+
 Reverb
 ------
 
