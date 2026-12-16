@@ -34,8 +34,8 @@ sounds:
   engine_start:
     volume: 0.15
     fade_out: 0.2s
-  engine_idle:
-    volume: 0.1
+  engine_idle:                 # as loud as it starts up, so it doesn't seem to stall
+    volume: 0.15
     fade_in: 0.2s
     fade_out: 0.3s
   engine_pace:
