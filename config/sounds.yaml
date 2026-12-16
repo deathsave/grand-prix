@@ -10,13 +10,13 @@ sounds:
   groove_thing:
     loop_start_at: 7.27s
 
-  # the team radio
+  # the team radio's static
   comm_noise_on:
-    volume: 0.1
+    volume: 0.07
   comm_noise_loop:
-    volume: 0.1
+    volume: 0.07
   comm_noise_off:
-    volume: 0.1
+    volume: 0.07
 
   # the pit and the crowd
   pit_ambience:
