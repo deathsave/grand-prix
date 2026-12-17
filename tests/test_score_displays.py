@@ -4,21 +4,24 @@ import pytest
 from playing import in_lane, in_the_pit, racing
 from vukery.testing import expect
 
-ALL = (1, 2, 3, 4)
+ALL = ("display1", "display2", "display3", "display4")
 
 
 def shown(game):
-    displays = game.machine.modes["score_displays"].displays
-    return [displays[number].text for number in ALL]
+    return [game.segment_displays(name).text for name in ALL]
 
 
 def blinking(game):
-    displays = game.machine.modes["score_displays"].displays
-    return [number for number in ALL if displays[number].is_blinking]
+    return [number for number, name in enumerate(ALL, 1) if game.segment_displays(name).flashing]
 
 
 def _sent(game):
     return game.serial_port("score_displays").written
+
+
+def _show(game, name, text, flashing=False):
+    game.segment_displays(name).add_text(text, priority=1000, key="spec", flashing=flashing)
+    game.advance(0.01)
 
 
 def describe_the_board():
@@ -26,21 +29,21 @@ def describe_the_board():
         expect(_sent(game)[:4]).to_equal([b"3:1\n", b"3:2\n", b"3:3\n", b"3:4\n"])
 
     def it_shows_digits_against_the_right(game):
-        game.machine.modes["score_displays"].show("match", "1234", on=[2])
+        _show(game, "display2", "1234")
         expect(_sent(game)[-1]).to_equal(b"1:2:   1234\n")
 
     def it_blinks(game):
-        game.machine.modes["score_displays"].show("match", "50", on=[3], blinking=True)
+        _show(game, "display3", "50", flashing=True)
         expect(_sent(game)[-1]).to_equal(b"2:3:     50\n")
 
     def it_keeps_the_blanks_in_the_middle(game):
-        game.machine.modes["score_displays"].show("match", "666 666", on=[4])
+        _show(game, "display4", "666 666")
         expect(_sent(game)[-1]).to_equal(b"1:4:666 666\n")
 
     def it_goes_blank_with_nothing_to_show(game):
-        displays = game.machine.modes["score_displays"]
-        displays.show("match", "50", on=[3])
-        displays.remove("match")
+        _show(game, "display3", "50")
+        game.segment_displays("display3").remove_text_by_key("spec")
+        game.advance(0.01)
         expect(_sent(game)[-1]).to_equal(b"3:3\n")
 
     def it_only_hears_whats_new(game):

@@ -8,6 +8,7 @@ that. Each ball has its own evil lap. It stays out of Red Line, which has a mood
 from vukery import BLOCK, Mode, on
 from vukery.shows import flash
 
+from ..shared.score_displays import SCORE_DISPLAYS
 from ..shared.theme import RED
 from .scenes import pure_evil
 
@@ -39,7 +40,7 @@ class PureEvil(Mode):
         self.play_sound("pure_evil_enters")
         self.play_sound("civil_siren", loops=-1)
 
-        others = [number for number in self.score_displays.displays if number != self.player.number]
+        others = [number for number in SCORE_DISPLAYS if number != self.player.number]
         for step, number in enumerate(others):
             self.possess(number, step, EVIL_EVERY[step])
 
@@ -49,11 +50,6 @@ class PureEvil(Mode):
 
     def mode_stop(self):
         self.stop_sound("civil_siren")
-        self.score_displays.remove("evil")
-
-    @property
-    def score_displays(self):
-        return self.machine.modes["score_displays"]
 
     # --- the drop target
 
@@ -93,7 +89,7 @@ class PureEvil(Mode):
     def possess(self, number, step, every):
         """666 wanders across another player's score."""
         text = EVIL[step % len(EVIL)]
-        self.score_displays.show("evil", text, on=[number])
+        self.segment_display(SCORE_DISPLAYS[number], text)
         self.delay(f"evil{number}", every, lambda: self.possess(number, step + 1, every))
 
     def taunt(self):

@@ -3,6 +3,8 @@ scores, with the Grand Champion's blinking."""
 
 from vukery import Mode
 
+from ..shared.score_displays import SCORE_DISPLAYS
+
 MESSAGES = {                  # seconds in: the display, and what it says
     1.2: (1, "1986"),
     4.0: (2, "15"),
@@ -20,19 +22,15 @@ class AttractDisplays(Mode):
     game_mode = False         # it runs between games
 
     def mode_start(self):
-        self.displays = self.machine.modes["score_displays"]
         for at, (number, text) in MESSAGES.items():
             self.delay(f"message{number}", at, lambda n=number, t=text: self.say(n, t))
-        self.delay("blank", BLANK_AT, lambda: self.displays.remove("attract"))
+        self.delay("blank", BLANK_AT, lambda: self.segment_display(SCORE_DISPLAYS.values(), None))
         self.delay("high scores", HIGH_SCORES_AT, self.show_high_scores)
 
-    def mode_stop(self):
-        self.displays.remove("attract")
-
-    def say(self, number, text, blinking=False):
-        self.displays.show("attract", text, on=[number], blinking=blinking)
+    def say(self, number, text, flashing=False):
+        self.segment_display(SCORE_DISPLAYS[number], text, flashing=flashing)
 
     def show_high_scores(self):
         scores = self.machine.modes["high_score"].tables["score"]
         for number, (_, score) in enumerate(scores, start=1):
-            self.say(number, str(score), blinking=number == 1)
+            self.say(number, str(score), flashing=number == 1)

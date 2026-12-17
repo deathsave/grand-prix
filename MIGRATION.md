@@ -46,7 +46,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `match` | `match` (vukery's) and `rev_match` | |
 | `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
 | `code/replay.py` | mode `replay` | |
-| `segment_display`, `code/segment_displays.py`, the displays in `attract` and `match` | modes `score_displays`, `attract_displays`, and `green_flag`, `pure_evil` and `rev_match` for theirs | on `serial_ports:` (`config/hardware.yaml`) |
+| `segment_display`, `code/segment_displays.py`, the displays in `attract` and `match` | vukery's `segment_displays:` (`config/media.yaml`); modes `score_displays`, `attract_displays`, and `green_flag`, `pure_evil` and `rev_match` for theirs | `score_displays` tells the board, on `serial_ports:` (`config/hardware.yaml`); `vuk me` draws them, as MPF-MC's emulator did |
 | the backbox lights | mode `backbox_lights` | the player up lights are always white, in attract too (the translite in front of them is cyan); their LEDs are `rgb` (MPF's config: `grb`) |
 | `shows/` | `shows.py` in the mode that plays them | Python |
 | `pit`: the ball save as a ball starts | mode `pit`: `ball_save` | 10 s, 5 s hurry-up, 2 s grace |

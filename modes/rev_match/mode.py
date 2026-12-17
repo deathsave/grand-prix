@@ -4,6 +4,7 @@ along, every digit the same."""
 
 from vukery import Mode
 
+from ..shared.score_displays import SCORE_DISPLAYS
 from .shows import match_chimes, tach
 
 RED_LINE = 10                 # 10, 20… 90, and 00 is the tenth
@@ -28,7 +29,6 @@ class RevMatch(Mode):
         theirs = {player: numbers.get(f"match_number{player - 1}") for player in players}
         self.matched = [player for player, number in theirs.items() if number == winner_number]
 
-        self.displays = self.machine.modes["score_displays"]
         self.publish(number="")
         for start, seconds in REVS:
             self.rev(start, seconds, RED_LINE)
@@ -42,17 +42,14 @@ class RevMatch(Mode):
         for reading in range(up_to + 1):
             self.read_at(start + seconds * reading / up_to, reading)
 
-    def mode_stop(self):
-        self.displays.remove("match")
-
     def spin(self, start, seconds):
         for step, digit in enumerate(UP_AND_DOWN):
             at = start + seconds * step / len(UP_AND_DOWN)
             self.delay(f"spin{at}", at, lambda digit=digit: self.show_digit(digit))
 
     def show_digit(self, digit):
-        playing = [player.number for player in self.machine.game.players]
-        self.displays.show("match", str(digit) * 7, on=playing)
+        playing = [SCORE_DISPLAYS[player.number] for player in self.machine.game.players]
+        self.segment_display(playing, str(digit) * 7)
 
     def settle(self):
         """Climb to the match number, slowing down on the way."""
@@ -78,12 +75,14 @@ class RevMatch(Mode):
     def settled(self):
         self.publish(number=f"{self.number:02}")
         if not self.matched:
-            self.displays.remove("match")             # the scores again, the winner's blinking
+            # the scores again, the winner's blinking
+            self.segment_display(SCORE_DISPLAYS.values(), None)
             return
 
         for player in self.machine.game.players:
             matched = player.number in self.matched
-            self.displays.show("match", str(player.score), on=[player.number], blinking=matched)
+            display = SCORE_DISPLAYS[player.number]
+            self.segment_display(display, str(player.score), flashing=matched)
         self.play_show(match_chimes, loops=0)
         self.play_sound("you_matched")
         self.delay("names", NAMES_AFTER, self.call_names)

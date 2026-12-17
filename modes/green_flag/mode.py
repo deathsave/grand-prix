@@ -9,6 +9,7 @@ from vukery import BLOCK, Mode, Score, on
 from vukery.shows import flash
 
 from ..shared.chains import FULL, count, is_full, step
+from ..shared.score_displays import SCORE_DISPLAYS
 from ..shared.theme import LIME, ORANGE, RED, YELLOW
 from .scenes import countdown, get_ready, green_flag, race
 from .shows import grooveline_run, lap_chaser, under_green
@@ -105,8 +106,6 @@ class GreenFlag(Mode):
     def mode_stop(self):
         self.stop_sound("blinding_lights")
         self.stop_sound("at_the_track")
-        self.machine.modes["score_displays"].remove("countdown")
-
         game = self.machine.game
         if game and game.balls_in_play > 0 and not self.is_running("under_red"):
             self.post("start_backfire_qualification")
@@ -237,12 +236,12 @@ class GreenFlag(Mode):
         self.remove_scene(get_ready)
         self.publish(countdown=number, countdown_color=COUNTDOWN_COLORS[number])
         self.show_scene(countdown, priority=OVER_EVERYTHING)
-        self.machine.modes["score_displays"].show("countdown", str(number) * 7)
+        self.segment_display(SCORE_DISPLAYS.values(), str(number) * 7)
         self.delay("countdown", COUNTDOWN_FOR, self.end_countdown)
 
     def end_countdown(self):
         self.remove_scene(countdown)
-        self.machine.modes["score_displays"].remove("countdown")
+        self.segment_display(SCORE_DISPLAYS.values(), None)
 
     @on.event("green_flag_dropped")
     def go(self):

@@ -70,7 +70,8 @@ vuk me                  # play it here, simulated
 - **The rules are written down twice, so change both:** `docs/how-to-play.md` for
   players, and `docs/modes/` for how each one works.
 - Four legacy OPP boards and a CobraPin run it, and a board of its own the score
-  displays (`modes/score_displays/`). Other modes put things on those with
-  `self.machine.modes["score_displays"].show(...)`.
+  displays: vukery's `segment_displays:`, `display1` to `display4` (a player's
+  each: `modes/shared/score_displays.py`). Other modes put things on those with
+  `self.segment_display(...)`, and `modes/score_displays/` tells the board.
 - What came from MPF, and what's left out, is in `MIGRATION.md`.
 - The `bin/`, `debug/`, `misc/` and `web/` folders are from before vukery.

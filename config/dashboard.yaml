@@ -14,6 +14,10 @@ dashboard:
     apron:
       height: 45.0
   backbox:  # switches and lights placed in the backbox: [x, y], each 0 to 1
+    display1: [0.243, 0.765]
+    display2: [0.746, 0.765]
+    display3: [0.745, 0.528]
+    display4: [0.745, 0.299]
     l_backbox_ball1: [0.226, 0.078]
     l_backbox_ball2: [0.267, 0.078]
     l_backbox_ball3: [0.308, 0.079]

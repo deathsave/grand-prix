@@ -1,4 +1,5 @@
-# grand-prix: what draws and plays: the media controller, displays and the sound system.
+# grand-prix: what draws and plays: the media controller, displays, segment displays and the sound
+# system.
 # vuk it --organize keeps each config section in its file.
 
 displays:
@@ -8,6 +9,16 @@ displays:
 
 media:
   font: still-time              # assets/fonts
+
+segment_displays:               # the four MyPinballs score displays in the backbox, a player each:
+  display1:                     # seven digits (score_displays tells their board)
+    number: 1
+  display2:
+    number: 2
+  display3:
+    number: 3
+  display4:
+    number: 4
 
 sound_system:
   buffer: 2048
