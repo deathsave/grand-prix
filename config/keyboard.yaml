@@ -144,7 +144,7 @@ keyboard:
     event: grooveline_qualifier_hit
   # Backfire
   shift+b:
-    event: logicblock_seq_backfire_qualifier_complete
+    event: backfire_qualified
   shift+r:
     event: debug_red_line
   shift+u:

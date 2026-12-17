@@ -27,6 +27,32 @@ uv run vuk me
 That's a picture of the playfield to click, with the game's display beside it. `s` starts a game, `l` is the
 shooter lane, and `f` fuels up.
 
+Keys in `vuk me`
+----------------
+
+From `config/keyboard.yaml`. Where both games have the switch, the key is the same as in
+[COMBAT](https://github.com/deathsave/combat).
+
+| Key | |
+|---|---|
+| `s` | start a game |
+| `c` | drop a quarter in |
+| `l` | the shooter lane |
+| `z` and `/` | the flippers |
+| `1`, `2`, `3` | a ball in the trough (each press flips it) |
+| `4` | the trough jam |
+| `x` | tilt |
+| `,` then `.` | the spinner, then the Grooveline lane: a lap |
+| `[` and `]` | the pop bumpers |
+| `'` and `;` | the slingshots |
+| `f`, `o` and `t` | fuel, lube and tires |
+| `v` | the swerve |
+| `m` | the multiball target |
+| `shift+g`, `shift+l`, `shift+p`, `shift+r` | start Grooveline, Lap of Luxury, Grand Prix or Red Line |
+| `shift+b` | start Backfire Pops |
+| `shift+u` | a red flag |
+| `shift+d` | Pure Evil leaves |
+
 What's here
 -----------
 
