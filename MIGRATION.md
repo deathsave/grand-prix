@@ -41,7 +41,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | the shaker in each `coil_player.yaml` | mode `shaker` | |
 | `backfire`, `under_red`, `pure_evil` | the same, and `backfire_hurry_up` | |
 | `grooveline`, `luxury`, `grand_prix`, `red_line` | the same, and `multiballs`, `grand_prix_locks` | the locks are ball holds |
-| `attract`, `tips`, `bin/attract-lights` | modes `tips`, `attract_music`, `attract_lights` | `dspc-animation` is `assets/videos/death_save.mov`, shown in proportion; the light show is worked out as the machine starts, from the dashboard's positions |
+| `attract`, `tips`, `bin/attract-lights` (gone) | modes `tips`, `attract_music`, `attract_lights` | `dspc-animation` is `assets/videos/death_save.mov`, shown in proportion; the light show is worked out as the machine starts, from the dashboard's positions |
 | `bonus` | `bonus` (vukery's) and `results_board` | lines appear without sliding in. The board ends the bonus, once the inserts are out (MPF's `bonus_end` show waited for them) |
 | `match` | `match` (vukery's) and `rev_match` | |
 | `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
@@ -85,7 +85,8 @@ Still to do here:
 
 - Check the score displays on the machine: that the blank inside `666 666` shows as one, and that the roll-ups (13
   updates a second) keep up. Display 4 needs solder work.
-- `.xubuntu/` is MPF's setup. `vuk on` takes its place; the two can't run at once.
+- `.xubuntu/` is MPF's setup, on the `mpf` branch (and in the machine's `~/grand-prix`). `vuk on` takes its
+  place; the two can't run at once.
 
 ### Rules
 
@@ -103,6 +104,6 @@ Not moved yet:
 
 ### Tools
 
-`bin/cash`, `bin/voice-callout`, `bin/voice-crush` and `bin/attract-lights` still use the MPF
-folders (`sounds/preload/`, `shows/`, `config/common/`) and file names (`at-the-track-1`, where the
+`bin/cash`, `bin/voice-callout` and `bin/voice-crush` still use the MPF
+folders (`sounds/preload/`, `config/common/`) and file names (`at-the-track-1`, where the
 game now has `at_the_track1`).

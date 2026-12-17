@@ -1,6 +1,5 @@
 # os garbage
 .DS_Store
-logs
 data
 
 # vim
@@ -15,8 +14,6 @@ __pycache__/
 
 # pixelmator
 *.pxm
-
-debug/opp/data
 
 site
 

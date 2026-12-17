@@ -32,8 +32,8 @@ Making the call outs
 --------------------
 
 !!! warning "The tools still write to the old folders"
-    `bin/voice-callout`, `bin/voice-crush`, `bin/cash` and `bin/attract-lights` were made for the game's old layout,
-    and write to `sounds/preload/` and `shows/`. Until they're updated, a new sound has to be moved to its track's
+    `bin/voice-callout`, `bin/voice-crush` and `bin/cash` were made for the game's old layout, and write to
+    `sounds/preload/`. Until they're updated, a new sound has to be moved to its track's
     folder in `assets/sounds/` by hand, with underscores in its name.
 
 The synth call outs are made from text. `misc/voice-callouts.yaml` lists the voice, then each file's name and what

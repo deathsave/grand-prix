@@ -1,3 +1,0 @@
-#!/bin/bash
-
-pip install -r web/requirements.txt -q && python web/serve.py
