@@ -11,13 +11,17 @@ media:
   font: still-time              # assets/fonts
 
 segment_displays:               # the four MyPinballs score displays in the backbox, a player each:
-  display1:                     # seven digits (score_displays tells their board)
+  display1: &score_display      # seven digits (score_displays tells their board)
     number: 1
+    default_color: 2e8bff       # blue LEDs, as vuk me draws them
   display2:
+    <<: *score_display
     number: 2
   display3:
+    <<: *score_display
     number: 3
   display4:
+    <<: *score_display
     number: 4
 
 sound_system:
