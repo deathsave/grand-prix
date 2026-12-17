@@ -4,6 +4,7 @@ hardware:
   platform: cobrapin
 
 cobrapin:
+  debug: true                   # every message to and from the boards (for now: hunting the lights)
   chains:                       # a number's first part: 0-1-24
     0:                          # four OPP Cypress boards, firmware 0.3.0.1
       port: auto                # found by their USB ID
@@ -14,3 +15,15 @@ machine_vars:
   is_left_lanes_working:        # bridged: they fire together, with no ball, after coils fire
     initial_value: 0
     persist: false
+
+# Everything, for now, while the player-up lights and the flippers are hunted: about 1 KB a second
+# in a game. 50 MB files, 20 of them, so a game you want to read is still there days later.
+logging:
+  level: debug
+  max_file_mb: 50
+  backups: 20
+  # but the boards' LED and lamp messages: in a game, each light's change is logged by name
+  # instead, and attract's shows would be hundreds a second
+  components:
+    cobrapin.0.lights: info
+    cobrapin.1.lights: info
