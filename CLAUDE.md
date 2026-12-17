@@ -74,6 +74,6 @@ vuk me                  # play it here, simulated
   each: `modes/shared/score_displays.py`). Other modes put things on those with
   `self.segment_display(...)`, and `modes/score_displays/` tells the board.
 - What came from MPF, and what's left out, is in `MIGRATION.md`.
-- `bin/` makes sounds from what's in `misc/` (the originals, call out texts
-  and reverb settings). `misc/opp_board_config/` is the OPP boards' firmware
+- `scripts/` makes sounds from what's in `misc/` (the originals, call out
+  texts and reverb settings): `uv run scripts/voice_callout.py`. `misc/opp_board_config/` is the OPP boards' firmware
   setup.

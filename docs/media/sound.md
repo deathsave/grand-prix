@@ -31,23 +31,20 @@ the ball, and says when a ball is saved.
 Making the call outs
 --------------------
 
-!!! warning "The tools still write to the old folders"
-    `bin/voice-callout`, `bin/voice-crush` and `bin/cash` were made for the game's old layout, and write to
-    `sounds/preload/`. Until they're updated, a new sound has to be moved to its track's
-    folder in `assets/sounds/` by hand, with underscores in its name.
-
 The synth call outs are made from text. `misc/voice-callouts.yaml` lists the voice, then each file's name and what
-it says. `bin/voice-callout` says each one with macOS `say`, then compresses it, crushes it and matches its loudness
-to the rest.
+it says. `scripts/voice_callout.py` says each one with macOS `say`, then compresses it, crushes it and matches its
+loudness to the rest. Each one's name is the sound's, as the game plays it: it writes `assets/sounds/voice/<name>.ogg`,
+and a new one plays as soon as it's there. The scripts need ffmpeg, and uv installs what else each one needs.
 
 ```console
-bin/voice-callout                                 # all of them
-bin/voice-callout jackpot tilt1 --play            # some, and hear them
-bin/voice-callout jackpot --voice Ralph --play    # try another voice
+uv run scripts/voice_callout.py                                 # all of them
+uv run scripts/voice_callout.py jackpot tilt1 --play            # some, and hear them
+uv run scripts/voice_callout.py jackpot --voice Ralph --play    # try another voice
+uv run scripts/voice_callout.py add hole_lost "Lost position!"  # a new one
 ```
 
-The recorded voices go through `bin/voice-crush`, from untouched copies in `misc/voice-originals/`. Both bring every
-call out to the same loudness, -15 LUFS, with peaks limited to -1 dBFS.
+The recorded voices go through `scripts/voice_crush.py`, from untouched copies of the same name in
+`misc/voice-originals/`. Both bring every call out to the same loudness, -15 LUFS, with peaks limited to -1 dBFS.
 
 Steve's recorded call outs were made on toy walkie-talkies on purpose, which is shrill, so they play 40% quieter than
 the synth ones: `config/sounds.yaml` tags each one `*steve`, a volume of 0.3 (a sound's is 0.5). A new recording gets
@@ -56,8 +53,8 @@ the tag too.
 Reverb
 ------
 
-`bin/reverb` makes reverbed copies of the sounds listed in `misc/reverb.yaml`, from the originals in
+`scripts/reverb.py` makes reverbed copies of the sounds listed in `misc/reverb.yaml`, from the originals in
 `misc/sound-originals/`. A looped one has its end blended into its start, so it has no seam. Loops are written as
 `.wav`, since an `.ogg` can click there.
 
-Red Line uses them: its breathing, its heartbeat (made by `bin/heartbeat`) and the crowd.
+Red Line uses them: its breathing, its heartbeat (made by `scripts/heartbeat.py`) and the crowd.

@@ -1,25 +1,28 @@
-#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["ruamel.yaml"]
+# ///
 """Slightly distort and bitcrush the voice call outs (then de-ess
 them so the crunch isn't harsh), then normalize them all to the same
 loudness (--lufs) with a light peak limiter (--ceiling).
 
 Synth call outs listed in misc/voice-callouts.yaml are skipped: they
-are made from text (with this same crush) by bin/voice-callout.
+are made from text (with this same crush) by scripts/voice_callout.py.
 
-Processes every other .ogg under sounds/preload/voice from an untouched copy
-in misc/voice-originals (made automatically the first time a file is
-seen), so running it again re-crushes from the originals instead of
+Processes every other .ogg in assets/sounds/voice from an untouched copy
+of the same name in misc/voice-originals (made automatically the first
+time a file is seen), so running it again re-crushes from the originals instead of
 stacking the effect. Tweak the settings and re-run as often as you like.
 
 Examples:
 
-  bin/voice-crush                      # crush all voice audio
-  bin/voice-crush --preview jackpot    # hear one (before, then after)
-  bin/voice-crush --bits 6 --drive 9   # crunchier
-  bin/voice-crush --deess 0.8          # tame more sibilance
-  bin/voice-crush --lufs -14           # all of them louder
-  bin/voice-crush synth/extra-ball     # only matching files
-  bin/voice-crush --restore            # put the originals back
+  uv run scripts/voice_crush.py                      # crush all voice audio
+  uv run scripts/voice_crush.py --preview jackpot    # hear one (before, then after)
+  uv run scripts/voice_crush.py --bits 6 --drive 9   # crunchier
+  uv run scripts/voice_crush.py --deess 0.8          # tame more sibilance
+  uv run scripts/voice_crush.py --lufs -14           # all of them louder
+  uv run scripts/voice_crush.py extra_ball      # only matching files
+  uv run scripts/voice_crush.py --restore            # put the originals back
 
 Needs ffmpeg (brew install ffmpeg). --preview plays with afplay (macOS).
 """
@@ -34,10 +37,10 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VOICE_DIR = os.path.join(ROOT, "sounds", "preload", "voice")
-# Kept outside of sounds/ so MPF doesn't load duplicates
+VOICE_DIR = os.path.join(ROOT, "assets", "sounds", "voice")
+# Kept outside of assets/ so the game doesn't load them too
 ORIGINALS_DIR = os.path.join(ROOT, "misc", "voice-originals")
-# Synth call outs made from text by bin/voice-callout (which applies
+# Synth call outs made from text by scripts/voice_callout.py (which applies
 # this same crush itself), so they're skipped here
 CALLOUTS = os.path.join(ROOT, "misc", "voice-callouts.yaml")
 
@@ -47,8 +50,8 @@ def build_parser():
         description="Slightly distort and bitcrush the voice audio.",
         epilog="Originals are kept in misc/voice-originals.")
     parser.add_argument("match", nargs="*",
-        help="only files whose path (relative to sounds/preload/voice) "
-             "contains one of these")
+        help="only files (in assets/sounds/voice) whose name contains "
+             "one of these")
     parser.add_argument("--bits", type=float, default=12,
         help="bit depth to crush to (lower is crunchier, default 12)")
     parser.add_argument("--mix", type=float, default=0.2,
@@ -81,13 +84,13 @@ def parse_args():
 
 
 def callout_files():
-    """Files bin/voice-callout makes (synth/<name>.ogg)."""
+    """Files scripts/voice_callout.py makes (<name>.ogg)."""
     if not os.path.exists(CALLOUTS):
         return set()
     from ruamel.yaml import YAML
     with open(CALLOUTS) as f:
         config = YAML(typ="safe").load(f) or {}
-    return {f"synth/{name}.ogg" for name in config.get("callouts") or {}}
+    return {f"{name}.ogg" for name in config.get("callouts") or {}}
 
 
 def voice_files(matches):
@@ -167,7 +170,7 @@ def crush(source, dest, args):
             measured = loudness(crushed)
             gain = 0 if measured is None else args.lufs - measured
             ffmpeg("-i", crushed, "-af", level_filter(gain, args),
-                # match bin/mp3-to-ogg
+                # match scripts/mp3_to_ogg.sh
                 "-ac", "2", "-c:a", "vorbis", "-strict", "-2", "-q:a", "5",
                 tmp)
         except RuntimeError:

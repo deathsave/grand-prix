@@ -1,11 +1,14 @@
-#!/usr/bin/env python3
-"""Synthesize Lap of Luxury's money sounds into sounds/preload/effects/:
-a cash register "cha-ching" (cash-register.ogg, under each Luxury
-jackpot's callout) and three coins (coin-1.ogg .. coin-3.ogg, on the
-pops). Mono, like the engine sounds.
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy"]
+# ///
+"""Synthesize Lap of Luxury's money sounds into assets/sounds/effects/:
+a cash register "cha-ching" (cash_register.ogg, under each Luxury
+jackpot's callout) and three coins (the coins pool: coins1.ogg ..
+coins3.ogg, on the pops). Mono, like the engine sounds.
 
-  bin/cash           # make them
-  bin/cash --play    # and hear them (macOS afplay)
+  uv run scripts/cash.py           # make them
+  uv run scripts/cash.py --play    # and hear them (macOS afplay)
 """
 
 import argparse
@@ -15,7 +18,7 @@ import subprocess
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEST = os.path.join(ROOT, "sounds", "preload", "effects")
+DEST = os.path.join(ROOT, "assets", "sounds", "effects")
 RATE = 44100
 
 
@@ -100,9 +103,9 @@ def main():
     parser.add_argument("--play", action="store_true")
     args = parser.parse_args()
     rng = np.random.default_rng(86)
-    write("cash-register.ogg", cash_register(rng), args.play)
+    write("cash_register.ogg", cash_register(rng), args.play)
     for n, pitch in enumerate([1.0, 0.88, 1.12], start=1):
-        write(f"coin-{n}.ogg", coin(rng, pitch), args.play)
+        write(f"coins{n}.ogg", coin(rng, pitch), args.play)
 
 
 if __name__ == "__main__":

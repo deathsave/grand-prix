@@ -1,12 +1,15 @@
-#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy"]
+# ///
 """Synthesize a dry tribal drum loop (taiko booms, low and mid toms and
 a wood clack) to misc/sound-originals/red-line-drums.wav, a whole number
-of bars long so it loops seamlessly. bin/reverb then makes the game's
+of bars long so it loops seamlessly. scripts/reverb.py then makes the game's
 reverbed copy (see misc/reverb.yaml).
 
-  bin/drums                  # 96 bpm, 2 bars
-  bin/drums --bpm 110        # faster
-  bin/drums --play           # and hear it (macOS afplay, twice)
+  uv run scripts/drums.py                  # 96 bpm, 2 bars
+  uv run scripts/drums.py --bpm 110        # faster
+  uv run scripts/drums.py --play           # and hear it (macOS afplay, twice)
 """
 
 import argparse

@@ -1,41 +1,43 @@
-# Synth voice call outs, made by bin/voice-callout
+# Synth voice call outs, made by scripts/voice_callout.py
 #
-# Each call out is its file name (sounds/preload/voice/synth/<name>.ogg,
-# sound name with underscores in config/common/sounds.yaml) and what's
-# said. Edit the text or the voice and re-run:
+# Each call out is its sound's name, as the game plays it
+# (assets/sounds/voice/<name>.ogg), and what's said. Edit the text or the
+# voice and re-run:
 #
-#   bin/voice-callout              # all of them
-#   bin/voice-callout jackpot      # just one
-#   bin/voice-callout add <name> "<text>"   # a new one
+#   uv run scripts/voice_callout.py              # all of them
+#   uv run scripts/voice_callout.py jackpot      # just one
+#   uv run scripts/voice_callout.py add <name> "<text>"   # a new one
 #
 # A call out can also have its own speed (0.5 is half speed, 2 is
 # double, without changing the pitch):
 #
 #   name1: {text: "Juan!", speed: 0.5}
 #
-# Try a voice (or --rate) first with --voice (e.g. bin/voice-callout jackpot
-# --voice Ralph --play). See all with: say -v '?'
+# Try a voice (or --rate) first with --voice (e.g. uv run
+# scripts/voice_callout.py jackpot --voice Ralph --play). See all with:
+# say -v '?'
 #
 # Transcribed from the original Vicki call outs. Those marked
 # "check" couldn't be confirmed word for word, so give them a listen.
 #
 # Not here: bonus3 (it has custom audio mixed in), which
-# bin/voice-crush handles like the other voice audio.
+# scripts/voice_crush.py handles like the other voice audio.
 
 voice: "Tara"
 # words per minute (say -r). Tara's default is about 172, 130 is
-# about 10% slower. Try one with: bin/voice-callout jackpot --rate 120 --play
+# about 10% slower. Try one with:
+# uv run scripts/voice_callout.py jackpot --rate 120 --play
 rate: 130
 
 callouts:
   awareness: "Keep away from the hole on your right!"
-  backfire-completed: "Nice! Now back to green." # check
-  backfire-reminder: "Make her backfire and skip the pit!" # check
-  backfire-starting: "Get that engine popping!" # check
-  ball-two-locked: "Ball two is locked!"
-  bonus-laps1: "I'm counting your laps."
-  bonus-laps2: "Let's see what you did for laps."
-  bonus-laps3: "Did you make much for laps?"
+  backfire_completed: "Nice! Now back to green." # check
+  backfire_reminder: "Make her backfire and skip the pit!" # check
+  backfire_starting: "Get that engine popping!" # check
+  ball_two_locked: "Ball two is locked!"
+  bonus_laps1: "I'm counting your laps."
+  bonus_laps2: "Let's see what you did for laps."
+  bonus_laps3: "Did you make much for laps?"
   bonus1: "I'm feeling bonusy, aren't you?" # check
   bonus2: "What was your bonus?" # check (a guess)
   compliment1: "Nice!"
@@ -44,83 +46,83 @@ callouts:
   compliment4: "Splendid!"
   compliment5: "Crushing it!"
   compliment6: "Incredible!"
-  extra-ball-lit: "Well done! Now get the extra ball." # check
-  extra-ball: "You got an extra ball!" # check
-  grand-prix-ball-locked: "All locked for Grand Prix Multiball!" # check
-  grand-prix-completed: "You've made the podium. Well done!"
-  grand-prix-position-lost: "Lost position!"
-  grand-prix-starting: "The Grand Prix multi ball is in progress!" # check
-  grooveline-completed: "You shoot that thing very nicely. I'm impressed." # check
-  grooveline-multiball-ready: "Grooveline multi ball is ready!" # check
-  grooveline-starting: "Show-em how we do it now!"
+  extra_ball_lit: "Well done! Now get the extra ball." # check
+  extra_ball: "You got an extra ball!" # check
+  grand_prix_ball_locked: "All locked for Grand Prix Multiball!" # check
+  grand_prix_completed: "You've made the podium. Well done!"
+  grand_prix_position_lost: "Lost position!"
+  grand_prix_starting: "The Grand Prix multi ball is in progress!" # check
+  grooveline_completed: "You shoot that thing very nicely. I'm impressed." # check
+  grooveline_multiball_ready: "Grooveline multi ball is ready!" # check
+  grooveline_starting: "Show-em how we do it now!"
   jackpot: "Jackpot!"
   late1: "Too late!"
   late2: "You took too long!"
   late3: "You're too slow!"
-  luxury-completed: "You have reached the lap of luxury. Congrats!" # check
-  luxury-multiball-ready: "Money multi ball is ready. Make it rain!" # check
-  luxury-starting: "Make money-money. Make money-money!" # check
-  multiball-ready: "Multi ball is ready!"
-  multiplier-2x: "Two X multiplier engaged!" # check
-  multiplier-lost: "Multiplier lost." # check
+  luxury_completed: "You have reached the lap of luxury. Congrats!" # check
+  luxury_multiball_ready: "Money multi ball is ready. Make it rain!" # check
+  luxury_starting: "Make money-money. Make money-money!" # check
+  multiball_ready: "Multi ball is ready!"
+  multiplier_2x: "Two X multiplier engaged!" # check
+  multiplier_lost: "Multiplier lost." # check
   name1: {text: "Juan!", speed: 0.85} # check (player 1, see driver_name in modes/pit/code/pit.py)
   name2: {text: "Deuce!", speed: 0.75} # check (player 2)
   name3: {text: "Trey!", speed: 0.75}
   name4: {text: "Ford!", speed: 0.75}
-  player-up1: "You're up!"
-  player-up2: "Let's go!"
-  player-up3: "You ready?"
-  player-up4: "Let's race!"
-  player-up5: "Go get it!"
-  player-up6: "Make me proud!"
-  skill-shot: "Wow. You got some skills!"
-  super-jackpot: "Super jackpot!"
+  player_up1: "You're up!"
+  player_up2: "Let's go!"
+  player_up3: "You ready?"
+  player_up4: "Let's race!"
+  player_up5: "Go get it!"
+  player_up6: "Make me proud!"
+  skill_shot: "Wow. You got some skills!"
+  super_jackpot: "Super jackpot!"
   tilt1: "No!"
   tilt2: "I said no!"
   tilt3: "Get better at playing pinball!"
-  tip-callout1: "Here's a tip!"
-  tip-callout2: "Here's how to do it!"
-  tip-callout3: "Let me show you!"
-  tip-callout4: "Listen up, driver!"
-  tip-callout5: "The pit crew has you covered!"
-  tip-callout6: "Try this!"
-  tip-callout7: "Need a hand? Here you go!"
-  you-matched: "You match-making motherfucker!" # check
+  tip_callout1: "Here's a tip!"
+  tip_callout2: "Here's how to do it!"
+  tip_callout3: "Let me show you!"
+  tip_callout4: "Listen up, driver!"
+  tip_callout5: "The pit crew has you covered!"
+  tip_callout6: "Try this!"
+  tip_callout7: "Need a hand? Here you go!"
+  you_matched: "You match-making motherfucker!" # check
 
   # Pure Evil taunts (the pure_evil_taunt pool, 5s in then every 10s in the
   # mode): robotized, 8 semitones lower (the robot buzz too), doubled
   # a fifth below and 30ms behind for a darker sound
-  pure-evil-taunt1:
+  pure_evil_taunt1:
     text: "Your points are mine now, driver!"
     pitch: -8
     robot: 0.5
     robot_pitch: 57
     harmony: -7
-  pure-evil-taunt2:
+  pure_evil_taunt2:
     text: "Every second, I take more of your points!"
     pitch: -8
     robot: 0.5
     robot_pitch: 57
     harmony: -7
-  pure-evil-taunt3:
+  pure_evil_taunt3:
     text: "Tick tock, driver. Your score is draining away!"
     pitch: -8
     robot: 0.5
     robot_pitch: 57
     harmony: -7
-  pure-evil-taunt4:
+  pure_evil_taunt4:
     text: "Hit the drop target? You'll never make it!"
     pitch: -8
     robot: 0.5
     robot_pitch: 57
     harmony: -7
-  pure-evil-taunt5:
+  pure_evil_taunt5:
     text: "Thanks for the points, driver!"
     pitch: -8
     robot: 0.5
     robot_pitch: 57
     harmony: -7
-  pure-evil-taunt6:
+  pure_evil_taunt6:
     text: "Can't stop me now! Your points keep falling!"
     pitch: -8
     robot: 0.5
@@ -128,20 +130,20 @@ callouts:
     harmony: -7
   lube1: "Your lube is low. Get to the pit!"
   lube2: "Running dry on oil. Pit for lube!"
-  smooth-sailing1: "Looking good, out there!" # (the comma is a beat after good)
-  smooth-sailing2: "Things are going smooth out there."
-  smooth-sailing3: "Smooth sailing, driver!"
-  red-flag1: "Red flag! Red flag!"
-  red-flag2: "Big wreck out there. Red flag!"
-  leader-bonus1: "Leader bonus!"
-  leader-bonus2: "You're out in front!"
-  red-flag-reminder: "Pull over near the pot-hole to get back to green!"
+  smooth_sailing1: "Looking good, out there!" # (the comma is a beat after good)
+  smooth_sailing2: "Things are going smooth out there."
+  smooth_sailing3: "Smooth sailing, driver!"
+  red_flag1: "Red flag! Red flag!"
+  red_flag2: "Big wreck out there. Red flag!"
+  leader_bonus1: "Leader bonus!"
+  leader_bonus2: "You're out in front!"
+  red_flag_reminder: "Pull over near the pot-hole to get back to green!"
   replay: "Replay!"
-  tune-up: "Tune up!"
-  ball-saves1: "That was close!"
-  ball-saves2: "You dodged that one!"
-  ball-saves3: "You're a lucky son of a bitch!"
-  racing-gods-safety-car: "The racing gods sent a safety car! You're covered."
-  racing-gods-sponsor: "The racing gods sent sponsor money!"
-  racing-gods-slipstream: "Slipstream! Double points!"
-  racing-gods-lucky-charm: "A lucky charm! Your outlanes are covered."
+  tune_up: "Tune up!"
+  ball_saves1: "That was close!"
+  ball_saves2: "You dodged that one!"
+  ball_saves3: "You're a lucky son of a bitch!"
+  racing_gods_safety_car: "The racing gods sent a safety car! You're covered."
+  racing_gods_sponsor: "The racing gods sent sponsor money!"
+  racing_gods_slipstream: "Slipstream! Double points!"
+  racing_gods_lucky_charm: "A lucky charm! Your outlanes are covered."

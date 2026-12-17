@@ -1,14 +1,17 @@
-#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy"]
+# ///
 """Synthesize a dry heartbeat loop (lub-dub thumps) to
 misc/sound-originals/red-line-heartbeat.ogg, a whole number of beats long
-so it loops seamlessly. bin/reverb then makes the game's reverbed copy
+so it loops seamlessly. scripts/reverb.py then makes the game's reverbed copy
 (see misc/reverb.yaml).
 
-  bin/heartbeat              # 42 bpm, 6 beats, slowed down
-  bin/heartbeat --bpm 50     # less time between beats
-  bin/heartbeat --pair 0.3   # more time between the lub and the dub
-  bin/heartbeat --slow 1     # not slowed down (a normal heartbeat)
-  bin/heartbeat --play       # and hear it (macOS afplay)
+  uv run scripts/heartbeat.py              # 42 bpm, 6 beats, slowed down
+  uv run scripts/heartbeat.py --bpm 50     # less time between beats
+  uv run scripts/heartbeat.py --pair 0.3   # more time between the lub and the dub
+  uv run scripts/heartbeat.py --slow 1     # not slowed down (a normal heartbeat)
+  uv run scripts/heartbeat.py --play       # and hear it (macOS afplay)
 """
 
 import argparse

@@ -1,4 +1,7 @@
-#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy", "ruamel.yaml"]
+# ///
 """Make reverbed copies of sounds (MPF can't add reverb as they play).
 
 Every one is listed in misc/reverb.yaml (file to write: settings). Its
@@ -12,9 +15,9 @@ on the end.
 
 Examples:
 
-  bin/reverb                  # make all of them
-  bin/reverb breathing        # only files matching
-  bin/reverb --play breathing # and hear them
+  uv run scripts/reverb.py                  # make all of them
+  uv run scripts/reverb.py breathing        # only files matching
+  uv run scripts/reverb.py --play breathing # and hear them
 
 Needs ffmpeg (brew install ffmpeg) and numpy.
 """

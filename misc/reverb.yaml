@@ -1,7 +1,7 @@
-# Reverbed sounds, made by bin/reverb (re-run it after changing
+# Reverbed sounds, made by scripts/reverb.py (re-run it after changing
 # anything here). Sources aren't changed, so they can still be used dry
 # elsewhere. Sources only used reverbed are kept in
-# misc/sound-originals (MPF loads everything under sounds/).
+# misc/sound-originals (the game loads everything under assets/sounds/).
 #
 # Each entry is the file to write: settings, with:
 #   from:      the source, or a list of them joined into one (each
@@ -38,14 +38,14 @@ reverb:
     # heavy
     wet: -5
     decay: 3.5
-  # made by bin/heartbeat
+  # made by scripts/heartbeat.py
   assets/sounds/effects/red_line_heartbeat.wav:
     from: misc/sound-originals/red-line-heartbeat.ogg
     loop: true
     # a third less than heavy (-4 dB)
     wet: -7.5
     decay: 3.5
-  # made by bin/drums, at the red line
+  # made by scripts/drums.py, at the red line
   assets/sounds/effects/red_line_drums.wav:
     from: misc/sound-originals/red-line-drums.wav
     loop: true

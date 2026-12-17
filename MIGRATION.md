@@ -104,6 +104,7 @@ Not moved yet:
 
 ### Tools
 
-`bin/cash`, `bin/voice-callout` and `bin/voice-crush` still use the MPF
-folders (`sounds/preload/`, `config/common/`) and file names (`at-the-track-1`, where the
-game now has `at_the_track1`).
+MPF's `bin/` is `scripts/`, run with `uv run` (each script names what it needs). They write to
+`assets/sounds/`, with the game's names (`at_the_track1`, where MPF had `at-the-track-1`): the call
+outs in `misc/voice-callouts.yaml` and the originals in `misc/voice-originals/` are named that way
+too. Sounds no longer go in `sounds.yaml` to be played, so `voice_callout.py add` doesn't add them.

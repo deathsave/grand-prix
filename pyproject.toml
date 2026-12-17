@@ -32,7 +32,7 @@ addopts = "--spec"
 describe_prefixes = ["describe_", "context_"]
 
 [tool.ruff]
-extend-exclude = ["bin", "debug", "misc", "scripts", "web"]   # from before vukery
+extend-exclude = ["misc", "scripts"]   # from before vukery
 line-length = 100   # vukery's readable layout: `uv run ruff check` fails past it
 
 [tool.ruff.lint]

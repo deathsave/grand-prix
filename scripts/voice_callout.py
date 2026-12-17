@@ -1,4 +1,7 @@
-#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy", "ruamel.yaml"]
+# ///
 """Make the synth voice call outs from text.
 
 Every synth call out is listed in misc/voice-callouts.yaml (the voice and
@@ -10,11 +13,12 @@ speaking rate to use, and each call out's file name: text). This says each one w
   2. EQ it to the original call outs' average spectrum (TARGET_EQ) and
      match their loudness
   3. the same saturation, crush, de-esser, loudness normalization and
-     peak limiter bin/voice-crush gives all the voice audio (using its
+     peak limiter scripts/voice_crush.py gives all the voice audio (using its
      default settings)
 
-and writes sounds/preload/voice/synth/<name>.ogg. A call out can also be
-a map with its own settings:
+and writes assets/sounds/voice/<name>.ogg: the name is the sound's, as
+the game plays it (a number on the end makes it one of a pool). A call
+out can also be a map with its own settings:
 
   text:         what to say
   speed:        0.5 is half speed, 2 double (the pitch stays the same)
@@ -31,28 +35,25 @@ a map with its own settings:
   harmony_mix:  its level against the voice, 0-1 (default 0.4, much
                 more muddies the words)
 
-Any call out missing from config/common/sounds.yaml is added to it. Edit the text (or the
-voice) in misc/voice-callouts.yaml and re-run to change them.
+Edit the text (or the voice) in misc/voice-callouts.yaml and re-run to
+change them.
 
 Examples:
 
-  bin/voice-callout                          # rebuild every call out
-  bin/voice-callout jackpot tilt1 --play     # rebuild some, then hear them
-  bin/voice-callout add hole-lost "Lost position!"   # a new one
-  bin/voice-callout jackpot --voice Ralph --play     # try another voice
-  bin/voice-callout jackpot --rate 120 --play        # try a speed
+  uv run scripts/voice_callout.py                          # rebuild every call out
+  uv run scripts/voice_callout.py jackpot tilt1 --play     # rebuild some, then hear them
+  uv run scripts/voice_callout.py add hole_lost "Lost position!"   # a new one
+  uv run scripts/voice_callout.py jackpot --voice Ralph --play     # try another voice
+  uv run scripts/voice_callout.py jackpot --rate 120 --play        # try a speed
 
-`add` also puts it in config/common/sounds.yaml (track: voice), so play
-it from a sound_player by its sound name (the file name with
-underscores, e.g. hole_lost).
+A new one plays as soon as its file is there: self.play_sound("hole_lost").
+A sound that needs a setting (its volume, say) goes in config/sounds.yaml.
 
 Needs macOS (say, afplay), ffmpeg and numpy.
 """
 
 import argparse
 import functools
-import importlib.machinery
-import importlib.util
 import os
 import re
 import shutil
@@ -62,6 +63,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+import voice_crush
 from ruamel.yaml import YAML
 
 # keep our output in order
@@ -69,14 +71,13 @@ print = functools.partial(print, flush=True)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CALLOUTS = os.path.join(ROOT, "misc", "voice-callouts.yaml")
-GAME_DIR = os.path.join(ROOT, "sounds", "preload", "voice", "synth")
-SOUNDS_YAML = os.path.join(ROOT, "config", "common", "sounds.yaml")
+GAME_DIR = os.path.join(ROOT, "assets", "sounds", "voice")
 
 SAMPLE_RATE = 22050
 
 # 1. Compression (raises the quiet parts) into an 8 bit crush with 2x
 # sample rate reduction. Calibrated against renders of the original
-# "Let's race!" (player-up4) and "Too late!" (late1).
+# "Let's race!" (player_up4) and "Too late!" (late1).
 KRUSH = ("acompressor=threshold=-30dB:ratio=6:attack=2:release=60:makeup=1,"
          "acrusher=bits=8:samples=2:mode=lin:mix=0.6:aa=0")
 
@@ -88,16 +89,6 @@ TARGET_LUFS = -13.7
 MAX_BOOST = 12   # dB, so nearly empty bands aren't boosted into noise
 MAX_CUT = 30
 CENTERS = [np.sqrt(max(lo, 40) * hi) for lo, hi in zip(EDGES, EDGES[1:])]
-
-
-def voice_crush():
-    """bin/voice-crush, for its final stage and settings."""
-    path = os.path.join(ROOT, "bin", "voice-crush")
-    loader = importlib.machinery.SourceFileLoader("voice_crush", path)
-    spec = importlib.util.spec_from_loader("voice_crush", loader)
-    module = importlib.util.module_from_spec(spec)
-    loader.exec_module(module)
-    return module
 
 
 def parse_args():
@@ -327,24 +318,6 @@ def add_callout(name, text):
         f.write(f'  {name}: "{yaml_text}"\n')
 
 
-def add_sound(name):
-    """Add the call out to sounds.yaml after the other synth sounds."""
-    sound = name.replace("-", "_")
-    with open(SOUNDS_YAML) as f:
-        content = f.read()
-    if re.search(rf"^  {re.escape(sound)}:\s*$", content, re.M):
-        return None
-    entry = f"  {sound}:\n    file: {name}.ogg\n    track: voice\n"
-    synth = content.index("######## Synth")
-    end = content.find("\n  ####", synth + 1)
-    if end < 0:
-        end = len(content)
-    at = len(content[:end].rstrip("\n")) + 1
-    with open(SOUNDS_YAML, "w") as f:
-        f.write(content[:at] + entry + content[at:])
-    return sound
-
-
 def main():
     args = parse_args()
     for tool in ["say", "ffmpeg"]:
@@ -357,11 +330,11 @@ def main():
 
     if adding:
         if len(args.names) != 3:
-            sys.exit('usage: bin/voice-callout add <name> "<text>"')
+            sys.exit('usage: scripts/voice_callout.py add <name> "<text>"')
         _, name, text = args.names
-        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
-            sys.exit("name should be lowercase words joined by dashes, "
-                "e.g. hole-lost")
+        if not re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)*", name):
+            sys.exit("name should be lowercase words joined by underscores, "
+                "e.g. hole_lost")
         if name in callouts:
             sys.exit(f"{name} already exists, edit its text in "
                 f"{os.path.relpath(CALLOUTS, ROOT)} and rebuild it")
@@ -375,8 +348,7 @@ def main():
             sys.exit(f"not in {os.path.relpath(CALLOUTS, ROOT)}: "
                 + ", ".join(unknown))
 
-    crush = voice_crush()
-    final_stage = (crush, crush.build_parser().parse_args([]))
+    final_stage = (voice_crush, voice_crush.build_parser().parse_args([]))
 
     speed = f" at {rate} wpm" if rate else ""
     print(f"making {len(names)} call out(s) with {voice}{speed}...")
@@ -393,13 +365,6 @@ def main():
                     IndexError, RuntimeError) as error:
                 failed.append(name)
                 print(f"  {name}: FAILED ({error})", file=sys.stderr)
-
-    for name in names:
-        sound = None if name in failed else add_sound(name)
-        if sound:
-            print(f"added `{sound}` to "
-                f"{os.path.relpath(SOUNDS_YAML, ROOT)}, play it from a "
-                f"sound_player, e.g.  some_event: {sound}")
 
     if args.play:
         for name in names:
