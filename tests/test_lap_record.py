@@ -41,6 +41,7 @@ def describe_beating_the_record():
     def it_raises_the_bar_as_the_game_goes(game):
         _record(game, "RIX", 9000)
         racing(game)
+        game.random("green_flag_smooth_sailing")    # a Red Flag would stop the race at lap 3
         lap(game, seconds=8)
         game.advance(4)
         lap(game, seconds=8.5)                    # faster than RIX, not than the lap before

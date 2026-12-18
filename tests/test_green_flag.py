@@ -384,6 +384,7 @@ def describe_the_multiplier():
 
     def it_doesnt_for_good_laps_apart(game):
         racing(game)
+        game.random("green_flag_smooth_sailing")    # the Racing Gods' Slipstream would light 2X
         lap(game, seconds=8)
         lap(game)
         lap(game, seconds=8)
