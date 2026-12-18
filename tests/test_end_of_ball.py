@@ -177,6 +177,26 @@ def describe_high_scores():
         game.switch("s_flipper1")
         expect(game.screen()).to_contain("B")
 
+    def it_takes_initials_for_the_lap_record_and_shows_its_time(game):
+        game.start_game()
+        game.player.best_lap = 8400
+        game.machine.game.end_game()
+        game.advance(15)   # the bonus comes first
+        expect(game.screen()).to_contain("Lap Record")
+        game.switch("s_start", times=3)
+        game.advance(0.5)
+        expect(game.scene()).to_equal("driver_award")
+        expect(game.screen()).to_contain("8.4 s")
+
+    def it_keeps_the_faster_lap(game):
+        tables = game.machine.modes["high_score"].tables
+        tables["best_lap"] = [("RIX", 7900)]
+        game.start_game()
+        game.player.best_lap = 8400
+        game.machine.game.end_game()
+        game.advance(15)
+        expect(game.screen()).not_to_contain("Lap Record")
+
     def it_crowns_the_first_laps_champ(game):
         game.start_game()
         game.player.lap_count = 1
