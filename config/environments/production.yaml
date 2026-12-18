@@ -22,8 +22,9 @@ logging:
   level: debug
   max_file_mb: 50
   backups: 20
-  # but the boards' LED and lamp messages: in a game, each light's change is logged by name
-  # instead, and attract's shows would be hundreds a second
+  # and the boards' LED and lamp messages, which even debug leaves out unless they're named here:
+  # the hardware is being debugged. Hundreds a second in attract's shows, so back to info (or
+  # taken out) once it's found
   components:
-    cobrapin.0.lights: info
-    cobrapin.1.lights: info
+    cobrapin.0.lights: debug
+    cobrapin.1.lights: debug
