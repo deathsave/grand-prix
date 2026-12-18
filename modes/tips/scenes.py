@@ -40,6 +40,7 @@ def splash():
         Text("Grand Champion", x=0.03, y=0.92, size=0.125, color=CYAN, anchor="left"),
         best,
         *places,
+        *_champ("Lap Record", "lap_record", y=0.40),
         *_champ("Shift Champ", "shift_champ", y=0.26),
         *_champ("Laps Champ", "laps_champ", y=0.12),
         credits,

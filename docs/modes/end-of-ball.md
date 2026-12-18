@@ -24,9 +24,15 @@ chimes and a breath, as the 1976 game's bonus did, and the bonus waits for the l
 High Scores
 -----------
 
-`modes/high_score/mode.py`: the Grand Champion and three places, the Laps Champ, and the Shift Champ
-(Red Line's shifts). The flippers pick a letter and Start takes it. Nobody's the Laps or the Shift Champ to
-begin with: the first lap, or shift, takes it.
+`modes/high_score/mode.py`: the Grand Champion and three places, the Laps Champ, the Shift Champ
+(Red Line's shifts) and the Lap Record (`best_lap`, in milliseconds: the lowest wins, as `reverse_sort`
+says, and it reads `7.9 s`). The flippers pick a letter and Start takes it. Nobody's the Laps or the Shift
+Champ, or has the Lap Record, to begin with: the first lap, or shift, takes it.
+
+`modes/lap_record/mode.py` keeps each player's `best_lap`. A lap faster than the record the game started
+with shows the `lap_record` scene, with its time and whose record fell, plays a `fly_by` and posts
+`lap_record_broken`. Then that lap is the one to beat, for everyone in the game. With nobody on the table
+yet, there's nothing to beat.
 
 Rev Match
 ---------

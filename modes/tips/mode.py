@@ -52,6 +52,7 @@ class Tips(Mode):
             self.publish(
                 laps_champ=self.champ("lap_count", "Laps"),
                 shift_champ=self.champ("shift_count", "Shifts"),
+                lap_record=self.record("best_lap"),
             )
             self.only(splash, enters)
         else:
@@ -67,6 +68,15 @@ class Tips(Mode):
 
         name, count = table[0]
         return f"{name}: {count} {unit}"
+
+    def record(self, category):
+        high_score = self.machine.modes["high_score"]
+        table = high_score.tables[category]
+        if not table:
+            return "Nobody yet"
+
+        name, value = table[0]
+        return f"{name}: {high_score.formatted(category, value)}"
 
     def show_tip(self, shown, enters):
         # shown first, so the tip that's leaving keeps its own words

@@ -37,6 +37,9 @@ Each lap is timed, from crossing the line to crossing it again:
 | under 10 seconds (`GOOD_LAP`) | a good lap: a `compliment`, 5,000 × the multiplier, and the `good_lap` scene with its time. Two in a row light 2X |
 | over 30 seconds (`SLOW_LAP`) | a `diss` |
 
+The fastest lap is kept for the high scores, and a lap that beats the record says so (see
+[the Lap Record](end-of-ball.md#high-scores)).
+
 The chains
 ----------
 

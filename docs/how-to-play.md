@@ -61,6 +61,8 @@ starts the next.
 - **Laps are timed.** Under 10 seconds is a good lap: the crew cheers, it pays 5,000 more, and its
   time comes up on the apron. Over 30 seconds, you'll hear about it.
 - Two good laps in a row light **2X**.
+- **Beat the Lap Record**, and the apron says so, with your time and whose record you took. The fastest lap of
+  the game goes on the high scores with your initials.
 - Laps light the Grooveline inserts on the left and the Luxury inserts on the right.
 - 20 pop bumper hits get you around the track too: they light the inserts, without the lap's points.
 - Stay off the drop target. Each hit wears out your fuel, lube or tires.
@@ -236,7 +238,7 @@ Replay, match and champions
   score. 50 games without one, and it's halved.
 - **Rev Match:** after the game, the backbox revs to the red line twice, then settles on a number. If your score
   ends in it, you're called out by name, and if you paid, it's a free game.
-- **High scores:** the Grand Champion and three places, plus the **Laps Champ** and the **Shift Champ**, for the
-  most Red Line shifts in a game.
+- **High scores:** the Grand Champion and three places, plus the **Laps Champ**, the **Shift Champ**, for the
+  most Red Line shifts in a game, and the **Lap Record**, for the fastest lap.
 
 ![Grand Prix Pinball Machine](https://github.com/deathsave/grand-prix/raw/main/misc/grand-prix-front.png)

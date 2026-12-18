@@ -110,7 +110,7 @@ keyboard:
   t:
     switch: s_pit_tires
 
-  # Lap sequence (spinner, grooveline)
+  # A lap: spinner, grooveline, spinner
   ",":
     switch: s_spinner
   ".":

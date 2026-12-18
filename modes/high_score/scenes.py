@@ -20,7 +20,7 @@ def driver_initials():
 
 @scene
 def driver_award():
-    value = Text("{high_score.value:,}", y=0.5, size=0.19, color=WHITE, font=READABLE)
+    value = Text("{high_score.formatted}", y=0.5, size=0.19, color=WHITE, font=READABLE)
 
     return Scene(
         Text("{high_score.name}", y=0.8, size=0.19, color=CYAN),
