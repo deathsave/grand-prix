@@ -17,15 +17,23 @@ def get_ready():
     return Scene(words.blinks(every=0.25, fade=True), background="000000")
 
 
+def _over_the_flag(number, words):
+    """The flag picture for a number of the countdown (0: they're off), dimmed, with words over
+    it."""
+    dimmed = Scene(background=DIMMED).placed()
+
+    return Scene(Image(f"flag-{number}"), dimmed, words)
+
+
 @scene
 def countdown():
     number = Text("{green_flag.countdown}", size=0.625, color="{green_flag.countdown_color}")
-    return Scene(number, background="000000")
+    return _over_the_flag("{green_flag.countdown}", number)
 
 
 @scene
 def race():
-    return Scene(Text("Race!", size=0.42, color=WHITE), background=LIME)
+    return _over_the_flag(0, Text("Race!", size=0.42, color=LIME))
 
 
 @scene
