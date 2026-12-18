@@ -93,6 +93,11 @@ class RedLine(MultiballMode):
         "red_line_shift": Award(shift_count=1),
     }
 
+    def cue(self, cue):         # the other three played, then any hole
+        cue.mode("green_flag")
+        cue.player(is_grooveline_played=1, is_luxury_played=1, is_grand_prix_played=1)
+        cue.switch("s_hole_grand", state="active")
+
     def mode_start(self):
         self.gear = 1
         self.tach = 0

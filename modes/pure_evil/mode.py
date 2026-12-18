@@ -22,6 +22,7 @@ TRY_FOR = 1                   # seconds before looking: the switch bounces as it
 
 EVIL = ("    666", "666 666", "666    ")          # on the score displays that aren't the player's
 EVIL_EVERY = (0.37, 0.43, 0.5)                    # each at its own pace, so they're never in step
+CUE_LAP = 12                                      # seconds: an ordinary lap, in its cue
 
 
 class PureEvil(Mode):
@@ -29,6 +30,15 @@ class PureEvil(Mode):
     start_on = "pure_evil_enters"
     stop_on = ("pure_evil_exits", "ball_will_end")     # no laughing through the bonus
     scenes = (pure_evil,)
+
+    def cue(self, cue):         # the lap Pure Evil is waiting for is the next one
+        cue.mode("green_flag")
+        cue.player(evil_number=0)
+        cue.switch("s_spinner")
+        cue.wait(CUE_LAP / 2)
+        cue.switch("s_grooveline")
+        cue.wait(CUE_LAP / 2)
+        cue.switch("s_spinner")
 
     def mode_start(self):
         self.started_at = self.machine.now()

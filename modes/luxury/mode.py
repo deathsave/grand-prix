@@ -7,6 +7,7 @@ It's played once a game.
 from vukery import Multiball, Score, on
 from vukery.shows import flash, lit, unlit
 
+from ..shared.chains import FULL
 from ..shared.multiballs import MultiballMode
 from ..shared.theme import PURPLE
 from .scenes import luxury, luxury_jackpot, luxury_super_jackpot
@@ -39,6 +40,11 @@ class Luxury(MultiballMode):
 
     # the shots only pay their jackpots
     scoring = dict.fromkeys(SHOTS, Score(0, block=True))
+
+    def cue(self, cue):
+        cue.mode("green_flag")
+        cue.player(luxury_chain=FULL["luxury"])
+        cue.switch("s_target_multiball")
 
     def mode_start(self):
         self.collected = set()
