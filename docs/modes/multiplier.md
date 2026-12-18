@@ -7,7 +7,7 @@ lasts 30 seconds, and each change starts them again. Leaving Green Flag puts it 
 What raises it
 --------------
 
-- **Two quick laps**, within 15 seconds of each other: 2X (`quick_lap` in
+- **Two good laps in a row**, each under 10 seconds: 2X (`good_lap` in
   `modes/green_flag/mode.py`).
 - **5 swerves during a multiball:** 2X.
 - **Slipstream**, from the Racing Gods: 2X, or 30 more seconds of what's already there.

@@ -1,7 +1,8 @@
 """The multiplier: 1X, 2X or 5X on switches, laps and jackpots, for 30 seconds or until the pit.
 
-Two quick laps make it 2X (`green_flag`), and so do 5 swerves during a multiball. Backfire Pops and
-the super jackpots step it up. Grooveline's super jackpot holds its step until that multiball ends.
+Two good laps in a row make it 2X (`green_flag`), and so do 5 swerves during a multiball. Backfire
+Pops and the super jackpots step it up. Grooveline's super jackpot holds its step until that
+multiball ends.
 """
 
 from vukery import Mode, on

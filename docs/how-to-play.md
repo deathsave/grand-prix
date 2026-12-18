@@ -23,8 +23,20 @@ Fuel target, and the green flag drops.
 ![Fuel Target](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/fuel.jpeg)
 
 - Nothing scores much in here: 10 points a switch, and 100 for a pit target.
+- Hit the **Tires target** to change tires (see [Hards or softs](#hards-or-softs)).
 - Still haven't raced by ball 2? You start that one under green.
 - End a ball under green, and the next one starts there too.
+
+### Hards or softs
+
+Every hit of the Tires target in the pit asks, for 5 seconds: hold both flippers for a second to
+change tires. Your tires show on the tires gauge.
+
+- **Hards** are where everyone starts: the race as it's always been.
+- **Softs** are faster and harder on the car: laps are worth 50,000, but the Racing Gods come
+  every 2nd time around, not every 3rd.
+
+They stay on from ball to ball, until you change them in the pit again.
 
 ### Skill shots
 
@@ -42,16 +54,20 @@ Green Flag
 
 ![Racing under green](images/screens/green-flag.jpg)
 
-**A lap** is the spinner, then around to the Grooveline lane. It's worth 25,000.
+**A lap** starts and ends at the spinner, the start/finish line: the spinner, around to the
+Grooveline lane, then back over the spinner. It's worth 25,000, and the spinner that ends one lap
+starts the next.
 
-- Two laps within 15 seconds light **2X**.
+- **Laps are timed.** Under 10 seconds is a good lap: the crew cheers, it pays 5,000 more, and its
+  time comes up on the apron. Over 30 seconds, you'll hear about it.
+- Two good laps in a row light **2X**.
 - Laps light the Grooveline inserts on the left and the Luxury inserts on the right.
 - 20 pop bumper hits get you around the track too: they light the inserts, without the lap's points.
 - Stay off the drop target. Each hit wears out your fuel, lube or tires.
 
 ### The Racing Gods
 
-Every 3rd time around, they decide your fate:
+Every 3rd time around (every 2nd on softs), they decide your fate:
 
 | Chance | |
 |---|---|
@@ -99,7 +115,7 @@ The multiplier
 2X or 5X multiplies the switches, laps and regular jackpots, but not the super jackpots. It lasts 30 seconds, or
 until you leave Green Flag. At 2X, each lap counts twice.
 
-- **2X:** two quick laps, 5 swerves at the top of the loop during a multiball, or a Slipstream.
+- **2X:** two good laps in a row, 5 swerves at the top of the loop during a multiball, or a Slipstream.
 - **One step up** (1X to 2X, 2X to 5X): completing Backfire Pops, and every super jackpot.
 
 The three multiballs

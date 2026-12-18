@@ -13,6 +13,7 @@ What it does
 - Scores 10 for nearly every switch, and 100 for the pit targets.
 - Fills fuel, lube and tires: a pit target fills its resource if it's low. All three full starts
   Green Flag, except under a red flag.
+- Offers a tire change with every hit of the tires target (see [Hards or softs](#hards-or-softs)).
 - **Tune Up:** the left inlane fills a low one, picked at random. It's off on the machine for now: see
   [Switches](../machine/switches.md#the-left-lanes).
 - Saves the ball: 10 seconds from the first thing it hits, and 2 more of grace.
@@ -24,6 +25,22 @@ What it does
 
 The display is the view from the driver's seat. The gauges' pictures follow the levels: 2 is full,
 1 is partial and 0 is empty.
+
+Hards or softs
+--------------
+
+`modes/tire_change/mode.py`. A hit of the tires target in the pit (not under green) posts
+`tire_change_offered`, which starts it for 5 seconds: the `tire_question` scene asks the driver to
+hold both flippers for the other tires. Holding both (`flipper_cancel`) for a second changes the
+player's `tires` (`Hards` or `Softs`), plays `pit_tires`, shows `tires_on` and posts
+`tires_changed`. While it asks, the hold doesn't bring up the Pit Crew's tip.
+
+| | Hards (every player starts on them) | Softs |
+|---|---|---|
+| A lap | 25,000 | 50,000 |
+| The Racing Gods | every 3rd time around | every 2nd |
+
+They stay from ball to ball. The driver's seat shows them under the tires gauge.
 
 The modes that start with the pit and run alongside it are in [the list of modes](index.md#every-mode).
 

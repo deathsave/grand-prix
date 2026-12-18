@@ -1,9 +1,9 @@
 """Green Flag on the apron: the view from the driver's seat, out on the track, and the countdown."""
 
-from vukery.media.scenes import Scene, Text, scene
+from vukery.media.scenes import Image, Scene, Text, scene
 
 from ..shared.scenes import drivers_seat
-from ..shared.theme import LIME, WHITE
+from ..shared.theme import DIMMED, LIME, READABLE, WHITE
 
 
 @scene
@@ -26,3 +26,23 @@ def countdown():
 @scene
 def race():
     return Scene(Text("Race!", size=0.42, color=WHITE), background=LIME)
+
+
+@scene
+def good_lap():
+    words = Text("Good lap!", y=0.62, size=0.25, color=LIME)
+    time = Text(
+        "{green_flag.lap_time} s   {green_flag.lap_bonus:,}",
+        y=0.32,
+        size=0.12,
+        color=WHITE,
+        font=READABLE,
+    )
+    shade = Scene(background=DIMMED)
+
+    return Scene(
+        Image("green-flag-background"),
+        shade.placed(),
+        words.blinks(every=0.25, fade=True),
+        time,
+    )

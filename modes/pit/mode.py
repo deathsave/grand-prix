@@ -162,6 +162,8 @@ class Pit(Mode):
             self.play_sound("bell")
         else:
             self.top_up(resource)
+        if resource == "tires":
+            self.post("tire_change_offered")        # hards or softs (`tire_change`)
         self.race_if_full()
 
     def top_up(self, resource):

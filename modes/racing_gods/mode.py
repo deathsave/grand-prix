@@ -10,6 +10,7 @@ from vukery.shows import lit
 from ..shared.theme import RED
 
 EVERY = 3                     # times around
+EVERY_ON_SOFTS = 2            # softs are harder on the car (`tire_change`)
 SPONSOR_MONEY = 25000
 
 FATES = {                     # in 100
@@ -49,7 +50,8 @@ class RacingGods(Mode):
 
     @on.event("went_around")
     def decide(self, times=0):
-        if times % EVERY == 0:
+        every = EVERY_ON_SOFTS if self.player.tires == "Softs" else EVERY
+        if times % every == 0:
             self.post(self.machine.random.choice(DRAW))
 
     # --- their kindnesses. Slipstream's multiplier is the multiplier mode's
