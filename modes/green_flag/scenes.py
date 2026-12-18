@@ -18,6 +18,8 @@ def get_ready():
 
 
 FLAGS_FADE = 1                # seconds: a flag fades into the next over the second between numbers
+OVER_THE_FLAG = "00000080"    # 80: half black, so the flag shows through
+OUTLINE = 5                   # pixels of black around the numbers, to read over the flag
 
 
 @scene
@@ -25,10 +27,15 @@ def countdown():
     """3, 2, 1, Race!, each over its flag picture (flag-3 to flag-0), dimmed, fading from one flag
     into the next."""
     flag = Image("flag-{green_flag.flag}", crossfade=FLAGS_FADE)
-    dimmed = Scene(background=DIMMED).placed()
+    dimmed = Scene(background=OVER_THE_FLAG).placed()
     # one of these says something at a time
-    number = Text("{green_flag.countdown}", size=0.625, color="{green_flag.countdown_color}")
-    race = Text("{green_flag.race}", size=0.42, color=LIME)
+    number = Text(
+        "{green_flag.countdown}",
+        size=0.625,
+        color="{green_flag.countdown_color}",
+        outline_width=OUTLINE,
+    )
+    race = Text("{green_flag.race}", size=0.42, color=LIME, outline_width=OUTLINE)
 
     return Scene(flag, dimmed, number, race)
 
