@@ -7,7 +7,7 @@ The inserts that show how the player's doing are lit by `modes/progress_lights/m
 | Lights | What they show |
 |---|---|
 | `l_grooveline01` to `10` | laps toward Grooveline |
-| `l_bonus01` to `10` | Luxury steps |
+| `l_bonus01` to `10` | Luxury steps. A spinner hit runs up the ones lit, then flashes them (`luxury_sweep`, once a shot), since the bonus counts out only the ball's |
 | `l_grand1` to `5`, `l_prix1` to `4` | the locks for Grand Prix |
 | `l_multiplier1`, `2`, `3` | 1X, 2X and 5X |
 | `l_signal1` to `4` | Grooveline, Lap of Luxury, Grand Prix and Red Line played. In Red Line, the gear |
