@@ -91,7 +91,7 @@ class GreenFlag(Mode):
         "s_inlane2": racing(150),
         "s_outlane1": racing(250),
         "s_outlane2": racing(250),
-        "lap_complete": lambda mode: LAP * mode.player.multiplier,
+        "lap_complete": lambda mode: LAP * mode.on_softs() * mode.player.multiplier,
     }
 
     def mode_start(self):
@@ -112,6 +112,10 @@ class GreenFlag(Mode):
 
         self.delay("music", MUSIC_AFTER, self.play_music)
         self.delay("crowd", CROWD_AFTER, self.play_crowd)
+
+    def on_softs(self):
+        """2 on soft tires, which make a lap worth twice as much (`tire_change`), or 1."""
+        return 2 if self.player.tires == "Softs" else 1
 
     def mode_stop(self):
         self.stop_sound("blinding_lights")

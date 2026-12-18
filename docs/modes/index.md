@@ -58,6 +58,7 @@ Every mode
 | `pit` | [The pit](pit.md), under everything else while a ball is in play |
 | `green_flag` | [Green Flag](green-flag.md), the main mode |
 | `racing_gods` | [Every third time around](green-flag.md#the-racing-gods) |
+| `tire_change` | [Hards or softs](pit.md#hards-or-softs), asked in the pit |
 | `skill_shots` | [Backfire and Off the Line](green-flag.md#skill-shots) |
 | `backfire_hurry_up`, `backfire` | [Backfire Pops](backfire-pops.md), and the 15 seconds to get in |
 | `under_red` | [The red flag](under-red.md) |

@@ -31,5 +31,10 @@ def race():
 @scene
 def good_lap():
     words = Text("Good lap!", y=0.62, size=0.25, color=WHITE)
-    time = Text("{green_flag.lap_time} s   {green_flag.lap_bonus:,}", y=0.32, size=0.14, color=WHITE)
+    time = Text(
+        "{green_flag.lap_time} s   {green_flag.lap_bonus:,}",
+        y=0.32,
+        size=0.14,
+        color=WHITE,
+    )
     return Scene(words.blinks(every=0.25, fade=True), time, background=LIME)

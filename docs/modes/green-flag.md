@@ -19,11 +19,23 @@ It ends when a resource runs out, by bad luck, or for a red flag.
 Laps
 ----
 
-1. The spinner (`s_spinner`) opens the loop gate.
-1. The ball comes around to the Grooveline lane (`s_grooveline`): that's a lap.
+1. The spinner (`s_spinner`) is the start/finish line. It opens the loop gate.
+1. The ball comes around through the Grooveline lane (`s_grooveline`).
+1. Back over the spinner: that's a lap, and the start of the next.
 
-A lap scores 25,000 (× the multiplier), and steps Grooveline and Luxury. 20 pop bumper hits also
-count as once around: they step both chains, without the lap's points.
+A spinner pass spins it many times: only a spin after the Grooveline lane, or after a second
+without one (`NEW_PASS`), crosses the line.
+
+A lap scores 25,000 (× the multiplier, and × 2 on [softs](pit.md#hards-or-softs)), and steps
+Grooveline and Luxury. 20 pop bumper hits also count as once around: they step both chains, without
+the lap's points.
+
+Each lap is timed, from crossing the line to crossing it again:
+
+| Time | |
+|---|---|
+| under 10 seconds (`GOOD_LAP`) | a good lap: a `compliment`, 5,000 × the multiplier, and the `good_lap` scene with its time. Two in a row light 2X |
+| over 30 seconds (`SLOW_LAP`) | a `diss` |
 
 The chains
 ----------
@@ -44,7 +56,8 @@ spins earn a Luxury step.
 The Racing Gods
 ---------------
 
-Every third time around, `modes/racing_gods/mode.py` picks one of these (`FATES`):
+Every third time around (every 2nd on [softs](pit.md#hards-or-softs)), `modes/racing_gods/mode.py`
+picks one of these (`FATES`):
 
 | Chance | What happens |
 |---|---|

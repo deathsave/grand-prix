@@ -42,7 +42,7 @@ From `config/keyboard.yaml`. Where both games have the switch, the key is the sa
 | `1`, `2`, `3` | a ball in the trough (each press flips it) |
 | `4` | the trough jam |
 | `x` | tilt |
-| `,` then `.` | the spinner, then the Grooveline lane: a lap |
+| `,` then `.` then `,` | the spinner, the Grooveline lane and the spinner: a lap |
 | `[` and `]` | the pop bumpers |
 | `'` and `;` | the slingshots |
 | `f`, `o` and `t` | fuel, lube and tires |

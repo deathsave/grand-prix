@@ -20,6 +20,8 @@ class HoldForTip(Mode):
 
     @on.event("flipper_cancel")
     def both_down(self):
+        if self.is_running("tire_change"):      # the hold's an answer to its question
+            return
         self.delay("tip", HOLD_FOR, self.show_tip)
 
     @on.event("sw_left_flipper_inactive", "sw_right_flipper_inactive")

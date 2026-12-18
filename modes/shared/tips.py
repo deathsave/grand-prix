@@ -106,8 +106,8 @@ TIPS = (
         (
             "PRIX lit? Hit the bonus target 4 more times",
             "(skip the Prix Hole), collect at right inlane",
-            "Swerve 5x in multiball or chain 2 laps in",
-            "15s for 2X scoring and bonus for 30 seconds",
+            "Swerve 5x in multiball or 2 laps under 10s in",
+            "a row: 2X scoring and bonus for 30 seconds",
         ),
     ),
     Tip(
