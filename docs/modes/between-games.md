@@ -20,8 +20,10 @@ Tips
 They're in `modes/shared/tips.py`: a title, its color, a picture and up to 4 lines (about 48
 characters each). The words come up one at a time. The Replay tip says the score to beat now.
 
-**In a game, hold both flippers for 5 seconds** and the tip for what's being played slides in from
-the right, with a callout (the `tip_callout` pool). Let go of either flipper and it slides back out.
+**In a game, hold the right flipper for 5 seconds** and the tip for what's being played slides in
+from the right, with a callout (the `tip_callout` pool). Let go and it slides back out. Over every
+scene in a game, a hint in the top right corner says so: "Hold right flipper for mode tips." (the
+`tip_hint` overlay, out of the way while the tip or the tire question is up).
 It's `modes/hold_for_tip/`. Each tip lists the `modes` it explains, and the highest mode that's
 running wins. Green Flag's is The Racing Gods. Under Red has a tip of its own that only shows there.
 

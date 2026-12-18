@@ -33,7 +33,7 @@ TIPS = (
         "pit-background",
         CYAN,
         (
-            "Hold both flippers for 5 seconds as you play",
+            "Hold the right flipper for 5 seconds in play",
             "and the Pit Crew shows you what to do",
             "It works in every mode, so just ask!",
             "Let go to get back to the race",

@@ -1,4 +1,4 @@
-"""Holding both flippers for the tip about what's being played."""
+"""Holding the right flipper for the tip about what's being played, and the hint that says so."""
 
 import pytest
 from playing import in_the_pit, racing
@@ -8,17 +8,20 @@ from modes.shared.tips import tip_for
 
 
 def _hold(game, seconds=5.5):
-    game.switch("s_flipper1", state="active")
-    game.switch("s_flipper2", state="active")
+    game.switch("s_flipper2", state="active")      # the right flipper
     game.advance(seconds)
 
 
 def _let_go(game):
-    game.switch("s_flipper1", state="inactive")
     game.switch("s_flipper2", state="inactive")
 
 
-def describe_holding_both_flippers():
+def _scenes(game):
+    """The display's pages, without the hint over them."""
+    return [page for page in game.display.pages("apron") if page.background is not None]
+
+
+def describe_holding_the_right_flipper():
     def it_shows_the_tip_with_a_callout(game):
         in_the_pit(game)
         _hold(game)
@@ -35,24 +38,24 @@ def describe_holding_both_flippers():
         expect(game.scene()).to_equal("pit")
         expect(game).not_to_have_played("tip_callout")
 
-    def it_takes_both(game):
+    def it_takes_the_right_one(game):
         in_the_pit(game)
-        game.switch("s_flipper2", state="active")
+        game.switch("s_flipper1", state="active")
         game.advance(8)
         expect(game.scene()).to_equal("pit")
 
     def it_slides_in_from_the_right_and_back_out(game):
         in_the_pit(game)
         _hold(game, seconds=5.1)
-        pit, tip = game.display.pages("apron")
+        pit, tip = _scenes(game)
         expect(pit.dx).to_be_less_than(0)
         expect(tip.dx).to_be_greater_than(0)
 
         game.advance(1)
-        game.switch("s_flipper1", state="inactive")        # either one
+        _let_go(game)
         game.advance(0.1)
         expect(game.scene()).to_equal("pit")
-        tip, pit = game.display.pages("apron")
+        tip, pit = _scenes(game)
         expect(tip.dx).to_be_greater_than(0)
         expect(pit.dx).to_be_less_than(0)
 
@@ -72,6 +75,40 @@ def describe_holding_both_flippers():
         game.post("ball_will_end")
         game.drain()
         expect(game.scene()).not_to_equal("tip_in_play")
+
+
+def describe_the_hint():
+    def it_is_in_the_top_right_corner_in_a_game(game):
+        in_the_pit(game)
+        expect(game.overlays("apron")).to_equal(["tip_hint"])
+        expect(game.screen()).to_contain("Hold right flipper for mode tips.")
+
+        corner = next(d for d in game.display.draws("apron") if getattr(d, "radius", 0))
+        expect(corner.x + corner.width).to_be_close_to(1, within=0.001)
+        expect(corner.y + corner.height).to_be_close_to(1, within=0.001)
+        expect(corner.corners).to_equal(("bottom_left",))
+
+    def it_stays_over_the_race(game):
+        racing(game)
+        expect(game.scene()).not_to_equal("pit")
+        expect(game.overlays("apron")).to_equal(["tip_hint"])
+
+    def it_steps_aside_for_the_tip(game):
+        in_the_pit(game)
+        _hold(game)
+        expect(game.overlays("apron")).to_equal([])
+        _let_go(game)
+        expect(game.overlays("apron")).to_equal(["tip_hint"])
+
+    def it_steps_aside_for_the_tire_question(game):
+        in_the_pit(game)
+        game.switch("s_pit_tires")
+        expect(game.overlays("apron")).to_equal([])
+        game.advance(5.1)
+        expect(game.overlays("apron")).to_equal(["tip_hint"])
+
+    def it_isnt_there_between_games(game):
+        expect(game.overlays("apron")).to_equal([])
 
 
 @pytest.mark.parametrize(

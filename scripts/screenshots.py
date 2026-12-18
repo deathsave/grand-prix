@@ -48,8 +48,7 @@ def multiball(game, name, jackpot=None):
 
 
 def hold_flippers(game, seconds=6.5):
-    game.switch("s_flipper1", state="active")
-    game.switch("s_flipper2", state="active")
+    game.switch("s_flipper2", state="active")       # the right flipper
     game.advance(seconds)
 
 
@@ -234,7 +233,7 @@ def bonus(game):
     game.player.luxury_chain = 6
     game.player.is_grooveline_played = 1
     game.drain(saves=False)
-    game.advance(16.5)
+    game.advance(12)            # the total is up; the next ball comes at 15, after the 2 s for words
 
 
 @moment

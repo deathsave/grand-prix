@@ -30,6 +30,11 @@ def describe_the_question():
         expect(game.scene()).to_equal("tire_question")
         expect(game.screen()).to_contain("for Softs")
 
+    def it_asks_out_loud(game):
+        in_the_pit(game)
+        game.switch("s_pit_tires")
+        expect(game).to_be_playing("switch_to_softs")
+
     def it_goes_after_5_seconds(game):
         in_the_pit(game)
         game.switch("s_pit_tires")
@@ -51,6 +56,17 @@ def describe_the_answer():
         expect(game.screen()).to_contain("Softs on!")
         expect(game).to_have_played("pit_tires")
 
+    def it_says_once_theyre_installed(game):
+        _on_softs(game)
+        expect(game).to_be_playing("pit_tires")
+        expect(game).not_to_have_played("softs_installed")
+        game.advance(1.6)                         # the air guns are done
+        expect(game).to_have_played("softs_installed")
+
+    def it_stops_asking_once_theyre_changed(game):
+        _on_softs(game)
+        expect(game).not_to_be_playing("switch_to_softs")
+
     def it_needs_the_whole_second(game):
         in_the_pit(game)
         game.switch("s_pit_tires")
@@ -65,6 +81,15 @@ def describe_the_answer():
         _hold(game, seconds=6)
         expect(game.scene()).not_to_equal("tip_in_play")
 
+    def it_asks_about_hards_on_softs(game):
+        _on_softs(game)
+        game.advance(3)
+        game.switch("s_pit_tires")
+        expect(game).to_be_playing("switch_to_hards")
+        _hold(game)
+        game.advance(1.6)
+        expect(game).to_have_played("hards_installed")
+
     def it_changes_back(game):
         _on_softs(game)
         game.advance(3)
@@ -72,6 +97,13 @@ def describe_the_answer():
         expect(game.screen()).to_contain("for Hards")
         _hold(game)
         expect(game.player.tires).to_equal("Hards")
+
+    def it_shows_hards_in_green_and_softs_in_purple(game):
+        in_the_pit(game)
+        expect(game.player.tires_color).to_equal("50f02c")
+        game.switch("s_pit_tires")
+        _hold(game)
+        expect(game.player.tires_color).to_equal("ca63f1")
 
     def it_keeps_them_to_the_next_ball(game):
         _on_softs(game)

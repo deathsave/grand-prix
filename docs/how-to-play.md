@@ -11,8 +11,8 @@ back to the pit. Along the way, light three multiballs: **Grooveline**, **Lap of
 **Grand Prix**. Play all three to unlock **Red Line**, the wizard mode.
 
 !!! tip "Lost out there?"
-    Hold both flippers for 5 seconds and the Pit Crew shows you what to do in the mode you're playing. Let
-    go to get back to the race.
+    Hold the right flipper for 5 seconds and the Pit Crew shows you what to do in the mode you're
+    playing (the corner of the display says so). Let go to get back to the race.
 
 Start in the pit
 ----------------
@@ -29,8 +29,9 @@ Fuel target, and the green flag drops.
 
 ### Hards or softs
 
-Every hit of the Tires target in the pit asks, for 5 seconds: hold both flippers for a second to
-change tires. Your tires show on the tires gauge.
+Every hit of the Tires target in the pit asks, for 5 seconds: "Hold both flippers to switch to
+softs!" Hold both flippers for a second to change tires, and the crew tells you once they're on
+("Softs installed!"). Your tires show on the tires gauge.
 
 - **Hards** are where everyone starts: the race as it's always been.
 - **Softs** are faster and harder on the car: laps are worth 50,000, but the Racing Gods come

@@ -17,15 +17,20 @@ def get_ready():
     return Scene(words.blinks(every=0.25, fade=True), background="000000")
 
 
+FLAGS_FADE = 1                # seconds: a flag fades into the next over the second between numbers
+
+
 @scene
 def countdown():
+    """3, 2, 1, Race!, each over its flag picture (flag-3 to flag-0), dimmed, fading from one flag
+    into the next."""
+    flag = Image("flag-{green_flag.flag}", crossfade=FLAGS_FADE)
+    dimmed = Scene(background=DIMMED).placed()
+    # one of these says something at a time
     number = Text("{green_flag.countdown}", size=0.625, color="{green_flag.countdown_color}")
-    return Scene(number, background="000000")
+    race = Text("{green_flag.race}", size=0.42, color=LIME)
 
-
-@scene
-def race():
-    return Scene(Text("Race!", size=0.42, color=WHITE), background=LIME)
+    return Scene(flag, dimmed, number, race)
 
 
 @scene
