@@ -80,12 +80,25 @@ def describe_green_flag():
             game.switch("s_pit_fuel")
             shown = []
             for _ in range(130):
-                words = [text for text in game.screen() if text != HINT]
+                # the number and Race! share a scene: one of them is blank
+                words = [text for text in game.screen() if text not in (HINT, "")]
                 if game.scene() != "green_flag" and words not in shown:
                     shown.append(words)
                 game.advance(0.05)
             expect(shown).to_equal([["Get Ready"], ["3"], ["2"], ["1"], ["Race!"]])
             expect(game.scene()).to_equal("green_flag")
+
+        def it_fades_from_flag_to_flag(game):
+            in_the_pit(game)
+            game.switch("s_pit_fuel")
+            pictures = []
+            for _ in range(130):
+                drawn = [picture.image for picture in game.display.pictures("apron")]
+                if game.scene() == "countdown" and drawn not in pictures:
+                    pictures.append(drawn)
+                game.advance(0.05)
+            fades = [["flag-3", "flag-2"], ["flag-2", "flag-1"], ["flag-1", "flag-0"]]
+            expect([drawn for drawn in pictures if len(drawn) == 2]).to_equal(fades)
 
         def it_chimes_along(game):
             in_the_pit(game)

@@ -15,7 +15,7 @@ from vukery.shows import flash
 from ..shared.chains import FULL, count, is_full, step
 from ..shared.score_displays import SCORE_DISPLAYS
 from ..shared.theme import LIME, ORANGE, RED, YELLOW
-from .scenes import countdown, get_ready, good_lap, green_flag, race
+from .scenes import countdown, get_ready, good_lap, green_flag
 from .shows import grooveline_run, lap_chaser, under_green
 
 LAP = 25000
@@ -59,7 +59,7 @@ class GreenFlag(Mode):
         "green_flag_bad_luck",
         "mode_under_red_started",
     )
-    scenes = (green_flag, get_ready, countdown, race, good_lap)
+    scenes = (green_flag, get_ready, countdown, good_lap)
 
     player_vars = {
         "lap_count": 0,
@@ -282,7 +282,12 @@ class GreenFlag(Mode):
         number = int(event.removeprefix("off_the_line_countdown"))
 
         self.remove_scene(get_ready)
-        self.publish(countdown=number, countdown_color=COUNTDOWN_COLORS[number])
+        self.publish(
+            flag=number,
+            countdown=number,
+            countdown_color=COUNTDOWN_COLORS[number],
+            race="",
+        )
         self.show_scene(countdown, priority=OVER_EVERYTHING)
         self.segment_display(SCORE_DISPLAYS.values(), str(number) * 7)
         self.delay("countdown", COUNTDOWN_FOR, self.end_countdown)
@@ -293,8 +298,11 @@ class GreenFlag(Mode):
 
     @on.event("green_flag_dropped")
     def go(self):
-        self.end_countdown()
-        self.show_scene(race, priority=OVER_EVERYTHING, seconds=COUNTDOWN_FOR)
+        self.segment_display(SCORE_DISPLAYS.values(), None)
+        # the same scene, so flag-1 fades into flag-0 (they're off)
+        self.publish(flag=0, countdown="", race="Race!")
+        self.show_scene(countdown, priority=OVER_EVERYTHING)
+        self.delay("countdown", COUNTDOWN_FOR, self.end_countdown)
         self.play_sound("real_pit", delay=TRACK_SOUND_AFTER)
 
     # --- music
