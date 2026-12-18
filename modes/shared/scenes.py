@@ -10,8 +10,25 @@ TINT = "99"                   # how solid a jackpot's color is over its picture:
 def drivers_seat(background, mirror):
     """The view from the driver's seat: the gauges, the laps and the ball (MPF: pit_slide)."""
     driver = Text("{player.name}", x=0.545, y=0.095, size=0.11, color=CYAN)
-    laps = Text("Laps: {player.lap_count}", x=0.61, y=0.16, size=0.07, color=PINK, anchor="left")
-    ball = Text("Ball: {player.ball}", x=0.61, y=0.088, size=0.07, color=WHITE, anchor="left")
+    # in the same font as the tires' compound
+    laps = Text(
+        "Laps: {player.lap_count}",
+        x=0.61,
+        y=0.16,
+        size=0.063,
+        color=PINK,
+        anchor="left",
+        font=READABLE,
+    )
+    ball = Text(
+        "Ball: {player.ball}",
+        x=0.61,
+        y=0.088,
+        size=0.063,
+        color=WHITE,
+        anchor="left",
+        font=READABLE,
+    )
 
     # The gauges: a picture for each level, 0 (empty) to 2 (full)
     lube = Image("lube-{player.level_lube}", x=0.09, y=0.86, width=0.2625)
