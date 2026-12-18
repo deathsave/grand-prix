@@ -26,6 +26,11 @@ class TireChange(Mode):
         "tires": "Hards",     # every driver starts on hards
     }
 
+    def cue(self, cue):
+        cue.start_game()
+        cue.plunge()
+        cue.switch("s_pit_tires")
+
     def mode_start(self):
         self.publish(other=OTHER[self.player.tires])
         self.show_scene(tire_question)

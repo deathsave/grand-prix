@@ -94,6 +94,11 @@ class GreenFlag(Mode):
         "lap_complete": lambda mode: LAP * mode.on_softs() * mode.player.multiplier,
     }
 
+    def cue(self, cue):         # vuk me's mode list, and game.cue in specs: fuel up from the pit
+        cue.start_game()
+        cue.plunge()
+        cue.switch("s_pit_fuel")
+
     def mode_start(self):
         self.lap_started = None           # when the ball crossed the line, at the spinner
         self.coming_around = False        # it's through the Grooveline lane: the spinner ends it

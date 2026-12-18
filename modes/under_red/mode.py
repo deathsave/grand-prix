@@ -18,6 +18,10 @@ class UnderRed(Mode):
     stop_on = "under_red_cleared"
     scenes = (under_red,)
 
+    def cue(self, cue):
+        cue.mode("green_flag")
+        cue.post("green_flag_under_red")
+
     def mode_start(self):
         self.show_scene(under_red)
         self.play_show(pit_chase)             # up the pit's inserts, toward the Pot Hole…

@@ -33,6 +33,11 @@ class Backfire(Mode):
         ),
     }
 
+    def cue(self, cue):         # the spinner, then the hole
+        cue.mode("backfire_hurry_up")
+        cue.switch("s_spinner")
+        cue.switch("s_hole_backfire", state="active")
+
     def mode_start(self):
         self.player.backfire_pops = 1           # what the next pop pays, in thousands
 

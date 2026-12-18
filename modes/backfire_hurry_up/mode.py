@@ -21,6 +21,10 @@ class BackfireHurryUp(Mode):
         "backfire_hurry_up_over",
     )
 
+    def cue(self, cue):         # back to the pit from the race
+        cue.mode("green_flag")
+        cue.post("pit_required_lube")
+
     def mode_start(self):
         self.spun = False
         self.delay("remind", LASTS - REMIND_WITH, lambda: self.play_sound("backfire_reminder"))

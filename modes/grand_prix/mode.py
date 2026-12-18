@@ -10,7 +10,7 @@
 
 from vukery import BallHold, Multiball, on
 
-from ..shared.chains import empty
+from ..shared.chains import FULL, empty
 from ..shared.multiballs import OVER, MultiballMode
 from ..shared.theme import PINK
 from .scenes import grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus
@@ -22,6 +22,7 @@ LEADER_BONUS = 20000          # more each lap…
 LEADER_BONUS_MOST = 100000    # …up to this
 
 HURRY_UP = 30
+CUE_HOLDS_FOR = 5             # seconds for a hole to take the ball, in its cue
 BONUS_SCENE_FOR = 2
 
 AREAS = {                     # a hole, and the lights that stay on while it holds a ball
@@ -43,6 +44,13 @@ class GrandPrix(MultiballMode):
     # started by hand, once the locked balls have joined in
     multiball = Multiball(ball_count=3, shoot_again=20, with_mode=False)
     holes = BallHold(tuple(AREAS))
+
+    def cue(self, cue):         # both locks, then the Backfire hole
+        cue.mode("green_flag")
+        cue.player(grand_chain=FULL["grand"], prix_chain=FULL["prix"])
+        for hole in ("grand", "prix", "backfire"):
+            cue.switch(f"s_hole_{hole}", state="active")
+            cue.wait(CUE_HOLDS_FOR)
 
     def mode_start(self):
         self.jackpots = 0     # balls held at once, the most so far

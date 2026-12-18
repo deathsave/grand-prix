@@ -11,6 +11,11 @@ multiballs are built on) is in `modes/shared/`. vukery's docs explain
 [how a mode works](https://vukery.com/modes/) and
 [how games are written](https://vukery.com/getting-started/conventions/).
 
+To try a mode, click it in `vuk me`'s mode list: its
+[cue](https://vukery.com/modes/#cues) plays the way there. Green Flag fuels up from the pit; each
+multiball fills its chain and takes its shot; Backfire Pops, Red Flag and Pure Evil start from the
+race. Specs start the same way, with `game.cue("grooveline")`.
+
 The race
 --------
 
