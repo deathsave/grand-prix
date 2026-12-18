@@ -124,7 +124,9 @@ until you leave Green Flag. At 2X, each lap counts twice.
 The three multiballs
 --------------------
 
-You can work on all three at once, and the inserts stay lit from ball to ball. If Grooveline and Lap of Luxury
+You can work on all three at once, and the inserts stay lit from ball to ball. The bonus counts out only the
+Luxury inserts lit on that ball, so a hit of the **spinner** runs up the ones you've lit all game, then
+flashes them: that's how far you've got. If Grooveline and Lap of Luxury
 are both ready, the multiball target starts Lap of Luxury, and Grooveline follows the moment it's over.
 
 ![Multiball Target](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/multiball.jpeg)
