@@ -29,8 +29,9 @@ Fuel target, and the green flag drops.
 
 ### Hards or softs
 
-Every hit of the Tires target in the pit asks, for 5 seconds: hold both flippers for a second to
-change tires. Your tires show on the tires gauge.
+Every hit of the Tires target in the pit asks, for 5 seconds: "Hold both flippers to switch to
+softs!" Hold both flippers for a second to change tires, and the crew tells you once they're on
+("Softs installed!"). Your tires show on the tires gauge.
 
 - **Hards** are where everyone starts: the race as it's always been.
 - **Softs** are faster and harder on the car: laps are worth 50,000, but the Racing Gods come

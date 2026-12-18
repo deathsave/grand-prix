@@ -2,7 +2,7 @@
 
 from vukery.media.scenes import Image, Scene, Text
 
-from .theme import CYAN, PINK, READABLE, WHITE, YELLOW
+from .theme import CYAN, PINK, READABLE, WHITE
 
 TINT = "99"                   # how solid a jackpot's color is over its picture: 60%
 
@@ -17,7 +17,14 @@ def drivers_seat(background, mirror):
     lube = Image("lube-{player.level_lube}", x=0.09, y=0.86, width=0.2625)
     tires = Image("tires-{player.level_tires}", x=0.3, y=0.57, width=0.3)
     # hards or softs (`tire_change`)
-    compound = Text("{player.tires}", x=0.3, y=0.4, size=0.05, color=YELLOW, font=READABLE)
+    compound = Text(
+        "{player.tires}",
+        x=0.3,
+        y=0.425,
+        size=0.0375,
+        color="{player.tires_color}",
+        font=READABLE,
+    )
     fuel = Image("fuel-{player.level_fuel}", x=0.12, y=0.14, width=0.35)
 
     return Scene(

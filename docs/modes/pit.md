@@ -30,9 +30,11 @@ Hards or softs
 --------------
 
 `modes/tire_change/mode.py`. A hit of the tires target in the pit (not under green) posts
-`tire_change_offered`, which starts it for 5 seconds: the `tire_question` scene asks the driver to
-hold both flippers for the other tires. Holding both (`flipper_cancel`) for a second changes the
-player's `tires` (`Hards` or `Softs`), plays `pit_tires`, shows `tires_on` and posts
+`tire_change_offered`, which starts it for 5 seconds: the `tire_question` scene and the
+`switch_to_softs` (or `switch_to_hards`) callout ask the driver to hold both flippers for the other
+tires. Holding both (`flipper_cancel`) for a second changes the player's `tires` (`Hards` or
+`Softs`), cuts the question short, plays `pit_tires`, then `softs_installed` (or
+`hards_installed`) once its 1.6 seconds of air guns are done, shows `tires_on` and posts
 `tires_changed`. While it asks, the hold doesn't bring up the Pit Crew's tip.
 
 | | Hards (every player starts on them) | Softs |
@@ -40,7 +42,8 @@ player's `tires` (`Hards` or `Softs`), plays `pit_tires`, shows `tires_on` and p
 | A lap | 25,000 | 50,000 |
 | The Racing Gods | every 3rd time around | every 2nd |
 
-They stay from ball to ball. The driver's seat shows them under the tires gauge.
+They stay from ball to ball. The driver's seat shows them on the tires gauge,
+hards in green and softs in purple (`HARDS` and `SOFTS` in `modes/shared/theme.py`).
 
 The modes that start with the pit and run alongside it are in [the list of modes](index.md#every-mode).
 

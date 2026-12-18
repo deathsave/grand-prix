@@ -147,3 +147,7 @@ callouts:
   racing_gods_sponsor: "The racing gods sent sponsor money!"
   racing_gods_slipstream: "Slipstream! Double points!"
   racing_gods_lucky_charm: "A lucky charm! Your outlanes are covered."
+  switch_to_softs: "Hold both flippers to switch to softs!"
+  switch_to_hards: "Hold both flippers to switch to hards!"
+  softs_installed: "Softs installed!"
+  hards_installed: "Hards installed!"
