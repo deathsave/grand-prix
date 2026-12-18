@@ -11,8 +11,8 @@ back to the pit. Along the way, light three multiballs: **Grooveline**, **Lap of
 **Grand Prix**. Play all three to unlock **Red Line**, the wizard mode.
 
 !!! tip "Lost out there?"
-    Hold both flippers for 5 seconds and the Pit Crew shows you what to do in the mode you're playing. Let
-    go to get back to the race.
+    Hold the right flipper for 5 seconds and the Pit Crew shows you what to do in the mode you're
+    playing (the corner of the display says so). Let go to get back to the race.
 
 Start in the pit
 ----------------

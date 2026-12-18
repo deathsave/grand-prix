@@ -3,6 +3,7 @@ outlane save and the extra ball."""
 
 import pytest
 from playing import (
+    HINT,
     drop_in,
     in_lane,
     in_the_pit,
@@ -79,8 +80,9 @@ def describe_green_flag():
             game.switch("s_pit_fuel")
             shown = []
             for _ in range(130):
-                if game.scene() != "green_flag" and game.screen() not in shown:
-                    shown.append(game.screen())
+                words = [text for text in game.screen() if text != HINT]
+                if game.scene() != "green_flag" and words not in shown:
+                    shown.append(words)
                 game.advance(0.05)
             expect(shown).to_equal([["Get Ready"], ["3"], ["2"], ["1"], ["Race!"]])
             expect(game.scene()).to_equal("green_flag")
@@ -342,7 +344,7 @@ def describe_off_the_line():
         plunge(game)
         expect(game.player.score - before).to_equal(25000)
         expect(game.player.luxury_chain).to_equal(1)
-        expect(game.screen()).to_equal(["Off the line!", "SKILL SHOT  25,000"])
+        expect(game.screen()).to_equal(["Off the line!", "SKILL SHOT  25,000", HINT])
 
         game.advance(3.5)
         expect(game.scene()).to_equal("green_flag")
@@ -512,7 +514,7 @@ def describe_the_extra_ball():
         game.switch("s_target_bonus", times=8)
         game.switch("s_inlane2")
         expect(game.scene()).to_equal("extra_ball_collected")
-        expect(game.screen()).to_equal(["Extra Ball!"])
+        expect(game.screen()).to_equal(["Extra Ball!", HINT])
 
         game.advance(3)                           # and the lit one doesn't come back
         expect(game.scene()).to_equal("green_flag")

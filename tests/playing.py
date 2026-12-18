@@ -1,6 +1,10 @@
 """Getting the game to where a spec starts."""
 
 
+# over every scene in a game, in the corner (hold_for_tip)
+HINT = "Hold right flipper for mode tips."
+
+
 def in_lane(game, players=1):
     """Ball 1 is in the shooter lane."""
     game.start_game(players=players)

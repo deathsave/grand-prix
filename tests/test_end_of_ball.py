@@ -2,7 +2,7 @@
 
 from itertools import pairwise
 
-from playing import in_the_pit, plunge
+from playing import HINT, in_the_pit, plunge
 from vukery.testing import expect
 
 
@@ -216,7 +216,7 @@ def describe_replay():
         expect(game.player.extra_balls).to_equal(0)
         _score(game, 500000)
         expect(game.player.extra_balls).to_equal(1)
-        expect(game.screen()).to_equal(["Replay!", "Extra ball"])
+        expect(game.screen()).to_equal(["Replay!", "Extra ball", HINT])
         expect(game).to_have_played("replay")
         _score(game, 900000)
         expect(game.player.extra_balls).to_equal(1)

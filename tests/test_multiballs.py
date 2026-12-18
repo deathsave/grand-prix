@@ -1,7 +1,7 @@
 """The multiballs: what lights them, how they take turns, and their shots."""
 
 import pytest
-from playing import drop_in, lap, racing
+from playing import HINT, drop_in, lap, racing
 from vukery.testing import expect
 
 
@@ -103,7 +103,7 @@ def describe_grooveline():
         before = game.player.score
         game.switch("s_target_multiball")
         expect(game.player.score - before).to_equal(250000)
-        expect(game.screen()).to_equal(["SUPER JACKPOT!"])
+        expect(game.screen()).to_equal(["SUPER JACKPOT!", HINT])
         expect(game.player.is_grooveline_super).to_equal(1)
         game.advance(2)
         expect(game).to_have_played("super_jackpot")
@@ -157,7 +157,7 @@ def describe_luxury():
         game.switch("s_spinner")
         expect(game.scene()).to_equal("luxury_jackpot")
         expect(game.images()).to_equal(["luxury-shot"])
-        expect(game.screen()).to_equal(["Jackpot!"])
+        expect(game.screen()).to_equal(["Jackpot!", HINT])
 
     def it_says_its_done_after_the_super_jackpot(game):
         _start(game, "luxury")
@@ -273,7 +273,7 @@ def describe_grand_prix():
             lap(game)
             paid.append(game.last_posted("grand_prix_leader_bonus")["value"])
         expect(paid).to_equal([20000, 40000, 60000, 80000, 100000, 100000])
-        expect(game.screen()).to_equal(["Leader Bonus!", "100,000"])
+        expect(game.screen()).to_equal(["Leader Bonus!", "100,000", HINT])
 
 
 def describe_red_line():
