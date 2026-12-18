@@ -20,7 +20,7 @@ Tips
 They're in `modes/shared/tips.py`: a title, its color, a picture and up to 4 lines (about 48
 characters each). The words come up one at a time. The Replay tip says the score to beat now.
 
-**In a game, hold the right flipper for 5 seconds** and the tip for what's being played slides in
+**In a game, hold the right flipper for 3 seconds** and the tip for what's being played slides in
 from the right, with a callout (the `tip_callout` pool). Let go and it slides back out. Over every
 scene in a game, a hint in the top right corner says so: "Hold right flipper for mode tips." (the
 `tip_hint` overlay, out of the way while the tip or the tire question is up).

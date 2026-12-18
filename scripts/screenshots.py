@@ -47,7 +47,7 @@ def multiball(game, name, jackpot=None):
         game.advance(0.5)
 
 
-def hold_flippers(game, seconds=6.5):
+def hold_flippers(game, seconds=4.5):
     game.switch("s_flipper2", state="active")       # the right flipper
     game.advance(seconds)
 

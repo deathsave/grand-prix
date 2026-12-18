@@ -7,7 +7,7 @@ from vukery import Mode, on
 from ..shared.tips import tip_for
 from .scenes import evil_tip_in_play, tip_hint, tip_in_play
 
-HOLD_FOR = 5                  # seconds, so cradling a ball doesn't bring it up
+HOLD_FOR = 3                  # seconds, so cradling a ball doesn't bring it up
 CALLOUT_WAITS = 1             # seconds behind another callout: it's no use later
 
 

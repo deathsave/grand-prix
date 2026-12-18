@@ -7,7 +7,7 @@ from vukery.testing import expect
 from modes.shared.tips import tip_for
 
 
-def _hold(game, seconds=5.5):
+def _hold(game, seconds=3.5):
     game.switch("s_flipper2", state="active")      # the right flipper
     game.advance(seconds)
 
@@ -29,9 +29,9 @@ def describe_holding_the_right_flipper():
         expect(game.screen()).to_contain("Get Under Green")
         expect(game).to_have_played("tip_callout", times=1)
 
-    def it_takes_five_seconds(game):
+    def it_takes_three_seconds(game):
         in_the_pit(game)
-        _hold(game, seconds=4.5)
+        _hold(game, seconds=2.5)
         expect(game.scene()).to_equal("pit")
         _let_go(game)
         game.advance(2)
@@ -46,7 +46,7 @@ def describe_holding_the_right_flipper():
 
     def it_slides_in_from_the_right_and_back_out(game):
         in_the_pit(game)
-        _hold(game, seconds=5.1)
+        _hold(game, seconds=3.1)
         pit, tip = _scenes(game)
         expect(pit.dx).to_be_less_than(0)
         expect(tip.dx).to_be_greater_than(0)
