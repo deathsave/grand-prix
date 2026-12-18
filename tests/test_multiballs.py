@@ -132,8 +132,8 @@ def describe_luxury():
             expect(game.player.score - before).to_equal(75000)
 
         before = game.player.score
-        game.switch("s_grooveline")               # a lap too, after the spinner
-        expect(game.player.score - before).to_equal(75000 + 25000)
+        game.switch("s_grooveline")               # not a lap: that's back at the spinner
+        expect(game.player.score - before).to_equal(75000)
 
         before = game.player.score
         game.switch("s_target_save")

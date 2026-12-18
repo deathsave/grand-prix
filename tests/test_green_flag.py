@@ -110,17 +110,63 @@ def describe_green_flag():
             expect(game).not_to_be_playing("blinding_lights")
 
     def describe_laps():
-        def it_takes_the_spinner_then_the_grooveline_lane(game):
+        def it_goes_from_the_spinner_around_to_the_spinner(game):
             racing(game)
+            game.switch("s_grooveline")               # not over the line yet
+            game.switch("s_spinner")
+            game.advance(6)
             game.switch("s_grooveline")
             expect(game.player.lap_count).to_equal(0)
 
             before = game.player.score
-            lap(game)
+            game.advance(6)
+            game.switch("s_spinner")                  # back over the line
             expect(game.player.lap_count).to_equal(1)
             expect(game.player.grooveline_chain).to_equal(1)
             expect(game.player.luxury_chain).to_equal(1)
-            expect(game.player.score - before).to_equal(50 + 500 + 25000)
+            expect(game.player.score - before).to_equal(50 + 25000)
+
+        def it_starts_the_next_lap_where_one_ends(game):
+            racing(game)
+            lap(game)
+            game.advance(6)
+            game.switch("s_grooveline")
+            game.advance(6)
+            game.switch("s_spinner")
+            expect(game.player.lap_count).to_equal(2)
+
+        def it_crosses_the_line_once_a_pass(game):
+            racing(game)
+            game.switch("s_spinner", times=12, every=0.05)   # one pass, spinning
+            game.advance(6)
+            game.switch("s_grooveline")
+            game.advance(6)
+            game.switch("s_spinner", times=12, every=0.05)
+            expect(game.player.lap_count).to_equal(1)
+
+        def describe_its_time():
+            def it_pays_a_good_lap_and_says_so(game):
+                racing(game)
+                before = game.player.score
+                lap(game, seconds=8)
+                expect(game.player.score - before).to_equal(50 + 500 + 50 + 25000 + 5000)
+                expect(game).to_have_played("compliment", times=1)
+                expect(game.scene()).to_equal("good_lap")
+                expect(game.screen()).to_contain("8.0 s   5,000")
+
+            def it_says_nothing_of_an_ordinary_one(game):
+                racing(game)
+                before = game.player.score
+                lap(game, seconds=20)
+                expect(game.player.score - before).to_equal(50 + 500 + 50 + 25000)
+                expect(game).not_to_have_played("compliment")
+                expect(game).not_to_have_played("diss")
+
+            def it_disses_a_really_slow_one(game):
+                racing(game)
+                lap(game, seconds=31)
+                expect(game).to_have_played("diss", times=1)
+                expect(game).not_to_have_played("compliment")
 
         def it_opens_the_loop_gate(game):
             racing(game)
@@ -321,26 +367,26 @@ def describe_off_the_line():
 
 
 def describe_the_multiplier():
-    def it_lights_2x_for_two_quick_laps(game):
+    def it_lights_2x_for_two_good_laps_in_a_row(game):
         racing(game)
-        lap(game)
-        game.advance(13)
+        lap(game, seconds=8)
         before = game.player.score
-        lap(game)
-        expect(game.player.score - before).to_equal(50 + 500 + 25000)   # this one still paid 1X
+        lap(game, seconds=8)
+        # this one still paid 1X
+        expect(game.player.score - before).to_equal(50 + 500 + 50 + 25000 + 5000)
         expect(game.player.multiplier).to_equal(2)
         expect(game.lights("l_multiplier2")).to_be_on()
         expect(game.lights("l_multiplier1")).to_be_off()
 
-        lap(game)                                 # and at 2X a lap counts twice
+        lap(game, seconds=8)                      # and at 2X a lap counts twice
         expect(game.player.lap_count).to_equal(4)
         expect(game.player.grooveline_chain).to_equal(4)
 
-    def it_doesnt_for_a_slow_one(game):
+    def it_doesnt_for_good_laps_apart(game):
         racing(game)
+        lap(game, seconds=8)
         lap(game)
-        game.advance(17)
-        lap(game)
+        lap(game, seconds=8)
         expect(game.player.multiplier).to_equal(1)
 
     def it_lasts_30_seconds(game):

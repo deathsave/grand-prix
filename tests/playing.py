@@ -33,9 +33,13 @@ def racing(game):
     game.advance(7)
 
 
-def lap(game):
+def lap(game, seconds=12):
+    """Spinner, Grooveline lane, spinner: an ordinary lap, unless ``seconds`` says otherwise."""
     game.switch("s_spinner")
+    game.advance(seconds / 2)
     game.switch("s_grooveline")
+    game.advance(seconds / 2)
+    game.switch("s_spinner")
 
 
 def drop_in(game, hole):

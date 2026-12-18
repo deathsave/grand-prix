@@ -1,8 +1,12 @@
 """Green Flag: the race. The main mode, under every multiball.
 
-The car races until something wears out, then it's back to the pit. Laps (the spinner, then the
-Grooveline lane), spins and the two standing targets fill the chains that light the multiballs.
-Every third time around, the Racing Gods decide what happens (`racing_gods`).
+The car races until something wears out, then it's back to the pit. Laps, spins and the two
+standing targets fill the chains that light the multiballs. Every third time around, the Racing Gods
+decide what happens (`racing_gods`).
+
+A lap starts and ends at the spinner, the start/finish line, with the Grooveline lane in between:
+spinner, lane, spinner. It's timed: a good one gets a callout and a bonus, and two good ones in a
+row light 2X. A really slow one gets a diss.
 """
 
 from vukery import BLOCK, Mode, Score, on
@@ -11,13 +15,17 @@ from vukery.shows import flash
 from ..shared.chains import FULL, count, is_full, step
 from ..shared.score_displays import SCORE_DISPLAYS
 from ..shared.theme import LIME, ORANGE, RED, YELLOW
-from .scenes import countdown, get_ready, green_flag, race
+from .scenes import countdown, get_ready, good_lap, green_flag, race
 from .shows import grooveline_run, lap_chaser, under_green
 
 LAP = 25000
+GOOD_LAP = 10                 # seconds: faster is a good lap, with a callout and a bonus
+GOOD_LAP_BONUS = 5000         # times the multiplier
+GOOD_LAP_FOR = 2              # seconds its time is on the apron
+SLOW_LAP = 30                 # seconds: slower, and the driver hears about it
+NEW_PASS = 1                  # seconds without a spin: the next spin is the ball crossing the line
 SPINS_A_STEP = 8              # of the spinner, or swerves, for a Luxury step
 POPS_A_LAP = 20               # rubbing is racing
-QUICK_LAP = 15                # two laps this close together light 2X
 RESOURCES = ("fuel", "lube", "tires")
 
 MUSIC_AFTER = 6               # the race's start, or a multiball's end
@@ -51,7 +59,7 @@ class GreenFlag(Mode):
         "green_flag_bad_luck",
         "mode_under_red_started",
     )
-    scenes = (green_flag, get_ready, countdown, race)
+    scenes = (green_flag, get_ready, countdown, race, good_lap)
 
     player_vars = {
         "lap_count": 0,
@@ -87,9 +95,11 @@ class GreenFlag(Mode):
     }
 
     def mode_start(self):
-        self.coming_around = False        # the spinner's hit: the Grooveline lane makes it a lap
+        self.lap_started = None           # when the ball crossed the line, at the spinner
+        self.coming_around = False        # it's through the Grooveline lane: the spinner ends it
+        self.last_spin = None
+        self.good_laps = 0                # in a row
         self.times_around = 0
-        self.last_lap = None
 
         self.player.is_green_flag_completed = 1
         self.player.resume_green_flag = 0
@@ -118,31 +128,60 @@ class GreenFlag(Mode):
 
     @on.switch("s_spinner")
     def spinner(self):
-        self.coming_around = True
+        now = self.machine.now()
+        # a pass spins it many times: only its first spin crosses the line
+        crossing = (
+            self.coming_around
+            or self.last_spin is None
+            or now - self.last_spin > NEW_PASS
+        )
+        self.last_spin = now
+        if crossing:
+            self.cross_the_line(now)
+
         if not self.count_spins():
             chime = (self.player.spins_counted - 1) % 3 + 1
             self.machine.coils[f"c_chime{chime}"].pulse()
 
     @on.switch("s_grooveline")
     def came_around(self):
-        if not self.coming_around:
-            return
-        self.coming_around = False
+        if self.lap_started is not None:
+            self.coming_around = True
 
-        now = self.machine.now()
-        quick = self.last_lap is not None and now - self.last_lap <= QUICK_LAP
+    def cross_the_line(self, now):
+        """The end of a lap, if the ball's been around, and the start of the next."""
+        if self.coming_around:
+            self.coming_around = False
+            self.finish_lap(now - self.lap_started)
+        self.lap_started = now
+
+    def finish_lap(self, seconds):
+        good = seconds < GOOD_LAP
         twice = self.player.multiplier == 2        # at 2X a lap counts twice
-        self.last_lap = now
+        self.good_laps = self.good_laps + 1 if good else 0
 
         self.player.lap_count += 2 if twice else 1
-        self.post("lap_complete", quick=quick)
+        self.post("lap_complete", seconds=seconds, good=good)
         self.go_around()
         if twice:
             step(self.player, "grooveline")
 
     @on.event("lap_complete", priority=-1)         # after the lap has scored
-    def quick_lap(self, quick=False):
-        if quick and self.player.multiplier == 1:
+    def lap_time(self, seconds=0.0, good=False):
+        if good:
+            self.good_lap(seconds)
+        elif seconds > SLOW_LAP:
+            self.play_sound("diss")
+
+    def good_lap(self, seconds):
+        bonus = GOOD_LAP_BONUS * self.player.multiplier
+
+        self.score(bonus, "good_lap")
+        self.publish(lap_time=f"{seconds:.1f}", lap_bonus=bonus)
+        # over the race, under a multiball's scenes
+        self.show_scene(good_lap, priority=1, seconds=GOOD_LAP_FOR)
+        self.play_sound("compliment")
+        if self.good_laps >= 2 and self.player.multiplier == 1:
             self.player.multiplier = 2
 
     @on.switch("s_pop1", "s_pop2")
