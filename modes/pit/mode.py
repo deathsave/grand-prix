@@ -30,26 +30,6 @@ NOT_AGAIN = 999999            # Pure Evil has been, this ball
 # bridged on the machine (machine var is_left_lanes_working): they fire with no ball after coils
 LEFT_LANES = ("s_inlane1", "s_outlane1")
 
-# The driver's first job is getting out of the pit, so nothing else is worth much in here.
-TEN_POINTS = (
-    "sw_tag_pops",            # a switch tag: both pop bumpers
-    "s_grooveline",
-    "s_hole_backfire",
-    "s_hole_prix",
-    "s_hole_grand",
-    "s_spinner",
-    "s_target_save",
-    "s_target_bonus",
-    "s_swerve1",
-    "s_swerve2",
-    "s_slingshot1",
-    "s_slingshot2",
-    "s_inlane1",
-    "s_inlane2",
-    "s_outlane1",
-    "s_outlane2",
-)
-
 
 class Pit(Mode):
     priority = 100
@@ -80,7 +60,10 @@ class Pit(Mode):
         "s_pit_fuel": 100,
         "s_pit_lube": 100,
         "s_pit_tires": 100,
-        **dict.fromkeys(TEN_POINTS, 10),
+        "race_switches": 10,          # the driver's first job is getting out of the pit
+        "sw_tag_pops": 10,            # so the race's pops block it
+        "s_target_multiball": 0,      # other modes pay for these
+        "s_disqualifier": 0,
     }
 
     def mode_start(self):
