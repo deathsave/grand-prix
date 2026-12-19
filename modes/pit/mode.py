@@ -90,9 +90,6 @@ class Pit(Mode):
         self.back_in_the_pit()
         self.every("fuel_reminder", FUEL_REMINDER_EVERY, self.remind_about_fuel)
 
-    def mode_stop(self):
-        self.stop_sound("pit_ambience")
-
     # --- in and out of the pit
 
     @on.event("ball_started")

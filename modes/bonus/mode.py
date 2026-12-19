@@ -79,7 +79,6 @@ class GrandPrixBonus(Bonus):
 
     def mode_stop(self):
         super().mode_stop()
-        self.stop_sound("pit_ambience")
 
         blank = {f"label{row}": "" for row in range(1, ROWS + 1)}
         blank |= {f"points{row}": "" for row in range(1, ROWS + 1)}

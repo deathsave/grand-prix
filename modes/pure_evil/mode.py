@@ -59,9 +59,6 @@ class PureEvil(Mode):
         self.delay("taunt", FIRST_TAUNT, self.taunt)
         self.delay("over", LASTS, self.leave)
 
-    def mode_stop(self):
-        self.stop_sound("civil_siren")
-
     # --- the drop target
 
     def raise_target(self, attempt):

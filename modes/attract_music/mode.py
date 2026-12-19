@@ -15,8 +15,5 @@ class AttractMusic(Mode):
         self.play()
         self.every("again", AGAIN_EVERY, self.play)
 
-    def mode_stop(self):
-        self.stop_sound("the_distance")
-
     def play(self):
         self.play_sound("the_distance", loops=1)

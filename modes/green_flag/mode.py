@@ -140,7 +140,6 @@ class GreenFlag(Mode):
         return 2 if self.player.tires == "Softs" else 1
 
     def mode_stop(self):
-        self.stop_sound("blinding_lights")
         self.stop_sound("at_the_track")
         game = self.machine.game
         if game and game.balls_in_play > 0 and not self.is_running("under_red"):
