@@ -31,9 +31,9 @@ rate: 130
 
 callouts:
   awareness: "Keep away from the hole on your right!"
-  backfire_completed: "Nice! Now back to green." # check
+  backfire_completed: "Hell yeah! Now back to green."
   backfire_reminder: "Make her backfire and skip the pit!" # check
-  backfire_starting: "Get that engine popping!" # check
+  backfire_starting: "Get that damn engine popping!"
   ball_two_locked: "Ball two is locked!"
   bonus_laps1: "I'm counting your laps."
   bonus_laps2: "Let's see what you did for laps."
@@ -41,15 +41,15 @@ callouts:
   bonus1: "I'm feeling bonusy, aren't you?" # check
   bonus2: "What was your bonus?" # check (a guess)
   compliment1: "Nice!"
-  compliment2: "Great!"
+  compliment2: "Damn, that's great!"
   compliment3: "Sweet!" # check ("Sweet" or "Solid")
-  compliment4: "Splendid!"
+  compliment4: "Bloody splendid!"
   compliment5: "Crushing it!"
   compliment6: "Fucking incredible!"
   extra_ball_lit: "Well done! Now get the extra ball." # check
-  extra_ball: "You got an extra ball!" # check
+  extra_ball: "You got a goddamn extra ball!"
   grand_prix_ball_locked: "All locked for Grand Prix Multiball!" # check
-  grand_prix_completed: "You've made the podium. Well done!"
+  grand_prix_completed: "You've made the fucking podium. Well done!"
   grand_prix_position_lost: "Lost position, goddammit!"
   grand_prix_starting: "The Grand Prix multi ball is in progress!" # check
   grooveline_completed: "You shoot that thing very nicely. I'm fucking impressed."
@@ -57,10 +57,10 @@ callouts:
   grooveline_starting: "Show-em how we do it now!"
   jackpot: "Jackpot!"
   late1: "Too damn late!"
-  late2: "You took too long!"
+  late2: "You took too fucking long!"
   late3: "You're too slow, dumbass!"
   luxury_completed: "You have reached the lap of luxury. Congrats!" # check
-  luxury_multiball_ready: "Money multi ball is ready. Make it rain!" # check
+  luxury_multiball_ready: "Money multi ball is ready. Make it fucking rain!"
   luxury_starting: "Make money-money. Make money-money!" # check
   multiball_ready: "Multi ball is ready!"
   multiplier_2x: "Two X multiplier engaged!" # check
@@ -78,12 +78,12 @@ callouts:
   skill_shot: "Holy shit. You got some skills!"
   super_jackpot: "Super jackpot!"
   tilt1: "No! Son of a bitch!"
-  tilt2: "I said no!"
+  tilt2: "I said no, damn it!"
   tilt3: "Get better at playing pinball, asshole!"
   tip_callout1: "Here's a tip!"
   tip_callout2: "Here's how to do it!"
   tip_callout3: "Let me show you!"
-  tip_callout4: "Listen up, driver!"
+  tip_callout4: "Listen up, shithead!"
   tip_callout5: "The pit crew has you covered!"
   tip_callout6: "Try this!"
   tip_callout7: "Need a hand? Here you go!"
@@ -117,7 +117,7 @@ callouts:
     robot_pitch: 57
     harmony: -7
   pure_evil_taunt5:
-    text: "Thanks for the points, driver!"
+    text: "Thanks for the points, you dumb shit!"
     pitch: -8
     robot: 0.5
     robot_pitch: 57
@@ -128,12 +128,12 @@ callouts:
     robot: 0.5
     robot_pitch: 57
     harmony: -7
-  lube1: "Your lube is low. Get to the pit!"
+  lube1: "Your lube is low. Get your ass to the pit!"
   lube2: "Running dry on oil. Pit for lube!"
   smooth_sailing1: "Looking good, out there!" # (the comma is a beat after good)
   smooth_sailing2: "Things are going smooth out there."
   smooth_sailing3: "Smooth sailing, driver!"
-  red_flag1: "Red flag! Red flag!"
+  red_flag1: "Red flag! Holy shit, red flag!"
   red_flag2: "Big fucking wreck out there. Red flag!"
   leader_bonus1: "Leader bonus!"
   leader_bonus2: "You're out in front!"
