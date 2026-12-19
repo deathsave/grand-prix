@@ -150,11 +150,15 @@ def describe_under_red():
 
 
 def describe_pure_evil():
-    def _evil_lap(game):
+    def _evil_lap(game, comes_up=True):
+        """Pure Evil's lap, with the target down until then (where it rests) and up after."""
         racing(game)
+        game.switch("s_disqualifier", state="active")
         game.player.evil_number = game.player.lap_count + 1
         game.player.score = 1_000_000
         lap(game)
+        if comes_up:
+            game.switch("s_disqualifier", state="inactive")
 
     def it_shows_up_on_its_lap(game):
         _evil_lap(game)
@@ -170,10 +174,11 @@ def describe_pure_evil():
 
     def it_runs_from_the_drop_target(game):
         _evil_lap(game)
-        game.switch("s_disqualifier")             # its own coil, bringing it up
+        game.switch("s_disqualifier", state="active")      # bouncing as its coil brings it up
         expect(game.mode("pure_evil")).to_be_running()
+        game.switch("s_disqualifier", state="inactive")
         game.advance(1.5)
-        game.switch("s_disqualifier")
+        game.switch("s_disqualifier", state="active")
         expect(game.mode("pure_evil")).to_be_stopped()
         expect(game).not_to_be_playing("civil_siren")
 
@@ -181,8 +186,7 @@ def describe_pure_evil():
         @pytest.fixture
         def raises(game):
             """How many times its coil has fired. The target's down as the mode starts."""
-            game.switch("s_disqualifier", state="active")
-            _evil_lap(game)
+            _evil_lap(game, comes_up=False)
             return lambda: game.machine.coils["c_disqualifier_up"].pulses
 
         def it_tries_three_times_a_second_apart(game, raises):
@@ -260,6 +264,7 @@ def describe_pure_evil():
         _evil_lap(game)
         game.advance(1.5)
         game.switch("s_disqualifier", state="active")
+        game.advance(3)
         expect(game.coils("c_disqualifier_down")).not_to_have_pulsed()
 
     def it_comes_once_a_ball(game):

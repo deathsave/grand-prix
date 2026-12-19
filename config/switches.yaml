@@ -30,10 +30,8 @@ switches:
     tags:
     - playfield_active
     - tag_bell
-  s_disqualifier:
+  s_disqualifier:                 # playfield activity as the drop target (playfield.yaml)
     number: 0-1-28
-    tags:
-    - playfield_active
 
   # Board 2 middle of playfield
 

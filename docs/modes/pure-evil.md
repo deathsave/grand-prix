@@ -28,11 +28,11 @@ Deactivation
 
 1. Hitting the drop target (`s_disqualifier`).
 1. 40 seconds, or 10 (a quarter) if the target never came up: there's nothing to hit. The log says
-   so ("The drop target didn't come up in 3 tries").
+   so ("Still down after 3 reset attempt(s)").
 1. The ball ending.
 
-Whichever it was, the target doesn't stay up: after the time runs out, `c_disqualifier_down` knocks it
-down, and the ball ending does too. Both post `drop_target_down`, and the always-on `drop_target`
-mode (`modes/drop_target/mode.py`) fires the coil, then looks at the switch a second later: still up,
-it fires again, up to 3 times ("The drop target didn't go down in 3 tries" in the log). It runs
-between balls, so the ball ending doesn't cut its tries short.
+The target is a self-dropping vukery drop target, `disqualifier` in `config/playfield.yaml`: it
+comes up as Pure Evil enters (`c_disqualifier_up`), and goes down as it leaves and as the ball ends
+(`c_disqualifier_down`). Each time, the switch is read a second later, and a coil
+that didn't work fires again, up to 3 times ("Still up after 3 knockdown attempt(s)" in the log).
+The tries go on between balls.

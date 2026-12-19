@@ -104,7 +104,6 @@ class Pit(Mode):
     def ball_over(self):
         self.player.is_playfield_active = 0
         self.ball_ending = True
-        self.post("drop_target_down")         # Pure Evil's target, if it's still up
 
     @on.event("mode_green_flag_stopped", "mode_backfire_stopped")
     def back_in_the_pit(self):

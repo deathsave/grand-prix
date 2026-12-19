@@ -1,8 +1,9 @@
 """Pure Evil: it shows up on a lap picked at random, and eats 1% of your score a second.
 
-The drop target comes up. Knock it down to stop the bleeding, or last 40 seconds, and it goes back
-down by itself (`drop_target`, trying again until it's down). If the target won't come up, there's
-nothing to hit, so it's over in a quarter of that. Each ball has its own evil lap. It stays out of
+The drop target comes up (the self-dropping `disqualifier`, config/playfield.yaml, raises it as
+Pure Evil enters and drops it as it leaves, trying again until it moves). Knock it down to stop
+the bleeding, or last 40 seconds. If the target won't come up, there's nothing to hit, so it's
+over in a quarter of that. Each ball has its own evil lap. It stays out of
 Red Line, which has a mood of its own.
 """
 
@@ -18,8 +19,6 @@ LASTS_WITHOUT_TARGET = LASTS * 0.25
 FIRST_TAUNT = 5
 TAUNT_EVERY = 10
 TARGET = "s_disqualifier"     # closed while the target's down
-TRIES = 3                     # to raise it
-TRY_FOR = 1                   # seconds before looking: the switch bounces as it comes up
 
 EVIL = ("    666", "666 666", "666    ")          # on the score displays that aren't the player's
 EVIL_EVERY = (0.37, 0.43, 0.5)                    # each at its own pace, so they're never in step
@@ -43,8 +42,7 @@ class PureEvil(Mode):
 
     def mode_start(self):
         self.started_at = self.machine.now()
-        self.raising = True
-        self.raise_target(1)
+        self.target = self.machine.drop_targets["disqualifier"]
 
         self.show_scene(pure_evil)
         self.play_show(flash("tag_rgb", RED, every=0.125))
@@ -57,36 +55,25 @@ class PureEvil(Mode):
 
         self.every("bleed", 1, self.bleed)
         self.delay("taunt", FIRST_TAUNT, self.taunt)
-        self.delay("over", LASTS, self.leave)
+        # a quarter of the time, until the target's up
+        lasts = LASTS_WITHOUT_TARGET if self.target.complete else LASTS
+        self.delay("over", lasts, self.leave)
 
     # --- the drop target
 
-    def raise_target(self, attempt):
-        self.pulse("c_disqualifier_up")
-        self.delay("target", TRY_FOR, lambda: self.check_target(attempt))
-
-    def check_target(self, attempt):
-        is_down = self.machine.switches[TARGET].state
-        if is_down and attempt < TRIES:
-            self.raise_target(attempt + 1)
-            return
-
-        self.raising = False
-        if is_down:
-            self.warning_log("The drop target didn't come up in %s tries", TRIES)
-            so_far = self.machine.now() - self.started_at
-            self.delay("over", LASTS_WITHOUT_TARGET - so_far, self.leave)
+    @on.event("drop_target_disqualifier_up")
+    def target_up(self):
+        self.delay("over", LASTS - self.machine.now() + self.started_at, self.leave)
 
     @on.switch(TARGET)
     def target_hit(self):
-        if self.raising:
-            return BLOCK              # it fell back down, or bounced: nobody hit it
+        if self.target.complete:
+            return BLOCK              # down, as far as it's read: it bounced, or never came up
         self.leave()
         return None
 
     def leave(self):
-        self.post("drop_target_down")               # outlasted: it goes back down
-        self.post("pure_evil_exits")
+        self.post("pure_evil_exits")                # the target goes back down
 
     # --- what it does to you
 
