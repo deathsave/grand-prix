@@ -39,6 +39,11 @@ softs!" Hold both flippers for a second to change tires, and the crew tells you 
 
 They stay on from ball to ball, until you change them in the pit again.
 
+### Pit Stop
+
+On your first ball, the clock starts when you plunge: a pit stop is worth 50,000, counting down for
+30 seconds. Fill up and get under green before it runs out, and you get what's left.
+
 ### Skill shots
 
 Each pays 25,000 and lights a Luxury insert.

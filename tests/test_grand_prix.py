@@ -49,6 +49,7 @@ def describe_the_pit():
 
     def it_shows_a_gauge_for_each_level(game):
         plunged(game)
+        game.advance(2.1)                          # the pit stop's slide is up
         behind = ["pit-background", "pit-mirror", "rear-view"]
         expect(game.images()).to_equal([*behind, "lube-2", "tires-2", "fuel-1"])
 

@@ -23,10 +23,11 @@ def plunged(game):
 
 
 def in_the_pit(game):
-    """Ball 1 is out, with its ball save and its skill shot over."""
+    """Ball 1 is out, with its ball save, its skill shot and its pit stop over."""
     plunged(game)
     game.advance(8)
     game.machine.ball_saves["ball_start"].disable()
+    game.post("pit_stop_over")
 
 
 def racing(game):
