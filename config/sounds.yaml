@@ -5,6 +5,7 @@ sounds:
   # the music: each introduction is only heard once
   the_distance:
     loop_start_at: 10.52s
+    mode_end_action: stop       # cut off as a game starts, not played to its end
   favourite_game:
     loop_start_at: 6.7s
   groove_thing:
@@ -21,6 +22,7 @@ sounds:
   # the pit and the crowd
   pit_ambience:
     volume: 0.2
+    mode_end_action: stop       # gone as the ball leaves the pit
   at_the_track1:
     volume: 0.6
   at_the_track2:
@@ -52,6 +54,7 @@ sounds:
   real_pit:
     priority: 10
   civil_siren:                  # Pure Evil's siren silences the music
+    mode_end_action: stop
     ducking:
       target: music
       attack: 0.5s

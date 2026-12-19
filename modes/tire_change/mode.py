@@ -42,7 +42,7 @@ class TireChange(Mode):
         self.publish(other=other, other_color=COLORS[other])
         self.show_scene(tire_question)
         self.play_sound(f"switch_to_{other.lower()}")
-        self.delay("ask", ASKS_FOR, self.stop)
+        self.stop(after=ASKS_FOR)
 
     @on.event("flipper_cancel")       # both flippers down
     def both_down(self):
@@ -57,14 +57,13 @@ class TireChange(Mode):
         self.player.tires = OTHER[self.player.tires]
         self.player.tires_color = COLORS[self.player.tires]
 
-        self.cancel_delay("ask")
         self.stop_sound(asked)                   # a quick driver doesn't wait for the question
         self.remove_scene(tire_question)
         self.show_scene(tires_on)
         self.play_sound("pit_tires")
         self.delay("installed", INSTALLED_AFTER, self.installed)
         self.post("tires_changed", tires=self.player.tires)
-        self.delay("shown", SHOWN_FOR, self.stop)
+        self.stop(after=SHOWN_FOR)                # instead of when the question's over
 
     def installed(self):
         self.play_sound(f"{self.player.tires.lower()}_installed")

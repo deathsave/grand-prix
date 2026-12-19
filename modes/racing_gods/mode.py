@@ -39,6 +39,10 @@ class RacingGods(Mode):
     start_on = "mode_pit_started"
 
     scoring = {"racing_gods_sponsor": SPONSOR_MONEY}
+    sounds = {
+        "green_flag_smooth_sailing": "smooth_sailing",
+        "racing_gods_slipstream": "racing_gods_slipstream",
+    }
 
     ball_save = BallSave(
         name="safety_car",
@@ -56,10 +60,6 @@ class RacingGods(Mode):
 
     # --- their kindnesses. Slipstream's multiplier is the multiplier mode's
 
-    @on.event("green_flag_smooth_sailing")
-    def smooth_sailing(self):
-        self.play_sound("smooth_sailing")
-
     @on.event("racing_gods_safety_car")
     def safety_car(self):
         self.ball_save.enable()
@@ -69,10 +69,6 @@ class RacingGods(Mode):
     def sponsor(self):
         self.play_sound("racing_gods_sponsor")
         self.play_sound("cash_register")
-
-    @on.event("racing_gods_slipstream")
-    def slipstream(self):
-        self.play_sound("racing_gods_slipstream")
 
     @on.event("racing_gods_lucky_charm")
     def lucky_charm(self):
