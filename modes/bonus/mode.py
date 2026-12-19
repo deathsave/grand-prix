@@ -13,7 +13,7 @@ from .shows import luxury_countdown
 ROWS = 4
 TOTAL_FOR = 4
 TOTAL_FOR_IN_A_HURRY = 1      # with both flippers
-COUNT_STEPS = 12
+COUNT_FOR = 0.48              # seconds a row's points count up
 COUNT_EVERY = 0.04
 
 
@@ -95,7 +95,5 @@ class GrandPrixBonus(Bonus):
         self.publish(**{f"label{self.rows}": f"{label}  x{hits}"})
         self.count_up(f"points{self.rows}", score)
 
-    def count_up(self, name, score, step=1):
-        self.publish(**{name: f"{score * step // COUNT_STEPS:,}"})
-        if step < COUNT_STEPS:
-            self.delay(name, COUNT_EVERY, lambda: self.count_up(name, score, step + 1))
+    def count_up(self, name, score):
+        self.count_from(name, 0, to=score, seconds=COUNT_FOR, every=COUNT_EVERY, step=1)

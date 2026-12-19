@@ -17,7 +17,6 @@ REMIND_EVERY = 20
 WORTH = 100000
 LEAST = 10000                 # what it's worth as the time runs out
 LASTS = 20
-TICK = 0.1                    # seconds between the countdown's steps
 FLASHES = ((0, 0.35), (7, 0.2), (14, 0.1))      # from so many seconds in, GRAND flashes this fast
 
 
@@ -32,10 +31,9 @@ class UnderRed(Mode):
         cue.post("green_flag_under_red")
 
     def mode_start(self):
-        self.started_at = self.machine.now()
         self.is_hurrying = True
+        self.worth = self.count_from("worth", WORTH, to=LEAST, seconds=LASTS)
 
-        self.publish(worth=f"{WORTH:,}")
         self.show_scene(under_red)
         self.play_show(pit_chase)             # up the pit's inserts, toward the Pot Hole…
         for seconds, every in FLASHES:        # …where GRAND flashes, faster and faster
@@ -44,32 +42,22 @@ class UnderRed(Mode):
         self.play_sound("crash")
         self.play_sound("red_flag", delay=3)
         self.every("remind", REMIND_EVERY, lambda: self.play_sound("red_flag_reminder"))
-        self.every("tick", TICK, self.tick)
         self.delay("over", LASTS, self.too_late)
 
     def flash(self, every):
         self.stop_show("grand")
         self.play_show(grand_flash(every), key="grand")
 
-    def worth(self):
-        """Down from WORTH to LEAST over LASTS seconds, in tens."""
-        left = max(LASTS - (self.machine.now() - self.started_at), 0)
-        worth = LEAST + (WORTH - LEAST) * left / LASTS
-        return int(worth) // 10 * 10
-
-    def tick(self):
-        self.publish(worth=f"{self.worth():,}")
-
     def too_late(self):
         self.is_hurrying = False
-        self.cancel_delay("tick")
+        self.worth.stop()
         self.publish(worth="")
         self.flash(FLASHES[0][1])
 
     @on.switch("s_hole_grand")
     def pot_hole(self):
         if self.is_hurrying:
-            worth = self.worth()
+            worth = self.worth.value
             self.score(worth, "red_flag_restart")
             self.play_sound("compliment")
             self.post("red_flag_restart", points=worth)

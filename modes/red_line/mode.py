@@ -47,25 +47,6 @@ BREATHING = 0.65              # how loud it is in a new gear
 LOUDER_BY = 0.02              # with each step closer to the next one
 
 PIT_SCORE = 10
-SWITCHES = (
-    "sw_tag_pops",
-    "s_grooveline",
-    "s_hole_prix",
-    "s_hole_grand",
-    "s_spinner",
-    "s_target_save",
-    "s_target_bonus",
-    "s_swerve1",
-    "s_swerve2",
-    "s_slingshot1",
-    "s_slingshot2",
-    "s_inlane1",
-    "s_inlane2",
-    "s_outlane1",
-    "s_outlane2",
-    "s_target_multiball",
-    "s_disqualifier",
-)
 
 
 def at_the_red_line(points):
@@ -89,7 +70,12 @@ class RedLine(MultiballMode):
     music = Music()                              # none: the race's is quiet too
 
     scoring = {
-        **dict.fromkeys(SWITCHES, at_the_red_line(PIT_SCORE)),
+        "race_switches": at_the_red_line(PIT_SCORE),
+        "sw_tag_pops": at_the_red_line(PIT_SCORE),
+        "s_hole_backfire": 0,        # whatever the race pays for these
+        "s_pit_fuel": 0,
+        "s_pit_lube": 0,
+        "s_pit_tires": 0,
         "lap_complete": at_the_red_line(0),
         "red_line_shift": Award(shift_count=1),
     }
