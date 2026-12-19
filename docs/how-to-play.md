@@ -225,7 +225,7 @@ Saving your ball
 
 !!! note "For now, on the machine"
     The left inlane and outlane switches are out of order. So the left outlane doesn't save your ball, and the
-    left inlane's Tune Up, which fills something low in the pit, is off.
+    left inlane's Tune Up, which fills something low in the pit, is off. Neither scores points.
 
 End of ball bonus
 -----------------

@@ -678,6 +678,37 @@ def describe_the_outlane_save():
         expect(game.player.is_outlane_save_lit).to_equal(1)
 
 
+def describe_the_left_lanes_while_theyre_bridged():   # production: they fire after coils
+    @pytest.mark.parametrize("lane", ["s_inlane1", "s_outlane1"])
+    def it_scores_nothing_in_the_pit(game, lane):
+        in_the_pit(game)
+        game.machine.variables.set("is_left_lanes_working", 0)
+        before = game.player.score
+
+        game.switch(lane)
+
+        expect(game.player.score).to_equal(before)
+
+    @pytest.mark.parametrize("lane", ["s_inlane1", "s_outlane1"])
+    def it_scores_nothing_under_green(game, lane):
+        racing(game)
+        game.machine.variables.set("is_left_lanes_working", 0)
+        before = game.player.score
+
+        game.switch(lane)
+
+        expect(game.player.score).to_equal(before)
+
+    def it_scores_the_right_lanes(game):
+        racing(game)
+        game.machine.variables.set("is_left_lanes_working", 0)
+        before = game.player.score
+
+        game.switch("s_inlane2")
+
+        expect(game.player.score - before).to_equal(150)
+
+
 def describe_tune_up():
     def it_fills_something_low(game):
         in_the_pit(game)
