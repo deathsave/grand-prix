@@ -26,6 +26,7 @@ ON_THE_GRID_FOR = 1           # seconds in the shooter lane before a flipper sta
 TURN_FOR = 1                  # seconds each turn, and an ordinary lap, is on the apron
 SLOW_LAP = 30                 # seconds: slower, and the driver hears about it
 NEW_PASS = 1                  # seconds without a spin: the next spin is the ball crossing the line
+AROUND_FOR = 0.5              # seconds from the Grooveline lane before a spinner pass ends the lap
 POPS_A_LAP = 10               # rubbing is racing
 RESOURCES = ("fuel", "lube", "tires")
 
@@ -103,6 +104,8 @@ class GreenFlag(Mode):
         self.on_the_grid = bool(on_the_grid)     # a new ball's: the countdown waits for the player
         self.lap_started = None           # when the ball crossed the line, at the spinner
         self.coming_around = False        # it's through the Grooveline lane: the spinner ends it
+        self.came_around_at = None
+        self.is_too_soon = False          # this spinner pass came too soon after the lane
         self.last_spin = None
         self.good_laps = 0                # in a row
         self.times_around = 0
@@ -139,15 +142,18 @@ class GreenFlag(Mode):
 
     @on.switch("s_spinner")
     def spinner(self):
+        """A pass spins it many times: only its first spin crosses the line. A pass under half a
+        second after the Grooveline lane doesn't count for laps, spin as it may: the next does."""
         now = self.machine.now()
-        # a pass spins it many times: only its first spin crosses the line
-        crossing = (
-            self.coming_around
-            or self.last_spin is None
-            or now - self.last_spin > NEW_PASS
-        )
+        new_pass = self.last_spin is None or now - self.last_spin > NEW_PASS
         self.last_spin = now
-        if crossing:
+        if new_pass:
+            around = now - self.came_around_at if self.coming_around else AROUND_FOR
+            self.is_too_soon = around < AROUND_FOR
+        if self.is_too_soon:
+            return
+
+        if self.coming_around or new_pass:
             self.cross_the_line(now)
 
     @on.switch("s_grooveline")
@@ -159,6 +165,7 @@ class GreenFlag(Mode):
             return
 
         self.coming_around = True
+        self.came_around_at = self.machine.now()
         self.track_sound("whoosh")
         self.show_turn("Turn 2")
 

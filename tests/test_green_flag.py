@@ -197,6 +197,47 @@ def describe_green_flag():
             game.switch("s_spinner")
             expect(game.player.lap_count).to_equal(2)
 
+        def context_with_the_spinner_right_after_the_lane():   # under half a second (AROUND_FOR)
+            def it_doesnt_end_the_lap(game):
+                racing(game)
+                game.switch("s_spinner")
+                game.advance(6)
+                game.switch("s_grooveline")
+                game.advance(0.25)
+
+                game.switch("s_spinner", times=12, every=0.1)    # spinning on past the half second
+
+                expect(game.player.lap_count).to_equal(0)
+
+            def it_leaves_the_lap_for_the_next_pass(game):
+                racing(game)
+                game.switch("s_spinner")
+                game.advance(6)
+                game.switch("s_grooveline")
+                game.advance(0.25)
+                game.switch("s_spinner")
+                game.advance(3)
+
+                game.switch("s_spinner")
+
+                expect(game.player.lap_count).to_equal(1)
+
+            def it_still_counts_its_spins(game):
+                racing(game)
+                game.switch("s_grooveline")
+                game.advance(0.25)
+                game.switch("s_spinner", times=6)
+                expect(game.player.luxury_chain).to_equal(1)
+
+        def it_ends_the_lap_half_a_second_after_the_lane(game):
+            racing(game)
+            game.switch("s_spinner")
+            game.advance(6)
+            game.switch("s_grooveline")
+            game.advance(0.5)
+            game.switch("s_spinner")
+            expect(game.player.lap_count).to_equal(1)
+
         def it_crosses_the_line_once_a_pass(game):
             racing(game)
             game.switch("s_spinner", times=12, every=0.05)   # one pass, spinning
