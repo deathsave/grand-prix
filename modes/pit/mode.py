@@ -66,6 +66,14 @@ class Pit(Mode):
         "s_disqualifier": 0,
     }
 
+    sounds = {
+        "sw_tag_bell": "bell",
+        "pit_required": "pit",
+        "pit_required_fuel": "fuel",
+        "pit_required_lube": "lube",
+        "pit_required_tires": "tires",
+    }
+
     def mode_start(self):
         self.ball_ending = False
         self.plunged = False
@@ -114,14 +122,6 @@ class Pit(Mode):
     def left_the_pit(self):
         self.stop_show("arrows")
         self.stop_sound("pit_ambience")
-
-    @on.event("pit_required")
-    def pit_stop(self):
-        self.play_sound("pit")
-
-    @on.event("pit_required_fuel", "pit_required_lube", "pit_required_tires")
-    def call_out_resource(self, event):
-        self.play_sound(event.removeprefix("pit_required_"))
 
     @on.event("lap_complete")
     def evil_lap(self):
@@ -209,10 +209,6 @@ class Pit(Mode):
         self.player.is_playfield_active = 1
 
     # --- sounds
-
-    @on.event("sw_tag_bell")
-    def bell(self):
-        self.play_sound("bell")
 
     @on.event("ball_plunged")
     def first_plunge(self):

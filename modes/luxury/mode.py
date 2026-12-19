@@ -40,6 +40,9 @@ class Luxury(MultiballMode):
     # the shots only pay their jackpots
     scoring = dict.fromkeys(SHOTS, Score(0, block=True))
 
+    # it rains coins, unless Backfire Pops makes its own sound (quiet: not the race's either)
+    sounds = {"sw_tag_pops": lambda mode: None if mode.is_running("backfire") else "coins"}
+
     def cue(self, cue):
         cue.mode("green_flag")
         cue.player(luxury_chain=FULL["luxury"])
@@ -83,8 +86,3 @@ class Luxury(MultiballMode):
     def say_completed(self):
         if len(self.collected) == len(SHOTS):          # not another multiball's
             self.play_sound("luxury_completed")
-
-    @on.event("sw_tag_pops")
-    def coins(self):
-        if not self.is_running("backfire"):   # which has its own sound
-            self.play_sound("coins")

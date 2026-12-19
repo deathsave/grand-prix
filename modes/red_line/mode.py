@@ -68,6 +68,10 @@ class RedLine(MultiballMode):
     player_vars = {"shift_count": 0}              # this game, for the Shift Champ
     multiball = Multiball(ball_count=3, shoot_again=60)
     music = Music()                              # none: the race's is quiet too
+    sounds = {                                   # nor are the track's: it makes its own
+        "race_switches": None,
+        "chain_complete": None,
+    }
 
     scoring = {
         "race_switches": at_the_red_line(PIT_SCORE),

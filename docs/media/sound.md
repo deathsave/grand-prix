@@ -18,6 +18,10 @@ Each mode with music declares it (`music = Music("groove_thing")`), and only the
 heard: a multiball's takes over from the race's `blinding_lights`, which comes back 6 seconds after it ends.
 Red Line has none (`Music()`), so it's quiet.
 
+What a switch sounds like is in its mode's `sounds` table, and only the highest running mode's is
+heard: the race's track sounds (Green Flag) replace the pit's bell, Luxury's coins replace the
+race's pop notes, and Red Line quiets them all, as it makes its own.
+
 `the_distance`, `favourite_game` and `groove_thing` have a `loop_start_at`: each time around goes back to
 there, so the introduction is only heard once.
 

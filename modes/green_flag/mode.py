@@ -9,7 +9,7 @@ spinner, lane, spinner. It's timed: a good one gets a callout and a bonus, and t
 row light 2X. A really slow one gets a diss.
 """
 
-from vukery import BLOCK, Mode, Music, Score, on
+from vukery import Mode, Music, Score, on
 from vukery.shows import flash
 
 from ..shared.chains import FULL, count, is_full, step
@@ -94,6 +94,17 @@ class GreenFlag(Mode):
         "s_outlane1": racing(250),
         "s_outlane2": racing(250),
         "lap_complete": lambda mode: LAP * mode.on_softs() * mode.player.multiplier,
+    }
+
+    # the sounds of the track. Red Line makes its own
+    sounds = {
+        "sw_tag_bell": None,                                # not the pit's bell
+        "sw_tag_pops": lambda mode: mode.machine.random.choice(NOTES),
+        "sw_tag_slings": "boing",
+        "sw_tag_swerve": "swerve",
+        "sw_tag_rev": "rev",
+        "s_inlane2": "swoop",
+        "chain_complete": "fly_by",
     }
 
     def cue(self, cue):         # vuk me's mode list, and game.cue in specs: fuel up from the pit
@@ -345,43 +356,16 @@ class GreenFlag(Mode):
     def crowd_is_back(self):
         self.play_crowd()
 
-    # --- the sounds of the track, instead of the pit's bell. Red Line makes its own
-
-    def track_sound(self, sound):
-        if not self.is_running("red_line"):
-            self.play_sound(sound)
-
-    @on.event("sw_tag_bell")
-    def no_bell(self):
-        return BLOCK
-
-    @on.event("sw_tag_pops")
-    def pops(self):
-        if not self.is_running("luxury"):        # which rains coins
-            self.track_sound(self.machine.random.choice(NOTES))
-
-    @on.event("sw_tag_slings")
-    def slings(self):
-        self.track_sound("boing")
-
-    @on.event("sw_tag_swerve")
-    def swerve(self):
-        self.track_sound("swerve")
-
     @on.event("sw_tag_rev")
     def rev(self):
-        self.track_sound("rev")
         self.play_show(flash("l_tach", every=0.67), key="tach", loops=0)
-
-    @on.switch("s_inlane2")
-    def swoop(self):
-        self.track_sound("swoop")
 
     @on.event("went_around")
     def fly_by(self):
         self.play_show(lap_chaser(LIME), loops=0)
-        self.fly_past()
-
-    @on.event("chain_complete")
-    def fly_past(self):
         self.track_sound("fly_by")
+
+    def track_sound(self, sound):
+        """One its sounds table can't say: Red Line makes its own."""
+        if not self.is_running("red_line"):
+            self.play_sound(sound)
