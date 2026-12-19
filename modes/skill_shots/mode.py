@@ -1,14 +1,16 @@
 """Two skill shots, both 25,000 points and a Luxury step.
 
 - **Backfire:** plunge from the pit into the Backfire Hole. Everything's filled, and it's racing.
-- **Off the Line:** plunge under a green flag, right on the countdown's final ding. Not with a
-  ball a save put back: its plunge doesn't count, and it isn't late.
+- **Off the Line:** plunge under a green flag, right on the countdown's final ding.
+
+Both are for the ball's initial launch only. A later plunge on the same ball (a ball save's, the
+outlane save's, a multiball's) lights neither, and isn't late. A plunge that rolls back doesn't
+count as the launch.
 """
 
 from vukery import BLOCK, Mode, on
 
 from ..shared.chains import step
-from ..shared.saves import SAVED
 from .scenes import off_the_line
 from .shows import off_the_line_chimes, swerve
 
@@ -26,16 +28,18 @@ class SkillShots(Mode):
     def mode_start(self):
         self.backfire_lit = False
         self.off_the_line_open = False
-        self.saved = False        # the next ball plunged is one a save put back
+        self.launched = False     # the ball's initial launch is done: no more skill shots
 
     # --- Backfire
 
     @on.event("ball_plunged")
     def plunged(self):
-        was_saved, self.saved = self.saved, False
-        if self.off_the_line_open and was_saved:
+        if self.launched:                # a save's ball, or a multiball's: not the launch
             self.close_window()
-        elif self.off_the_line_open:
+            return
+        self.launched = True
+
+        if self.off_the_line_open:
             self.made_off_the_line()
         elif not self.is_running("green_flag"):
             self.backfire_lit = True
@@ -75,9 +79,9 @@ class SkillShots(Mode):
         self.off_the_line_open = True
         self.delay("off_the_line", OFF_THE_LINE_FOR, self.window_over)
 
-    @on.event(*SAVED, "outlane_save_redeemed")
-    def ball_saved(self):
-        self.saved = True
+    @on.event("ball_rolled_back")        # it never left: the next plunge is the launch
+    def not_launched(self):
+        self.launched = False
 
     def close_window(self):
         self.off_the_line_open = False
@@ -85,7 +89,7 @@ class SkillShots(Mode):
 
     def window_over(self):
         self.off_the_line_open = False
-        if self.saved:
+        if self.launched:                # what's in the lane isn't the ball's launch
             return
         if self.machine.switches.is_active("s_shooter_lane"):
             self.play_sound("late")              # still sitting there

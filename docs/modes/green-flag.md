@@ -85,7 +85,10 @@ The drop target (`s_disqualifier`) wears one down too, picked at random.
 Skill shots
 -----------
 
-Both pay 25,000 and a Luxury step (`modes/skill_shots/mode.py`).
+Both pay 25,000 and a Luxury step (`modes/skill_shots/mode.py`). Both are for the ball's
+initial launch only: a later plunge on the same ball (a ball save's, a multiball's shoot again, the
+outlane save's, a multiball's added ball) lights neither, and isn't late. A plunge that rolls back
+(`ball_rolled_back`) isn't the launch, so the next one still is.
 
 **Backfire:** a ball plunged from the pit, on any ball, has 7 seconds to get into the Backfire Hole. It
 fills everything, and the green flag drops. The swerve lights swing toward the hole while it's open.
@@ -94,9 +97,7 @@ fills everything, and the green flag drops. The swerve lights swing toward the h
 
 Each green flag starts `under_green` (`modes/green_flag/shows.py`): the chimes and signal lights count down
 with "Get Ready", 3, 2, 1 and "Race!" on the display. A plunge within about half a second of the
-final ding is Off the Line. Still in the lane when it closes? You'll hear about it. A ball a save
-put back (a ball save, a multiball's shoot again, the outlane save) doesn't count, and isn't late:
-the save events are in `modes/shared/saves.py`.
+final ding is Off the Line. Still in the lane when it closes? You'll hear about it.
 
 ![The countdown](../images/screens/countdown.jpg)
 

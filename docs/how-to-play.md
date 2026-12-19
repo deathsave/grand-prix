@@ -46,15 +46,15 @@ On your first ball, the clock starts when you plunge: a pit stop is worth 50,000
 
 ### Skill shots
 
-Each pays 25,000 and lights a Luxury insert.
+Each pays 25,000 and lights a Luxury insert. They're only for a ball's first launch: not for a ball
+that was saved, or a multiball's.
 
 - **Backfire:** whenever you plunge from the pit, get straight into the Backfire Hole. It fills all three and
   drops the green flag.
 - **Off the Line:** whenever you plunge under green, launch right on the countdown's final ding: Get Ready, 3,
   2, 1, Race! A ball that starts under green waits for you: once it's in the shooter lane, hit a flipper
   to start the countdown.
-  You get a split second either side. Still sitting there? You'll hear about being late. A
-  ball that was saved doesn't count.
+  You get a split second either side. Still sitting there? You'll hear about being late.
 
 ![Off the Line!](images/screens/off-the-line.jpg)
 
