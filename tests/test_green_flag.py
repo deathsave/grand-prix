@@ -184,7 +184,7 @@ def describe_green_flag():
             game.advance(6)
             game.switch("s_spinner")                  # back over the line
             expect(game.player.lap_count).to_equal(1)
-            expect(game.player.grooveline_chain).to_equal(1)
+            expect(game.player.grooveline_chain).to_equal(3)   # 2 lane passes, and the lap
             expect(game.player.luxury_chain).to_equal(1)
             expect(game.player.score - before).to_equal(50 + 25000)
 
@@ -275,9 +275,9 @@ def describe_green_flag():
             game.switch("s_grooveline")
             expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
 
-        def it_goes_around_on_20_pops(game):
+        def it_goes_around_on_10_pops(game):
             racing(game)
-            game.switch("s_pop1", "s_pop2", times=9)
+            game.switch("s_pop1", "s_pop2", times=4)
             game.switch("s_pop1")
             expect(game.player.grooveline_chain).to_equal(0)
             game.switch("s_pop2")
@@ -289,35 +289,60 @@ def describe_green_flag():
             lap(game)
             game.post("pit_required_fuel")
             game.advance(1)
-            expect(game.player.grooveline_chain).to_equal(1)
+            expect(game.player.grooveline_chain).to_equal(2)      # the lane, and the lap
             game.drain(saves=False)
-            expect(game.player.grooveline_chain).to_equal(1)
+            expect(game.player.grooveline_chain).to_equal(2)
             expect(game.player.luxury_chain).to_equal(1)
 
         def it_lights_the_chains(game):
             racing(game)
             lap(game)
             game.advance(2)
-            expect(game.lights("l_grooveline01")).to_be_on()
-            expect(game.lights("l_grooveline02")).to_be_off()
+            expect(game.lights("l_grooveline02")).to_be_on()      # the lane, and the lap
+            expect(game.lights("l_grooveline03")).to_be_off()
             expect(game.lights("l_bonus01")).to_be_on()
             expect(game.lights("l_bonus02")).to_be_off()
 
     def describe_spins():
-        def it_takes_8_for_a_luxury_step(game):
+        def it_takes_6_for_a_luxury_step(game):
             racing(game)
-            game.switch("s_spinner", times=6)
+            game.switch("s_spinner", times=4)
             game.switch("s_swerve1")
             expect(game.player.luxury_chain).to_equal(0)
             game.switch("s_spinner")
             expect(game.player.luxury_chain).to_equal(1)
             expect(game.player.spins_counted).to_equal(0)
 
+        def it_counts_in_the_pit_too(game):
+            in_the_pit(game)
+            game.switch("s_spinner", times=3)
+            game.switch("s_swerve2", times=3)
+            expect(game.player.luxury_chain).to_equal(1)
+            expect(game).to_have_posted("spins_complete", times=1)
+
         def it_counts_double_at_2x(game):
             racing(game)
             game.player.multiplier = 2
-            game.switch("s_spinner", times=3)
-            expect(game.player.spins_counted).to_equal(6)
+            game.switch("s_spinner", times=2)
+            expect(game.player.spins_counted).to_equal(4)
+
+    def describe_grooveline_lane():
+        def it_lights_grooveline_every_pass(game):
+            racing(game)
+            game.switch("s_grooveline")
+            game.advance(2)
+            game.switch("s_grooveline")
+            expect(game.player.grooveline_chain).to_equal(2)
+
+        def it_and_the_lap_light_two_a_lap(game):
+            racing(game)
+            lap(game)
+            expect(game.player.grooveline_chain).to_equal(2)
+
+        def it_doesnt_in_the_pit(game):
+            in_the_pit(game)
+            game.switch("s_grooveline")
+            expect(game.player.grooveline_chain).to_equal(0)
 
     def describe_wear_and_tear():
         @pytest.mark.parametrize("resource", ["fuel", "lube", "tires"])
@@ -527,7 +552,8 @@ def describe_the_multiplier():
 
         lap(game, seconds=8)                      # and at 2X a lap counts twice
         expect(game.player.lap_count).to_equal(4)
-        expect(game.player.grooveline_chain).to_equal(4)
+        # 2 a lap (the lane and the lap), and this one's lap twice
+        expect(game.player.grooveline_chain).to_equal(7)
 
     def it_doesnt_for_good_laps_apart(game):
         racing(game)

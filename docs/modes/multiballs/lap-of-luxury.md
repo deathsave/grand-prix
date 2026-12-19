@@ -15,8 +15,8 @@ Activation
 The Luxury chain has 10 inserts, and each is worth 10,000 in the bonus. It never empties. A step
 comes from:
 
-1. Every 8 hits of the spinner or the swerve switches under green. With a multiplier, each hit
-   counts that many times. What goes past 8 isn't carried over.
+1. Every 6 hits of the spinner or the swerve switches, in the pit or under green (`modes/spins/`).
+   With a multiplier, each hit counts that many times. What goes past 6 isn't carried over.
 1. Each lap.
 1. Either skill shot.
 1. Completing Backfire Pops.

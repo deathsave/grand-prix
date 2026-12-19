@@ -26,8 +26,7 @@ ON_THE_GRID_FOR = 1           # seconds in the shooter lane before a flipper sta
 TURN_FOR = 1                  # seconds each turn, and an ordinary lap, is on the apron
 SLOW_LAP = 30                 # seconds: slower, and the driver hears about it
 NEW_PASS = 1                  # seconds without a spin: the next spin is the ball crossing the line
-SPINS_A_STEP = 8              # of the spinner, or swerves, for a Luxury step
-POPS_A_LAP = 20               # rubbing is racing
+POPS_A_LAP = 10               # rubbing is racing
 RESOURCES = ("fuel", "lube", "tires")
 
 MUSIC_AFTER = 6               # the race's start, or a multiball's end
@@ -66,7 +65,6 @@ class GreenFlag(Mode):
     player_vars = {
         "lap_count": 0,
         "is_green_flag_completed": 0,     # has raced
-        "spins_counted": 0,          # spins toward a Luxury step
         "rubs": 0,                        # pops toward a lap
         **{f"{chain}_chain": 0 for chain in FULL},
     }
@@ -152,15 +150,14 @@ class GreenFlag(Mode):
         if crossing:
             self.cross_the_line(now)
 
-        if not self.count_spins():
-            chime = (self.player.spins_counted - 1) % 3 + 1
-            self.pulse(f"c_chime{chime}")
-
     @on.switch("s_grooveline")
     def came_around(self):
-        """Turn 2, through the Grooveline lane: heard and seen, so the player knows it counted."""
+        """Through the Grooveline lane: a Grooveline step every pass (a lap lights another), and
+        turn 2, heard and seen, so the player knows it counted."""
+        step(self.player, "grooveline")
         if self.lap_started is None or self.coming_around:
             return
+
         self.coming_around = True
         self.track_sound("whoosh")
         self.show_turn("Turn 2")
@@ -224,24 +221,7 @@ class GreenFlag(Mode):
         step(self.player, "grooveline")
         self.post("went_around", times=self.times_around)
 
-    # --- the other chains
-
-    @on.switch("s_swerve1", "s_swerve2")
-    def count_swerve(self):
-        self.count_spins()
-
-    def count_spins(self):
-        """With the multiplier, each spin counts that many times. True if that's a Luxury step."""
-        spins = self.player.spins_counted + self.player.multiplier
-        complete = spins >= SPINS_A_STEP
-        self.player.spins_counted = 0 if complete else spins
-
-        if complete:
-            for chime in (1, 2, 3):
-                self.pulse(f"c_chime{chime}")
-            self.post("spins_complete")
-            step(self.player, "luxury")
-        return complete
+    # --- the other chains (spins light Luxury in their own mode, `spins`)
 
     @on.switch("s_target_save")
     def grand_target(self):

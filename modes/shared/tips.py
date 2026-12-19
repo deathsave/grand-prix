@@ -57,8 +57,8 @@ TIPS = (
         LIME,
         (
             "A lap: Spinner, Grooveline lane, Spinner",
-            "Laps light Grooveline & Luxury: then hit the",
-            "multiball target. GRAND & PRIX light locks",
+            "Lane & laps light Grooveline, spins Luxury:",
+            "then the multiball target. GRAND & PRIX lock",
             "Every 3rd lap, the Racing Gods decide your fate",
         ),
         modes=("green_flag",),
@@ -79,8 +79,8 @@ TIPS = (
         "grooveline",
         CYAN,
         (
-            "Laps under green light the 10 Grooveline",
-            "inserts. Then hit the multiball target!",
+            "Under green, the Grooveline lane and laps",
+            "light its 10 inserts. Then hit the target!",
             "Blinking shots relight them from the bottom:",
             "growing Jackpots, then Super Jackpot + 2X",
         ),
@@ -91,8 +91,8 @@ TIPS = (
         "luxury",
         YELLOW,
         (
-            "Light Luxury inserts under green with laps,",
-            "8 spins/swerves (2X counts double), skill",
+            "Light Luxury with laps, every 6 spins or",
+            "swerves (anywhere, 2X counts double), skill",
             "shots & Backfire Pops. It never resets!",
             "Light all 10, then hit the multiball target",
         ),

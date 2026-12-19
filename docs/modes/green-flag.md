@@ -33,8 +33,9 @@ A spinner pass spins it many times: only a spin after the Grooveline lane, or af
 without one (`NEW_PASS`), crosses the line.
 
 A lap scores 25,000 (× the multiplier, and × 2 on [softs](pit.md#hards-or-softs)), and steps
-Grooveline and Luxury. 20 pop bumper hits also count as once around: they step both chains, without
-the lap's points.
+Grooveline and Luxury. Every pass through the Grooveline lane steps Grooveline too, so a lap steps
+it twice. 10 pop bumper hits also count as once around (`POPS_A_LAP`): they step both chains,
+without the lap's points.
 
 Each lap is timed, from crossing the line to crossing it again:
 
@@ -53,8 +54,8 @@ The counts are in `modes/shared/chains.py`, as player variables: `luxury_chain` 
 
 | Chain | Full at | What fills it | What it's for |
 |---|---|---|---|
-| `grooveline` | 10 | laps | Grooveline Multiball |
-| `luxury` | 10 | laps, every 8 spins, skill shots, Backfire Pops | Lap of Luxury, and the bonus |
+| `grooveline` | 10 | laps, and each pass through the Grooveline lane, under green | Grooveline Multiball |
+| `luxury` | 10 | laps, every 6 spins or swerves (in the pit too: `spins`), skill shots, Backfire Pops | Lap of Luxury, and the bonus |
 | `grand` | 5 | `s_target_save` | the Pot Hole's lock, and the outlane save |
 | `prix` | 4 | `s_target_bonus` | the Oil Slick's lock |
 | `awareness` | 4 | `s_target_bonus`, with PRIX lit | the extra ball |

@@ -10,8 +10,9 @@ Grooveline Multiball
 Activation
 ----------
 
-10 laps, over any number of balls, fill the Grooveline chain (20 pop bumper hits count as one). The
-inserts run and the multiball lamp blinks. Then hit `s_target_multiball` under green.
+Laps and the Grooveline lane under green, over any number of balls, fill the Grooveline chain: each
+pass through the lane is a step, and so is each lap (10 pop bumper hits count as one), so 5 laps
+fill it. The inserts run and the multiball lamp blinks. Then hit `s_target_multiball` under green.
 
 If Lap of Luxury is ready too, it plays first, and Grooveline starts the moment it's over.
 
