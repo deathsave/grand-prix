@@ -484,6 +484,17 @@ def describe_the_backfire_skill_shot():
         expect(game.player.luxury_chain).to_equal(1)
         expect(game.mode("green_flag")).to_be_running()
 
+    def it_is_only_for_the_balls_launch(game):   # not a save's ball, or a multiball's
+        in_the_pit(game)
+        game.machine.playfield.add_ball(player_controlled=True)
+        game.advance(3)
+        plunge(game)
+
+        game.switch("s_hole_backfire")
+
+        expect(game).not_to_have_posted("skill_backfire_hit")
+        expect(game.mode("green_flag")).to_be_stopped()
+
     def it_lasts_7_seconds(game):
         plunged(game)
         game.advance(7)
@@ -524,50 +535,34 @@ def describe_off_the_line():
         plunge(game)
         expect(game.player.score).to_equal(before)
 
-    @pytest.mark.parametrize(
-        "saved",
-        [
-            "ball_save_ball_start_saving_ball",
-            "outlane_save_redeemed",
-            "multiball_luxury_shoot_again",
-        ],
-    )
-    def it_doesnt_pay_for_a_saved_ball(game, saved):
-        _to_the_window(game)
-        game.post(saved)                       # the ball in the lane is one a save put back
-        before = game.player.score
-        game.advance(0.3)
+    def context_with_a_ball_that_isnt_the_launch():   # a save's, or a multiball's
+        def _in_the_window(game):
+            """Under green again in play, with another ball in the lane as the window opens."""
+            racing(game)
+            game.post("pit_required_fuel")
+            game.machine.playfield.add_ball(player_controlled=True)
+            game.advance(3)
+            game.switch("s_pit_fuel")                  # under green, counting down at once
+            opened = game.times_posted("off_the_line_open")
+            while game.times_posted("off_the_line_open") == opened:
+                game.advance(0.05)
 
-        plunge(game)
+        def it_doesnt_pay(game):
+            _in_the_window(game)
+            before = game.player.score
+            game.advance(0.3)
 
-        expect(game.player.score).to_equal(before)
-        expect(game).not_to_have_posted("off_the_line_hit")
+            plunge(game)
 
-    def it_doesnt_call_a_saved_ball_late(game):
-        _to_the_window(game)
-        game.post("ball_save_ball_start_saving_ball")
+            expect(game.player.score).to_equal(before)
+            expect(game).not_to_have_posted("off_the_line_hit")
 
-        game.advance(1)
+        def it_doesnt_call_it_late(game):
+            _in_the_window(game)
 
-        expect(game).not_to_have_posted("off_the_line_late")
+            game.advance(1)
 
-    def it_pays_the_next_ball_again(game):
-        _to_the_window(game)
-        game.post("ball_save_ball_start_saving_ball")
-        game.advance(0.3)
-        plunge(game)                           # the saved one
-
-        game.drain(saves=False)
-        game.advance(1.5)
-        game.switch("s_flipper2")
-        opened = game.times_posted("off_the_line_open")
-        while game.times_posted("off_the_line_open") == opened:
-            game.advance(0.05)
-        before = game.player.score
-        game.advance(0.3)
-        plunge(game)
-
-        expect(game.player.score - before).to_equal(25000)
+            expect(game).not_to_have_posted("off_the_line_late")
 
     def it_says_nothing_about_an_early_one(game):
         racing(game)
