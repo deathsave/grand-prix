@@ -4,7 +4,8 @@ End of Ball, End of Game
 Bonus
 -----
 
-`modes/bonus/mode.py` says what pays, and `modes/results_board/` is what it looks and sounds like.
+`modes/bonus/` is vukery's bonus: its entries say what pays, and its steps, overridden, are the
+results board it looks and sounds like.
 
 | Line | Points |
 |---|---|

@@ -83,7 +83,7 @@ Every mode
 
 | Mode | What it does |
 |---|---|
-| `bonus`, `results_board` | [The end of ball bonus](end-of-ball.md#bonus) |
+| `bonus` | [The end of ball bonus](end-of-ball.md#bonus) |
 | `high_score` | [The champions](end-of-ball.md#high-scores) |
 | `lap_record` | [Each player's fastest lap, and beating the record](end-of-ball.md#high-scores) |
 | `match`, `rev_match` | [Rev Match](end-of-ball.md#rev-match) |
