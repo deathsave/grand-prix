@@ -64,7 +64,7 @@ class PureEvil(Mode):
     # --- the drop target
 
     def raise_target(self, attempt):
-        self.machine.coils["c_disqualifier_up"].pulse()
+        self.pulse("c_disqualifier_up")
         self.delay("target", TRY_FOR, lambda: self.check_target(attempt))
 
     def check_target(self, attempt):
@@ -88,7 +88,7 @@ class PureEvil(Mode):
 
     def leave(self):
         if not self.machine.switches.is_active(TARGET):
-            self.machine.coils["c_disqualifier_down"].pulse()      # outlasted: it goes back down
+            self.pulse("c_disqualifier_down")      # outlasted: it goes back down
         self.post("pure_evil_exits")
 
     # --- what it does to you

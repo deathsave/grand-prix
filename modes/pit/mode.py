@@ -73,6 +73,7 @@ class Pit(Mode):
         grace_period=2,
         only_last_ball=True,          # not while 2 or more balls are in play
         timer_start_events="sw_playfield_active",
+        light="tag_shoot_again",      # flashes while it's on, faster for its last 5 seconds
     )
 
     scoring = {
@@ -116,7 +117,7 @@ class Pit(Mode):
     def ball_over(self):
         self.player.is_playfield_active = 0
         self.ball_ending = True
-        self.machine.coils["c_disqualifier_down"].pulse()     # Pure Evil's target
+        self.pulse("c_disqualifier_down")     # Pure Evil's target
 
     @on.event("mode_green_flag_stopped", "mode_backfire_stopped")
     def back_in_the_pit(self):

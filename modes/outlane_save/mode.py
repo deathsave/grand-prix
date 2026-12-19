@@ -7,8 +7,6 @@ an outlane while something else would give the ball back.
 
 from vukery import Mode, on
 
-from ..shared.multiballs import ball_will_return
-
 FIRST = 2000                  # before the ball saves and the game count a drain
 
 
@@ -28,7 +26,7 @@ class OutlaneSave(Mode):
 
     @on.switch("s_outlane2")
     def outlane(self):
-        returns = ball_will_return(self.machine)
+        returns = self.machine.playfield.will_ball_return()
         lit = self.player.is_outlane_save_lit == 1
 
         racing = self.is_running("green_flag")
