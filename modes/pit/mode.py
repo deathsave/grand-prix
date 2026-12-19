@@ -27,6 +27,9 @@ FUEL_REMINDER_EVERY = 45
 PURE_EVIL_WITHIN = 10         # laps: up to lap 10 x the ball, or 10 more once past that
 NOT_AGAIN = 999999            # Pure Evil has been, this ball
 
+# bridged on the machine (machine var is_left_lanes_working): they fire with no ball after coils
+LEFT_LANES = ("s_inlane1", "s_outlane1")
+
 # The driver's first job is getting out of the pit, so nothing else is worth much in here.
 TEN_POINTS = (
     "sw_tag_pops",            # a switch tag: both pop bumpers
@@ -209,6 +212,14 @@ class Pit(Mode):
         """A player who hasn't scored yet hears what to shoot, every so often."""
         if self.player.score < 10:
             self.play_sound("fuel")
+
+    def adjust_score(self, points, source):
+        """The left lanes score nothing, in any mode, while they're bridged: a flip sets them
+        off."""
+        is_bridged = not self.machine.variables.get("is_left_lanes_working")
+        if source in LEFT_LANES and is_bridged:
+            return 0
+        return points
 
     @on.event("sw_playfield_active")
     def ball_hit_something(self):
