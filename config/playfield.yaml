@@ -1,6 +1,8 @@
 # grand-prix: the playfield and what balls go through: ball devices.
 # vuk it --organize keeps each config section in its file.
 
+# Every eject coil tries again until the ball's out (vukery's default: max_eject_attempts 0), every
+# eject_timeouts, and from the 4th try (retries_before_increasing_pulse) a bit harder.
 ball_devices:
   bd_trough:                    # 3 balls
     ball_switches: s_trough1, s_trough2, s_trough3
@@ -8,6 +10,7 @@ ball_devices:
     auto_fire_on_unexpected_ball: false
     eject_coil: c_trough
     eject_coil_jam_pulse: 15ms
+    eject_coil_retry_pulse: 30ms  # from the 4th try (25 ms first): a ball that didn't make it out
     eject_targets: bd_shooter_lane
     eject_timeouts: 3s
     jam_switch: s_trough_jam
@@ -17,6 +20,7 @@ ball_devices:
     exit_count_delay: 80ms
     eject_timeouts: 3s            # a ball back this soon, having hit nothing, rolled back
     eject_coil: c_auto_kicker
+    eject_coil_retry_pulse: 25ms  # from the 4th try (20 ms first): a launch that rolled back
     mechanical_eject: true
   # The kick-out holes confirm an eject after 2s (the default is 10s). A ball that gets back in
   # before an eject is confirmed counts as a failed eject (it is ejected again and not held),
@@ -25,15 +29,17 @@ ball_devices:
     ball_switches: s_hole_grand
     eject_coil: c_hole_grand
     eject_timeouts: 2s
+    eject_coil_retry_pulse: 18ms   # from the 4th try (15 ms first): a ball still there
   bd_hole_prix:
     ball_switches: s_hole_prix
     eject_coil: c_hole_prix
     eject_timeouts: 2s
+    eject_coil_retry_pulse: 22ms   # from the 4th try (18 ms first): a ball still there
   bd_hole_backfire:
     ball_switches: s_hole_backfire
     eject_coil: c_hole_backfire
     eject_timeouts: 2s
-    eject_coil_retry_pulse: 10ms   # a bit harder, if the ball's still there after a few tries
+    eject_coil_retry_pulse: 10ms   # from the 4th try (8 ms first): a ball still there
 
 playfields:
   playfield:

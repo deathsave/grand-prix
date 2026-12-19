@@ -7,6 +7,10 @@ Coils
 The flippers, slingshots and pop bumpers are fired by the boards themselves, from the rules at the end of the file.
 The game fires everything else.
 
+The coils that kick a ball out (the trough, the shooter lane's kicker and the three holes) try
+again every couple of seconds until the ball is out, and from the 4th try they kick a little harder:
+see `eject_coil_retry_pulse` in `config/playfield.yaml`.
+
 The file
 --------
 
