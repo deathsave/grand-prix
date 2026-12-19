@@ -14,7 +14,7 @@ gets a little louder with every switch that gets the driver closer to a shift, a
 after it. Green Flag keeps its sounds to itself while this runs.
 """
 
-from vukery import Award, Multiball, Score, on
+from vukery import Award, Multiball, Music, Score, on
 from vukery.shows import flash
 
 from ..shared.multiballs import MultiballMode
@@ -86,6 +86,7 @@ class RedLine(MultiballMode):
 
     player_vars = {"shift_count": 0}              # this game, for the Shift Champ
     multiball = Multiball(ball_count=3, shoot_again=60)
+    music = Music()                              # none: the race's is quiet too
 
     scoring = {
         **dict.fromkeys(SWITCHES, at_the_red_line(PIT_SCORE)),

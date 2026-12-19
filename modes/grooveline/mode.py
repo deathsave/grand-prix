@@ -5,7 +5,7 @@ jackpot, worth more every time, and light the next Grooveline insert from the bo
 is the super jackpot instead, and holds a step of the multiplier until the multiball ends.
 """
 
-from vukery import Multiball, on
+from vukery import Multiball, Music, on
 from vukery.shows import flash
 
 from ..shared.chains import FULL
@@ -27,7 +27,7 @@ class Grooveline(MultiballMode):
     stop_on = "multiball_grooveline_ended"
     scenes = (grooveline, grooveline_jackpot, grooveline_super_jackpot)
     color = CYAN
-    music = "groove_thing"
+    music = Music("groove_thing")
 
     multiball = Multiball(ball_count=2, shoot_again=10)
 

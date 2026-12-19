@@ -14,6 +14,10 @@ files are a pool: `rev1` and `rev2` play as `rev`, picked at random.
 
 The tracks are set up in `config/media.yaml` (`music: volume:` turns every song up or down), and the few sounds that need a setting are in `config/sounds.yaml`.
 
+Each mode with music declares it (`music = Music("groove_thing")`), and only the highest running mode's is
+heard: a multiball's takes over from the race's `blinding_lights`, which comes back 6 seconds after it ends.
+Red Line has none (`Music()`), so it's quiet.
+
 `the_distance`, `favourite_game` and `groove_thing` have a `loop_start_at`: each time around goes back to
 there, so the introduction is only heard once.
 

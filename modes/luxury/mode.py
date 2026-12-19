@@ -4,7 +4,7 @@ Each blinking insert is a jackpot. The sixth is the super jackpot instead, and e
 It's played once a game.
 """
 
-from vukery import Multiball, Score, on
+from vukery import Multiball, Music, Score, on
 from vukery.shows import flash, lit, unlit
 
 from ..shared.chains import FULL
@@ -33,8 +33,7 @@ class Luxury(MultiballMode):
     stop_on = ("multiball_luxury_ended", "luxury_finished")
     scenes = (luxury, luxury_jackpot, luxury_super_jackpot)
     color = PURPLE
-    music = "million_dollars"
-    music_after = 1
+    music = Music("million_dollars", after=1)
 
     multiball = Multiball(ball_count=2, shoot_again=10)
 
