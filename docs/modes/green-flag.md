@@ -85,7 +85,9 @@ fills everything, and the green flag drops. The swerve lights swing toward the h
 
 Each green flag starts `under_green` (`modes/green_flag/shows.py`): the chimes and signal lights count down
 with "Get Ready", 3, 2, 1 and "Race!" on the display. A plunge within about half a second of the
-final ding is Off the Line. Still in the lane when it closes? You'll hear about it.
+final ding is Off the Line. Still in the lane when it closes? You'll hear about it. A ball a save
+put back (a ball save, a multiball's shoot again, the outlane save) doesn't count, and isn't late:
+the save events are in `modes/shared/saves.py`.
 
 ![The countdown](../images/screens/countdown.jpg)
 

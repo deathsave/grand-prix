@@ -3,6 +3,7 @@ is saved or a bad one ends. It runs all the time, so it can talk between balls."
 
 from vukery import Mode, on
 
+from ..shared.saves import SAVED
 from .shows import player_chimes
 
 CHIMES_FIRST = 1              # after the chimes of a player joining
@@ -42,13 +43,6 @@ class RaceRadio(Mode):
         if no_laps and no_luxury:
             self.play_sound("quote", volume=0.54)     # Steve's: 40% under 0.9
 
-    @on.event(
-        "ball_save_ball_start_saving_ball",
-        "ball_save_safety_car_saving_ball",
-        "multiball_grooveline_shoot_again",
-        "multiball_luxury_shoot_again",
-        "multiball_grand_prix_shoot_again",
-        "multiball_red_line_shoot_again",
-    )
+    @on.event(*SAVED)
     def ball_saved(self):
         self.play_sound("ball_saves", max_queue_time=1)

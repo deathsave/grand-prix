@@ -1,12 +1,14 @@
 """Two skill shots, both 25,000 points and a Luxury step.
 
 - **Backfire:** plunge from the pit into the Backfire Hole. Everything's filled, and it's racing.
-- **Off the Line:** plunge under a green flag, right on the countdown's final ding.
+- **Off the Line:** plunge under a green flag, right on the countdown's final ding. Not with a
+  ball a save put back: its plunge doesn't count, and it isn't late.
 """
 
 from vukery import BLOCK, Mode, on
 
 from ..shared.chains import step
+from ..shared.saves import SAVED
 from .scenes import off_the_line
 from .shows import off_the_line_chimes, swerve
 
@@ -24,12 +26,16 @@ class SkillShots(Mode):
     def mode_start(self):
         self.backfire_lit = False
         self.off_the_line_open = False
+        self.saved = False        # the next ball plunged is one a save put back
 
     # --- Backfire
 
     @on.event("ball_plunged")
     def plunged(self):
-        if self.off_the_line_open:
+        was_saved, self.saved = self.saved, False
+        if self.off_the_line_open and was_saved:
+            self.close_window()
+        elif self.off_the_line_open:
             self.made_off_the_line()
         elif not self.is_running("green_flag"):
             self.backfire_lit = True
@@ -69,8 +75,18 @@ class SkillShots(Mode):
         self.off_the_line_open = True
         self.delay("off_the_line", OFF_THE_LINE_FOR, self.window_over)
 
+    @on.event(*SAVED, "outlane_save_redeemed")
+    def ball_saved(self):
+        self.saved = True
+
+    def close_window(self):
+        self.off_the_line_open = False
+        self.cancel_delay("off_the_line")
+
     def window_over(self):
         self.off_the_line_open = False
+        if self.saved:
+            return
         if self.machine.switches.is_active("s_shooter_lane"):
             self.play_sound("late")              # still sitting there
             self.post("off_the_line_late")
