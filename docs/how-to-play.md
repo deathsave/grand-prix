@@ -111,7 +111,9 @@ stop: everything's full, the green flag drops and your multiplier steps up.
 ![The red flag](images/screens/red-flag.jpg)
 
 A multi-car wreck stops the race. Filling up won't get you going again, and neither will Backfire. Get into the
-**Pot Hole**, by the flashing GRAND, or wait for your next ball, which starts in the pit.
+**Pot Hole**, by the flashing GRAND, or wait for your next ball, which starts in the pit. Red flags
+are rare, so the restart is a hurry-up: 100,000, counting down for 20 seconds, and GRAND flashes
+faster as it drops. Make it in time and you get what's left.
 
 ### Pure Evil
 

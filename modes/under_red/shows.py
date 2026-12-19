@@ -27,14 +27,14 @@ def pit_chase():
 
 
 @show
-def grand_flash():
-    """Its first two lights take turns."""
+def grand_flash(every=0.35):
+    """Its first two lights take turns: faster as the restart's worth drops (`under_red`)."""
     return frames(
         """
         W.
         .W
         """,
         lights=("l_grand1", "l_grand2"),
-        every=0.35,
+        every=every,
         colors={"W": WHITE},
     )
