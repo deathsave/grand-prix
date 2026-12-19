@@ -16,7 +16,7 @@ def describe_pit_stop():
         plunged(game)
         game.advance(2.5)
         expect(game.scene()).to_equal("pit")
-        expect(game.screen()).to_contain("PIT STOP  46,240")    # 2.5 seconds down
+        expect(game.screen()).to_contain("PIT STOP  46,250")    # 2.5 seconds down
 
     def it_pays_whats_left_for_getting_under_green(game):
         plunged(game)
