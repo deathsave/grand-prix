@@ -42,7 +42,8 @@ They stay on from ball to ball, until you change them in the pit again.
 ### Pit Stop
 
 On your first ball, the clock starts when you plunge: a pit stop is worth 50,000, counting down for
-30 seconds. Fill up and get under green before it runs out, and you get what's left.
+30 seconds. Fill up and get under green before it runs out, and you get what's left. The Backfire
+skill shot is the fastest pit stop of all: it pays what's left too, on top of its own 25,000.
 
 ### Skill shots
 

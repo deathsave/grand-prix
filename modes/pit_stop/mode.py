@@ -1,6 +1,8 @@
 """Pit Stop: the first ball's hurry-up. Plunged from the pit on ball 1, before the driver has
 raced, a pit stop's worth counts down from 50,000 for 30 seconds: fill up and get under green
-before it's gone, and it pays what's left. After the first race, Backfire Pops is the way back.
+before it's gone, and it pays what's left. The Backfire skill shot is the fastest pit stop of all:
+it pays what's left too, on top of its own award. After the first race, Backfire Pops is the way
+back.
 """
 
 from vukery import Mode, on
@@ -49,10 +51,6 @@ class PitStop(Mode):
 
     def tick(self):
         self.publish(worth=self.worth())
-
-    @on.event("skill_backfire_hit")    # it starts Green Flag, with its own award
-    def skill_shot(self):
-        self.stop()
 
     @on.event("mode_green_flag_started")
     def made_it(self):
