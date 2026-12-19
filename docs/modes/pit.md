@@ -38,7 +38,8 @@ they've ever raced, posts `pit_stop_hurry_up` and starts it:
 - It's worth 50,000, counting down to 5,000 over 30 seconds (`WORTH`, `LEAST`, `LASTS`), with a
   `late` 5 seconds before the end.
 - Getting under green before then pays what's left (`pit_stop_made`), with one of the pit crew's
-  `pit_done` callouts. The Backfire skill shot ends it without paying: it has its own award.
+  `pit_done` callouts. The Backfire skill shot drops the green flag, so it pays what's left too,
+  on top of the skill shot's 25,000.
 - It ends with the ball, or under a red flag.
 
 Only ball 1: once a driver has raced, leaving Green Flag starts [Backfire](backfire-pops.md)'s

@@ -477,6 +477,7 @@ def describe_the_racing_gods():
 def describe_the_backfire_skill_shot():
     def it_fills_everything_and_drops_the_green_flag(game):
         plunged(game)
+        game.post("pit_stop_over")        # ball 1's pit stop pays it too: see test_pit_stop
         expect(game).to_be_flashing("l_swerve1")
         game.switch("s_hole_backfire")
         expect(game.player.score).to_equal(25000)

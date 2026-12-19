@@ -41,12 +41,18 @@ def describe_pit_stop():
 
         expect(game).not_to_have_posted("pit_stop_made")
 
-    def it_leaves_the_backfire_skill_shot_its_own_award(game):
+    def it_pays_the_backfire_skill_shot_too(game):   # the fastest pit stop there is
         plunged(game)
+        game.advance(3)
+        before = game.player.score
+
         game.switch("s_hole_backfire", state="active")
         game.advance(1)
+
         expect(game.mode("pit_stop")).to_be_stopped()
-        expect(game).not_to_have_posted("pit_stop_made")
+        expect(game).to_have_posted("pit_stop_made", times=1)
+        # the skill shot, and the pit stop's 45,500 at 3 s in
+        expect(game.player.score - before).to_be_close_to(25000 + 45500, within=100)
 
     def it_doesnt_count_down_on_ball_2(game):
         plunged(game)
