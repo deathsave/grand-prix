@@ -79,6 +79,37 @@ def describe_every_multiball():
         game.advance(7)
         expect(game).to_be_playing("blinding_lights")
 
+    @pytest.mark.parametrize("name", ["grooveline", "luxury", "grand_prix"])
+    def it_never_needs_the_pit(game, name):   # the Racing Gods, say, or the drop target
+        _start(game, name, 3 if name == "grand_prix" else 2)
+        game.player.level_fuel = 1
+
+        game.post("green_flag_degrade_all")
+        game.switch("s_disqualifier")
+
+        expect(game.mode("green_flag")).to_be_running()
+        expect(game).not_to_have_posted("pit_required")
+        expect(game.player.level_fuel).to_equal(1)
+
+    def it_wears_things_down_all_the_same(game):
+        _start(game, "luxury")
+        game.player.level_tires = 2
+
+        game.post("green_flag_degrade_all")
+
+        expect(game.player.level_tires).to_equal(1)
+
+    def it_lets_the_next_wear_out_send_it_to_the_pit_once_its_over(game):
+        _start(game, "luxury")
+        game.player.level_fuel = 1
+        game.post("green_flag_degrade_fuel")
+        game.drain()
+
+        game.post("green_flag_degrade_fuel")
+
+        expect(game.mode("green_flag")).to_be_stopped()
+        expect(game).to_have_posted("pit_required_fuel", times=1)
+
     def it_gives_balls_back_at_first(game):
         racing(game)
         game.post("luxury_qualifier_hit")

@@ -17,7 +17,8 @@ Activation
    flip counts once the ball has been in the shooter lane a second (`ON_THE_GRID_FOR`), so one
    left over from the last ball or its bonus doesn't start it.
 
-It ends when a resource runs out, by bad luck, or for a red flag.
+It ends when a resource runs out, by bad luck, or for a red flag. During a multiball nothing runs
+out: wear still takes a level off, but not the last one, so there's no pit stop until it's over.
 
 Laps
 ----
