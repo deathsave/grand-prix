@@ -32,4 +32,7 @@ Deactivation
 1. The ball ending.
 
 Whichever it was, the target doesn't stay up: after the time runs out, `c_disqualifier_down` knocks it
-down, and the ball ending does too.
+down, and the ball ending does too. Both post `drop_target_down`, and the always-on `drop_target`
+mode (`modes/drop_target/mode.py`) fires the coil, then looks at the switch a second later: still up,
+it fires again, up to 3 times ("The drop target didn't go down in 3 tries" in the log). It runs
+between balls, so the ball ending doesn't cut its tries short.

@@ -230,6 +230,32 @@ def describe_pure_evil():
         game.advance(40.5)
         expect(game.coils("c_disqualifier_down")).to_have_pulsed(times=1)
 
+    def it_tries_again_while_the_target_stays_up(game):
+        _evil_lap(game)
+        game.advance(40.5)
+
+        game.advance(3)
+
+        expect(game.coils("c_disqualifier_down")).to_have_pulsed(times=3)
+
+    def it_stops_trying_once_its_down(game):
+        _evil_lap(game)
+        game.advance(40.5)
+        game.switch("s_disqualifier", state="active")
+
+        game.advance(3)
+
+        expect(game.coils("c_disqualifier_down")).to_have_pulsed(times=1)
+
+    def it_lowers_the_target_as_the_ball_ends(game):   # and keeps trying, between balls
+        _evil_lap(game)
+        game.advance(3)
+
+        game.drain(saves=False)
+        game.advance(3)
+
+        expect(game.coils("c_disqualifier_down")).to_have_pulsed(times=3)
+
     def it_leaves_a_target_that_was_hit_alone(game):
         _evil_lap(game)
         game.advance(1.5)

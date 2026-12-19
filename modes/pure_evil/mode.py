@@ -1,8 +1,9 @@
 """Pure Evil: it shows up on a lap picked at random, and eats 1% of your score a second.
 
 The drop target comes up. Knock it down to stop the bleeding, or last 40 seconds, and it goes back
-down by itself. If the target won't come up, there's nothing to hit, so it's over in a quarter of
-that. Each ball has its own evil lap. It stays out of Red Line, which has a mood of its own.
+down by itself (`drop_target`, trying again until it's down). If the target won't come up, there's
+nothing to hit, so it's over in a quarter of that. Each ball has its own evil lap. It stays out of
+Red Line, which has a mood of its own.
 """
 
 from vukery import BLOCK, Mode, on
@@ -87,8 +88,7 @@ class PureEvil(Mode):
         return None
 
     def leave(self):
-        if not self.machine.switches.is_active(TARGET):
-            self.pulse("c_disqualifier_down")      # outlasted: it goes back down
+        self.post("drop_target_down")               # outlasted: it goes back down
         self.post("pure_evil_exits")
 
     # --- what it does to you
