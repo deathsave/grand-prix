@@ -99,7 +99,8 @@ class GreenFlag(Mode):
         cue.plunge()
         cue.switch("s_pit_fuel")
 
-    def mode_start(self):
+    def mode_start(self, on_the_grid=0):
+        self.on_the_grid = bool(on_the_grid)     # a new ball's: the countdown waits for the player
         self.lap_started = None           # when the ball crossed the line, at the spinner
         self.coming_around = False        # it's through the Grooveline lane: the spinner ends it
         self.last_spin = None
@@ -111,7 +112,8 @@ class GreenFlag(Mode):
 
         self.show_scene(green_flag)
         self.show_scene(get_ready, priority=OVER_EVERYTHING)
-        self.play_show(under_green, loops=0)
+        if not self.on_the_grid:
+            self.play_show(under_green, loops=0)
         self.play_show(flash("tag_lights_mode", LIME, every=0.33))
         self.show_grooveline_ready()
 
@@ -276,6 +278,18 @@ class GreenFlag(Mode):
                 self.post("pit_required")
 
     # --- the countdown (the under_green show posts it, with its chimes)
+
+    @on.event(
+        "sw_left_flipper",
+        "sw_right_flipper",
+        "ball_plunged",       # without a flip first: it's racing anyway
+    )
+    def lights_out(self):
+        """A ball starting under green sits on the grid until the player hits a flipper."""
+        if not self.on_the_grid:
+            return
+        self.on_the_grid = False
+        self.play_show(under_green, loops=0)
 
     @on.event(*(f"off_the_line_countdown{number}" for number in COUNTDOWN_COLORS))
     def count_down(self, event):
