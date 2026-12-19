@@ -41,6 +41,15 @@ def countdown():
 
 
 @scene
+def turn():
+    """Turn 1 at the spinner, turn 2 in the Grooveline lane, then the lap, each for a second."""
+    words = Text("{green_flag.turn}", size=0.2, color=LIME)
+    shade = Scene(background=DIMMED)
+
+    return Scene(Image("green-flag-background"), shade.placed(), words)
+
+
+@scene
 def good_lap():
     words = Text("Good lap!", y=0.62, size=0.25, color=LIME)
     time = Text(

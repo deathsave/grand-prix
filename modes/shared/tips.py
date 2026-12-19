@@ -52,6 +52,18 @@ TIPS = (
         modes=("backfire", "backfire_hurry_up"),
     ),
     Tip(
+        "Under Green",
+        "green-flag-background",
+        LIME,
+        (
+            "A lap: Spinner, Grooveline lane, Spinner",
+            "Laps light Grooveline & Luxury: then hit the",
+            "multiball target. GRAND & PRIX light locks",
+            "Every 3rd lap, the Racing Gods decide your fate",
+        ),
+        modes=("green_flag",),
+    ),
+    Tip(
         "The Racing Gods",
         "green-flag-background",
         LIME,
@@ -61,7 +73,6 @@ TIPS = (
             "(a safety car, sponsor money, a slipstream",
             "or a lucky charm)... or plain bad luck!",
         ),
-        modes=("green_flag",),
     ),
     Tip(
         "Grooveline Multiball",
