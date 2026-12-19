@@ -4,7 +4,7 @@ They pay 1,000, 2,000, up to 10,000, times the multiplier. The tenth fills every
 multiplier and puts the car back under green.
 """
 
-from vukery import BallHold, Mode, Score, on
+from vukery import BallHold, Mode, Music, Score, on
 from vukery.shows import flash
 
 from ..shared.chains import step
@@ -25,6 +25,7 @@ class Backfire(Mode):
     player_vars = {"backfire_pops": 0}
 
     hole = BallHold("bd_hole_backfire", balls_to_hold=1)       # through the introduction
+    music = Music("everybody", after=1)
 
     scoring = {
         "sw_tag_pops": Score(
@@ -44,13 +45,9 @@ class Backfire(Mode):
         self.show_scene(backfire)
         self.play_show(flash("tag_lights_mode", ORANGE, every=0.2))
         self.play_sound("backfire_starting")
-        self.delay("music", 1, lambda: self.play_sound("everybody", loops=-1))
 
         self.delay("kick_out", INTRO, self.hole.release_all)
         self.delay("over", LASTS, lambda: self.post("backfire_over"))
-
-    def mode_stop(self):
-        self.stop_sound("everybody")
 
     # the scoring table counts after this, so the count moves last
     @on.event("sw_tag_pops", priority=-1)

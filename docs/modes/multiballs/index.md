@@ -20,7 +20,7 @@ How they're built
 -----------------
 
 `modes/multiballs/mode.py` decides which one is ready and what starts it, and `modes/shared/multiballs.py` is what
-each one is built on: the music, the lights, and the jackpot scenes.
+each one is built on: the lights and the jackpot scenes. Each declares its own music (`Music`).
 
 A multiball counts as **played** once it ends. That's what Red Line needs, and what the
 [bonus](../end-of-ball.md#bonus) counts. One with a super jackpot (Red Line's is the Checkered Flag) is

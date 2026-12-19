@@ -9,7 +9,7 @@ spinner, lane, spinner. It's timed: a good one gets a callout and a bonus, and t
 row light 2X. A really slow one gets a diss.
 """
 
-from vukery import BLOCK, Mode, Score, on
+from vukery import BLOCK, Mode, Music, Score, on
 from vukery.shows import flash
 
 from ..shared.chains import FULL, count, is_full, step
@@ -62,6 +62,7 @@ class GreenFlag(Mode):
         "mode_under_red_started",
     )
     scenes = (green_flag, get_ready, countdown, good_lap, turn)
+    music = Music("blinding_lights", after=MUSIC_AFTER)    # a multiball's takes over
 
     player_vars = {
         "lap_count": 0,
@@ -120,8 +121,8 @@ class GreenFlag(Mode):
         self.play_show(flash("tag_lights_mode", LIME, every=0.33))
         self.show_grooveline_ready()
 
-        self.delay("music", MUSIC_AFTER, self.play_music)
         self.delay("crowd", CROWD_AFTER, self.play_crowd)
+
 
     def on_softs(self):
         """2 on soft tires, which make a lap worth twice as much (`tire_change`), or 1."""
@@ -330,24 +331,11 @@ class GreenFlag(Mode):
         self.delay("countdown", COUNTDOWN_FOR, self.end_countdown)
         self.play_sound("real_pit", delay=TRACK_SOUND_AFTER)
 
-    # --- music
-
-    def play_music(self):
-        if not self.is_running("multiball"):
-            self.play_sound("blinding_lights", loops=-1)
+    # --- the crowd
 
     def play_crowd(self):
         if not self.is_running("red_line"):      # which has its own
             self.play_sound("at_the_track", loops=-1, priority=5000)
-
-    @on.event("multiball_started")
-    def multiball_music(self):
-        self.cancel_delay("music")
-        self.stop_sound("blinding_lights")
-
-    @on.event("multiball_stopped")
-    def race_music(self):
-        self.delay("music", MUSIC_AFTER, self.play_music)
 
     @on.event("mode_red_line_started")
     def hush_crowd(self):

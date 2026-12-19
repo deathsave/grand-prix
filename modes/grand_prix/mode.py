@@ -8,7 +8,7 @@
 - Every lap is a leader bonus, worth more each time.
 """
 
-from vukery import BallHold, Multiball, on
+from vukery import BallHold, Multiball, Music, on
 
 from ..shared.chains import FULL, empty
 from ..shared.multiballs import OVER, MultiballMode
@@ -38,8 +38,7 @@ class GrandPrix(MultiballMode):
     stop_on = "multiball_grand_prix_ended"
     scenes = (grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus)
     color = PINK
-    music = "favourite_game"
-    music_after = 2
+    music = Music("favourite_game", after=2)
 
     # started by hand, once the locked balls have joined in
     multiball = Multiball(ball_count=3, shoot_again=20, with_mode=False)
@@ -64,7 +63,6 @@ class GrandPrix(MultiballMode):
             self.play_show(chase)
 
     def mode_stop(self):
-        super().mode_stop()
         self.empty_holes()
         # here and not in the race, which may have ended first: GRAND and PRIX are earned again
         empty(self.player, "grand")

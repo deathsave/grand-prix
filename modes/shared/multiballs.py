@@ -9,29 +9,18 @@ OVER = 10                     # its jackpots' scenes go over its own
 
 
 class MultiballMode(Mode):
-    """A multiball's scene, its music and its color. `scenes` is its own scene, then its jackpot's
-    and its super jackpot's. Each declares its balls as `multiball`."""
+    """A multiball's scene and its color. `scenes` is its own scene, then its jackpot's and its
+    super jackpot's. Each declares its balls as `multiball`, and its music as `music`."""
 
     tags = "multiball"      # self.is_running("multiball"): is any of them on?
 
     color = None            # from shared/theme.py
     flash_every = 0.2       # seconds
-    music = None
-    music_after = 0         # seconds
 
     def mode_start(self):
         self.show_scene(self.scenes[0])
         self.play_show(flash("tag_lights_mode", self.color, every=self.flash_every))
         self.play_show(lit("l_multiball"))
-        if self.music:
-            self.delay("music", self.music_after, self.play_music)
-
-    def mode_stop(self):
-        if self.music:
-            self.stop_sound(self.music)
-
-    def play_music(self):
-        self.play_sound(self.music, loops=-1)
 
     def call_jackpot(self):
         """Its picture comes up with the callout, which may have to wait for another."""
