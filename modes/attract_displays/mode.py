@@ -31,6 +31,6 @@ class AttractDisplays(Mode):
         self.segment_display(SCORE_DISPLAYS[number], text, flashing=flashing)
 
     def show_high_scores(self):
-        scores = self.machine.modes["high_score"].tables["score"]
-        for number, (_, score) in enumerate(scores, start=1):
-            self.say(number, str(score), flashing=number == 1)
+        entries = self.machine.modes["high_score"].entries("score")
+        for number, entry in enumerate(entries, start=1):
+            self.say(number, str(entry.value), flashing=number == 1)
