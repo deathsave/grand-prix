@@ -109,6 +109,40 @@ def describe_under_red():
         game.post("green_flag_under_red")
         expect(game.mode("under_red")).to_be_stopped()
 
+    def describe_its_restart():   # a hurry-up: red flags are rare
+        def it_shows_what_its_worth(game):
+            _red_flag(game)
+            expect(game.screen()).to_contain("100,000")
+            game.advance(10)
+            expect(game.screen()).to_contain("55,440")            # 9.9 seconds down
+
+        def it_pays_whats_left_in_the_pot_hole(game):
+            _red_flag(game)
+            game.advance(10)
+            before = game.player.score
+
+            drop_in(game, "grand")
+
+            points = game.last_posted("red_flag_restart")["points"]
+            expect(points).to_be_close_to(55000, within=500)
+            expect(game.player.score - before).to_be_greater_than(points - 1)
+            expect(game.mode("green_flag")).to_be_running()
+
+        def it_flashes_grand_faster_as_it_drops(game):
+            _red_flag(game)
+            game.advance(15)
+            expect(game).to_be_flashing("l_grand1", within=0.25)
+
+        def it_restarts_for_nothing_once_its_run_out(game):
+            _red_flag(game)
+            game.advance(21)
+            expect(game.screen()).not_to_contain("10,000")
+
+            drop_in(game, "grand")
+
+            expect(game).not_to_have_posted("red_flag_restart")
+            expect(game.mode("green_flag")).to_be_running()
+
     def it_reminds_the_driver_every_20_seconds(game):
         _red_flag(game)
         game.advance(61)

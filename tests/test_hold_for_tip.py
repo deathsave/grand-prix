@@ -68,6 +68,7 @@ def describe_holding_the_right_flipper():
         racing(game)
         _hold(game)
         expect(game.screen()).to_contain("Under Green")
+        expect(game.screen()).to_contain("Racing Gods every 3rd lap. Wreck? Pot Hole 100K")
         _let_go(game)
         game.post("pure_evil_enters")
         game.advance(1)

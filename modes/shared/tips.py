@@ -59,7 +59,7 @@ TIPS = (
             "A lap: Spinner, Grooveline lane, Spinner",
             "Lane & laps light Grooveline, spins Luxury:",
             "then the multiball target. GRAND & PRIX lock",
-            "Every 3rd lap, the Racing Gods decide your fate",
+            "Racing Gods every 3rd lap. Wreck? Pot Hole 100K",
         ),
         modes=("green_flag",),
     ),
@@ -164,7 +164,7 @@ UNDER_RED = Tip(
     (
         "A wreck stopped the race!",
         "Shoot the Pot Hole, where GRAND is flashing,",
-        "for a fresh green flag",
+        "for a fresh green flag: 100,000, going fast!",
         "Drain, and the next ball starts in the pit",
     ),
     modes=("under_red",),
