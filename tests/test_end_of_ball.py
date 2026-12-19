@@ -226,20 +226,20 @@ def describe_replay():
         _score(game, 612340)
         game.machine.game.end_game()
         game.advance(1)
-        expect(game.mode("replay").replay_score).to_equal(920000)
+        expect(game.mode("replay").replay_at).to_equal(920000)
 
     def it_halves_after_50_games_without_one(game):
         game.machine.variables.set("replay_games_without", 49)
         _end_game(game)
         game.advance(1)
-        expect(game.mode("replay").replay_score).to_equal(250000)
+        expect(game.mode("replay").replay_at).to_equal(250000)
 
     def it_never_goes_below_150000(game):
         game.machine.variables.set("replay_score", 200000)
         game.machine.variables.set("replay_games_without", 49)
         _end_game(game)
         game.advance(1)
-        expect(game.mode("replay").replay_score).to_equal(150000)
+        expect(game.mode("replay").replay_at).to_equal(150000)
 
 
 def describe_tilt():

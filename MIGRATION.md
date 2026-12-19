@@ -45,7 +45,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `bonus` | `bonus` (vukery's) and `results_board` | lines appear without sliding in. The board ends the bonus, once the inserts are out (MPF's `bonus_end` show waited for them) |
 | `match` | `match` (vukery's) and `rev_match` | |
 | `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
-| `code/replay.py` | mode `replay` | |
+| `code/replay.py` | mode `replay` | vukery's replay, with `adjust = Replay.Growth(...)` |
 | `segment_display`, `code/segment_displays.py`, the displays in `attract` and `match` | vukery's `segment_displays:` (`config/media.yaml`); modes `score_displays`, `attract_displays`, and `green_flag`, `pure_evil` and `rev_match` for theirs | `score_displays` tells the board, on `serial_ports:` (`config/hardware.yaml`); `vuk me` draws them, as MPF-MC's emulator did |
 | the backbox lights | mode `backbox_lights` | the player up lights are always white, in attract too (the translite in front of them is cyan); their LEDs are `rgb` (MPF's config: `grb`) |
 | `shows/` | `shows.py` in the mode that plays them | Python |

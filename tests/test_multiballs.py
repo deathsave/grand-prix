@@ -91,7 +91,7 @@ def describe_every_multiball():
 def describe_grooveline():
     def it_pays_more_each_time_then_a_super_jackpot(game):
         _start(game, "grooveline")
-        game.player.has_replay = 1        # or it would cover the last one
+        game.machine.variables.set("replay_score", 10_000_000)     # or it would cover the last one
         for hit in range(9):
             before = game.player.score
             game.switch("s_target_multiball")

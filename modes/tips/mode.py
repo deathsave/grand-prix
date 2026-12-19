@@ -112,6 +112,6 @@ class Tips(Mode):
         """What the Replay tip says: the score to beat now, and what it's worth."""
         free_play = self.machine.settings.get("free_play")
         return {
-            "replay_score": f"{self.machine.modes['replay'].replay_score:,}",
+            "replay_score": f"{self.machine.modes['replay'].replay_at:,}",
             "replay_award": "an extra ball" if free_play else "a free game",
         }
