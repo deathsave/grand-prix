@@ -13,6 +13,7 @@ Activation
 1. Completing [Backfire Pops](backfire-pops.md).
 1. The Pot Hole, under a red flag.
 1. With the ball, if the last one ended under green, or on ball 2 for a player who hasn't raced yet.
+   The ball waits on the grid: the countdown starts when the player hits a flipper (or plunges).
 
 It ends when a resource runs out, by bad luck, or for a red flag.
 

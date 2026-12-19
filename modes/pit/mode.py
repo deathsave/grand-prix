@@ -106,7 +106,7 @@ class Pit(Mode):
         player hasn't raced yet."""
         never_raced = ball == 2 and not self.player.is_green_flag_completed
         if self.player.resume_green_flag or never_raced:
-            self.post("green_flag")
+            self.post("green_flag", on_the_grid=1)      # the countdown waits for a flipper
 
     @on.event("ball_will_end")
     def ball_over(self):

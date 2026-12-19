@@ -37,6 +37,45 @@ def describe_green_flag():
         expect(game.player.ball).to_equal(2)
         expect(game.mode("green_flag")).to_be_running()
 
+    def context_on_a_new_ball():   # a ball that starts under green, on the grid
+        def it_waits_for_a_flipper_to_count_down(game):
+            racing(game)
+            game.drain(saves=False)
+            game.advance(10)
+            expect(game).to_have_posted("off_the_line_countdown3", times=1)   # ball 1's
+
+            game.switch("s_flipper1")
+            game.advance(1)
+
+            expect(game).to_have_posted("off_the_line_countdown3", times=2)
+
+        def it_counts_down_on_a_plunge_without_a_flip(game):
+            racing(game)
+            game.drain(saves=False)
+            game.advance(2)
+
+            plunge(game)
+            game.advance(1)
+
+            expect(game).to_have_posted("off_the_line_countdown3", times=2)
+
+        def it_counts_down_once(game):
+            racing(game)
+            game.drain(saves=False)
+            game.switch("s_flipper1")
+            game.switch("s_flipper2")
+            plunge(game)
+            game.advance(6)
+
+            expect(game).to_have_posted("off_the_line_countdown3", times=2)
+
+    def it_counts_down_straight_away_in_play(game):
+        in_the_pit(game)
+        game.switch("s_pit_fuel")
+        game.advance(1)
+
+        expect(game).to_have_posted("off_the_line_countdown3", times=1)
+
     def it_doesnt_carry_over_from_the_pit(game):
         racing(game)
         game.post("pit_required_fuel")
@@ -346,6 +385,7 @@ def describe_off_the_line():
         """Ball 2, in the shooter lane under green, as the window opens."""
         racing(game)
         game.drain(saves=False)
+        game.switch("s_flipper1")                   # off the grid
         opened = game.times_posted("off_the_line_open")
         while game.times_posted("off_the_line_open") == opened:
             game.advance(0.05)
@@ -405,6 +445,7 @@ def describe_off_the_line():
         plunge(game)                           # the saved one
 
         game.drain(saves=False)
+        game.switch("s_flipper2")
         opened = game.times_posted("off_the_line_open")
         while game.times_posted("off_the_line_open") == opened:
             game.advance(0.05)
