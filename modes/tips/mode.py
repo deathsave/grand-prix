@@ -62,21 +62,21 @@ class Tips(Mode):
         self.delay("page", seconds, self.next_page)
 
     def champ(self, category, unit):
-        table = self.machine.modes["high_score"].tables[category]
-        if not table:
+        entries = self.machine.modes["high_score"].entries(category)
+        if not entries:
             return "Nobody yet"
 
-        name, count = table[0]
-        return f"{name}: {count} {unit}"
+        best = entries[0]
+        return f"{best.name}: {best.value} {unit}"
 
     def record(self, category):
         high_score = self.machine.modes["high_score"]
-        table = high_score.tables[category]
-        if not table:
+        entries = high_score.entries(category)
+        if not entries:
             return "Nobody yet"
 
-        name, value = table[0]
-        return f"{name}: {high_score.formatted(category, value)}"
+        best = entries[0]
+        return f"{best.name}: {high_score.formatted(category, best.value)}"
 
     def show_tip(self, shown, enters):
         # shown first, so the tip that's leaving keeps its own words
@@ -112,6 +112,6 @@ class Tips(Mode):
         """What the Replay tip says: the score to beat now, and what it's worth."""
         free_play = self.machine.settings.get("free_play")
         return {
-            "replay_score": f"{self.machine.modes['replay'].replay_score:,}",
+            "replay_score": f"{self.machine.modes['replay'].replay_at:,}",
             "replay_award": "an extra ball" if free_play else "a free game",
         }

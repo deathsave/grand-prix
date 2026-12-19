@@ -8,13 +8,6 @@ SUPER_JACKPOT_FOR = 3.7       # through the chimes and the callout
 OVER = 10                     # its jackpots' scenes go over its own
 
 
-def ball_will_return(machine):
-    """A ball that drains now comes back: a ball save is on, or a multiball's shoot again."""
-    saves = machine.ball_saves.values()
-    multiballs = machine.multiballs.values()
-    return any(save.enabled for save in saves) or any(each.shoot_again for each in multiballs)
-
-
 class MultiballMode(Mode):
     """A multiball's scene, its music and its color. `scenes` is its own scene, then its jackpot's
     and its super jackpot's. Each declares its balls as `multiball`."""

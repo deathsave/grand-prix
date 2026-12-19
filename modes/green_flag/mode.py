@@ -150,7 +150,7 @@ class GreenFlag(Mode):
 
         if not self.count_spins():
             chime = (self.player.spins_counted - 1) % 3 + 1
-            self.machine.coils[f"c_chime{chime}"].pulse()
+            self.pulse(f"c_chime{chime}")
 
     @on.switch("s_grooveline")
     def came_around(self):
@@ -221,7 +221,7 @@ class GreenFlag(Mode):
 
         if complete:
             for chime in (1, 2, 3):
-                self.machine.coils[f"c_chime{chime}"].pulse()
+                self.pulse(f"c_chime{chime}")
             self.post("spins_complete")
             step(self.player, "luxury")
         return complete

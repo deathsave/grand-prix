@@ -35,7 +35,7 @@ class EngineSounds(Mode):
             self.stop_sound(sound, fade_out=CROSSFADE)
         self.play_sound("engine_idle", loops=-1, fade_in=CROSSFADE)
 
-    @on.event("shooter_lane_plunged")
+    @on.event("ball_plunged")
     def pace(self):
         self.cancel_delay("idle")
         self.silence()

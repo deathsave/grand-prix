@@ -13,7 +13,9 @@ ball_devices:
     jam_switch: s_trough_jam
   bd_shooter_lane:              # a plunger, and a kicker for the balls the game launches
     ball_switches: s_shooter_lane
-    eject_timeouts: 3s
+    # its switch bounces open for a moment (34 ms seen): a plunge once it has stayed open 80 ms
+    exit_count_delay: 80ms
+    eject_timeouts: 3s            # a ball back this soon, having hit nothing, rolled back
     eject_coil: c_auto_kicker
     mechanical_eject: true
   # The kick-out holes confirm an eject after 2s (the default is 10s). A ball that gets back in

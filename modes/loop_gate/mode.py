@@ -21,7 +21,7 @@ class LoopGate(Mode):
     def mode_stop(self):
         self.shut()
 
-    @on.event("shooter_lane_plunged")
+    @on.event("ball_plunged")
     def plunged(self):
         if not self.player.is_playfield_active:    # only for the ball's first plunge
             self.open()
@@ -47,7 +47,7 @@ class LoopGate(Mode):
     @on.switch("s_grooveline")                     # the ball is through it
     @on.event(
         "mode_green_flag_stopped",
-        "shooter_lane_rolled_back",   # it came back: the next plunge opens it again
+        "ball_rolled_back",   # it came back: the next plunge opens it again
     )
     def shut(self):
         if not self.is_open:

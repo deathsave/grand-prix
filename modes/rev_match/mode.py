@@ -70,7 +70,7 @@ class RevMatch(Mode):
 
     def engine(self):
         self.play_sound("rev")
-        self.machine.coils["c_shaker_motor"].pulse()
+        self.pulse("c_shaker_motor")
 
     def settled(self):
         self.publish(number=f"{self.number:02}")

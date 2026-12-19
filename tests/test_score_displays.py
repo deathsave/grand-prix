@@ -12,7 +12,7 @@ def shown(game):
 
 
 def blinking(game):
-    return [number for number, name in enumerate(ALL, 1) if game.segment_displays(name).flashing]
+    return [number for number, name in enumerate(ALL, 1) if game.segment_displays(name).is_flashing]
 
 
 def _sent(game):

@@ -19,9 +19,10 @@ What it does
 - Saves the ball: 10 seconds from the first thing it hits, and 2 more of grace.
 - Starts Green Flag with the ball if the last one ended under green, or on ball 2 if the player
   hasn't raced yet.
-- Says what a plunge is, for the other modes. `shooter_lane_plunged` is the lane's switch open for
-  80 ms (it bounces as a ball rolls in). `shooter_lane_rolled_back` is the ball back within 3
-  seconds, having hit nothing.
+- Keeps track of whether the ball has hit anything yet, for the loop gate. What a plunge is
+  comes from vukery's shooter lane: `ball_plunged` once its switch has been open for 80 ms (it
+  bounces as a ball rolls in), and `ball_rolled_back` for the ball back within 3 seconds, having
+  hit nothing.
 
 The display is the view from the driver's seat. The gauges' pictures follow the levels: 2 is full,
 1 is partial and 0 is empty.

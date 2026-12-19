@@ -1,11 +1,10 @@
 """The inserts that show how the player's doing: the chains, the multiplier, the multiballs played,
-the outlane save and the ball save. The pit's own inserts are the pit's.
+and the outlane save. The pit's own inserts are the pit's, and its ball save flashes shoot again.
 
 The Luxury inserts build all game, but the bonus counts out only the ball's: so a spinner hit runs
 up the ones lit, from the first, to show how far the game's Luxury has got."""
 
 from vukery import Mode, on
-from vukery.shows import flash
 
 from ..shared.chains import count
 from .shows import luxury_sweep, sweep_seconds
@@ -31,7 +30,6 @@ class ProgressLights(Mode):
     start_on = "mode_pit_started"
 
     def mode_start(self):
-        self.lit = set()
         self.swept_until = 0.0            # once a shot: the spinner spins on
         self.update()
 
@@ -49,10 +47,7 @@ class ProgressLights(Mode):
         "player_is_outlane_save_lit",
     )
     def update(self):
-        on = self.lights_on()
-        self.light(on - self.lit)
-        self.light(self.lit - on, None)
-        self.lit = on
+        self.light(sorted(self.lights_on()), exactly=True)     # the rest it lit go out
 
     def lights_on(self):
         lights = {MULTIPLIERS[self.player.multiplier]}
@@ -77,20 +72,3 @@ class ProgressLights(Mode):
 
     def names(self, group):
         return [light.name for light in self.machine.light_groups[group]]
-
-    # --- shoot again, while the ball start's save is on
-
-    @on.event("ball_save_ball_start_timer_start")
-    def save_on(self):
-        self.flash_shoot_again(0.25)
-
-    @on.event("ball_save_ball_start_hurry_up")
-    def save_ending(self):
-        self.flash_shoot_again(0.125)
-
-    @on.event("ball_save_ball_start_grace_period", "ball_save_ball_start_disabled")
-    def save_off(self):
-        self.stop_show(flash)
-
-    def flash_shoot_again(self, every):
-        self.play_show(flash("tag_shoot_again", every=every))

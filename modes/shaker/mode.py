@@ -46,4 +46,4 @@ class Shaker(Mode):
         self.play_show(long_rumble, loops=0)
 
     def shake(self, pulse_ms=None):
-        self.machine.coils["c_shaker_motor"].pulse(pulse_ms)
+        self.pulse("c_shaker_motor", pulse_ms)

@@ -57,7 +57,7 @@ class Backfire(Mode):
     def pop(self):
         pops = self.player.backfire_pops
         self.play_sound("backfire")
-        self.machine.coils["c_shaker_motor"].pulse(self.kick_ms(pops))
+        self.pulse("c_shaker_motor", self.kick_ms(pops))
 
         if pops >= POPS:
             self.complete()

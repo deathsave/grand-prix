@@ -209,12 +209,12 @@ class RedLine(MultiballMode):
         self.delay("lub", wait, lambda: self.lub(beat))
 
     def lub(self, beat):
-        self.machine.coils["c_shaker_motor"].pulse(LUB_MS)
+        self.pulse("c_shaker_motor", LUB_MS)
         self.delay("dub", DUB_AFTER, self.dub)
         self.next_beat(beat + 1)
 
     def dub(self):
-        self.machine.coils["c_shaker_motor"].pulse(DUB_MS)
+        self.pulse("c_shaker_motor", DUB_MS)
 
     # --- the lights
 

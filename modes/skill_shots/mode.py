@@ -27,7 +27,7 @@ class SkillShots(Mode):
 
     # --- Backfire
 
-    @on.event("shooter_lane_plunged")
+    @on.event("ball_plunged")
     def plunged(self):
         if self.off_the_line_open:
             self.made_off_the_line()
@@ -37,7 +37,7 @@ class SkillShots(Mode):
             self.delay("backfire", BACKFIRE_FOR, self.backfire_over)
 
     @on.event(
-        "shooter_lane_rolled_back",   # the next plunge gets the full time again
+        "ball_rolled_back",   # the next plunge gets the full time again
         "mode_green_flag_started",
     )
     def backfire_over(self):

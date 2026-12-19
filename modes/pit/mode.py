@@ -6,7 +6,7 @@ too. Under a red flag (`under_red`) filling up isn't enough.
 """
 
 from vukery import BallSave, Mode, on
-from vukery.shows import flash, lit
+from vukery.shows import flash
 
 from ..shared.theme import AQUA, CYAN, LIME, MAGENTA, ORANGE, PINK, RED, WHITE, YELLOW
 from .scenes import pit
@@ -22,9 +22,6 @@ LEVEL_COLORS = {              # its insert, at 0, 1 and 2
 LOW_FLASH = 0.25              # seconds on, and off
 ARROW_FLASH = 0.125
 
-PLUNGED_AFTER = 0.08          # the shooter lane switch bounces open for a moment (34 ms seen) as a
-                              # ball rolls in: it's a plunge once it has stayed open this long
-ROLLED_BACK_WITHIN = 3        # a ball back this soon, having hit nothing, was a soft plunge
 FUEL_REMINDER_EVERY = 45
 
 PURE_EVIL_WITHIN = 10         # laps: up to lap 10 x the ball, or 10 more once past that
@@ -73,6 +70,7 @@ class Pit(Mode):
         grace_period=2,
         only_last_ball=True,          # not while 2 or more balls are in play
         timer_start_events="sw_playfield_active",
+        light="tag_shoot_again",      # flashes while it's on, faster for its last 5 seconds
     )
 
     scoring = {
@@ -83,9 +81,7 @@ class Pit(Mode):
     }
 
     def mode_start(self):
-        self.in_lane = False
         self.ball_ending = False
-        self.plunged_at = None
         self.player.name = DRIVERS[self.player.number - 1]
         self.player.is_playfield_active = 0
 
@@ -116,7 +112,7 @@ class Pit(Mode):
     def ball_over(self):
         self.player.is_playfield_active = 0
         self.ball_ending = True
-        self.machine.coils["c_disqualifier_down"].pulse()     # Pure Evil's target
+        self.pulse("c_disqualifier_down")     # Pure Evil's target
 
     @on.event("mode_green_flag_stopped", "mode_backfire_stopped")
     def back_in_the_pit(self):
@@ -206,37 +202,12 @@ class Pit(Mode):
         self.show_level("l_pit_shoot_fuel", WHITE if low_fuel else "off", flashing=low_fuel)
 
     def show_level(self, light, color, flashing):
-        show = flash(light, color, every=LOW_FLASH) if flashing else lit(light, color)
-        self.play_show(show, key=light)      # replaces what the light was showing
+        self.light(light, color, flash=LOW_FLASH if flashing else None)
 
     def remind_about_fuel(self):
         """A player who hasn't scored yet hears what to shoot, every so often."""
         if self.player.score < 10:
             self.play_sound("fuel")
-
-    # --- the shooter lane: what a plunge is, for every mode
-
-    @on.switch("s_shooter_lane")
-    def ball_in_lane(self):
-        if self.in_lane:
-            return            # the switch bouncing as the ball settles
-        self.in_lane = True
-
-        if self.rolled_back():
-            self.post("shooter_lane_rolled_back")
-
-    @on.switch("s_shooter_lane", state="inactive", hold=PLUNGED_AFTER)
-    def ball_left_lane(self):
-        if not self.in_lane:
-            return            # the lane was empty all along
-        self.in_lane = False
-        self.plunged_at = self.machine.now()
-        self.post("shooter_lane_plunged")
-
-    def rolled_back(self):
-        if self.plunged_at is None or self.player.is_playfield_active:
-            return False
-        return self.machine.now() - self.plunged_at < ROLLED_BACK_WITHIN
 
     @on.event("sw_playfield_active")
     def ball_hit_something(self):
@@ -248,7 +219,7 @@ class Pit(Mode):
     def bell(self):
         self.play_sound("bell")
 
-    @on.event("shooter_lane_plunged")
+    @on.event("ball_plunged")
     def rev(self):
         if self.player.score > 0:
             self.play_sound("rev")

@@ -7,6 +7,7 @@ just goes on it at the end.
 """
 
 from vukery import Mode, on
+from vukery.modes import HighScore
 
 from .scenes import lap_record
 
@@ -25,8 +26,8 @@ class LapRecord(Mode):
     }
 
     def mode_start(self):
-        table = self.high_score().tables[CATEGORY]
-        self.to_beat = table[0] if table else None      # (who, milliseconds)
+        entries = self.high_score().entries(CATEGORY)
+        self.to_beat = entries[0] if entries else None  # its value in milliseconds
 
     def high_score(self):
         return self.machine.modes["high_score"]
@@ -37,15 +38,15 @@ class LapRecord(Mode):
         if self.player.best_lap == 0 or lap < self.player.best_lap:
             self.player.best_lap = lap
 
-        if self.to_beat is not None and lap < self.to_beat[1]:
+        if self.to_beat is not None and lap < self.to_beat.value:
             self.beat(lap)
 
     def beat(self, lap):
-        who, record = self.to_beat
+        record = self.to_beat
         read = self.high_score().formatted
 
-        self.publish(time=read(CATEGORY, lap), was=f"{who} {read(CATEGORY, record)}")
+        self.publish(time=read(CATEGORY, lap), was=f"{record.name} {read(CATEGORY, record.value)}")
         self.show_scene(lap_record, seconds=SHOWN_FOR)
         self.play_sound("fly_by")
         self.post("lap_record_broken", milliseconds=lap)
-        self.to_beat = (self.player.name, lap)
+        self.to_beat = HighScore.Entry(record.label, self.player.name, lap)

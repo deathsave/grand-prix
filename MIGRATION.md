@@ -27,7 +27,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `monitor/` | `config/dashboard.yaml`, `assets/images/{playfield,backbox}.jpg` | 129 positions, replotted for a picture each. `s_tilt` and `s_credit` are in the cabinet, so they're only in the list |
 | `images/`, `sounds/`, `videos/`, `fonts/` | `assets/` | one folder each, without `preload/` and what was under it. `aldrich` (its license is next to it) is for paragraphs and numbers |
 | `pit`: scoring, resources, driver names, pit inserts and arrows | mode `pit` | a pit target fills its resource if it's low; all three full posts `green_flag` |
-| `timed_switches.yaml` (`shooter_lane_plunged`), `shooter_lane_rolled_back` | mode `pit` | 80 ms open is a plunge; back within 3 s, having hit nothing, is a rollback |
+| `timed_switches.yaml` (`shooter_lane_plunged`), `shooter_lane_rolled_back` | vukery's `ball_plunged` and `ball_rolled_back`, from `bd_shooter_lane` | 80 ms open is a plunge (its `exit_count_delay`); back within 3 s (its `eject_timeouts`), having hit nothing, is a rollback |
 | `diverters.yaml` (`loop_gate`) | mode `loop_gate` | opens for the first plunge and for each lap under green, for 5 s at most, with the 1 s cool down |
 | `pit`: the engine sounds | mode `engine_sounds` | starts, idles, laps the pit |
 | `sound_player.yaml`: names, player up, radio noise, quotes, the ball save callout | mode `race_radio` | and the chimes as a player joins (`chime_default`) |
@@ -45,7 +45,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `bonus` | `bonus` (vukery's) and `results_board` | lines appear without sliding in. The board ends the bonus, once the inserts are out (MPF's `bonus_end` show waited for them) |
 | `match` | `match` (vukery's) and `rev_match` | |
 | `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
-| `code/replay.py` | mode `replay` | |
+| `code/replay.py` | mode `replay` | vukery's replay, with `adjust = Replay.Growth(...)` |
 | `segment_display`, `code/segment_displays.py`, the displays in `attract` and `match` | vukery's `segment_displays:` (`config/media.yaml`); modes `score_displays`, `attract_displays`, and `green_flag`, `pure_evil` and `rev_match` for theirs | `score_displays` tells the board, on `serial_ports:` (`config/hardware.yaml`); `vuk me` draws them, as MPF-MC's emulator did |
 | the backbox lights | mode `backbox_lights` | the player up lights are always white, in attract too (the translite in front of them is cyan); their LEDs are `rgb` (MPF's config: `grb`) |
 | `shows/` | `shows.py` in the mode that plays them | Python |

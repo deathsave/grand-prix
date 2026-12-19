@@ -2,7 +2,7 @@
 
 from itertools import pairwise
 
-from playing import HINT, in_the_pit, plunge
+from playing import HINT, in_the_pit, plunge, plunged
 from vukery.testing import expect
 
 
@@ -226,20 +226,20 @@ def describe_replay():
         _score(game, 612340)
         game.machine.game.end_game()
         game.advance(1)
-        expect(game.mode("replay").replay_score).to_equal(920000)
+        expect(game.mode("replay").replay_at).to_equal(920000)
 
     def it_halves_after_50_games_without_one(game):
         game.machine.variables.set("replay_games_without", 49)
         _end_game(game)
         game.advance(1)
-        expect(game.mode("replay").replay_score).to_equal(250000)
+        expect(game.mode("replay").replay_at).to_equal(250000)
 
     def it_never_goes_below_150000(game):
         game.machine.variables.set("replay_score", 200000)
         game.machine.variables.set("replay_games_without", 49)
         _end_game(game)
         game.advance(1)
-        expect(game.mode("replay").replay_score).to_equal(150000)
+        expect(game.mode("replay").replay_at).to_equal(150000)
 
 
 def describe_tilt():
@@ -289,6 +289,14 @@ def describe_the_backbox():
     def it_has_rgb_leds_for_whos_up(game):
         order = list(game.machine.lights["l_backbox_player_up1"].hw_drivers)
         expect(order).to_equal(["red", "green", "blue"])
+
+    def it_flashes_shoot_again_while_the_ball_start_save_is_on(game):
+        plunged(game)
+        game.switch("s_pit_fuel")                       # on the playfield: its clock starts
+        expect(game).to_be_flashing("l_shoot_again", within=1)
+        expect(game).to_be_flashing("l_backbox_shoot_again", within=1)
+        game.advance(10)                                # its 10 seconds, and the grace period
+        expect(game).not_to_be_flashing("l_shoot_again", within=1)
 
     def it_lights_shoot_again_for_an_extra_ball(game):
         in_the_pit(game)
