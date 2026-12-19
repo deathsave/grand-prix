@@ -49,6 +49,14 @@ def describe_green_flag():
 
             expect(game).to_have_posted("off_the_line_countdown3", times=2)
 
+        def it_doesnt_take_a_flip_before_the_ball_has_been_in_the_lane_a_second(game):
+            racing(game)
+            game.drain(saves=False)
+            game.switch("s_flipper1")                # from the bonus, or the last ball
+            game.advance(5)
+
+            expect(game).to_have_posted("off_the_line_countdown3", times=1)   # ball 1's
+
         def it_counts_down_on_a_plunge_without_a_flip(game):
             racing(game)
             game.drain(saves=False)
@@ -197,6 +205,44 @@ def describe_green_flag():
             game.advance(6)
             game.switch("s_spinner", times=12, every=0.05)
             expect(game.player.lap_count).to_equal(1)
+
+        def describe_its_turns():   # each seen for a second, so the player knows it counted
+            def it_shows_turn_1_over_the_line(game):
+                racing(game)
+                game.switch("s_spinner")
+                expect(game.scene()).to_equal("turn")
+                expect(game.screen()).to_contain("Turn 1")
+
+                game.advance(1.1)
+                expect(game.scene()).to_equal("green_flag")
+
+            def it_shows_and_sounds_turn_2_in_the_grooveline_lane(game):
+                racing(game)
+                game.switch("s_spinner")
+                game.advance(3)
+                game.switch("s_grooveline")
+                expect(game.screen()).to_contain("Turn 2")
+                expect(game).to_have_played("whoosh", times=1)
+
+            def it_shows_turn_2_once(game):
+                racing(game)
+                game.switch("s_spinner")
+                game.advance(3)
+                game.switch("s_grooveline")
+                game.advance(2)
+                game.switch("s_grooveline")
+                expect(game.scene()).to_equal("green_flag")
+                expect(game).to_have_played("whoosh", times=1)
+
+            def it_says_nothing_in_the_lane_before_the_line(game):
+                racing(game)
+                game.switch("s_grooveline")
+                expect(game).not_to_have_played("whoosh")
+
+            def it_shows_the_lap_complete(game):
+                racing(game)
+                lap(game, seconds=20)
+                expect(game.screen()).to_contain("Lap 1 complete!")
 
         def describe_its_time():
             def it_pays_a_good_lap_and_says_so(game):
@@ -385,6 +431,7 @@ def describe_off_the_line():
         """Ball 2, in the shooter lane under green, as the window opens."""
         racing(game)
         game.drain(saves=False)
+        game.advance(1.5)                           # in the lane a moment
         game.switch("s_flipper1")                   # off the grid
         opened = game.times_posted("off_the_line_open")
         while game.times_posted("off_the_line_open") == opened:
@@ -445,6 +492,7 @@ def describe_off_the_line():
         plunge(game)                           # the saved one
 
         game.drain(saves=False)
+        game.advance(1.5)
         game.switch("s_flipper2")
         opened = game.times_posted("off_the_line_open")
         while game.times_posted("off_the_line_open") == opened:

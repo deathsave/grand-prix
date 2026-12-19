@@ -67,7 +67,7 @@ def describe_holding_the_right_flipper():
     def it_shows_what_to_do_in_the_mode_thats_on_top(game):
         racing(game)
         _hold(game)
-        expect(game.screen()).to_contain("The Racing Gods")
+        expect(game.screen()).to_contain("Under Green")
         _let_go(game)
         game.post("pure_evil_enters")
         game.advance(1)

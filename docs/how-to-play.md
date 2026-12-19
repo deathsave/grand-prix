@@ -46,7 +46,8 @@ Each pays 25,000 and lights a Luxury insert.
 - **Backfire:** whenever you plunge from the pit, get straight into the Backfire Hole. It fills all three and
   drops the green flag.
 - **Off the Line:** whenever you plunge under green, launch right on the countdown's final ding: Get Ready, 3,
-  2, 1, Race! A ball that starts under green waits for you: hit a flipper to start the countdown.
+  2, 1, Race! A ball that starts under green waits for you: once it's in the shooter lane, hit a flipper
+  to start the countdown.
   You get a split second either side. Still sitting there? You'll hear about being late. A
   ball that was saved doesn't count.
 
@@ -59,7 +60,8 @@ Green Flag
 
 **A lap** starts and ends at the spinner, the start/finish line: the spinner, around to the
 Grooveline lane, then back over the spinner. It's worth 25,000, and the spinner that ends one lap
-starts the next.
+starts the next. The apron calls each part as you make it: Turn 1 at the spinner, Turn 2 in the
+Grooveline lane (with a whoosh), then Lap complete.
 
 - **Laps are timed.** Under 10 seconds is a good lap: the crew cheers, it pays 5,000 more, and its
   time comes up on the apron. Over 30 seconds, you'll hear about it.

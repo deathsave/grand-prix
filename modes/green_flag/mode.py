@@ -15,13 +15,15 @@ from vukery.shows import flash
 from ..shared.chains import FULL, count, is_full, step
 from ..shared.score_displays import SCORE_DISPLAYS
 from ..shared.theme import LIME, ORANGE, RED, YELLOW
-from .scenes import countdown, get_ready, good_lap, green_flag
+from .scenes import countdown, get_ready, good_lap, green_flag, turn
 from .shows import grooveline_run, lap_chaser, under_green
 
 LAP = 25000
 GOOD_LAP = 10                 # seconds: faster is a good lap, with a callout and a bonus
 GOOD_LAP_BONUS = 5000         # times the multiplier
 GOOD_LAP_FOR = 2              # seconds its time is on the apron
+ON_THE_GRID_FOR = 1           # seconds in the shooter lane before a flipper starts the countdown
+TURN_FOR = 1                  # seconds each turn, and an ordinary lap, is on the apron
 SLOW_LAP = 30                 # seconds: slower, and the driver hears about it
 NEW_PASS = 1                  # seconds without a spin: the next spin is the ball crossing the line
 SPINS_A_STEP = 8              # of the spinner, or swerves, for a Luxury step
@@ -59,7 +61,7 @@ class GreenFlag(Mode):
         "green_flag_bad_luck",
         "mode_under_red_started",
     )
-    scenes = (green_flag, get_ready, countdown, good_lap)
+    scenes = (green_flag, get_ready, countdown, good_lap, turn)
 
     player_vars = {
         "lap_count": 0,
@@ -156,15 +158,26 @@ class GreenFlag(Mode):
 
     @on.switch("s_grooveline")
     def came_around(self):
-        if self.lap_started is not None:
-            self.coming_around = True
+        """Turn 2, through the Grooveline lane: heard and seen, so the player knows it counted."""
+        if self.lap_started is None or self.coming_around:
+            return
+        self.coming_around = True
+        self.track_sound("whoosh")
+        self.show_turn("Turn 2")
 
     def cross_the_line(self, now):
-        """The end of a lap, if the ball's been around, and the start of the next."""
+        """The end of a lap, if the ball's been around, and the start of the next (turn 1)."""
         if self.coming_around:
             self.coming_around = False
             self.finish_lap(now - self.lap_started)
+        else:
+            self.show_turn("Turn 1")
         self.lap_started = now
+
+    def show_turn(self, words):
+        # over the race, under a multiball's scenes
+        self.publish(turn=words)
+        self.show_scene(turn, priority=1, seconds=TURN_FOR)
 
     def finish_lap(self, seconds):
         good = seconds < GOOD_LAP
@@ -172,6 +185,8 @@ class GreenFlag(Mode):
         self.good_laps = self.good_laps + 1 if good else 0
 
         self.player.lap_count += 2 if twice else 1
+        if not good:                               # a good lap has its own scene
+            self.show_turn(f"Lap {self.player.lap_count} complete!")
         self.post("lap_complete", seconds=seconds, good=good)
         self.go_around()
         if twice:
@@ -279,13 +294,15 @@ class GreenFlag(Mode):
 
     # --- the countdown (the under_green show posts it, with its chimes)
 
-    @on.event(
-        "sw_left_flipper",
-        "sw_right_flipper",
-        "ball_plunged",       # without a flip first: it's racing anyway
-    )
+    @on.event("sw_left_flipper", "sw_right_flipper")
+    def flipped(self):
+        """A ball starting under green sits on the grid until the player hits a flipper, once it's
+        been in the shooter lane a moment: not a flip left over from the last ball or its bonus."""
+        if self.machine.switches.is_active("s_shooter_lane", ON_THE_GRID_FOR):
+            self.lights_out()
+
+    @on.event("ball_plunged")         # without a flip first: it's racing anyway
     def lights_out(self):
-        """A ball starting under green sits on the grid until the player hits a flipper."""
         if not self.on_the_grid:
             return
         self.on_the_grid = False

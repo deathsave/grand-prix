@@ -13,16 +13,21 @@ Activation
 1. Completing [Backfire Pops](backfire-pops.md).
 1. The Pot Hole, under a red flag.
 1. With the ball, if the last one ended under green, or on ball 2 for a player who hasn't raced yet.
-   The ball waits on the grid: the countdown starts when the player hits a flipper (or plunges).
+   The ball waits on the grid: the countdown starts when the player hits a flipper (or plunges). A
+   flip counts once the ball has been in the shooter lane a second (`ON_THE_GRID_FOR`), so one
+   left over from the last ball or its bonus doesn't start it.
 
 It ends when a resource runs out, by bad luck, or for a red flag.
 
 Laps
 ----
 
-1. The spinner (`s_spinner`) is the start/finish line. It opens the loop gate.
-1. The ball comes around through the Grooveline lane (`s_grooveline`).
+1. The spinner (`s_spinner`) is the start/finish line, and turn 1. It opens the loop gate.
+1. The ball comes around through the Grooveline lane (`s_grooveline`): turn 2, with a `whoosh`.
 1. Back over the spinner: that's a lap, and the start of the next.
+
+Each shows on the apron for a second (the `turn` scene, `TURN_FOR`): "Turn 1", "Turn 2", then
+"Lap 3 complete!" (a good lap shows its own scene instead), so a player knows the lane counted.
 
 A spinner pass spins it many times: only a spin after the Grooveline lane, or after a second
 without one (`NEW_PASS`), crosses the line.
