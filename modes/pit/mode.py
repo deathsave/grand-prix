@@ -82,6 +82,7 @@ class Pit(Mode):
 
     def mode_start(self):
         self.ball_ending = False
+        self.plunged = False
         self.player.name = DRIVERS[self.player.number - 1]
         self.player.is_playfield_active = 0
 
@@ -218,6 +219,15 @@ class Pit(Mode):
     @on.event("sw_tag_bell")
     def bell(self):
         self.play_sound("bell")
+
+    @on.event("ball_plunged")
+    def first_plunge(self):
+        """Ball 1, out of the pit before ever racing: a pit stop's worth counts down (`pit_stop`).
+        After that, Backfire Pops is the way back under green."""
+        first_time = self.player.ball == 1 and not self.player.is_green_flag_completed
+        if first_time and not self.plunged and not self.is_running("green_flag"):
+            self.post("pit_stop_hurry_up")
+        self.plunged = True
 
     @on.event("ball_plunged")
     def rev(self):

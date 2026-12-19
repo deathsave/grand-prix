@@ -1,0 +1,72 @@
+"""Pit Stop: the first ball's hurry-up, from the plunge to getting under green."""
+
+from playing import in_lane, plunge, plunged
+from vukery.testing import expect
+
+
+def describe_pit_stop():
+    def it_counts_down_from_the_first_plunge(game):
+        plunged(game)
+        expect(game.mode("pit_stop")).to_be_running()
+        expect(game.scene()).to_equal("pit_stop")
+        expect(game.screen()).to_contain("Pit Stop!")
+        expect(game).to_have_played("pit_stop", times=1)
+
+    def it_keeps_its_clock_over_the_pit(game):
+        plunged(game)
+        game.advance(2.5)
+        expect(game.scene()).to_equal("pit")
+        expect(game.screen()).to_contain("PIT STOP  46,240")    # 2.5 seconds down
+
+    def it_pays_whats_left_for_getting_under_green(game):
+        plunged(game)
+        game.advance(9.9)
+        before = game.player.score
+
+        game.switch("s_pit_fuel")                 # full: under green
+
+        points = game.last_posted("pit_stop_made")["points"]
+        expect(points).to_be_close_to(35000, within=200)
+        expect(game.player.score - before).to_equal(100 + points)
+        expect(game).to_have_played("pit_done", times=1)
+        expect(game.mode("pit_stop")).to_be_stopped()
+
+    def it_runs_out_after_30_seconds(game):
+        plunged(game)
+        game.machine.ball_saves["ball_start"].disable()
+        game.advance(31)
+        expect(game.mode("pit_stop")).to_be_stopped()
+
+        game.switch("s_pit_fuel")
+
+        expect(game).not_to_have_posted("pit_stop_made")
+
+    def it_leaves_the_backfire_skill_shot_its_own_award(game):
+        plunged(game)
+        game.switch("s_hole_backfire", state="active")
+        game.advance(1)
+        expect(game.mode("pit_stop")).to_be_stopped()
+        expect(game).not_to_have_posted("pit_stop_made")
+
+    def it_doesnt_count_down_on_ball_2(game):
+        plunged(game)
+        game.advance(31)
+        game.machine.ball_saves["ball_start"].disable()
+        game.drain(saves=False)
+        game.advance(2)
+
+        plunge(game)
+
+        expect(game).to_have_posted("pit_stop_hurry_up", times=1)    # ball 1's
+
+    def it_counts_down_for_each_player(game):
+        in_lane(game, players=2)
+        plunge(game)
+        game.advance(31)
+        game.machine.ball_saves["ball_start"].disable()
+        game.drain(saves=False)
+        game.advance(2)
+
+        plunge(game)                              # player 2's first ball
+
+        expect(game).to_have_posted("pit_stop_hurry_up", times=2)

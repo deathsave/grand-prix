@@ -27,6 +27,23 @@ What it does
 The display is the view from the driver's seat. The gauges' pictures follow the levels: 2 is full,
 1 is partial and 0 is empty.
 
+Pit Stop
+--------
+
+The first ball's hurry-up, `modes/pit_stop/mode.py`. The first plunge of a player's ball 1, before
+they've ever raced, posts `pit_stop_hurry_up` and starts it:
+
+- The `pit_stop` callout ("Pit stop! Fill her up before the money runs out!"), and its slide for 2
+  seconds, then its clock at the top of the pit's scene, over the gauges.
+- It's worth 50,000, counting down to 5,000 over 30 seconds (`WORTH`, `LEAST`, `LASTS`), with a
+  `late` 5 seconds before the end.
+- Getting under green before then pays what's left (`pit_stop_made`), with one of the pit crew's
+  `pit_done` callouts. The Backfire skill shot ends it without paying: it has its own award.
+- It ends with the ball, or under a red flag.
+
+Only ball 1: once a driver has raced, leaving Green Flag starts [Backfire](backfire-pops.md)'s
+hurry-up instead.
+
 Hards or softs
 --------------
 
