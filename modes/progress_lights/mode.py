@@ -30,7 +30,6 @@ class ProgressLights(Mode):
     start_on = "mode_pit_started"
 
     def mode_start(self):
-        self.lit = set()
         self.swept_until = 0.0            # once a shot: the spinner spins on
         self.update()
 
@@ -48,10 +47,7 @@ class ProgressLights(Mode):
         "player_is_outlane_save_lit",
     )
     def update(self):
-        on = self.lights_on()
-        self.light(on - self.lit)
-        self.light(self.lit - on, None)
-        self.lit = on
+        self.light(sorted(self.lights_on()), exactly=True)     # the rest it lit go out
 
     def lights_on(self):
         lights = {MULTIPLIERS[self.player.multiplier]}

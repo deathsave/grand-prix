@@ -6,7 +6,7 @@ too. Under a red flag (`under_red`) filling up isn't enough.
 """
 
 from vukery import BallSave, Mode, on
-from vukery.shows import flash, lit
+from vukery.shows import flash
 
 from ..shared.theme import AQUA, CYAN, LIME, MAGENTA, ORANGE, PINK, RED, WHITE, YELLOW
 from .scenes import pit
@@ -202,8 +202,7 @@ class Pit(Mode):
         self.show_level("l_pit_shoot_fuel", WHITE if low_fuel else "off", flashing=low_fuel)
 
     def show_level(self, light, color, flashing):
-        show = flash(light, color, every=LOW_FLASH) if flashing else lit(light, color)
-        self.play_show(show, key=light)      # replaces what the light was showing
+        self.light(light, color, flash=LOW_FLASH if flashing else None)
 
     def remind_about_fuel(self):
         """A player who hasn't scored yet hears what to shoot, every so often."""
