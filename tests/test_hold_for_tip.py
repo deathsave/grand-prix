@@ -29,6 +29,11 @@ def describe_holding_the_right_flipper():
         expect(game.screen()).to_contain("Get Under Green")
         expect(game).to_have_played("tip_callout", times=1)
 
+    def it_tells_the_pit_about_the_tires(game):
+        in_the_pit(game)
+        _hold(game)
+        expect(game.screen()).to_contain("Tires target + hold both flippers: Softs pay")
+
     def it_takes_three_seconds(game):
         in_the_pit(game)
         _hold(game, seconds=2.5)
