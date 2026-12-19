@@ -371,6 +371,49 @@ def describe_off_the_line():
         plunge(game)
         expect(game.player.score).to_equal(before)
 
+    @pytest.mark.parametrize(
+        "saved",
+        [
+            "ball_save_ball_start_saving_ball",
+            "outlane_save_redeemed",
+            "multiball_luxury_shoot_again",
+        ],
+    )
+    def it_doesnt_pay_for_a_saved_ball(game, saved):
+        _to_the_window(game)
+        game.post(saved)                       # the ball in the lane is one a save put back
+        before = game.player.score
+        game.advance(0.3)
+
+        plunge(game)
+
+        expect(game.player.score).to_equal(before)
+        expect(game).not_to_have_posted("off_the_line_hit")
+
+    def it_doesnt_call_a_saved_ball_late(game):
+        _to_the_window(game)
+        game.post("ball_save_ball_start_saving_ball")
+
+        game.advance(1)
+
+        expect(game).not_to_have_posted("off_the_line_late")
+
+    def it_pays_the_next_ball_again(game):
+        _to_the_window(game)
+        game.post("ball_save_ball_start_saving_ball")
+        game.advance(0.3)
+        plunge(game)                           # the saved one
+
+        game.drain(saves=False)
+        opened = game.times_posted("off_the_line_open")
+        while game.times_posted("off_the_line_open") == opened:
+            game.advance(0.05)
+        before = game.player.score
+        game.advance(0.3)
+        plunge(game)
+
+        expect(game.player.score - before).to_equal(25000)
+
     def it_says_nothing_about_an_early_one(game):
         racing(game)
         game.drain(saves=False)

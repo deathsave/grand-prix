@@ -46,7 +46,8 @@ Each pays 25,000 and lights a Luxury insert.
 - **Backfire:** whenever you plunge from the pit, get straight into the Backfire Hole. It fills all three and
   drops the green flag.
 - **Off the Line:** whenever you plunge under green, launch right on the countdown's final ding: Get Ready, 3,
-  2, 1, Race! You get a split second either side. Still sitting there? You'll hear about being late.
+  2, 1, Race! You get a split second either side. Still sitting there? You'll hear about being late. A
+  ball that was saved doesn't count.
 
 ![Off the Line!](images/screens/off-the-line.jpg)
 
