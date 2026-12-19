@@ -30,7 +30,7 @@ def describe_a_spinner_hit():
         game.player.luxury_chain = 3
         game.switch("s_spinner")
         game.advance(0.07)
-        game.switch("s_spinner", times=5)           # the spinner spins on
+        game.switch("s_spinner", times=4)           # the spinner spins on (a 6th lights Luxury)
         expect(_lit(game)).to_equal([1, 2])
 
     def it_runs_again_on_the_next_shot(game):

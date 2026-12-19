@@ -102,3 +102,4 @@ Every mode
 | `score_displays` | [The four score displays](../media/displays.md#the-score-displays) |
 | `progress_lights`, `backbox_lights` | [The inserts and the backbox](../machine/lights.md) |
 | `shaker` | The shaker motor |
+| `spins` | The spinner and the swerves [light Luxury](multiballs/lap-of-luxury.md), in the pit too |

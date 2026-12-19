@@ -68,8 +68,9 @@ Grooveline lane (with a whoosh), then Lap complete.
 - Two good laps in a row light **2X**.
 - **Beat the Lap Record**, and the apron says so, with your time and whose record you took. The fastest lap of
   the game goes on the high scores with your initials.
-- Laps light the Grooveline inserts on the left and the Luxury inserts on the right.
-- 20 pop bumper hits get you around the track too: they light the inserts, without the lap's points.
+- Laps light the Grooveline inserts on the left and the Luxury inserts on the right. Every pass
+  through the Grooveline lane lights another Grooveline insert, so a full lap lights two.
+- 10 pop bumper hits get you around the track too: they light the inserts, without the lap's points.
 - Stay off the drop target. Each hit wears out your fuel, lube or tires.
 
 ### The Racing Gods
@@ -156,7 +157,7 @@ below it.
 Each of these lights a Luxury insert, and each insert is worth 10,000 in your bonus:
 
 - every lap
-- every 8 spinner or swerve hits under green (they count double at 2X)
+- every 6 spinner or swerve hits, in the pit too (they count double at 2X)
 - a skill shot
 - completing Backfire Pops
 
