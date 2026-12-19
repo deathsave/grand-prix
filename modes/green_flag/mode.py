@@ -265,11 +265,18 @@ class GreenFlag(Mode):
         self.wear(self.machine.random.choice(RESOURCES))
 
     def wear(self, *resources):
-        """A level off each. One that runs out means a pit stop."""
-        spent = [name for name in resources if self.player.get(f"level_{name}") <= 1]
+        """A level off each. One that runs out means a pit stop, but not during a multiball: there,
+        nothing goes below its last level."""
+        in_multiball = self.is_running("multiball")
+        least = 1 if in_multiball else 0
+        spent = [
+            name
+            for name in resources
+            if self.player.get(f"level_{name}") <= 1 and not in_multiball
+        ]
         for name in resources:
             level = self.player.get(f"level_{name}")
-            setattr(self.player, f"level_{name}", max(level - 1, 0))
+            setattr(self.player, f"level_{name}", max(level - 1, least))
 
         match resources, spent:
             case _, []:

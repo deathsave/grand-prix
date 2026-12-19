@@ -92,7 +92,8 @@ Every 3rd time around (every 2nd on softs), they decide your fate:
 Their blessings are a **Safety Car** (a 15 second ball save), **Sponsor Money** (25,000), a **Slipstream** (2X,
 or 30 more seconds of what you've got) and a **Lucky Charm** (lights the Outlane Save).
 
-When something runs out, it's back to the pit, unless you can backfire.
+When something runs out, it's back to the pit, unless you can backfire. Not during a multiball, though:
+things still wear down, but nothing runs out until it's over.
 
 ### Backfire Pops
 
