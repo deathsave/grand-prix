@@ -45,26 +45,26 @@ callouts:
   compliment3: "Sweet!" # check ("Sweet" or "Solid")
   compliment4: "Splendid!"
   compliment5: "Crushing it!"
-  compliment6: "Incredible!"
+  compliment6: "Fucking incredible!"
   extra_ball_lit: "Well done! Now get the extra ball." # check
   extra_ball: "You got an extra ball!" # check
   grand_prix_ball_locked: "All locked for Grand Prix Multiball!" # check
   grand_prix_completed: "You've made the podium. Well done!"
-  grand_prix_position_lost: "Lost position!"
+  grand_prix_position_lost: "Lost position, goddammit!"
   grand_prix_starting: "The Grand Prix multi ball is in progress!" # check
-  grooveline_completed: "You shoot that thing very nicely. I'm impressed." # check
+  grooveline_completed: "You shoot that thing very nicely. I'm fucking impressed."
   grooveline_multiball_ready: "Grooveline multi ball is ready!" # check
   grooveline_starting: "Show-em how we do it now!"
   jackpot: "Jackpot!"
-  late1: "Too late!"
+  late1: "Too damn late!"
   late2: "You took too long!"
-  late3: "You're too slow!"
+  late3: "You're too slow, dumbass!"
   luxury_completed: "You have reached the lap of luxury. Congrats!" # check
   luxury_multiball_ready: "Money multi ball is ready. Make it rain!" # check
   luxury_starting: "Make money-money. Make money-money!" # check
   multiball_ready: "Multi ball is ready!"
   multiplier_2x: "Two X multiplier engaged!" # check
-  multiplier_lost: "Multiplier lost." # check
+  multiplier_lost: "Multiplier lost. Shit."
   name1: {text: "Juan!", speed: 0.85} # check (player 1, see driver_name in modes/pit/code/pit.py)
   name2: {text: "Deuce!", speed: 0.75} # check (player 2)
   name3: {text: "Trey!", speed: 0.75}
@@ -74,12 +74,12 @@ callouts:
   player_up3: "You ready?"
   player_up4: "Let's race!"
   player_up5: "Go get it!"
-  player_up6: "Make me proud!"
-  skill_shot: "Wow. You got some skills!"
+  player_up6: "Make me proud, you bastard!"
+  skill_shot: "Holy shit. You got some skills!"
   super_jackpot: "Super jackpot!"
-  tilt1: "No!"
+  tilt1: "No! Son of a bitch!"
   tilt2: "I said no!"
-  tilt3: "Get better at playing pinball!"
+  tilt3: "Get better at playing pinball, asshole!"
   tip_callout1: "Here's a tip!"
   tip_callout2: "Here's how to do it!"
   tip_callout3: "Let me show you!"
@@ -134,7 +134,7 @@ callouts:
   smooth_sailing2: "Things are going smooth out there."
   smooth_sailing3: "Smooth sailing, driver!"
   red_flag1: "Red flag! Red flag!"
-  red_flag2: "Big wreck out there. Red flag!"
+  red_flag2: "Big fucking wreck out there. Red flag!"
   leader_bonus1: "Leader bonus!"
   leader_bonus2: "You're out in front!"
   red_flag_reminder: "Pull over near the pot-hole to get back to green!"

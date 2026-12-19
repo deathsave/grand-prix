@@ -31,7 +31,7 @@ Get the balls back into the same three holes. The ball hold is `holes` in
 `modes/grand_prix/mode.py`.
 
 1. Each ball held starts a **30 second hurry-up**, shared by the three holes. If it runs out, the
-   last ball held is kicked out ("Lost position!") and it starts again for any still held.
+   last ball held is kicked out ("Lost position, goddammit!") and it starts again for any still held.
 1. The first and the second ball held are each a **Jackpot** (100,000 × the multiplier), once a
    sequence.
 1. All three held is the **Super Jackpot** (500,000) instead. The holes let go, the multiplier steps
