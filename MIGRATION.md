@@ -42,7 +42,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `backfire`, `under_red`, `pure_evil` | the same, and `backfire_hurry_up` | |
 | `grooveline`, `luxury`, `grand_prix`, `red_line` | the same, and `multiballs`, `grand_prix_locks` | the locks are ball holds |
 | `attract`, `tips`, `bin/attract-lights` (gone) | modes `tips`, `attract_music`, `attract_lights` | `dspc-animation` is `assets/videos/death_save.mov`, shown in proportion; the light show is worked out as the machine starts, from the dashboard's positions |
-| `bonus` | `bonus` (vukery's) and `results_board` | lines appear without sliding in. The board ends the bonus, once the inserts are out (MPF's `bonus_end` show waited for them) |
+| `bonus` | `bonus` (vukery's, its steps overridden) | lines appear without sliding in. The board ends the bonus, once the inserts are out (MPF's `bonus_end` show waited for them) |
 | `match` | `match` (vukery's) and `rev_match` | |
 | `high_score`, `tilt` | the same (vukery's), with the game's scenes | |
 | `code/replay.py` | mode `replay` | vukery's replay, with `adjust = Replay.Growth(...)` |
