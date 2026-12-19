@@ -11,6 +11,7 @@ vuk you -k scoring      # some of them
 vuk what smells         # what's unused, misspelled, copied or too big: before every commit
 uv run ruff check       # the code's layout
 vuk me                  # play it here, simulated
+vuk over --logs         # the machine's last game, played again here, with both logs
 ```
 
 ## Safety
