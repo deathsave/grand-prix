@@ -30,6 +30,31 @@ def describe_the_machine():
         game.advance(1)
         expect(game.coils(f"c_hole_{hole}")).to_have_pulsed(times=1)
 
+    @pytest.mark.parametrize("hole", ["grand", "prix", "backfire"])
+    def it_keeps_kicking_a_ball_that_wont_come_out(game, hole):
+        plunged(game)
+        game.advance(5)
+        game.switch(f"s_hole_{hole}", state="active")
+
+        for _ in range(5):                    # each kick, it rolls back in
+            game.advance(1)
+            game.switch(f"s_hole_{hole}", state="active")
+        game.advance(3)
+
+        expect(game.coils(f"c_hole_{hole}")).to_have_pulsed(times=6)
+
+    @pytest.mark.parametrize(
+        "device",
+        ["bd_trough", "bd_shooter_lane", "bd_hole_grand", "bd_hole_prix", "bd_hole_backfire"],
+    )
+    def it_kicks_harder_after_a_few_tries(game, device):
+        ball_device = game.machine.ball_devices[device]
+        usual = ball_device.coil.pulse_ms()
+
+        harder = ball_device.config.eject_coil_retry_pulse
+
+        expect(harder[0]).to_be_greater_than(usual)
+
 
 def describe_the_pit():
     def it_names_each_driver(game):
