@@ -45,3 +45,17 @@ playfields:
   playfield:
     tags: default
     default_source_device: bd_shooter_lane
+
+# Pure Evil's target, self-dropping: down until Pure Evil enters, and down again as it leaves or
+# the ball ends. The switch is read a second after each pulse (it bounces), and a coil that
+# didn't work fires again, three times.
+drop_targets:
+  disqualifier:
+    switch: s_disqualifier
+    reset_coil: c_disqualifier_up
+    knockdown_coil: c_disqualifier_down
+    reset_events: pure_evil_enters
+    knockdown_events: pure_evil_exits, ball_will_end
+    ignore_switch_ms: 1000
+    max_reset_attempts: 3
+    max_knockdown_attempts: 3
