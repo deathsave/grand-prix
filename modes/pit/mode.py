@@ -22,9 +22,6 @@ LEVEL_COLORS = {              # its insert, at 0, 1 and 2
 LOW_FLASH = 0.25              # seconds on, and off
 ARROW_FLASH = 0.125
 
-PLUNGED_AFTER = 0.08          # the shooter lane switch bounces open for a moment (34 ms seen) as a
-                              # ball rolls in: it's a plunge once it has stayed open this long
-ROLLED_BACK_WITHIN = 3        # a ball back this soon, having hit nothing, was a soft plunge
 FUEL_REMINDER_EVERY = 45
 
 PURE_EVIL_WITHIN = 10         # laps: up to lap 10 x the ball, or 10 more once past that
@@ -84,9 +81,7 @@ class Pit(Mode):
     }
 
     def mode_start(self):
-        self.in_lane = False
         self.ball_ending = False
-        self.plunged_at = None
         self.player.name = DRIVERS[self.player.number - 1]
         self.player.is_playfield_active = 0
 
@@ -215,30 +210,6 @@ class Pit(Mode):
         if self.player.score < 10:
             self.play_sound("fuel")
 
-    # --- the shooter lane: what a plunge is, for every mode
-
-    @on.switch("s_shooter_lane")
-    def ball_in_lane(self):
-        if self.in_lane:
-            return            # the switch bouncing as the ball settles
-        self.in_lane = True
-
-        if self.rolled_back():
-            self.post("shooter_lane_rolled_back")
-
-    @on.switch("s_shooter_lane", state="inactive", hold=PLUNGED_AFTER)
-    def ball_left_lane(self):
-        if not self.in_lane:
-            return            # the lane was empty all along
-        self.in_lane = False
-        self.plunged_at = self.machine.now()
-        self.post("shooter_lane_plunged")
-
-    def rolled_back(self):
-        if self.plunged_at is None or self.player.is_playfield_active:
-            return False
-        return self.machine.now() - self.plunged_at < ROLLED_BACK_WITHIN
-
     @on.event("sw_playfield_active")
     def ball_hit_something(self):
         self.player.is_playfield_active = 1
@@ -249,7 +220,7 @@ class Pit(Mode):
     def bell(self):
         self.play_sound("bell")
 
-    @on.event("shooter_lane_plunged")
+    @on.event("ball_plunged")
     def rev(self):
         if self.player.score > 0:
             self.play_sound("rev")

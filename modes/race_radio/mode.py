@@ -27,7 +27,7 @@ class RaceRadio(Mode):
         self.play_sound(f"name{self.player.number}")
         self.play_sound("player_up")
 
-    @on.event("shooter_lane_plunged")
+    @on.event("ball_plunged")
     def open_channel(self):
         self.play_sound("comm_noise_on")
         self.play_sound("comm_noise_loop", loops=-1, delay=HISS_AFTER)

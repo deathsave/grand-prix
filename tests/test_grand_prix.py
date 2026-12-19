@@ -138,17 +138,17 @@ def describe_the_pit():
             game.advance(0.034)
             game.switch("s_shooter_lane", state="active")
             game.advance(1)
-            expect(game).not_to_have_posted("shooter_lane_plunged")
+            expect(game).not_to_have_posted("ball_plunged")
             expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
 
             plunge(game)
-            expect(game).to_have_posted("shooter_lane_plunged", times=1)
+            expect(game).to_have_posted("ball_plunged", times=1)
             expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
 
         def it_isnt_plunged_before_the_ball_gets_there(game):
             game.start_game()
             game.advance(0.2)
-            expect(game).not_to_have_posted("shooter_lane_plunged")
+            expect(game).not_to_have_posted("ball_plunged")
 
 
 def describe_the_loop_gate():
@@ -182,7 +182,7 @@ def describe_the_loop_gate():
 
         game.switch("s_shooter_lane", state="active")
         game.advance(0.5)
-        expect(game).to_have_posted("shooter_lane_rolled_back", times=1)
+        expect(game).to_have_posted("ball_rolled_back", times=1)
         expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
 
         game.advance(1)              # it stays shut this long
