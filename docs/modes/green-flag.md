@@ -30,7 +30,9 @@ Each shows on the apron for a second (the `turn` scene, `TURN_FOR`): "Turn 1", "
 "Lap 3 complete!" (a good lap shows its own scene instead), so a player knows the lane counted.
 
 A spinner pass spins it many times: only a spin after the Grooveline lane, or after a second
-without one (`NEW_PASS`), crosses the line.
+without one (`NEW_PASS`), crosses the line. A pass that starts under half a second after the
+Grooveline lane (`AROUND_FOR`) doesn't count for laps, however long it spins: the lap waits for the
+next pass. Its spins still count for Luxury.
 
 A lap scores 25,000 (× the multiplier, and × 2 on [softs](pit.md#hards-or-softs)), and steps
 Grooveline and Luxury. Every pass through the Grooveline lane steps Grooveline too, so a lap steps
