@@ -5,7 +5,7 @@
 # Then 'l' to launch, 'f' to fuel up
 
 keyboard:
-  debug: true
+  is_debugging: true
   #########################
   ## Testing / Debugging ##
   #########################
@@ -52,16 +52,16 @@ keyboard:
   ####################
   1:
     switch: s_trough1
-    toggle: true
+    is_toggle: true
   2:
     switch: s_trough2
-    toggle: true
+    is_toggle: true
   3:
     switch: s_trough3
-    toggle: true
+    is_toggle: true
   4:
     switch: s_trough_jam
-    toggle: true
+    is_toggle: true
 
   #############
   ## Control ##

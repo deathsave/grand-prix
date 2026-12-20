@@ -1,9 +1,9 @@
 # vuk me's dashboard. vuk me rewrites this file when you resize a pane or drag
-# a switch or light into place, unless arrangement_lock is true. Hand edits are
+# a switch or light into place, unless is_arrangement_locked is true. Hand edits are
 # fine, too.
 
 dashboard:
-  arrangement_lock: false  # true: vuk me can't change the layout
+  is_arrangement_locked: false  # true: vuk me can't change the layout
   # Pane sizes, as a % of the window. The playfield is as wide as its 1:2 shape
   # needs (at most 33%); the backbox and displays take the rest.
   panes:

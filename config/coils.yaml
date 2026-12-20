@@ -75,7 +75,7 @@ coils:
     default_pulse_ms: 18
   c_loop_gate:
     number: 1-0-6
-    allow_enable: true
+    can_enable: true
   c_hole_grand:
     number: 1-0-7
     default_pulse_ms: 15
@@ -93,7 +93,7 @@ flippers:
     - service_mode_entered
     - green_flag_bad_luck
     # OPP doesn't support this apparently
-    use_eos: false
+    will_use_eos: false
     label: Left Flipper
   right_flipper:
     main_coil: c_flipper2
@@ -105,7 +105,7 @@ flippers:
     - ball_will_end
     - service_mode_entered
     - green_flag_bad_luck
-    use_eos: false
+    will_use_eos: false
     label: Right Flipper
 
 # The boards fire these on their own. The game can too.

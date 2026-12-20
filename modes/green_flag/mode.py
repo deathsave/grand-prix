@@ -42,7 +42,7 @@ OVER_EVERYTHING = 2000        # the countdown's scenes, over a multiball's
 
 def racing(points):
     """Points times the multiplier, instead of the pit's."""
-    return Score(lambda mode: points * mode.player.multiplier, does_block=True)
+    return Score(lambda mode: points * mode.player.multiplier, will_block=True)
 
 
 class GreenFlag(Mode):
@@ -76,7 +76,7 @@ class GreenFlag(Mode):
         "sw_tag_pops": Score(
             lambda mode: (500 if mode.is_running("luxury") else 50)
             * mode.player.multiplier,
-            does_block=True,
+            will_block=True,
         ),
         "s_grooveline": racing(500),
         "s_hole_backfire": racing(2500),

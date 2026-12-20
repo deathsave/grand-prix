@@ -4,17 +4,17 @@ hardware:
   platform: cobrapin
 
 cobrapin:
-  debug: true                   # every message to and from the boards (for now: hunting the lights)
+  is_debugging: true                   # every message to and from the boards (for now: hunting the lights)
   chains:                       # a number's first part: 0-1-24
     0:                          # four OPP Cypress boards, firmware 0.3.0.1
       port: auto                # found by their USB ID
-      opp: true                 # legacy
+      is_opp: true                 # legacy
     1: auto                     # the CobraPin satellite, firmware 3.0.0.0
 
 machine_vars:
   is_left_lanes_working:        # bridged: they fire together, with no ball, after coils fire
     initial_value: 0
-    persist: false
+    is_persistent: false
 
 # Everything, for now, while the player-up lights and the flippers are hunted: about 1 KB a second
 # in a game. 50 MB files, 20 of them, so a game you want to read is still there days later.

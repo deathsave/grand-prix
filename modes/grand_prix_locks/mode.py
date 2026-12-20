@@ -17,8 +17,8 @@ class GrandPrixLocks(Mode):
 
     player_vars = {"is_grand_locked": 0, "is_prix_locked": 0}
 
-    pot_hole = BallHold("bd_hole_grand", balls=1, name="grand_hole", does_start_with_mode=False)
-    oil_slick = BallHold("bd_hole_prix", balls=1, name="prix_hole", does_start_with_mode=False)
+    pot_hole = BallHold("bd_hole_grand", balls=1, name="grand_hole", will_start_with_mode=False)
+    oil_slick = BallHold("bd_hole_prix", balls=1, name="prix_hole", will_start_with_mode=False)
 
     def mode_start(self):
         self.locks = {"grand": self.pot_hole, "prix": self.oil_slick}      # by chain

@@ -30,7 +30,7 @@ class Backfire(Mode):
     scoring = {
         "sw_tag_pops": Score(
             lambda mode: 1000 * mode.player.backfire_pops * mode.player.multiplier,
-            does_block=True,
+            will_block=True,
         ),
     }
 

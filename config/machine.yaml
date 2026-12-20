@@ -16,4 +16,4 @@ machine_vars:
   # ball after coils, so it's 0 there (environments/production.yaml).
   is_left_lanes_working:
     initial_value: 1
-    persist: false
+    is_persistent: false

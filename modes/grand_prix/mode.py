@@ -41,7 +41,7 @@ class GrandPrix(MultiballMode):
     music = Music("favourite_game", after=2)
 
     # started by hand, once the locked balls have joined in
-    multiball = Multiball(balls=3, shoot_again=20, does_start_with_mode=False)
+    multiball = Multiball(balls=3, shoot_again=20, will_start_with_mode=False)
     holes = BallHold(tuple(AREAS))
 
     def cue(self, cue):         # both locks, then the Backfire hole

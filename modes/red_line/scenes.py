@@ -9,7 +9,7 @@ from ..shared.theme import RED
 @scene
 def red_line():
     shift = Text("{red_line.shift}", y=0.7, size=0.25, color=RED)    # "SHIFT!" at the red line
-    return Scene(mode_slide("red-line", "Red Line"), shift.blinks(every=0.25, does_fade=True))
+    return Scene(mode_slide("red-line", "Red Line"), shift.blinks(every=0.25, will_fade=True))
 
 
 @scene

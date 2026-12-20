@@ -25,4 +25,4 @@ def grand_prix_super_jackpot():
 def leader_bonus():
     words = Text("Leader Bonus!", y=0.62, size=0.19, color=WHITE)
     worth = Text("{grand_prix.leader_bonus:,}", y=0.35, size=0.23, color=WHITE)
-    return Scene(words.blinks(every=0.25, does_fade=True), worth, background=PINK)
+    return Scene(words.blinks(every=0.25, will_fade=True), worth, background=PINK)

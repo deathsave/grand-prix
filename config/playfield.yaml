@@ -7,7 +7,7 @@ ball_devices:
   bd_trough:                    # 3 balls
     ball_switches: s_trough1, s_trough2, s_trough3
     tags: trough, home, drain
-    auto_fire_on_unexpected_ball: false
+    will_auto_fire_on_unexpected_ball: false
     eject_coil: c_trough
     eject_coil_jam_pulse: 15ms
     eject_coil_retry_pulse: 30ms  # from the 5th kick (25 ms first): a ball that didn't make it out
@@ -21,7 +21,7 @@ ball_devices:
     eject_timeouts: 3s            # a ball back this soon, having hit nothing, rolled back
     eject_coil: c_auto_kicker
     eject_coil_retry_pulse: 25ms  # from the 5th kick (20 ms first): a launch that rolled back
-    mechanical_eject: true
+    is_mechanical_eject: true
   # The kick-out holes confirm an eject after 2s (the default is 10s). A ball that gets back in
   # before an eject is confirmed counts as a failed eject (it is ejected again and not held),
   # which broke getting back into a Grand Prix hole.

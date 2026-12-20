@@ -15,7 +15,7 @@ def lap_record():
     return Scene(
         Image("green-flag-background"),
         shade.placed(),
-        words.blinks(every=0.25, does_fade=True),
+        words.blinks(every=0.25, will_fade=True),
         time,
         was,
     )

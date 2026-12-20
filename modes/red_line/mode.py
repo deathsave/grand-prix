@@ -53,7 +53,7 @@ def at_the_red_line(points):
     """Only this many points at the red line. Below it, whatever the race pays."""
     return Score(
         lambda mode: points if mode.at_red_line else 0,
-        does_block=lambda mode: mode.at_red_line,
+        will_block=lambda mode: mode.at_red_line,
     )
 
 

@@ -3,7 +3,9 @@
 A 1976 Williams Grand Prix, rebuilt with [vukery](https://vukery.com). Its docs say how
 everything here works; start with
 [Conventions](https://vukery.com/getting-started/conventions/) and
-[Modes](https://vukery.com/modes/).
+[Modes](https://vukery.com/modes/). Moving a game from MPF: the names vukery
+changed (yes or no as a question, `is_auto_launch`) are in
+[Coming from MPF](https://vukery.com/getting-started/coming-from-mpf/).
 
 ```console
 vuk you                 # the specs: run them before and after every change
@@ -35,7 +37,7 @@ vuk over --logs         # the machine's last game, played again here, with both 
   not in base.
 - **YAML, in `config/`, is for the hardware,** displays, sounds' settings and
   operator settings, each section in its own file. A switch, coil or light that
-  isn't in the machine yet is `wired: false`: never make up a number.
+  isn't in the machine yet is `is_wired: false`: never make up a number.
 - **Assets** are used by file name: `assets/sounds/voice/jackpot.ogg` is
   `self.play_sound("jackpot")`.
 
@@ -44,8 +46,10 @@ vuk over --logs         # the machine's last game, played again here, with both 
 - A handler takes only the arguments it uses, and one decorator takes several
   names: `@on.switch("s_left_hole", "s_right_hole")`.
 - No type hints in game code.
+- A yes or no reads like a question: `is_`, `will_`, `can_` or `has_`, never
+  `does_` (`def is_lit(self)`, `will_block=True`).
 - A mode's lights (`self.light`), shows, scenes and delays end with it. Don't
-  clean them up by hand. `does_outlast_mode=True` keeps a mode's last scene or
+  clean them up by hand. `will_outlast_mode=True` keeps a mode's last scene or
   show up until it's over.
 - What a scene says is published (`self.publish`), not kept in player variables.
 - A number is written once, and comments don't repeat it. The second copy of some

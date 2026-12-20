@@ -13,10 +13,10 @@ def danger():
 @scene
 def danger_danger():
     words = Text("Danger, Danger", size=0.21, color=ORANGE)
-    return Scene(words.blinks(every=0.25, does_fade=True))
+    return Scene(words.blinks(every=0.25, will_fade=True))
 
 
 @scene
 def tilted_out():
     words = Text("TILT", size=0.375, color=RED)
-    return Scene(words.blinks(every=0.5, does_fade=True))
+    return Scene(words.blinks(every=0.5, will_fade=True))
