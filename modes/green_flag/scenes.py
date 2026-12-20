@@ -14,7 +14,7 @@ def green_flag():
 @scene
 def get_ready():
     words = Text("Get Ready", size=0.25, color=WHITE)
-    return Scene(words.blinks(every=0.25, fade=True), background="000000")
+    return Scene(words.blinks(every=0.25, does_fade=True), background="000000")
 
 
 FLAGS_FADE = 1                # seconds: a flag fades into the next over the second between numbers
@@ -64,6 +64,6 @@ def good_lap():
     return Scene(
         Image("green-flag-background"),
         shade.placed(),
-        words.blinks(every=0.25, fade=True),
+        words.blinks(every=0.25, does_fade=True),
         time,
     )

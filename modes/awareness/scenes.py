@@ -13,4 +13,4 @@ def extra_ball():
 @scene
 def extra_ball_collected():
     words = Text("Extra Ball!", size=0.34, color=WHITE)
-    return Scene(words.blinks(every=0.25, fade=True), background=GOLD)
+    return Scene(words.blinks(every=0.25, does_fade=True), background=GOLD)

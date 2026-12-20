@@ -12,7 +12,7 @@ GAME_OVER = "l_backbox_game_over"
 class BackboxLights(Mode):
     priority = 50
     start_on = "reset_complete"
-    game_mode = False         # between games too
+    is_game = False         # between games too
 
     def mode_start(self):
         self.lit = set()

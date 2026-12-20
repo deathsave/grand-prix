@@ -29,10 +29,10 @@ class GrandPrixBonus(Bonus):
             label="Super Jackpots",
         ),
     )
-    skip_if_zero = True       # a ball that earned nothing goes straight to the next one
+    is_skipped_if_zero = True       # a ball that earned nothing goes straight to the next one
     display_seconds = 4
     hurry_up_seconds = 1      # with both flippers
-    end_bonus_event = "bonus_board_done"   # the board says when it's over: see total()
+    end_event = "bonus_board_done"   # the board says when it's over: see total()
     look = Bonus.Look(scene=results_board)
 
     # vukery's steps (super() does the paying), each with the board's look

@@ -19,7 +19,7 @@ class AttractDisplays(Mode):
     priority = 100
     start_on = "mode_attract_started"
     stop_on = "mode_attract_will_stop"
-    game_mode = False         # it runs between games
+    is_game = False         # it runs between games
 
     def mode_start(self):
         for at, (number, text) in MESSAGES.items():
@@ -27,10 +27,10 @@ class AttractDisplays(Mode):
         self.delay("blank", BLANK_AT, lambda: self.segment_display(SCORE_DISPLAYS.values(), None))
         self.delay("high scores", HIGH_SCORES_AT, self.show_high_scores)
 
-    def say(self, number, text, flashing=False):
-        self.segment_display(SCORE_DISPLAYS[number], text, flashing=flashing)
+    def say(self, number, text, is_flashing=False):
+        self.segment_display(SCORE_DISPLAYS[number], text, is_flashing=is_flashing)
 
     def show_high_scores(self):
         entries = self.machine.modes["high_score"].entries("score")
         for number, entry in enumerate(entries, start=1):
-            self.say(number, str(entry.value), flashing=number == 1)
+            self.say(number, str(entry.value), is_flashing=number == 1)

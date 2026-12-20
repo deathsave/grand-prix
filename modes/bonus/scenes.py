@@ -26,7 +26,7 @@ def results_board():
         Text("End of Ball Bonus", y=0.86, size=0.146, color=CYAN),
         *rows,
         Text("{bonus.total_label}", x=LEFT, y=0.11, size=0.117, color=CYAN, anchor="left"),
-        total.blinks(every=0.5, fade=True),
+        total.blinks(every=0.5, does_fade=True),
     )
 
 

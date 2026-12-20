@@ -29,7 +29,7 @@ class Grooveline(MultiballMode):
     color = CYAN
     music = Music("groove_thing")
 
-    multiball = Multiball(ball_count=2, shoot_again=10)
+    multiball = Multiball(balls=2, shoot_again=10)
 
     def cue(self, cue):
         cue.mode("green_flag")

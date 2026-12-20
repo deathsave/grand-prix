@@ -6,5 +6,5 @@ from .scenes import rev_match
 
 
 class GrandPrixMatch(Match):
-    match_seconds = 8.0       # `rev_match` settles at 5, then calls the names
+    seconds = 8.0       # `rev_match` settles at 5, then calls the names
     look = Match.Look(scene=rev_match)

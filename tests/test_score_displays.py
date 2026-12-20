@@ -19,8 +19,8 @@ def _sent(game):
     return game.serial_port("score_displays").written
 
 
-def _show(game, name, text, flashing=False):
-    game.segment_displays(name).add_text(text, priority=1000, key="spec", flashing=flashing)
+def _show(game, name, text, is_flashing=False):
+    game.segment_displays(name).add_text(text, priority=1000, key="spec", is_flashing=is_flashing)
     game.advance(0.01)
 
 
@@ -33,7 +33,7 @@ def describe_the_board():
         expect(_sent(game)[-1]).to_equal(b"1:2:   1234\n")
 
     def it_blinks(game):
-        _show(game, "display3", "50", flashing=True)
+        _show(game, "display3", "50", is_flashing=True)
         expect(_sent(game)[-1]).to_equal(b"2:3:     50\n")
 
     def it_keeps_the_blanks_in_the_middle(game):
@@ -42,7 +42,7 @@ def describe_the_board():
 
     def it_goes_blank_with_nothing_to_show(game):
         _show(game, "display3", "50")
-        game.segment_displays("display3").remove_text_by_key("spec")
+        game.segment_displays("display3").remove_text("spec")
         game.advance(0.01)
         expect(_sent(game)[-1]).to_equal(b"3:3\n")
 
@@ -174,7 +174,7 @@ def describe_the_end_of_a_game():
         game.random(*match)
         for player, score in zip(game.machine.game.players, scores, strict=True):
             player.score = score
-        game.machine.game.end_game()
+        game.machine.game.end()
 
     def it_spins_with_the_match(game):
         _end(game, [120, 80], match=(False, 40))
@@ -209,6 +209,6 @@ def describe_a_ball_that_drains():
     def it_leaves_the_score_up(game):
         in_the_pit(game)
         game.player.score = 1230
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         game.advance(15)
         expect(int(shown(game)[0]) >= 1230).to_be_true()

@@ -12,7 +12,7 @@ from .shows import replay_chimes
 
 class GrandPrixReplay(Replay):
     priority = 5000               # over the multiballs' scenes
-    replay_score = 500_000        # where it starts
+    starting_score = 500_000        # where it starts
     adjust = Replay.Growth(by=1.5, halved_after=50)
     never_below = 150_000
     rounded_to = 10_000

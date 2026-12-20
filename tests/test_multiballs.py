@@ -424,7 +424,7 @@ def describe_red_line():
         game.machine.multiballs["red_line"].stop()
         game.drain(2)
         game.player.extra_balls = 0       # a replay's
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game.scene()).to_equal("results_board")
         game.advance(20)
         expect(game.player.ball).to_equal(2)

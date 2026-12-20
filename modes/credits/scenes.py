@@ -13,7 +13,7 @@ def credits_added():
         Text("Credits", y=0.82, size=0.15, color=CYAN),
         Text("{credits.value}", y=0.52, size=0.3, color=YELLOW, font=READABLE),
         Text("{credits.pricing}", y=0.27, size=0.065, color=WHITE, font=READABLE),
-        start.blinks(every=0.25, fade=True),
+        start.blinks(every=0.25, does_fade=True),
     )
 
 
@@ -22,7 +22,7 @@ def credits_needed():
     insert = Text("Insert Coins", y=0.6, size=0.2, color=YELLOW)
 
     return _over_the_car(
-        insert.blinks(every=0.25, fade=True),
+        insert.blinks(every=0.25, does_fade=True),
         Text("{credits.pricing}", y=0.35, size=0.075, color=WHITE, font=READABLE),
     )
 

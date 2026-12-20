@@ -15,7 +15,7 @@ def tire_question():
         color="{tire_change.other_color}",
     )
 
-    return _over_the_tires(hold, tires.blinks(every=0.25, fade=True))
+    return _over_the_tires(hold, tires.blinks(every=0.25, does_fade=True))
 
 
 @scene

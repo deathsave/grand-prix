@@ -62,7 +62,7 @@ def describe_the_pit():
         names = []
         for _ in range(4):
             names.append(game.player.name)
-            game.drain(saves=False)
+            game.drain(is_saved=False)
         expect(names).to_equal(["Juan", "Deuce", "Trey", "Ford"])
 
     def it_shows_the_driver_and_the_ball(game):
@@ -148,7 +148,7 @@ def describe_the_pit():
         def it_keeps_them_for_the_next_ball(game):
             plunged(game)
             game.switch("s_pit_fuel")
-            game.drain(saves=False)
+            game.drain(is_saved=False)
             expect(game.player.ball).to_equal(2)
             expect(game.player.level_fuel).to_equal(2)
 
@@ -198,7 +198,7 @@ def describe_the_loop_gate():
 
     def it_shuts_when_the_ball_ends(game):
         plunged(game)
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
 
     def it_opens_again_for_a_plunge_that_rolled_back(game):   # MPF: test_soft_plunge_rolls_back
@@ -238,7 +238,7 @@ def describe_the_engine():
         plunged(game)
         expect(game).to_be_playing("engine_pace")
         expect(game).not_to_be_playing("engine_idle")
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game).not_to_be_playing("engine_pace")
 
 
@@ -253,7 +253,7 @@ def describe_the_race_radio():
         plunged(game)
         game.advance(2)
         expect(game).to_be_playing("comm_noise_loop")
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game).not_to_be_playing("comm_noise_loop")
 
     def it_never_hisses_after_a_ball_lost_straight_away(game):

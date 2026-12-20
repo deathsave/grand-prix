@@ -12,7 +12,7 @@ def driver_initials():
     return Scene(
         Text("Driver {high_score.player}", y=0.82, size=0.15, color=PINK),
         Text("<             >", y=0.5, size=0.19, color=CYAN),
-        letter.blinks(every=0.3, fade=True),
+        letter.blinks(every=0.3, does_fade=True),
         Text("{high_score.initials}", y=0.34, size=0.1, color=CYAN),
         Text("{high_score.award}", y=0.16, size=0.15, color=PINK),
     )
@@ -24,6 +24,6 @@ def driver_award():
 
     return Scene(
         Text("{high_score.name}", y=0.8, size=0.19, color=CYAN),
-        value.blinks(every=0.1, fade=True),
+        value.blinks(every=0.1, does_fade=True),
         Text("{high_score.award}", y=0.22, size=0.15, color=PINK),
     )

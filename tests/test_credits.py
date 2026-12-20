@@ -55,7 +55,7 @@ def describe_credits():
         game.switch("s_credit", times=2)
         game.start_game()
         game.random(True, 0)               # a match, on 00
-        game.game.end_game()
+        game.game.end()
         game.advance(60)
         expect(game.game).to_be_none()
         expect(_credits(game)).to_equal("CREDITS 1")

@@ -98,7 +98,7 @@ def describe_under_red():
 
     def it_doesnt_carry_over(game):
         _red_flag(game)
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game.player.ball).to_equal(2)
         expect(game.mode("under_red")).to_be_stopped()
         expect(game.mode("green_flag")).to_be_stopped()
@@ -255,7 +255,7 @@ def describe_pure_evil():
         _evil_lap(game)
         game.advance(3)
 
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         game.advance(3)
 
         expect(game.coils("c_disqualifier_down")).to_have_pulsed(times=3)

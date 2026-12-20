@@ -34,7 +34,7 @@ class PitStop(Mode):
         self.worth = self.count_from("worth", WORTH, to=LEAST, seconds=LASTS)
 
         self.show_scene(pit_stop, seconds=SHOWN_FOR)
-        self.show_scene(pit_stop_clock, overlay=True)
+        self.show_scene(pit_stop_clock, is_overlay=True)
         self.play_sound("pit_stop", max_queue_time=1)
 
         self.delay("late", LASTS - LATE_WITH, lambda: self.play_sound("late"))

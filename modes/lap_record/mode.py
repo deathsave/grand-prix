@@ -18,7 +18,7 @@ SHOWN_FOR = 3                 # seconds
 class LapRecord(Mode):
     priority = 2500           # over the race and its good lap, under the tips
     start_on = "game_started"
-    stop_on_ball_end = False
+    does_stop_on_ball_end = False
     scenes = (lap_record,)
 
     player_vars = {

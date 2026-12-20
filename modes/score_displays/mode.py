@@ -33,7 +33,7 @@ class Roll:
 class ScoreDisplays(Mode):
     priority = 50
     start_on = "reset_complete"
-    game_mode = False         # between games too
+    is_game = False         # between games too
 
     def __init__(self, machine):
         super().__init__(machine)
@@ -46,14 +46,14 @@ class ScoreDisplays(Mode):
             number = self.machine.segment_displays[display].config.number
             self.port.write(f"3:{number}\n".encode())
 
-    def show(self, number, text, key, flashing=False):
+    def show(self, number, text, key, is_flashing=False):
         priority = self.priority + OVER_THE_SCORE[key]
         display = self.machine.segment_displays[SCORE_DISPLAYS[number]]
-        display.add_text(text, priority, key, flashing)
+        display.add_text(text, priority, key, is_flashing)
 
     def remove(self, key):
         for display in SCORE_DISPLAYS.values():
-            self.machine.segment_displays[display].remove_text_by_key(key)
+            self.machine.segment_displays[display].remove_text(key)
 
     # --- the board
 
@@ -111,7 +111,7 @@ class ScoreDisplays(Mode):
         roll.step += 1
         if roll.step == ROLL_STEPS:
             del self.rolls[number]
-            self.machine.segment_displays[SCORE_DISPLAYS[number]].remove_text_by_key("roll")
+            self.machine.segment_displays[SCORE_DISPLAYS[number]].remove_text("roll")
             return
 
         done = 1 - (1 - roll.step / ROLL_STEPS) ** 2
@@ -137,4 +137,4 @@ class ScoreDisplays(Mode):
         best = max(player.score for player in players)
         for player in players:
             if player.score == best:
-                self.show(player.number, str(best), "winner", flashing=True)
+                self.show(player.number, str(best), "winner", is_flashing=True)

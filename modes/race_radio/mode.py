@@ -13,7 +13,7 @@ HISS_AFTER = 1.5              # once the channel's opening noise is over
 class RaceRadio(Mode):
     priority = 50
     start_on = "reset_complete"
-    game_mode = False         # runs outside games too
+    is_game = False         # runs outside games too
 
     @on.event("player_will_add")
     def chime(self):

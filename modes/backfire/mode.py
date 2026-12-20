@@ -24,13 +24,13 @@ class Backfire(Mode):
 
     player_vars = {"backfire_pops": 0}
 
-    hole = BallHold("bd_hole_backfire", balls_to_hold=1)       # through the introduction
+    hole = BallHold("bd_hole_backfire", balls=1)       # through the introduction
     music = Music("everybody", after=1)
 
     scoring = {
         "sw_tag_pops": Score(
             lambda mode: 1000 * mode.player.backfire_pops * mode.player.multiplier,
-            block=True,
+            does_block=True,
         ),
     }
 

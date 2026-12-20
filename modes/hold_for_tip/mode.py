@@ -18,7 +18,7 @@ class HoldForTip(Mode):
 
     def mode_start(self):
         self.shown = None
-        self.show_scene(tip_hint, overlay=True)
+        self.show_scene(tip_hint, is_overlay=True)
 
     @on.event("sw_right_flipper")
     def held(self):
@@ -33,7 +33,7 @@ class HoldForTip(Mode):
             return
         self.remove_scene(self.shown, exits="right")
         self.shown = None
-        self.show_scene(tip_hint, overlay=True)
+        self.show_scene(tip_hint, is_overlay=True)
 
     @on.event("mode_tire_change_started")
     def asked(self):
@@ -42,7 +42,7 @@ class HoldForTip(Mode):
     @on.event("mode_tire_change_stopped")
     def answered(self):
         if self.shown is None:
-            self.show_scene(tip_hint, overlay=True)
+            self.show_scene(tip_hint, is_overlay=True)
 
     def show_tip(self):
         tip = self.current_tip()

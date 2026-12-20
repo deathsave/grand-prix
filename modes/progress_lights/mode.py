@@ -47,7 +47,7 @@ class ProgressLights(Mode):
         "player_is_outlane_save_lit",
     )
     def update(self):
-        self.light(sorted(self.lights_on()), exactly=True)     # the rest it lit go out
+        self.light(sorted(self.lights_on()), is_exact=True)     # the rest it lit go out
 
     def lights_on(self):
         lights = {MULTIPLIERS[self.player.multiplier]}

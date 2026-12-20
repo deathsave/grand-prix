@@ -35,10 +35,10 @@ class Luxury(MultiballMode):
     color = PURPLE
     music = Music("million_dollars", after=1)
 
-    multiball = Multiball(ball_count=2, shoot_again=10)
+    multiball = Multiball(balls=2, shoot_again=10)
 
     # the shots only pay their jackpots
-    scoring = dict.fromkeys(SHOTS, Score(0, block=True))
+    scoring = dict.fromkeys(SHOTS, Score(0, does_block=True))
 
     # it rains coins, unless Backfire Pops makes its own sound (quiet: not the race's either)
     sounds = {"sw_tag_pops": lambda mode: None if mode.is_running("backfire") else "coins"}

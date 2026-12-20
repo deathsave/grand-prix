@@ -18,7 +18,7 @@ def pit_stop():
     return Scene(
         Image("pit-background"),
         shade.placed(),
-        title.blinks(every=0.25, fade=True),
+        title.blinks(every=0.25, does_fade=True),
         worth,
         hint,
     )

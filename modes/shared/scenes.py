@@ -61,7 +61,7 @@ def drivers_seat(background, mirror):
 def mode_slide(image, name):
     """A special mode: its picture, with its name pulsing in the corner."""
     title = Text(name, x=0.7, y=0.09, size=0.108, color=WHITE)
-    return Scene(Image(image), Image("overlay-right"), title.blinks(every=0.25, fade=True))
+    return Scene(Image(image), Image("overlay-right"), title.blinks(every=0.25, does_fade=True))
 
 
 # --- the jackpots, over a multiball's scene, on its color
@@ -69,7 +69,7 @@ def mode_slide(image, name):
 
 def jackpot_on(color, picture=None):
     """On the color, or with a picture (the mode's `-shot`) showing through it."""
-    words = Text("Jackpot!", size=0.27, color=WHITE).blinks(every=0.25, fade=True)
+    words = Text("Jackpot!", size=0.27, color=WHITE).blinks(every=0.25, does_fade=True)
     if picture is None:
         return Scene(words, background=color)
 
@@ -79,4 +79,4 @@ def jackpot_on(color, picture=None):
 
 def super_jackpot_on(color):
     words = Text("SUPER JACKPOT!", size=0.2, color=WHITE)
-    return Scene(words.blinks(every=0.25, fade=True), background=color)
+    return Scene(words.blinks(every=0.25, does_fade=True), background=color)

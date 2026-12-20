@@ -107,7 +107,7 @@ def describe_the_answer():
 
     def it_keeps_them_to_the_next_ball(game):
         _on_softs(game)
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         game.settle()
         expect(game.player.tires).to_equal("Softs")
 

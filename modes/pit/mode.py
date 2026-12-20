@@ -51,7 +51,7 @@ class Pit(Mode):
         active_time=10,
         hurry_up_time=5,              # part of active_time
         grace_period=2,
-        only_last_ball=True,          # not while 2 or more balls are in play
+        is_last_ball_only=True,          # not while 2 or more balls are in play
         timer_start_events="sw_playfield_active",
         light="tag_shoot_again",      # flashes while it's on, faster for its last 5 seconds
     )

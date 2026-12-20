@@ -27,20 +27,20 @@ def describe_green_flag():
 
     def it_starts_on_ball_2_for_a_player_who_hasnt_raced(game):
         in_the_pit(game)
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game.player.ball).to_equal(2)
         expect(game.mode("green_flag")).to_be_running()
 
     def it_carries_over_to_the_next_ball(game):
         racing(game)
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game.player.ball).to_equal(2)
         expect(game.mode("green_flag")).to_be_running()
 
     def context_on_a_new_ball():   # a ball that starts under green, on the grid
         def it_waits_for_a_flipper_to_count_down(game):
             racing(game)
-            game.drain(saves=False)
+            game.drain(is_saved=False)
             game.advance(10)
             expect(game).to_have_posted("off_the_line_countdown3", times=1)   # ball 1's
 
@@ -51,7 +51,7 @@ def describe_green_flag():
 
         def it_doesnt_take_a_flip_before_the_ball_has_been_in_the_lane_a_second(game):
             racing(game)
-            game.drain(saves=False)
+            game.drain(is_saved=False)
             game.switch("s_flipper1")                # from the bonus, or the last ball
             game.advance(5)
 
@@ -59,7 +59,7 @@ def describe_green_flag():
 
         def it_counts_down_on_a_plunge_without_a_flip(game):
             racing(game)
-            game.drain(saves=False)
+            game.drain(is_saved=False)
             game.advance(2)
 
             plunge(game)
@@ -69,7 +69,7 @@ def describe_green_flag():
 
         def it_counts_down_once(game):
             racing(game)
-            game.drain(saves=False)
+            game.drain(is_saved=False)
             game.switch("s_flipper1")
             game.switch("s_flipper2")
             plunge(game)
@@ -87,7 +87,7 @@ def describe_green_flag():
     def it_doesnt_carry_over_from_the_pit(game):
         racing(game)
         game.post("pit_required_fuel")
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game.mode("green_flag")).to_be_stopped()
 
     @pytest.mark.parametrize(
@@ -331,7 +331,7 @@ def describe_green_flag():
             game.post("pit_required_fuel")
             game.advance(1)
             expect(game.player.grooveline_chain).to_equal(2)      # the lane, and the lap
-            game.drain(saves=False)
+            game.drain(is_saved=False)
             expect(game.player.grooveline_chain).to_equal(2)
             expect(game.player.luxury_chain).to_equal(1)
 
@@ -469,7 +469,7 @@ def describe_the_racing_gods():
         for light in ("l_loop01", "l_pit_fuel"):
             expect(game.lights(light)).to_have_color(RED)
 
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game.machine.flippers["left_flipper"].enabled).to_be_true()
         expect(game.machine.lights["l_loop01"].current_color()).not_to_equal((255, 0, 59))
 
@@ -508,7 +508,7 @@ def describe_off_the_line():
     def _to_the_window(game):
         """Ball 2, in the shooter lane under green, as the window opens."""
         racing(game)
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         game.advance(1.5)                           # in the lane a moment
         game.switch("s_flipper1")                   # off the grid
         opened = game.times_posted("off_the_line_open")
@@ -567,7 +567,7 @@ def describe_off_the_line():
 
     def it_says_nothing_about_an_early_one(game):
         racing(game)
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         game.settle()
         plunge(game)
         game.advance(6)
@@ -660,7 +660,7 @@ def describe_the_outlane_save():
     def it_keeps_for_another_day_on_a_center_drain(game):
         racing(game)
         game.player.is_outlane_save_lit = 1
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect(game.player.ball).to_equal(2)
         expect(game.player.is_outlane_save_lit).to_equal(1)
 

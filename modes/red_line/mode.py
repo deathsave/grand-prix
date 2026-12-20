@@ -53,7 +53,7 @@ def at_the_red_line(points):
     """Only this many points at the red line. Below it, whatever the race pays."""
     return Score(
         lambda mode: points if mode.at_red_line else 0,
-        block=lambda mode: mode.at_red_line,
+        does_block=lambda mode: mode.at_red_line,
     )
 
 
@@ -66,7 +66,7 @@ class RedLine(MultiballMode):
     flash_every = 0.1
 
     player_vars = {"shift_count": 0}              # this game, for the Shift Champ
-    multiball = Multiball(ball_count=3, shoot_again=60)
+    multiball = Multiball(balls=3, shoot_again=60)
     music = Music()                              # none: the race's is quiet too
     sounds = {                                   # nor are the track's: it makes its own
         "race_switches": None,

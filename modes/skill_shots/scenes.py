@@ -9,4 +9,4 @@ from ..shared.theme import GOLD, WHITE
 def off_the_line():
     words = Text("Off the line!", y=0.6, size=0.25, color=WHITE)
     worth = Text("SKILL SHOT  25,000", y=0.32, size=0.12, color=WHITE)
-    return Scene(words.blinks(every=0.25, fade=True), worth, background=GOLD)
+    return Scene(words.blinks(every=0.25, does_fade=True), worth, background=GOLD)

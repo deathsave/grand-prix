@@ -45,8 +45,8 @@ vuk over --logs         # the machine's last game, played again here, with both 
   names: `@on.switch("s_left_hole", "s_right_hole")`.
 - No type hints in game code.
 - A mode's lights (`self.light`), shows, scenes and delays end with it. Don't
-  clean them up by hand. `outlasts_mode=True` keeps a mode's last scene or show up
-  until it's over.
+  clean them up by hand. `does_outlast_mode=True` keeps a mode's last scene or
+  show up until it's over.
 - What a scene says is published (`self.publish`), not kept in player variables.
 - A number is written once, and comments don't repeat it. The second copy of some
   steps moves to `modes/shared/`.

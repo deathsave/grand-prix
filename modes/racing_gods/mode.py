@@ -49,7 +49,7 @@ class RacingGods(Mode):
         active_time=15,
         hurry_up_time=5,
         grace_period=2,
-        with_mode=False,
+        does_start_with_mode=False,
     )
 
     @on.event("went_around")

@@ -58,7 +58,7 @@ def describe_pit_stop():
         plunged(game)
         game.advance(31)
         game.machine.ball_saves["ball_start"].disable()
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         game.advance(2)
 
         plunge(game)
@@ -70,7 +70,7 @@ def describe_pit_stop():
         plunge(game)
         game.advance(31)
         game.machine.ball_saves["ball_start"].disable()
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         game.advance(2)
 
         plunge(game)                              # player 2's first ball

@@ -120,7 +120,7 @@ def describe_the_apron():
     def it_makes_way_for_a_game_and_comes_back(game):
         game.start_game()
         expect(game.scene()).to_equal("pit")
-        game.machine.game.end_game()
+        game.machine.game.end()
         game.advance(15)
         expect(game.scene()).to_equal("death_save")
 

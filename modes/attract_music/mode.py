@@ -9,7 +9,7 @@ class AttractMusic(Mode):
     priority = 100
     start_on = "mode_attract_started"
     stop_on = "mode_attract_will_stop"
-    game_mode = False         # it runs between games
+    is_game = False         # it runs between games
 
     def mode_start(self):
         self.play()

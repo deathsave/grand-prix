@@ -21,7 +21,7 @@ class RevMatch(Mode):
     priority = 450            # over the match itself
     start_on = ("match_has_match", "match_no_match")
     stop_on = "mode_match_stopped"
-    game_mode = False         # it runs as the game ends
+    is_game = False         # it runs as the game ends
 
     def mode_start(self, winner_number=0, **numbers):
         self.number = winner_number
@@ -82,7 +82,7 @@ class RevMatch(Mode):
         for player in self.machine.game.players:
             matched = player.number in self.matched
             display = SCORE_DISPLAYS[player.number]
-            self.segment_display(display, str(player.score), flashing=matched)
+            self.segment_display(display, str(player.score), is_flashing=matched)
         self.play_show(match_chimes, loops=0)
         self.play_sound("you_matched")
         self.delay("names", NAMES_AFTER, self.call_names)

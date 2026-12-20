@@ -13,7 +13,7 @@ def _end_game(game, score=0, players=1, match=None):
         game.random(*match)
     for player in game.machine.game.players:
         player.score = score
-    game.machine.game.end_game()
+    game.machine.game.end()
 
 
 def _chimes(game):
@@ -30,7 +30,7 @@ def describe_the_bonus():
         for name, value in earned.items():
             setattr(game.player, name, value)
         before = game.player.score
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         return before
 
     def it_puts_up_a_line_for_each_thing_earned(game):
@@ -62,7 +62,7 @@ def describe_the_bonus():
         game.advance(0.1)
         expect(game.player.luxury_lit).to_equal(3)
 
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         game.advance(30)
         expect(game.player.ball).to_equal(2)
         expect(game.player.luxury_lit).to_equal(0)
@@ -119,7 +119,7 @@ def describe_the_bonus():
         game.settle()
         plunge(game)
         game.advance(8)
-        game.drain(saves=False)
+        game.drain(is_saved=False)
         expect([text for text in game.screen() if text]).to_equal(["End of Ball Bonus"])
 
 
@@ -180,7 +180,7 @@ def describe_high_scores():
     def it_takes_initials_for_the_lap_record_and_shows_its_time(game):
         game.start_game()
         game.player.best_lap = 8400
-        game.machine.game.end_game()
+        game.machine.game.end()
         game.advance(15)   # the bonus comes first
         expect(game.screen()).to_contain("Lap Record")
         game.switch("s_start", times=3)
@@ -193,14 +193,14 @@ def describe_high_scores():
         tables["best_lap"] = [("RIX", 7900)]
         game.start_game()
         game.player.best_lap = 8400
-        game.machine.game.end_game()
+        game.machine.game.end()
         game.advance(15)
         expect(game.screen()).not_to_contain("Lap Record")
 
     def it_crowns_the_first_laps_champ(game):
         game.start_game()
         game.player.lap_count = 1
-        game.machine.game.end_game()
+        game.machine.game.end()
         game.advance(15)   # the bonus for the lap comes first
         expect(game.screen()).to_contain("Laps Champ")
 
@@ -224,22 +224,22 @@ def describe_replay():
     def it_raises_the_next_one(game):
         in_the_pit(game)
         _score(game, 612340)
-        game.machine.game.end_game()
+        game.machine.game.end()
         game.advance(1)
-        expect(game.mode("replay").replay_at).to_equal(920000)
+        expect(game.mode("replay").current_score).to_equal(920000)
 
     def it_halves_after_50_games_without_one(game):
         game.machine.variables.set("replay_games_without", 49)
         _end_game(game)
         game.advance(1)
-        expect(game.mode("replay").replay_at).to_equal(250000)
+        expect(game.mode("replay").current_score).to_equal(250000)
 
     def it_never_goes_below_150000(game):
         game.machine.variables.set("replay_score", 200000)
         game.machine.variables.set("replay_games_without", 49)
         _end_game(game)
         game.advance(1)
-        expect(game.mode("replay").replay_at).to_equal(150000)
+        expect(game.mode("replay").current_score).to_equal(150000)
 
 
 def describe_tilt():
@@ -274,7 +274,7 @@ def describe_the_backbox():
 
     def it_says_game_over_again_after_a_game(game):
         game.start_game()
-        game.machine.game.end_game()
+        game.machine.game.end()
         game.advance(30)
         expect(game.lights("l_backbox_game_over")).to_be_on()
         expect(game.lights("l_backbox_ball1")).to_be_off()
