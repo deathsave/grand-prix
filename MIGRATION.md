@@ -55,6 +55,9 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 
 ### To run on the machine
 
+This was the move from MPF on the machine's old Xubuntu. It runs [vukery-os](https://vukery.com/running/vukery-os/)
+now: [Running the machine](docs/running/index.md) says how it's set up.
+
 It runs there: all five boards answer, and the switches, the display and a launched ball work. Not
 every coil and lamp has been checked yet. vukery runs both kinds of board, the four OPP Cypress
 boards (`opp: true`, legacy) and the CobraPin satellite. It finds their ports, clears the rules they
