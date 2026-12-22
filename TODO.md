@@ -30,16 +30,16 @@ In order, each one tested before the next:
     every so often randomly.
 12. Multiplier needs a more in your face callout and/or paird with a slide
     and/or a light show with those lamps.
-13. The delay of start working after switching credits to freeplay should be
-    shorter - 2s?
+13. ~~The delay of start working after switching credits to freeplay~~ (none
+    now: switched in maintenance's ADJUSTMENTS, start works as maintenance
+    closes. Note the time if it's seen again on the machine)
 
 Integration Tests
 -----------------
 
-- More full games in `tests/integration/test_full_games.py` as the game
-  grows (it has: the whole race to Red Line, stacked multiballs after a
-  pit stop and a drain, two players, a tilt in a multiball, the Racing
-  Gods). Ideas: Pure Evil (with PURE_EVIL on), winning Grand Prix and
+- More full games as the game grows: `tests/test_three_balls.py` plays
+  random ones with `tests/robot.py`, keeping count of the three balls.
+  Ideas: Pure Evil (with PURE_EVIL on), winning Grand Prix and
   Red Line's checkered flag, the match and high score in a 4 player
   game, credit play running out of credits
 
@@ -63,7 +63,7 @@ Sounds
   the Racing Gods' blessings (`racing_gods_*`)
 
 - Voices for the Racing Gods: three gods deciding every random event
-  (every 3 laps, `modes/green_flag/config/random_event_player.yaml`),
+  (every 3 laps, `modes/racing_gods/`),
   each with their own distinct voice (e.g. via scripts/voice_callout.py's
   pitch / harmony / robot settings and scripts/reverb.py) and maybe a
   signature sound before they speak, so players learn who's deciding
@@ -79,7 +79,7 @@ Segment Displays
 ----------------
 
 - Check on the machine (the start tree, count-ups, Pure Evil's 666s and
-  the winner's blink are in `code/segment_displays.py`): that a blank
+  the winner's blink go through `modes/shared/score_displays.py`): that a blank
   mid-text (Pure Evil's `666 666`) shows as a blank digit, and that the
   count-ups (about 13 updates a second for 0.6s) keep up
 
@@ -92,7 +92,9 @@ Mechs
   Line's heartbeat shake it now)
 - Top-left loop gate / servo
 - Wire the service switches (the tilt and coin mech on that bank work
-  now; `s_service_*` are commented out in `config/common/switches.yaml`)
+  now; `s_service_*` are commented out in `config/switches.yaml`). Tagged
+  `service_enter`, `service_up`, `service_down` and `service_esc`, vukery's
+  maintenance takes them as they are
 
 Hardware
 --------
@@ -101,10 +103,10 @@ Hardware
   0 changes in any session since Nov 20, still after the screw fix,
   while `s_trough2` / `s_trough3` change dozens of times a session.
   It's type NC, so an open circuit reads as "ball here" all the time.
-  That throws MPF's ball count off ("Received unexpected ball" in the
-  trough): an extra ball fed and auto launched, a ball ending early,
-  and a black screen for up to ~40s after a game while MPF searches
-  for a ball it thinks is missing. Check its wire, connector / crimp
+  That throws the trough's ball count off (it was MPF's "Received
+  unexpected ball"): an extra ball fed and auto launched, a ball ending
+  early, and a wait after a game while ball search looks for a ball it
+  thinks is missing. Check its wire, connector / crimp
   and the switch (or opto). Test: lift the ball off that spot in
   attract and watch the log for `s_trough1`
 - The left inlane / outlane (`s_inlane1` 0-2-26, `s_outlane1` 0-2-27)
@@ -117,7 +119,9 @@ Hardware
   would trigger those too. (Right now neither switch registers at
   all)
 - The shooter lane switch is sensitive: it opens for 0.3-0.7s with the
-  ball still in the lane (the debounce covers short bounces only)
+  ball still in the lane (the debounce covers short bounces only). A ball
+  is counted there 200 ms after it arrives (`entrance_count_delay`), so a
+  quick plunge still counts
 - Segment display 4 needs solder work
 - The GRAND "A" lamp (`l_grand3`, 0-1-22) probably needs its connector
   checked
@@ -126,9 +130,9 @@ Hardware
   2's lamp still lit while player 3 was up, until partway through the
   ball), so it looked like the wrong player was up. The game took the
   turns in order, and the lamp is set on `ball_starting`, before the
-  ball's fed (`config/common/info_lights.yaml`; checked locally). Likely
-  an LED update to the second OPP board (the player-up lamps are on its
-  LED chain, 1-0-40 to 43) that was dropped or late. If it happens
-  again, note the time and player; to catch it, turn `opp: debug: true`
-  on for a session (`config/production/xubuntu.yaml`) to log every LED
-  update, then back off
+  ball's fed (`modes/backbox_lights/`; checked locally). Likely an LED
+  update to the second OPP board (the player-up lamps are on its LED
+  chain) that was dropped or late. If it happens again, note the time
+  and player: `config/environments/production.yaml` logs every board
+  message and LED update for now (`cobrapin: is_debugging`, and the
+  `cobrapin.*.lights` logging components), so the log will show it
