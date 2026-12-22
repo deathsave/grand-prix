@@ -1,6 +1,40 @@
 TODO
 ====
 
+At the shop next
+----------------
+
+Run UPDATE in maintenance first: it needs `v0.3.55` or later (vukery 0.1.2). Tick each one
+off, or note the time if it misbehaves, so `vuk over --logs` can find it.
+
+Maintenance and the start button:
+
+- [ ] In attract, hold both flippers, then start, for 2 s: the menu opens, no game starts
+- [ ] The same with start first, then both flippers: the menu opens, no game starts
+- [ ] Hold all three, but let go before 2 s: nothing happens, no game starts
+- [ ] Mid-game, the combo: the game ends, the menu opens, the playfield goes quiet and dark
+      (no music, light show or whooshes on the flippers)
+- [ ] Both flippers together back out of the menu: attract comes back, music and lights
+- [ ] Start, let go: a game starts as it's let go. Again during ball 1: a player joins
+- [ ] In ADJUSTMENTS, switch to free play, leave, press start: a game starts at once
+
+The playfield:
+
+- [ ] Every pass through the Grooveline lane whooshes, the first trip off the plunge too
+- [ ] A lap still shows Turn 1, Turn 2 and Lap complete on the apron
+- [ ] Plunge the moment the ball reaches the shooter lane: the loop gate opens and the Pit
+      Stop counts down (the ball counts after 200 ms now)
+- [ ] Tires target in the pit, hold both flippers: "Softs on!", and the pit's gauge says
+      Softs in purple. Change back: Hards in green
+- [ ] No "No answer from board(s) []" in the log as a game starts
+
+Also:
+
+- [ ] Let Claude reach `grand-prix.local` over SSH (add its key), so `vuk over --logs`
+      works from the laptop
+- [ ] The hardware below (#10, and the Hardware section): `s_trough1`, the left lanes,
+      display 4, the service buttons, the loop gate servo, the tach
+
 Gameplan
 --------
 
