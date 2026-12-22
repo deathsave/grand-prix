@@ -197,6 +197,14 @@ def describe_green_flag():
             game.switch("s_spinner")
             expect(game.player.lap_count).to_equal(2)
 
+        def it_flies_by_once_around_the_track(game):
+            racing(game)
+            lap(game)
+            expect(game).to_have_played("fly_by", times=1)
+            game.advance(0.12)                            # a light runs around the loop
+            expect(game.lights("l_loop03")).to_be_on()
+            expect(game.lights("l_loop01")).to_be_off()
+
         def context_with_the_spinner_right_after_the_lane():   # under half a second (AROUND_FOR)
             def it_doesnt_end_the_lap(game):
                 racing(game)
@@ -380,6 +388,18 @@ def describe_green_flag():
             game.switch("s_spinner", times=2)
             expect(game.player.spins_counted).to_equal(4)
 
+    def it_flashes_the_tach_on_a_rev(game):
+        racing(game)
+        game.switch("s_target_save")
+        expect(game).to_be_flashing("l_tach")
+
+    def it_runs_a_light_down_grooveline_once_its_ready(game):
+        racing(game)
+        game.player.grooveline_chain = 10
+        game.advance(0.45)
+        expect(game.lights("l_grooveline05")).to_be_on()
+        expect(game.lights("l_grooveline02")).to_be_off()     # lit, but for the light running
+
     def describe_grooveline_lane():
         def it_lights_grooveline_every_pass(game):
             racing(game)
@@ -516,6 +536,15 @@ def describe_the_backfire_skill_shot():
         expect(game.player.score).to_equal(10)
         expect(game.mode("green_flag")).to_be_stopped()
 
+    def it_waits_for_a_launch_that_rolled_back(game):
+        plunged(game)
+        game.switch("s_shooter_lane", state="active")   # it never made it out
+        game.advance(0.5)
+        expect(game).to_have_posted("ball_rolled_back", times=1)
+        plunge(game)
+        game.switch("s_hole_backfire")
+        expect(game).to_have_posted("skill_backfire_hit", times=1)
+
 
 def describe_off_the_line():
     def _to_the_window(game):
@@ -588,6 +617,15 @@ def describe_off_the_line():
 
             expect(game).not_to_have_posted("off_the_line_late")
 
+        def it_shuts_the_window_for_the_backfire_hole_too(game):
+            _in_the_window(game)
+            game.advance(0.3)
+            plunge(game)
+
+            game.switch("s_hole_backfire")
+
+            expect(game).not_to_have_posted("off_the_line_hit")
+
     def it_says_nothing_about_an_early_one(game):
         racing(game)
         game.drain(is_saved=False)
@@ -659,6 +697,19 @@ def describe_the_multiplier():
         game.switch("s_swerve2")
         expect(game.player.multiplier).to_equal(2)
 
+    def it_counts_the_swerves_of_each_multiball_on_its_own(game):
+        racing(game)
+        game.post("luxury_qualifier_hit")
+        game.advance(8)
+        game.switch("s_swerve1", times=4)
+        game.machine.multiballs["luxury"].stop()
+        game.drain()                              # Luxury's over
+        expect(game.mode("luxury")).to_be_stopped()
+
+        game.post("grooveline_qualifier_hit")
+        game.switch("s_swerve1")
+        expect(game.player.multiplier).to_equal(1)
+
 
 def describe_the_outlane_save():
     def it_lights_when_grand_completes(game):
@@ -686,6 +737,14 @@ def describe_the_outlane_save():
         game.drain(is_saved=False)
         expect(game.player.ball).to_equal(2)
         expect(game.player.is_outlane_save_lit).to_equal(1)
+
+    def it_saves_nothing_unlit(game):
+        racing(game)
+        game.switch("s_outlane2")
+        expect(game).not_to_have_posted("outlane_save_redeemed")
+        expect(game).to_have_played("welp", times=1)
+        game.drain()
+        expect(game.player.ball).to_equal(2)
 
     def it_keeps_while_something_else_saves_the_ball(game):
         racing(game)
@@ -780,6 +839,21 @@ def describe_the_extra_ball():
 
         game.advance(3)                           # and the lit one doesn't come back
         expect(game.scene()).to_equal("green_flag")
+
+    def it_lights_the_inlane_until_its_collected(game):
+        racing(game)
+        game.switch("s_target_bonus", times=8)
+        expect(game.lights("l_outlane_top2")).to_be_on()
+        game.switch("s_inlane2")
+        expect(game.lights("l_outlane_top2")).to_be_off()
+
+    def it_stays_lit_for_the_next_ball(game):
+        racing(game)
+        game.switch("s_target_bonus", times=8)
+        game.drain(is_saved=False)
+        game.advance(10)
+        expect(game.player.ball).to_equal(2)
+        expect(game.lights("l_outlane_top2")).to_be_on()
 
     def it_starts_over_in_the_oil_slick(game):
         racing(game)

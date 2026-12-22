@@ -69,6 +69,20 @@ def describe_the_multiball_target():
         expect(game.mode("grooveline")).to_be_stopped()
         expect(game.mode("luxury")).to_be_running()
 
+    def it_plays_nothing_next_after_a_tilt(game):
+        racing(game)
+        game.player.grooveline_chain = 10
+        game.switch("s_target_multiball")
+        game.player.luxury_chain = 10
+        game.advance(14)
+
+        game.switch("s_tilt", times=3, every=1)
+        game.drain()
+        game.drain()
+
+        expect(game.mode("grooveline")).to_be_stopped()
+        expect(game).not_to_have_posted("luxury_qualifier_hit")
+
     def it_plays_luxury_once(game):
         racing(game)
         game.player.luxury_chain = 10
@@ -132,7 +146,29 @@ def describe_every_multiball():
         expect(game).to_have_posted("multiball_luxury_shoot_again", times=1)
 
 
+def describe_the_callouts():
+    @pytest.mark.parametrize("multiball", ["grooveline", "luxury"])
+    def it_says_when_one_is_ready(game, multiball):
+        racing(game)
+        setattr(game.player, f"{multiball}_chain", 10)
+        game.advance(1)
+        expect(game).to_have_played(f"{multiball}_multiball_ready", times=1)
+
+
 def describe_grooveline():
+    def it_counts_as_completed_with_its_super_jackpot(game):
+        _start(game, "grooveline")
+        game.switch("s_grooveline", times=10)
+        expect(game.player.multiballs_completed).to_equal(1)
+
+    def it_doesnt_count_the_hit_that_starts_it_as_a_shot(game):
+        racing(game)
+        game.player.grooveline_chain = 10
+        game.switch("s_target_multiball")         # one of its shots
+        expect(game.mode("grooveline")).to_be_running()
+        expect(game.mode("grooveline").hits).to_equal(0)
+        expect(game).not_to_have_posted("grooveline_jackpot")
+
     def it_pays_more_each_time_then_a_super_jackpot(game):
         _start(game, "grooveline")
         game.machine.variables.set("replay_score", 10_000_000)     # or it would cover the last one
@@ -166,6 +202,12 @@ def describe_grooveline():
 
 
 def describe_luxury():
+    def it_pays_500_on_the_pops(game):
+        _start(game, "luxury")
+        before = game.player.score
+        game.switch("s_pop1")
+        expect(game.player.score - before).to_equal(500)
+
     def it_collects_six_shots(game):
         _start(game, "luxury")
         for switch in ("s_target_bonus", "s_hole_prix", "s_spinner", "s_hole_grand"):
@@ -431,6 +473,13 @@ def describe_red_line():
         expect(game.player.is_luxury_played).to_equal(1)
         expect(game.player.is_grooveline_played).to_equal(0)
         expect(game.player.is_grand_prix_played).to_equal(0)
+
+    def it_brings_the_crowd_back_after(game):
+        _red_line(game)
+        expect(game).not_to_be_playing("at_the_track")
+        game.machine.multiballs["red_line"].stop()
+        game.drain(2)
+        expect(game).to_be_playing("at_the_track")
 
     def it_ends_with_the_ball(game):
         _red_line(game)

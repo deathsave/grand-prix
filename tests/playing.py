@@ -1,5 +1,6 @@
 """Getting the game to where a spec starts."""
 
+from vukery.testing import expect
 
 # over every scene in a game, in the corner (hold_for_tip)
 HINT = "Hold right flipper for mode tips."
@@ -53,3 +54,30 @@ def drop_in(game, hole):
     game.advance(1)
 
 
+def wait_for(game, is_there, most=60):
+    """Let time go by until ``is_there()``, for at most ``most`` seconds."""
+    waited = 0.0
+    while not is_there() and waited < most:
+        game.advance(0.5)
+        waited += 0.5
+    expect(is_there()).to_be_true()
+
+
+def lose(game):
+    """The ball's gone, for good: down the middle with no save left."""
+    game.drain(is_saved=False)
+
+
+def play_out(game):
+    """The rest of the game: each ball plunged and lost, each high score signed, then attract."""
+    for _ in range(1200):
+        if game.mode("attract").active:
+            return
+        if game.scene() == "driver_initials":
+            game.switch("s_start", times=3)
+        elif game.machine.game and game._waiting_to_plunge():
+            game.plunge()
+            game.advance(1)
+            lose(game)
+        game.advance(0.5)
+    expect(game.mode("attract").active).to_be_true()

@@ -66,6 +66,14 @@ def describe_backfire_pops():
         expect(game.player.multiplier).to_equal(2)
         expect(game).not_to_be_playing("pit_ambience")
 
+    def it_kicks_the_shaker_harder_as_they_climb(game):
+        _backfire(game)
+        shaker = game.machine.coils["c_shaker_motor"].hw_driver
+        before = len(shaker.pulses)
+        game.switch("s_pop1", times=10)
+        kicks = [pulse.duration for pulse in shaker.pulses[before:]]
+        expect(kicks).to_equal([80] * 3 + [160] * 4 + [255] * 3)
+
 
 def describe_under_red():
     def _red_flag(game):
@@ -81,6 +89,13 @@ def describe_under_red():
         before = game.player.score
         game.switch("s_spinner")
         expect(game.player.score - before).to_equal(10)
+
+    def it_crashes_then_calls_the_red_flag(game):
+        _red_flag(game)
+        expect(game).to_have_played("crash", times=1)
+        expect(game).not_to_have_played("red_flag")
+        game.advance(3)
+        expect(game).to_have_played("red_flag", times=1)
 
     def it_only_ends_in_the_pot_hole(game):
         _red_flag(game)
@@ -186,6 +201,15 @@ def describe_pure_evil():
         game.advance(1)
         expect(game.player.score).to_equal(before - before // 100)
 
+    def it_taunts_after_5_seconds_then_every_10(game):
+        _evil_lap(game)
+        game.advance(4.9)
+        expect(game).not_to_have_played("pure_evil_taunt")
+        game.advance(0.2)
+        expect(game).to_have_played("pure_evil_taunt", times=1)
+        game.advance(10)
+        expect(game).to_have_played("pure_evil_taunt", times=2)
+
     def it_runs_from_the_drop_target(game):
         _evil_lap(game)
         game.switch("s_disqualifier", state="active")      # bouncing as its coil brings it up
@@ -290,3 +314,14 @@ def describe_pure_evil():
     def it_picks_a_lap_for_each_ball(game):
         in_the_pit(game)
         expect(1 <= game.player.evil_number <= 11).to_be_true()
+
+
+def describe_the_pit():
+    def it_flashes_its_arrows_once_the_car_is_back(game):
+        _back_to_the_pit(game)
+        expect(game).to_be_flashing("l_pit_arrow1", within=1)
+
+    def it_leaves_them_dark_as_the_ball_ends(game):
+        racing(game)
+        game.drain(is_saved=False)
+        expect(game).not_to_be_flashing("l_pit_arrow1", within=1)

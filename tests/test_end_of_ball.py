@@ -5,6 +5,8 @@ from itertools import pairwise
 from playing import HINT, in_the_pit, plunge, plunged
 from vukery.testing import expect
 
+CHIMES = ("c_chime1", "c_chime2", "c_chime3")
+
 
 def _end_game(game, score=0, players=1, match=None):
     """The game's cut short, with nothing for the bonus. ``match``: what the match draws."""
@@ -221,6 +223,14 @@ def describe_replay():
         _score(game, 900000)
         expect(game.player.extra_balls).to_equal(1)
 
+    def it_rolls_down_the_chimes_twice(game):
+        in_the_pit(game)
+        before = {chime: game.machine.coils[chime].pulses for chime in CHIMES}
+        _score(game, 500000)
+        game.advance(2)
+        for chime in CHIMES:
+            expect(game.machine.coils[chime].pulses - before[chime]).to_equal(2)
+
     def it_raises_the_next_one(game):
         in_the_pit(game)
         _score(game, 612340)
@@ -243,6 +253,11 @@ def describe_replay():
 
 
 def describe_tilt():
+    def it_blinks_the_backbox_tilt_light_for_a_warning(game):
+        in_the_pit(game)
+        game.switch("s_tilt")
+        expect(game).to_be_flashing("l_backbox_tilt", within=0.5)
+
     def it_warns_twice_then_ends_the_ball(game):
         in_the_pit(game)
         for scene, sound in (("danger", "tilt1"), ("danger_danger", "tilt2")):

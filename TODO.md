@@ -72,10 +72,11 @@ Integration Tests
 -----------------
 
 - More full games as the game grows: `tests/test_three_balls.py` plays
-  random ones with `tests/robot.py`, keeping count of the three balls.
-  Ideas: Pure Evil (with PURE_EVIL on), winning Grand Prix and
-  Red Line's checkered flag, the match and high score in a 4 player
-  game, credit play running out of credits
+  random ones with `tests/robot.py`, keeping count of the three balls, and
+  `tests/test_a_whole_game.py` plays scripted ones (every multiball to Red
+  Line's checkered flag, two players). Ideas: Pure Evil (with PURE_EVIL on),
+  the Grand Prix super jackpot, the match and high score in a 4 player game,
+  credit play running out of credits
 
 Design
 ------

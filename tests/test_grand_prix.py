@@ -253,8 +253,43 @@ def describe_the_engine():
         game.drain(is_saved=False)
         expect(game).not_to_be_playing("engine_pace")
 
+    def it_stops_idling_at_the_plunge(game):
+        in_lane(game)
+        game.advance(3)                           # idling
+        plunge(game)
+        expect(game).not_to_be_playing("engine_idle")
+
+    def it_revs_at_a_plunge_once_theres_a_score(game):
+        plunged(game)
+        expect(game).not_to_have_played("rev")
+        game.switch("s_spinner")
+        game.drain(is_saved=False)
+        game.settle()
+        plunge(game)
+        expect(game).to_have_played("rev", times=1)
+
+    def it_leaves_the_track_its_own_sounds_under_green(game):
+        plunged(game)
+        game.switch("s_pit_fuel")
+        game.advance(7)
+        expect(game).not_to_be_playing("engine_pace")
+
+    def it_laps_the_pit_again_once_the_car_is_back_in_it(game):
+        plunged(game)
+        game.switch("s_pit_fuel")
+        game.advance(7)
+        game.post("pit_required_fuel")            # out of fuel: back to the pit
+        expect(game.mode("green_flag")).to_be_stopped()
+        expect(game).to_be_playing("engine_pace")
+
 
 def describe_the_race_radio():
+    def it_calls_out_a_saved_ball(game):
+        plunged(game)
+        game.switch("s_spinner")                  # the ball save's clock starts
+        game.drain()
+        expect(game).to_have_played("ball_saves", times=1)
+
     def it_chimes_and_calls_the_driver(game):
         game.start_game()
         game.advance(1)

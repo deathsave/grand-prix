@@ -1,7 +1,7 @@
 """The four score displays in the backbox: the scores, and the games played with them."""
 
 import pytest
-from playing import in_lane, in_the_pit, racing
+from playing import in_lane, in_the_pit, play_out, racing
 from vukery.testing import expect
 
 ALL = ("display1", "display2", "display3", "display4")
@@ -197,6 +197,13 @@ def describe_the_end_of_a_game():
         _end(game, scores, match=(False, 40))
         game.advance(6)
         expect(blinking(game)).to_equal(winners)
+
+    def it_starts_the_next_game_with_only_its_own_players(game):
+        game.switch("s_start", times=2)
+        play_out(game)
+        game.switch("s_start")
+        game.advance(1)
+        expect(shown(game)).to_equal(["0", "", "", ""])
 
     def it_goes_back_to_attract(game):
         _end(game, [120, 80], match=(False, 40))
