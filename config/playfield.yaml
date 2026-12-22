@@ -18,6 +18,9 @@ ball_devices:
     ball_switches: s_shooter_lane
     # its switch bounces open for a moment (34 ms seen): a plunge once it has stayed open 80 ms
     exit_count_delay: 80ms
+    # a ball plunged 0.36 s after it got there went uncounted at 500 ms, the default, and the
+    # trough called it missing
+    entrance_count_delay: 200ms
     eject_timeouts: 3s            # a ball back this soon, having hit nothing, rolled back
     eject_coil: c_auto_kicker
     eject_coil_retry_pulse: 25ms  # from the 5th kick (20 ms first): a launch that rolled back

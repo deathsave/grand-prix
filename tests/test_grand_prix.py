@@ -171,6 +171,18 @@ def describe_the_pit():
             expect(game).to_have_posted("ball_plunged", times=1)
             expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
 
+        def it_counts_a_ball_plunged_the_moment_it_gets_there(game):   # 0.36 s, on the machine
+            game.switch("s_start")
+            while not game.switches("s_shooter_lane").state:
+                game.advance(0.05)
+            game.advance(0.3)
+
+            game.switch("s_shooter_lane", state="inactive")      # before it settled
+            game.advance(30)
+
+            expect(game).to_have_posted("ball_plunged", times=1)
+            expect(game).not_to_have_posted("balldevice_ball_missing")
+
         def it_isnt_plunged_before_the_ball_gets_there(game):
             game.start_game()
             game.advance(0.2)
