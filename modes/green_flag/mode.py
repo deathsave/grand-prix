@@ -169,15 +169,15 @@ class GreenFlag(Mode):
 
     @on.switch("s_grooveline")
     def came_around(self):
-        """Through the Grooveline lane: a Grooveline step every pass (a lap lights another), and
-        turn 2, heard and seen, so the player knows it counted."""
+        """Through the Grooveline lane: a Grooveline step and a whoosh every pass (a lap lights
+        another), and turn 2, seen, so the player knows it counted."""
         step(self.player, "grooveline")
+        self.track_sound("whoosh")
         if self.lap_started is None or self.coming_around:
             return
 
         self.coming_around = True
         self.came_around_at = self.machine.now()
-        self.track_sound("whoosh")
         self.show_turn("Turn 2")
 
     def cross_the_line(self, now):

@@ -67,7 +67,7 @@ Green Flag
 **A lap** starts and ends at the spinner, the start/finish line: the spinner, around to the
 Grooveline lane, then back over the spinner. It's worth 25,000, and the spinner that ends one lap
 starts the next. The apron calls each part as you make it: Turn 1 at the spinner, Turn 2 in the
-Grooveline lane (with a whoosh), then Lap complete.
+Grooveline lane, then Lap complete. Every pass through the Grooveline lane whooshes.
 
 - **Laps are timed.** Under 10 seconds is a good lap: the crew cheers, it pays 5,000 more, and its
   time comes up on the apron. Over 30 seconds, you'll hear about it.

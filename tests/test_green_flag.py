@@ -273,12 +273,13 @@ def describe_green_flag():
                 game.advance(2)
                 game.switch("s_grooveline")
                 expect(game.scene()).to_equal("green_flag")
-                expect(game).to_have_played("whoosh", times=1)
+                expect(game).to_have_played("whoosh", times=2)      # every pass
 
-            def it_says_nothing_in_the_lane_before_the_line(game):
+            def it_whooshes_in_the_lane_before_the_line_with_no_turn(game):   # off the plunge
                 racing(game)
                 game.switch("s_grooveline")
-                expect(game).not_to_have_played("whoosh")
+                expect(game).to_have_played("whoosh", times=1)
+                expect(game.scene()).to_equal("green_flag")
 
             def it_shows_the_lap_complete(game):
                 racing(game)

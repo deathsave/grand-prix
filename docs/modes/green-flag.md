@@ -24,7 +24,8 @@ Laps
 ----
 
 1. The spinner (`s_spinner`) is the start/finish line, and turn 1. It opens the loop gate.
-1. The ball comes around through the Grooveline lane (`s_grooveline`): turn 2, with a `whoosh`.
+1. The ball comes around through the Grooveline lane (`s_grooveline`): turn 2. Every pass
+   `whoosh`es, turn 2 or not (not in Red Line, which makes its own sounds).
 1. Back over the spinner: that's a lap, and the start of the next.
 
 Each shows on the apron for a second (the `turn` scene, `TURN_FOR`): "Turn 1", "Turn 2", then
