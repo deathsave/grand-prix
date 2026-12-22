@@ -316,6 +316,18 @@ def describe_green_flag():
             game.switch("s_grooveline")
             expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
 
+        def it_keeps_the_loop_gate_shut_a_second_after_the_ball_is_through(game):
+            racing(game)
+            game.switch("s_spinner")
+            game.switch("s_grooveline")
+
+            game.switch("s_spinner")                   # the same ball, still on its way round
+            expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+
+            game.advance(1)
+            game.switch("s_spinner")                   # the next lap
+            expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+
         def it_goes_around_on_10_pops(game):
             racing(game)
             game.switch("s_pop1", "s_pop2", times=4)
@@ -527,6 +539,16 @@ def describe_off_the_line():
         game.advance(3.5)
         expect(game.scene()).to_equal("green_flag")
         expect(game).not_to_have_posted("off_the_line_late")
+
+    def it_pays_for_the_backfire_hole_on_the_ding(game):   # a plunge the lane didn't see
+        _to_the_window(game)
+        game.advance(0.3)
+
+        game.switch("s_hole_backfire")
+
+        expect(game).to_have_posted("off_the_line_hit", times=1)
+        expect(game.player.luxury_chain).to_equal(1)
+        expect(game.screen()).to_equal(["Off the line!", "SKILL SHOT  25,000", HINT])
 
     def it_calls_a_late_one(game):
         _to_the_window(game)

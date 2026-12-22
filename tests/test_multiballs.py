@@ -56,6 +56,19 @@ def describe_the_multiball_target():
         expect(game.mode("grooveline")).to_be_running()
         expect(game.machine.game.balls_in_play).to_equal(2)
 
+    def it_plays_luxury_the_moment_grooveline_is_over_once_its_full(game):
+        racing(game)
+        game.player.grooveline_chain = 10
+        game.switch("s_target_multiball")
+        expect(game.mode("grooveline")).to_be_running()
+        game.player.luxury_chain = 10                 # filled during Grooveline
+
+        game.advance(14)
+        game.drain()
+
+        expect(game.mode("grooveline")).to_be_stopped()
+        expect(game.mode("luxury")).to_be_running()
+
     def it_plays_luxury_once(game):
         racing(game)
         game.player.luxury_chain = 10

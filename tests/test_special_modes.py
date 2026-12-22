@@ -166,6 +166,20 @@ def describe_pure_evil():
         expect(game.coils("c_disqualifier_up")).to_have_pulsed(times=1)
         expect(game).to_be_playing("civil_siren")
 
+    def it_waits_out_red_line(game):                 # Red Line has a mood of its own
+        racing(game)
+        for name in ("grooveline", "luxury", "grand_prix"):
+            setattr(game.player, f"is_{name}_played", 1)
+        game.switch("s_hole_grand")
+        game.advance(5)
+        expect(game.mode("red_line")).to_be_running()
+        due = game.player.evil_number = game.player.lap_count + 1
+
+        lap(game)
+
+        expect(game).not_to_have_posted("pure_evil_enters")
+        expect(game.player.evil_number).to_equal(due)         # still to come
+
     def it_eats_1_percent_a_second(game):
         _evil_lap(game)
         before = game.player.score

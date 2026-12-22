@@ -41,6 +41,18 @@ def describe_pit_stop():
 
         expect(game).not_to_have_posted("pit_stop_made")
 
+    def it_pays_nothing_under_green_as_its_clock_runs_out(game):
+        plunged(game)
+        game.machine.ball_saves["ball_start"].disable()
+        game.advance(29.9)
+
+        game.machine.events.post("pit_stop_over")          # the same moment
+        game.machine.events.post("green_flag")
+        game.advance()
+
+        expect(game.mode("green_flag")).to_be_running()
+        expect(game).not_to_have_posted("pit_stop_made")
+
     def it_pays_the_backfire_skill_shot_too(game):   # the fastest pit stop there is
         plunged(game)
         game.advance(3)
