@@ -9,6 +9,7 @@ from vukery import BallSave, Mode, on
 from vukery.shows import flash
 
 from ..shared.theme import AQUA, CYAN, LIME, MAGENTA, ORANGE, PINK, RED, WHITE, YELLOW
+from ..shared.tires import compound
 from .scenes import pit
 
 DRIVERS = ("Juan", "Deuce", "Trey", "Ford")   # by player number
@@ -85,6 +86,7 @@ class Pit(Mode):
         last = max(first + PURE_EVIL_WITHIN, self.player.ball * PURE_EVIL_WITHIN)
         self.player.evil_number = self.machine.random.randint(first, last)
 
+        self.show_tires()
         self.show_scene(pit)
         self.show_levels()
         self.back_in_the_pit()
@@ -171,6 +173,11 @@ class Pit(Mode):
 
     def level(self, resource):
         return self.player.get(f"level_{resource}", 0)
+
+    @on.event("player_is_on_softs")
+    def show_tires(self):
+        """Hards or softs, on the driver's seat (`tire_change`)."""
+        self.publish(**compound(self.player.is_on_softs))
 
     @on.event("player_level_fuel", "player_level_lube", "player_level_tires")
     def show_levels(self):

@@ -23,6 +23,10 @@ class RevMatch(Mode):
     stop_on = "mode_match_stopped"
     is_game = False         # it runs as the game ends
 
+    def cue(self, cue):         # the match's own event, in a game: no match, so no credit either
+        cue.start_game()
+        cue.post("match_no_match", winner_number=30, match_number0=40)
+
     def mode_start(self, winner_number=0, **numbers):
         self.number = winner_number
         players = range(1, self.machine.game.max_players + 1)

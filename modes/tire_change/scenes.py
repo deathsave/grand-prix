@@ -20,7 +20,8 @@ def tire_question():
 
 @scene
 def tires_on():
-    return _over_the_tires(Text("{player.tires} on!", size=0.25, color="{player.tires_color}"))
+    words = Text("{tire_change.tires} on!", size=0.25, color="{tire_change.tires_color}")
+    return _over_the_tires(words)
 
 
 def _over_the_tires(*words):

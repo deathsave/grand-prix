@@ -33,13 +33,13 @@ def drivers_seat(background, mirror):
     # The gauges: a picture for each level, 0 (empty) to 2 (full)
     lube = Image("lube-{player.level_lube}", x=0.09, y=0.86, width=0.2625)
     tires = Image("tires-{player.level_tires}", x=0.3, y=0.57, width=0.3)
-    # hards or softs (`tire_change`)
+    # hards or softs (`tire_change`), as the pit says: it runs as long as the ball's in play
     compound = Text(
-        "{player.tires}",
+        "{pit.tires}",
         x=0.3,
         y=0.425,
         size=0.0375,
-        color="{player.tires_color}",
+        color="{pit.tires_color}",
         font=READABLE,
     )
     fuel = Image("fuel-{player.level_fuel}", x=0.12, y=0.14, width=0.35)

@@ -40,7 +40,7 @@ def describe_the_question():
         game.switch("s_pit_tires")
         game.advance(5.1)
         expect(game.mode("tire_change")).to_be_stopped()
-        expect(game.player.tires).to_equal("Hards")
+        expect(game.player.is_on_softs).to_equal(0)
 
     def it_isnt_asked_under_green(game):
         racing(game)
@@ -51,7 +51,7 @@ def describe_the_question():
 def describe_the_answer():
     def it_changes_tires_on_a_one_second_hold(game):
         _on_softs(game)
-        expect(game.player.tires).to_equal("Softs")
+        expect(game.player.is_on_softs).to_equal(1)
         expect(game.scene()).to_equal("tires_on")
         expect(game.screen()).to_contain("Softs on!")
         expect(game).to_have_played("pit_tires")
@@ -73,7 +73,7 @@ def describe_the_answer():
         _hold(game, seconds=0.8)
         _let_go(game)
         game.advance(1)
-        expect(game.player.tires).to_equal("Hards")
+        expect(game.player.is_on_softs).to_equal(0)
 
     def it_doesnt_bring_up_the_tip(game):
         in_the_pit(game)
@@ -96,20 +96,23 @@ def describe_the_answer():
         game.switch("s_pit_tires")
         expect(game.screen()).to_contain("for Hards")
         _hold(game)
-        expect(game.player.tires).to_equal("Hards")
+        expect(game.player.is_on_softs).to_equal(0)
 
     def it_shows_hards_in_green_and_softs_in_purple(game):
         in_the_pit(game)
-        expect(game.player.tires_color).to_equal("50f02c")
+        expect(game.display.values["pit"]["tires"]).to_equal("Hards")
+        expect(game.display.values["pit"]["tires_color"]).to_equal("50f02c")
         game.switch("s_pit_tires")
         _hold(game)
-        expect(game.player.tires_color).to_equal("ca63f1")
+        expect(game.display.values["pit"]["tires"]).to_equal("Softs")
+        expect(game.display.values["pit"]["tires_color"]).to_equal("ca63f1")
+        expect(game.screen()).to_contain("Softs on!")
 
     def it_keeps_them_to_the_next_ball(game):
         _on_softs(game)
         game.drain(is_saved=False)
         game.settle()
-        expect(game.player.tires).to_equal("Softs")
+        expect(game.player.is_on_softs).to_equal(1)
 
 
 def describe_softs():

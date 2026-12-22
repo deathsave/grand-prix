@@ -54,7 +54,7 @@ class RacingGods(Mode):
 
     @on.event("went_around")
     def decide(self, times=0):
-        every = EVERY_ON_SOFTS if self.player.tires == "Softs" else EVERY
+        every = EVERY_ON_SOFTS if self.player.is_on_softs else EVERY
         if times % every == 0:
             self.post(self.machine.random.choice(DRAW))
 

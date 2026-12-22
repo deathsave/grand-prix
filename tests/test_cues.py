@@ -14,6 +14,8 @@ CUED = (
     "backfire",
     "under_red",
     "pure_evil",
+    "pit_stop",
+    "rev_match",
 )
 
 

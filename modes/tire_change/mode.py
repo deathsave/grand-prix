@@ -9,15 +9,13 @@ as much (`green_flag`), and the Racing Gods decide every 2nd time around, not ev
 
 from vukery import Mode, on
 
-from ..shared.theme import HARDS, SOFTS
+from ..shared.tires import COLORS, NAMES, compound
 from .scenes import tire_question, tires_on
 
 ASKS_FOR = 5                  # seconds
 HOLD_FOR = 1                  # seconds, both flippers
 SHOWN_FOR = 2                 # seconds the new tires are on the apron
 INSTALLED_AFTER = 1.6         # seconds: once pit_tires' air guns are done
-OTHER = {"Hards": "Softs", "Softs": "Hards"}
-COLORS = {"Hards": HARDS, "Softs": SOFTS}
 
 
 class TireChange(Mode):
@@ -27,21 +25,19 @@ class TireChange(Mode):
     scenes = (tire_question, tires_on)
 
     player_vars = {
-        "tires": "Hards",     # every driver starts on hards
-        "tires_color": HARDS,
+        "is_on_softs": 0,     # every driver starts on hards
     }
 
-    def cue(self, cue):
-        cue.start_game()
-        cue.plunge()
+    def cue(self, cue):         # the tires target, in the pit
+        cue.mode("pit_stop")
         cue.switch("s_pit_tires")
 
     def mode_start(self):
-        other = OTHER[self.player.tires]
+        other = 1 - self.player.is_on_softs
 
-        self.publish(other=other, other_color=COLORS[other])
+        self.publish(other=NAMES[other], other_color=COLORS[other])
         self.show_scene(tire_question)
-        self.play_sound(f"switch_to_{other.lower()}")
+        self.play_sound(f"switch_to_{NAMES[other].lower()}")
         self.stop(after=ASKS_FOR)
 
     @on.event("flipper_cancel")       # both flippers down
@@ -53,17 +49,18 @@ class TireChange(Mode):
         self.cancel_delay("hold")
 
     def change(self):
-        asked = f"switch_to_{OTHER[self.player.tires].lower()}"
-        self.player.tires = OTHER[self.player.tires]
-        self.player.tires_color = COLORS[self.player.tires]
+        self.player.is_on_softs = 1 - self.player.is_on_softs
+        tires = NAMES[self.player.is_on_softs]
 
-        self.stop_sound(asked)                   # a quick driver doesn't wait for the question
+        # a quick driver doesn't wait for the question
+        self.stop_sound(f"switch_to_{tires.lower()}")
+        self.publish(**compound(self.player.is_on_softs))
         self.remove_scene(tire_question)
         self.show_scene(tires_on)
         self.play_sound("pit_tires")
         self.delay("installed", INSTALLED_AFTER, self.installed)
-        self.post("tires_changed", tires=self.player.tires)
+        self.post("tires_changed", tires=tires)
         self.stop(after=SHOWN_FOR)                # instead of when the question's over
 
     def installed(self):
-        self.play_sound(f"{self.player.tires.lower()}_installed")
+        self.play_sound(f"{NAMES[self.player.is_on_softs].lower()}_installed")

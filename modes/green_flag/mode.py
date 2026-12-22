@@ -108,8 +108,7 @@ class GreenFlag(Mode):
     }
 
     def cue(self, cue):         # vuk me's mode list, and game.cue in specs: fuel up from the pit
-        cue.start_game()
-        cue.plunge()
+        cue.mode("pit_stop")
         cue.switch("s_pit_fuel")
 
     def mode_start(self, on_the_grid=0):
@@ -137,7 +136,7 @@ class GreenFlag(Mode):
 
     def on_softs(self):
         """2 on soft tires, which make a lap worth twice as much (`tire_change`), or 1."""
-        return 2 if self.player.tires == "Softs" else 1
+        return 2 if self.player.is_on_softs else 1
 
     def mode_stop(self):
         self.stop_sound("at_the_track")
