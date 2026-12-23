@@ -181,6 +181,15 @@ def describe_pure_evil():
         expect(game.coils("c_disqualifier_up")).to_have_pulsed(times=1)
         expect(game).to_be_playing("civil_siren")
 
+    def it_raises_a_target_thats_been_down_since_power_on(game):   # where it rests
+        game.at_power_on("s_disqualifier")
+        racing(game)
+        game.player.evil_number = game.player.lap_count + 1
+
+        lap(game)
+
+        expect(game.coils("c_disqualifier_up")).to_have_pulsed(times=1)
+
     def it_waits_out_red_line(game):                 # Red Line has a mood of its own
         racing(game)
         for name in ("grooveline", "luxury", "grand_prix"):
