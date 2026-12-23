@@ -715,8 +715,8 @@ def describe_the_multiplier():
         racing(game)
         before = chimes(game)
         game.post("multiplier_step")              # 2X
-        expect(game.overlays("apron")).to_contain("multiplier_raised")
-        expect(game.screen()).to_contain("2X MULTIPLIER!")
+        expect(game.overlays("apron")).to_contain("multiplier_2x")
+        expect(game.images()).to_contain("multiplier-2x")
         expect(game).to_have_played("multiplier_2x", times=1)
 
         game.advance(0.4)                         # its inserts climb, a chime each
@@ -727,7 +727,7 @@ def describe_the_multiplier():
         expect(game.lights("l_multiplier1")).to_be_off()
 
         game.advance(1.5)
-        expect(game.overlays("apron")).not_to_contain("multiplier_raised")
+        expect(game.overlays("apron")).not_to_contain("multiplier_2x")
 
     def it_climbs_all_three_for_5x(game):
         racing(game)
@@ -735,7 +735,7 @@ def describe_the_multiplier():
         game.advance(3)
         before = chimes(game)
         game.post("backfire_complete")
-        expect(game.screen()).to_contain("5X MULTIPLIER!")
+        expect(game.images()).to_contain("multiplier-5x")
         expect(game).to_have_played("multiplier_5x", times=1)
 
         game.advance(0.5)
@@ -749,14 +749,14 @@ def describe_the_multiplier():
         racing(game)
         game.post("luxury_super_jackpot")
         expect(game.player.multiplier).to_equal(2)
-        expect(game.overlays("apron")).not_to_contain("multiplier_raised")
+        expect(game.overlays("apron")).not_to_contain("multiplier_2x")
 
         game.advance(1.5)                         # the chimes roll, then its callout
         expect(game).to_have_played("super_jackpot")
         expect(game).not_to_have_played("multiplier_2x")
 
         game.finish_sound("super_jackpot")
-        expect(game.overlays("apron")).to_contain("multiplier_raised")
+        expect(game.overlays("apron")).to_contain("multiplier_2x")
         expect(game).to_have_played("multiplier_2x", times=1)
 
     def it_says_nothing_more_at_5x(game):

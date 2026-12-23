@@ -1,15 +1,22 @@
-"""The multiplier going up, on the apron: a band across the bottom, over whatever's there."""
+"""The multiplier going up, on the apron: its picture, over whatever's there."""
 
-from vukery.media.scenes import Scene, Text, scene
+from vukery.media.scenes import Image, Scene, Text, scene
 
-from ..shared.theme import GOLD, WHITE
+from ..shared.theme import WHITE
 
-BAND_HEIGHT = 0.3             # of the display: under a jackpot's words
+OUTLINE = 4                   # pixels, so the words read over the picture
+
+
+def going_up(picture):
+    words = Text("MULTIPLIER!", y=0.88, size=0.16, color=WHITE, outline_width=OUTLINE)
+    return Scene(Image(picture), words.blinks(every=0.25, will_fade=True))
 
 
 @scene
-def multiplier_raised():
-    words = Text("{multiplier.times}X MULTIPLIER!", size=0.6, color=WHITE)
-    band = Scene(words.blinks(every=0.25, will_fade=True), background=GOLD)
+def multiplier_2x():
+    return going_up("multiplier-2x")
 
-    return Scene(band.placed(y=BAND_HEIGHT / 2, height=BAND_HEIGHT))
+
+@scene
+def multiplier_5x():
+    return going_up("multiplier-5x")

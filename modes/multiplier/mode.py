@@ -4,14 +4,14 @@ Two good laps in a row make it 2X (`green_flag`), and so do 5 swerves during a m
 Pops and the super jackpots step it up. Grooveline's super jackpot holds its step until that
 multiball ends.
 
-Each time it goes up, the apron says so in a band across the bottom, its inserts climb to the one
+Each time it goes up, the apron shows its picture (2X's or 5X's), its inserts climb to the one
 now lit with a chime each, and it's called out. One that came with a super jackpot waits for the
 super jackpot's chimes and callout.
 """
 
 from vukery import Mode, on
 
-from .scenes import multiplier_raised
+from .scenes import multiplier_2x, multiplier_5x
 from .shows import multiplier_climb
 
 LASTS = 30
@@ -19,14 +19,15 @@ SWERVES = 5
 NEXT = {1: 2, 2: 5, 5: 5}
 LEVELS = (1, 2, 5)
 INSERTS = ("l_multiplier1", "l_multiplier2", "l_multiplier3")     # 1X, 2X and 5X
-SHOWN_FOR = 3                 # seconds, the band on the apron
+SHOWN_FOR = 3                 # seconds, its picture on the apron
 CALLOUTS = {2: "multiplier_2x", 5: "multiplier_5x"}
+SCENES = {2: multiplier_2x, 5: multiplier_5x}
 
 
 class Multiplier(Mode):
     priority = 100
     start_on = "mode_pit_started"
-    scenes = (multiplier_raised,)
+    scenes = (multiplier_2x, multiplier_5x)
 
     player_vars = {
         "multiplier": 1,
@@ -116,8 +117,7 @@ class Multiplier(Mode):
         self.is_held_back = False
 
     def celebrate(self, times):
-        self.publish(times=times)
-        self.show_scene(multiplier_raised, is_overlay=True, seconds=SHOWN_FOR)
+        self.show_scene(SCENES[times], is_overlay=True, seconds=SHOWN_FOR)
 
         inserts = INSERTS[: LEVELS.index(times) + 1]
         self.play_show(multiplier_climb(inserts), loops=0, priority=1)   # over the steady one
