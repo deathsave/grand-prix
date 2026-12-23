@@ -11,6 +11,7 @@ changed (yes or no as a question, `is_auto_launch`) are in
 vuk you                 # the specs: run them before and after every change
 vuk you -k scoring      # some of them
 vuk what smells         # what's unused, misspelled, copied or too big: before every commit
+vuk what survives       # each function broken in turn, and what no spec notices: before a release
 uv run ruff check       # the code's layout
 vuk me                  # play it here, simulated
 vuk over --logs         # the machine's last game, played again here, with both logs
