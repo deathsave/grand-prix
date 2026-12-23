@@ -4,7 +4,7 @@ TODO
 At the shop next
 ----------------
 
-Run UPDATE in maintenance first: it needs `v0.3.65` or later. Tick each one
+Run UPDATE in maintenance first: it needs `v0.3.66` or later. Tick each one
 off, or note the time if it misbehaves, so `vuk over --logs` can find it.
 
 Maintenance and the start button:
