@@ -4,7 +4,7 @@ TODO
 At the shop next
 ----------------
 
-Run UPDATE in maintenance first: it needs `v0.3.67` or later. Tick each one
+Run UPDATE in maintenance first: it needs `v0.3.69` or later. Tick each one
 off, or note the time if it misbehaves, so `vuk over --logs` can find it.
 
 Maintenance and the start button:
@@ -19,6 +19,13 @@ Maintenance and the start button:
 - [ ] Both flippers together back out of the menu: attract comes back, music and lights
 - [ ] Start, let go: a game starts as it's let go. Again during ball 1: a player joins
 - [ ] In ADJUSTMENTS, switch to free play, leave, press start: a game starts at once
+
+The apron:
+
+- [ ] The countdown's flags, the multiballs' pictures and the tips' Death Save video look as
+      sharp as before: v0.3.69 made them the apron's size (`vuk what weighs --trim`)
+- [ ] Memory in attract, for `vuk what weighs` (it says 858 MB): `free -m` over SSH, and
+      `/proc/meminfo`'s Slab, PageTables and KernelStack, for what the system takes
 
 The playfield:
 
