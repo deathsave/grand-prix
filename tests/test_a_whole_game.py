@@ -9,6 +9,7 @@ from playing import drop_in, lap, lose
 from vukery.testing import expect
 
 SEED = 86
+EVIL_WITHIN = 11              # laps: ball 1's evil lap is one of the first 11
 PIT = ("s_pit_fuel", "s_pit_lube", "s_pit_tires")
 GROOVELINE_SHOTS = ("s_grooveline", "s_target_multiball", "s_target_save")
 LUXURY_SHOTS = ("s_target_bonus", "prix", "s_spinner", "s_grooveline", "grand", "s_target_save")
@@ -203,3 +204,76 @@ def describe_a_whole_game():
         lose(game)
         game.play_out()
         expect(game.machine.ball_devices["bd_trough"].balls).to_equal(3)
+
+    def it_drives_pure_evil_off_on_its_lap(game):
+        game.at_power_on("s_disqualifier")               # its target rests down
+        game.random(seed=SEED)
+        game.switch("s_start")
+        _plunge(game, ball=1)
+        game.switch("s_pit_fuel")
+        _race(game)
+
+        for _lap in range(EVIL_WITHIN):                  # it comes on a lap picked at random
+            _race(game)
+            lap(game)
+            if game.mode("pure_evil").is_running():
+                break
+        expect(game.mode("pure_evil")).to_be_running()
+        expect(game.coils("c_disqualifier_up")).to_have_pulsed(times=1)
+        game.switch("s_disqualifier", state="inactive")  # up it comes
+
+        before = game.player.score
+        game.advance(5)
+        expect(game.player.score).to_be_less_than(before)          # eating the score
+        game.switch("s_disqualifier", state="active")    # knocked down
+        expect(game.mode("pure_evil")).to_be_stopped()
+
+        for _lap in range(3):                            # once a ball
+            _race(game)
+            lap(game)
+        expect(game).to_have_posted("pure_evil_enters", times=1)
+
+        lose(game)
+        game.play_out()
+        expect(game.machine.ball_devices["bd_trough"].balls).to_equal(3)
+
+    def it_plays_four_to_the_match_and_the_champs(game):
+        game.random(seed=SEED)
+        game.switch("s_start", times=4)
+        players = game.machine.game.players
+
+        for ball in (1, 2, 3):
+            for number in (1, 2, 3, 4):
+                _plunge(game, ball=ball)
+                expect(game.player.number).to_equal(number)
+                game.switch("s_pit_fuel")
+                _race(game)
+                lap(game, seconds=8 + number)            # player 1's the fastest
+                lose(game)
+
+        game.play_out()
+        matches = game.times_posted("match_has_match") + game.times_posted("match_no_match")
+        expect(matches).to_equal(1)
+        expect(game).to_have_posted("high_score_enter_initials")   # the Laps Champ, the Lap Record
+        expect(game.machine.game).to_be_none()
+
+        scores = [game.segment_displays(f"display{number}").text for number in (1, 2, 3, 4)]
+        expect(scores).to_equal([str(player.score) for player in players])     # the final scores
+        expect(game.machine.ball_devices["bd_trough"].balls).to_equal(3)
+
+    def it_runs_out_of_credits(game):
+        game.machine.settings.set("free_play", 0)
+        game.random(seed=SEED)
+        game.switch("s_credit", times=2)                 # 50 cents: a game
+        game.switch("s_start")
+        expect(game.machine.game).not_to_be_none()
+
+        game.play_out()
+        game.switch("s_start")
+        game.advance(1)
+        expect(game.machine.game).to_be_none()
+        expect(game.screen()).to_contain("Insert Coins")
+
+        game.switch("s_credit", times=2)
+        game.switch("s_start")
+        expect(game.machine.game).not_to_be_none()
