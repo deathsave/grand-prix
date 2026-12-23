@@ -1,5 +1,5 @@
 """The apron between games: Death Save's animation, then the high scores and the Pit Crew's tips,
-over and over.
+over and over, from the moment a game ends.
 
 The right flipper goes on to the next one, and the left flipper back: each slides in from its
 flipper's side. A tip's words come up one at a time, as if someone were typing them.
@@ -23,8 +23,9 @@ TEXTS = ("title", "line1", "line2", "line3", "line4")
 
 class Tips(Mode):
     priority = 110
-    start_on = "mode_attract_started"
-    stop_on = "mode_attract_will_stop"
+    # as a game ends too, not after its final scores: the scores are on the backbox
+    start_on = ("mode_attract_started", "mode_final_scores_started")
+    stop_on = ("game_start", "service_mode_entered")        # attract's, and the final scores
     is_game = False         # it runs between games
     scenes = (death_save, splash, tip, evil_tip)
 

@@ -205,9 +205,16 @@ def describe_the_end_of_a_game():
         game.advance(1)
         expect(shown(game)).to_equal(["0", "", "", ""])
 
+    def it_keeps_the_scores_up_for_10_seconds(game):
+        _end(game, [120, 80], match=(False, 40))
+        game.advance(14)                      # the match's 5 s, and 9 of the final scores'
+
+        expect(game.mode("attract")).to_be_stopped()
+        expect(shown(game)).to_equal(["120", "80", "", ""])
+
     def it_goes_back_to_attract(game):
         _end(game, [120, 80], match=(False, 40))
-        game.advance(25)
+        game.advance(35)
         expect(game.mode("attract")).to_be_running()
         expect(shown(game)).to_equal(["1000000", "650000", "350000", "150000"])
 

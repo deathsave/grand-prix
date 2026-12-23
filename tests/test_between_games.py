@@ -124,6 +124,14 @@ def describe_the_apron():
         game.advance(15)
         expect(game.scene()).to_equal("death_save")
 
+    def it_carries_on_as_attract_starts_after_the_final_scores(game):
+        game.start_game()
+        game.machine.game.end()
+        game.advance(25)                 # the match, Death Save's 12 s, and attract at 15
+
+        expect(game.mode("attract")).to_be_running()
+        expect(game.scene()).to_equal("splash")         # not Death Save again
+
 
 def describe_the_music():
     def it_plays_then_waits_a_while(game):

@@ -72,8 +72,10 @@ class ScoreDisplays(Mode):
 
     # --- the scores
 
-    @on.event("game_starting", "game_ended")
+    @on.event("game_starting", "final_scores_ended", "service_mode_entered")
     def start_over(self):
+        """The last game's scores stay up until the next starts, or attract or maintenance does
+        (vukery's final scores keep attract off them for 10 seconds)."""
         self.yet_to_score = 0
         self.stop_rolling()
         self.remove("score")
