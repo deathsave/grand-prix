@@ -1,7 +1,10 @@
 Green Flag Mode
 ===============
 
-The main mode, `modes/green_flag/mode.py`.
+The main mode, `modes/green_flag/mode.py`: the laps, and what they score. Four small modes run
+with it, each in its own folder: `countdown` (the race's start), `wear_and_tear` (what sends the
+car back to the pit), `chain_targets` (the GRAND and PRIX targets, and Grooveline's chain lights)
+and `race_sounds` (the track's sounds and the crowd).
 
 ![Green Flag Mode](../images/screens/green-flag.jpg)
 
@@ -97,7 +100,7 @@ fills everything, and the green flag drops. The swerve lights swing toward the h
 
 ### Off the Line
 
-Each green flag starts `under_green` (`modes/green_flag/shows.py`): the chimes and signal lights count down
+Each green flag starts `under_green` (`modes/countdown/shows.py`): the chimes and signal lights count down
 with "Get Ready", 3, 2, 1 and "Race!" on the display. A plunge within about half a second of the
 final ding is Off the Line. Still in the lane when it closes? You'll hear about it.
 

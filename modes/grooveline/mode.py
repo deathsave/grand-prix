@@ -50,15 +50,22 @@ class Grooveline(MultiballMode):
         self.show_shots()
 
         if self.hits < len(INSERTS):
-            value = JACKPOT + GROWS_BY * (self.hits - 1)
-            self.score(value * self.player.multiplier, "grooveline_jackpot")
-            self.post("grooveline_jackpot", hits=self.hits, value=value)
-            self.call_jackpot()
+            self.jackpot()
         else:
-            self.score(SUPER_JACKPOT, "grooveline_super_jackpot")
-            self.player.is_grooveline_super = 1
-            self.post("grooveline_super_jackpot")      # the multiplier steps up, and holds
-            self.show_super_jackpot()
+            self.super_jackpot()
+
+    def jackpot(self):
+        """Worth more each hit."""
+        value = JACKPOT + GROWS_BY * (self.hits - 1)
+        self.score(value * self.player.multiplier, "grooveline_jackpot")
+        self.post("grooveline_jackpot", hits=self.hits, value=value)
+        self.call_jackpot()
+
+    def super_jackpot(self):
+        self.score(SUPER_JACKPOT, "grooveline_super_jackpot")
+        self.player.is_grooveline_super = 1
+        self.post("grooveline_super_jackpot")      # the multiplier steps up, and holds
+        self.show_super_jackpot()
 
     def show_shots(self):
         """The inserts lit so far, over the chain's progress, and the shots blinking."""

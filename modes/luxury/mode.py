@@ -68,11 +68,14 @@ class Luxury(MultiballMode):
         self.play_sound("cash_register")
 
         if len(self.collected) < len(SHOTS):
-            self.score(JACKPOT * self.player.multiplier, "luxury_jackpot")
-            self.post("luxury_jackpot")
-            self.call_jackpot()
+            self.jackpot()
         else:
             self.complete()
+
+    def jackpot(self):
+        self.score(JACKPOT * self.player.multiplier, "luxury_jackpot")
+        self.post("luxury_jackpot")
+        self.call_jackpot()
 
     def complete(self):
         self.multiball.stop()                          # no more ball save

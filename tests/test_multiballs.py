@@ -457,6 +457,19 @@ def describe_red_line():
         expect(game.player.score - before).to_equal(500 + 2_000_000)
         expect(game.lights("l_signal1")).to_be_off()
 
+    def it_blinks_the_final_runs_shots_until_theyre_made(game):
+        _red_line(game)
+        expect(game).not_to_be_flashing("l_grand1", within=0.5)
+        for _ in range(4):
+            _rev_up(game)
+            game.switch("s_hole_backfire")
+        expect(game).to_be_flashing("l_grand1", within=0.5)
+
+        game.switch("s_hole_grand")
+        expect(game).not_to_be_flashing("l_grand1", within=0.5)
+        expect(game.lights("l_grand1")).to_be_on()
+        expect(game).to_be_flashing("l_prix4", within=0.5)
+
     def it_beats_in_the_shaker(game):
         _red_line(game)
         shaker = game.machine.coils["c_shaker_motor"]

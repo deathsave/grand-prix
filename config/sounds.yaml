@@ -25,12 +25,16 @@ sounds:
     mode_end_action: stop       # gone as the ball leaves the pit
   at_the_track1:
     volume: 0.6
+    mode_end_action: stop       # the race's crowd: gone with it
   at_the_track2:
     volume: 0.6
+    mode_end_action: stop
   at_the_track3:
     volume: 0.6
+    mode_end_action: stop
   at_the_track4:
     volume: 0.6
+    mode_end_action: stop
 
   # the car
   engine_start:

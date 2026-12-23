@@ -17,13 +17,14 @@ class LoopGate(Mode):
     def mode_start(self):
         self.is_open = False
         self.shut_at = None
+        self.has_hit_something = False        # since the plunge
 
     def mode_stop(self):
         self.shut()
 
     @on.event("ball_plunged")
     def plunged(self):
-        if not self.player.is_playfield_active:    # only for the ball's first plunge
+        if not self.has_hit_something:        # only for the ball's first plunge
             self.open()
 
     @on.switch("s_spinner", priority=-1)           # after the pit's shut, below
@@ -41,6 +42,7 @@ class LoopGate(Mode):
 
     @on.event("sw_playfield_active")               # the plunge went somewhere else
     def hit_something(self):
+        self.has_hit_something = True
         if not self.is_running("green_flag"):
             self.shut()
 

@@ -29,7 +29,7 @@ Each shift counts in `shift_count`.
 Sound
 -----
 
-No music: breathing, a heartbeat (in the shaker too) and the crowd, all looped. The breathing gets a
+No music: breathing, a heartbeat (in the shaker too) and the crowd, all looped (`red_line_heart`). The breathing gets a
 little louder with each switch that lights the tach (or makes one of the final run's shots), and
 settles down after the shift. Green Flag's own
 switch sounds stay quiet while it runs.

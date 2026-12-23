@@ -11,22 +11,32 @@ COLOR_STEP = 16               # coarse colors, so a slow fade isn't a change eve
 
 @show
 def attract(lamps):
-    showing = {}
     changes = {}
     frames = 0                # since the last change
 
-    for seconds, act in ACTS:
-        for frame in range(round(seconds * FRAMES)):
-            colors = {lamp.name: shown(lamp, act(frame / FRAMES, lamp)) for lamp in lamps}
-            new = {name: color for name, color in colors.items() if showing.get(name) != color}
-            if new and frames:
-                yield step(frames / FRAMES, lights=changes)
-                frames = 0
-            changes = new or changes
-            showing = colors
-            frames += 1
+    for new in _changes(lamps):
+        if new and frames:
+            yield step(frames / FRAMES, lights=changes)
+            frames = 0
+        changes = new or changes
+        frames += 1
 
     yield step(frames / FRAMES, lights=changes)
+
+
+def _changes(lamps):
+    """Each frame, the lamps whose color it changes (none, often)."""
+    showing = {}
+    for colors in _frames(lamps):
+        yield {name: color for name, color in colors.items() if showing.get(name) != color}
+        showing = colors
+
+
+def _frames(lamps):
+    """Each lamp's color, frame by frame, act after act."""
+    for seconds, act in ACTS:
+        for frame in range(round(seconds * FRAMES)):
+            yield {lamp.name: shown(lamp, act(frame / FRAMES, lamp)) for lamp in lamps}
 
 
 def shown(lamp, color):

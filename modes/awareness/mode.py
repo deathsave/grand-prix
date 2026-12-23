@@ -38,8 +38,10 @@ class Awareness(Mode):
             return
 
         empty(self.player, "awareness")
-        if self.player.is_extra_ball_collected or self.player.is_extra_ball_lit:
-            return
+        if not (self.player.is_extra_ball_collected or self.player.is_extra_ball_lit):
+            self.light_extra_ball()
+
+    def light_extra_ball(self):
         self.player.is_extra_ball_lit = 1
         self.post("extra_ball_awareness_lit")
         self.play_sound("extra_ball_lit", delay=2)

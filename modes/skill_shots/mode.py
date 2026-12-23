@@ -11,6 +11,7 @@ count as the launch.
 from vukery import BLOCK, Mode, on
 
 from ..shared.chains import step
+from ..shared.resources import FULL, RESOURCES
 from .scenes import off_the_line
 from .shows import off_the_line_chimes, swerve
 
@@ -63,14 +64,18 @@ class SkillShots(Mode):
         if not self.backfire_lit:
             return None
 
+        self.made_backfire()
+        return BLOCK
+
+    def made_backfire(self):
+        """A full car, and a Luxury step: Green Flag starts on it."""
         self.backfire_over()
-        for resource in ("fuel", "lube", "tires"):
-            setattr(self.player, f"level_{resource}", 2)
+        for resource in RESOURCES:
+            setattr(self.player, f"level_{resource}", FULL)
         self.score(SKILL_SHOT, "skill_backfire_hit")
         step(self.player, "luxury")
         self.play_sound("skill_shot")
-        self.post("skill_backfire_hit")          # Green Flag starts on it
-        return BLOCK
+        self.post("skill_backfire_hit")
 
     # --- Off the Line
 

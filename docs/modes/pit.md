@@ -1,7 +1,9 @@
 Pit Mode
 ========
 
-The base mode, `modes/pit/mode.py`. It runs under everything else for as long as a ball is in play.
+The base mode, `modes/pit/mode.py`. It runs under everything else for as long as a ball is in play,
+with a few small modes of its own: `pit_gauges` (the inserts), `tune_up`, `evil_lap` and
+`first_plunge`.
 
 ![Pit Mode](../images/screens/pit.jpg)
 
@@ -9,17 +11,17 @@ What it does
 ------------
 
 - Names the driver (Juan, Deuce, Trey or Ford) by player number.
-- Picks the ball's evil lap (see [Pure Evil](pure-evil.md)).
+- Picks the ball's evil lap (`evil_lap`: see [Pure Evil](pure-evil.md)).
 - Scores 10 for nearly every switch, and 100 for the pit targets.
 - Fills fuel, lube and tires: a pit target fills its resource if it's low. All three full starts
   Green Flag, except under a red flag.
 - Offers a tire change with every hit of the tires target (see [Hards or softs](#hards-or-softs)).
-- **Tune Up:** the left inlane fills a low one, picked at random. It's off on the machine for now: see
+- **Tune Up** (`tune_up`): the left inlane fills a low one, picked at random. It's off on the machine for now: see
   [Switches](../machine/switches.md#the-left-lanes).
 - Saves the ball: 10 seconds from the first thing it hits, and 2 more of grace.
 - Starts Green Flag with the ball if the last one ended under green, or on ball 2 if the player
   hasn't raced yet.
-- Keeps track of whether the ball has hit anything yet, for the loop gate. What a plunge is
+- The loop gate keeps track of whether the ball has hit anything yet. What a plunge is
   comes from vukery's shooter lane: `ball_plunged` once its switch has been open for 80 ms (it
   bounces as a ball rolls in), and `ball_rolled_back` for the ball back within 3 seconds, having
   hit nothing.
@@ -31,7 +33,7 @@ Pit Stop
 --------
 
 The first ball's hurry-up, `modes/pit_stop/mode.py`. The first plunge of a player's ball 1, before
-they've ever raced, posts `pit_stop_hurry_up` and starts it:
+they've ever raced, posts `pit_stop_hurry_up` (`first_plunge`) and starts it:
 
 - The `pit_stop` callout ("Pit stop! Fill her up before the money runs out!"), and its slide for 2
   seconds, then its clock at the top of the pit's scene, over the gauges.

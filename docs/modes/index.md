@@ -61,7 +61,9 @@ Every mode
 | Mode | What it does |
 |---|---|
 | `pit` | [The pit](pit.md), under everything else while a ball is in play |
+| `pit_gauges`, `tune_up`, `evil_lap`, `first_plunge` | [The pit's](pit.md): its inserts, Tune Up, the ball's evil lap, and the first plunge's hurry-up |
 | `green_flag` | [Green Flag](green-flag.md), the main mode |
+| `countdown`, `wear_and_tear`, `chain_targets`, `race_sounds` | [Green Flag's](green-flag.md): the start, what sends the car back to the pit, the GRAND and PRIX targets, and the track's sounds |
 | `racing_gods` | [Every third time around](green-flag.md#the-racing-gods) |
 | `pit_stop` | [The first ball's hurry-up](pit.md#pit-stop), from the plunge to getting under green |
 | `tire_change` | [Hards or softs](pit.md#hards-or-softs), asked in the pit |
@@ -78,6 +80,7 @@ Every mode
 |---|---|
 | `multiballs` | [Which one is ready](multiballs/index.md), and what starts it |
 | `grooveline`, `luxury`, `grand_prix`, `red_line` | [Grooveline](multiballs/grooveline.md), [Lap of Luxury](multiballs/lap-of-luxury.md), [Grand Prix](multiballs/grand-prix.md) and [Red Line](multiballs/red-line.md) |
+| `red_line_heart` | [Red Line's breathing and heartbeat](multiballs/red-line.md) |
 | `grand_prix_locks` | [The balls locked for Grand Prix](multiballs/grand-prix.md#activation) |
 
 **Between balls and games**

@@ -100,12 +100,12 @@ def describe_the_answer():
 
     def it_shows_hards_in_green_and_softs_in_purple(game):
         in_the_pit(game)
-        expect(game.display.values["pit"]["tires"]).to_equal("Hards")
-        expect(game.display.values["pit"]["tires_color"]).to_equal("50f02c")
+        expect(game.display.values["pit_gauges"]["tires"]).to_equal("Hards")
+        expect(game.display.values["pit_gauges"]["tires_color"]).to_equal("50f02c")
         game.switch("s_pit_tires")
         _hold(game)
-        expect(game.display.values["pit"]["tires"]).to_equal("Softs")
-        expect(game.display.values["pit"]["tires_color"]).to_equal("ca63f1")
+        expect(game.display.values["pit_gauges"]["tires"]).to_equal("Softs")
+        expect(game.display.values["pit_gauges"]["tires_color"]).to_equal("ca63f1")
         expect(game.screen()).to_contain("Softs on!")
 
     def it_keeps_them_to_the_next_ball(game):

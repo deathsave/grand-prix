@@ -59,6 +59,9 @@ vuk over --logs         # the machine's last game, played again here, with both 
   docstring says its rule as you'd tell a player.
 - One argument per line, with a trailing comma, once a call doesn't fit on one
   line. A blank line between the steps of a function. Lines of 100 at most.
+- Sandi Metz's rules, which `vuk what smells` checks: a class of 100 lines of code
+  at most, a function of 10 steps (statements), 4 parameters. Breaking one takes a
+  `# smells fine` on its `class` or `def` line, saying why.
 
 ## Specs
 

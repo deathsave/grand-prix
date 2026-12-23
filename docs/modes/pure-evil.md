@@ -10,7 +10,7 @@ A random problem the player needs to deal with: `modes/pure_evil/mode.py`.
 Activation
 ----------
 
-As each ball starts, the pit picks an `evil_number`: a lap between the player's count now and 10
+As each ball starts, `evil_lap` picks an `evil_number`: a lap between the player's count now and 10
 times the ball (or 10 more laps, once past that). The lap that reaches it starts the mode, once a
 ball, and never during Red Line.
 

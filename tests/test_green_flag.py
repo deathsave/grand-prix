@@ -163,6 +163,12 @@ def describe_green_flag():
             expect(game).to_be_playing("blinding_lights")
             expect(game).to_be_playing("at_the_track")    # one of the crowd's
 
+        def it_takes_the_crowd_with_it(game):
+            racing(game)
+            game.post("pit_required_fuel")
+            game.advance(1)
+            expect(game).not_to_be_playing("at_the_track")
+
         def it_never_plays_the_music_into_the_next_ball(game):
             in_the_pit(game)
             game.switch("s_pit_fuel")
@@ -417,6 +423,13 @@ def describe_green_flag():
             in_the_pit(game)
             game.switch("s_grooveline")
             expect(game.player.grooveline_chain).to_equal(0)
+
+        def it_runs_down_the_chain_from_the_start_once_its_full(game):  # from the last race
+            in_the_pit(game)
+            game.player.grooveline_chain = 10
+            game.switch("s_pit_fuel")
+            game.advance(1)
+            expect(game).to_be_flashing("l_grooveline05", within=1)
 
     def describe_wear_and_tear():
         @pytest.mark.parametrize("resource", ["fuel", "lube", "tires"])

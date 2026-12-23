@@ -44,6 +44,15 @@ class PureEvil(Mode):
         self.started_at = self.machine.now()
         self.target = self.machine.drop_targets["disqualifier"]
 
+        self.enter()
+        self.every("bleed", 1, self.bleed)
+        self.delay("taunt", FIRST_TAUNT, self.taunt)
+        # a quarter of the time, until the target's up
+        lasts = LASTS_WITHOUT_TARGET if self.target.is_complete else LASTS
+        self.delay("over", lasts, self.leave)
+
+    def enter(self):
+        """The apron, the lights, the siren, and the other players' score displays."""
         self.show_scene(pure_evil)
         self.play_show(flash("tag_rgb", RED, every=0.125))
         self.play_sound("pure_evil_enters")
@@ -52,12 +61,6 @@ class PureEvil(Mode):
         others = [number for number in SCORE_DISPLAYS if number != self.player.number]
         for step, number in enumerate(others):
             self.possess(number, step, EVIL_EVERY[step])
-
-        self.every("bleed", 1, self.bleed)
-        self.delay("taunt", FIRST_TAUNT, self.taunt)
-        # a quarter of the time, until the target's up
-        lasts = LASTS_WITHOUT_TARGET if self.target.is_complete else LASTS
-        self.delay("over", lasts, self.leave)
 
     # --- the drop target
 

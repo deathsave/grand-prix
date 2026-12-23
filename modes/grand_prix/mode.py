@@ -87,15 +87,19 @@ class GrandPrix(MultiballMode):
             return
 
         if total_balls_held > self.jackpots:
-            self.jackpots = total_balls_held
-            self.score(JACKPOT * self.player.multiplier, "grand_prix_jackpot")
-            self.post("grand_prix_jackpot", holes=total_balls_held)
-            self.call_jackpot()
+            self.jackpot(total_balls_held)
 
         if total_balls_held >= self.machine.game.balls_in_play:
             self.empty_holes()
         else:
             self.delay("hurry_up", HURRY_UP, self.too_late)
+
+    def jackpot(self, holes):
+        """A hole more than ever, this multiball."""
+        self.jackpots = holes
+        self.score(JACKPOT * self.player.multiplier, "grand_prix_jackpot")
+        self.post("grand_prix_jackpot", holes=holes)
+        self.call_jackpot()
 
     def win(self):
         self.jackpots = 0

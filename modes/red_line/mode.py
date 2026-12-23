@@ -9,16 +9,15 @@ balls, and a minute of ball save.
 - **Fifth gear:** the Grooveline lane, the Pot Hole and the Oil Slick are the checkered flag. Then
   it's first gear again.
 
-There's no music: an engine, breathing, a heartbeat (in the shaker too) and the crowd. The breathing
-gets a little louder with every switch that gets the driver closer to a shift, and settles down
-after it. Green Flag keeps its sounds to itself while this runs.
+There's no music: an engine, and its heart (`red_line_heart`). Green Flag keeps its sounds to
+itself while this runs.
 """
 
 from vukery import Award, Multiball, Music, Score, on
-from vukery.shows import flash
 
 from ..shared.multiballs import MultiballMode
 from ..shared.theme import RED
+from .lights import TACH, Dashboard
 from .scenes import red_line, red_line_jackpot, red_line_super_jackpot
 
 JACKPOT = 250000              # x the gear
@@ -26,25 +25,12 @@ CHECKERED_FLAG = 2000000
 TOP_GEAR = 5
 DRAINS_EVERY = 10
 
-TACH = [f"l_backbox_match{number}0" for number in range(1, 10)] + ["l_backbox_match00"]
-GEARS = ["l_signal1", "l_signal2", "l_signal3", "l_signal4"]        # 2nd to 5th
 SHIFT = "s_hole_backfire"
-SHIFT_LIGHT = "l_backfire"
 FINAL_RUN = {
     "s_grooveline": "l_grooveline01",
     "s_hole_grand": "l_grand1",
     "s_hole_prix": "l_prix4",
 }
-
-# The heartbeat's loop: six beats, each a lub and then a lighter dub
-BEAT_EVERY = 1.4286
-FIRST_LUB = 0.5714
-DUB_AFTER = 0.22
-LUB_MS = 60
-DUB_MS = 35
-
-BREATHING = 0.65              # how loud it is in a new gear
-LOUDER_BY = 0.02              # with each step closer to the next one
 
 PIT_SCORE = 10
 
@@ -55,6 +41,18 @@ def at_the_red_line(points):
         lambda mode: points if mode.at_red_line else 0,
         will_block=lambda mode: mode.at_red_line,
     )
+
+
+SCORING = {
+    "race_switches": at_the_red_line(PIT_SCORE),
+    "sw_tag_pops": at_the_red_line(PIT_SCORE),
+    "s_hole_backfire": 0,        # whatever the race pays for these
+    "s_pit_fuel": 0,
+    "s_pit_lube": 0,
+    "s_pit_tires": 0,
+    "lap_complete": at_the_red_line(0),
+    "red_line_shift": Award(shift_count=1),
+}
 
 
 class RedLine(MultiballMode):
@@ -73,16 +71,7 @@ class RedLine(MultiballMode):
         "chain_complete": None,
     }
 
-    scoring = {
-        "race_switches": at_the_red_line(PIT_SCORE),
-        "sw_tag_pops": at_the_red_line(PIT_SCORE),
-        "s_hole_backfire": 0,        # whatever the race pays for these
-        "s_pit_fuel": 0,
-        "s_pit_lube": 0,
-        "s_pit_tires": 0,
-        "lap_complete": at_the_red_line(0),
-        "red_line_shift": Award(shift_count=1),
-    }
+    scoring = SCORING
 
     def cue(self, cue):         # the other three played, then any hole
         cue.mode("green_flag")
@@ -94,17 +83,10 @@ class RedLine(MultiballMode):
         self.tach = 0
         self.at_red_line = False
         self.run = set()                               # the final run's shots made
-        self.blinking = set()
+        self.dashboard = Dashboard(self)
 
         super().mode_start()
         self.publish(shift="")
-        self.steps = 0                                 # since the last shift
-        self.play_sound("red_line_breathing", loops=-1, volume=BREATHING)
-        for sound in ("red_line_heartbeat", "red_line_at_the_track"):
-            self.play_sound(sound, loops=-1)
-
-        self.started_at = self.machine.now()
-        self.next_beat(0)
         self.every("drain", DRAINS_EVERY, self.drain)
         self.update_lights()
 
@@ -126,7 +108,7 @@ class RedLine(MultiballMode):
 
     def rev(self):
         self.tach += 1
-        self.breathe(self.steps + 1)
+        self.post("red_line_closer")                   # its heart beats faster
         self.play_sound("rev")
         self.post("red_line_rev", tach=self.tach)
         if self.tach < len(TACH):
@@ -149,6 +131,11 @@ class RedLine(MultiballMode):
         self.publish(shift="")
         self.stop_sound("red_line_drums")
 
+        self.shift_jackpot()
+        self.next_gear()
+
+    def shift_jackpot(self):
+        """Worth more in each gear."""
         value = JACKPOT * self.gear
         self.score(value * self.player.multiplier, "red_line_shift")
         self.post("red_line_shift", gear=self.gear, value=value)
@@ -156,9 +143,9 @@ class RedLine(MultiballMode):
             self.play_sound(sound)
         self.call_jackpot()
 
+    def next_gear(self):
         self.gear += 1
         self.tach = 0
-        self.breathe(0)
         if self.gear == TOP_GEAR:
             self.run = set()
             self.post("red_line_final_run")
@@ -168,7 +155,7 @@ class RedLine(MultiballMode):
         self.post("red_line_rev", tach=len(TACH))
         if switch in FINAL_RUN and switch not in self.run:
             self.run.add(switch)
-            self.breathe(self.steps + 1)
+            self.post("red_line_closer")
         if len(self.run) == len(FINAL_RUN):
             self.checkered_flag()
 
@@ -181,56 +168,10 @@ class RedLine(MultiballMode):
         self.gear = 1
         self.tach = 0
         self.run = set()
-        self.breathe(0)
-
-    # --- the breathing
-
-    def breathe(self, steps):
-        """As loud as it is this many steps after a shift. The tach losing one doesn't calm it."""
-        self.steps = steps
-        volume = min(BREATHING + LOUDER_BY * steps, 1.0)
-        self.set_sound_volume("red_line_breathing", volume)
-
-    # --- the heartbeat, in the shaker
-
-    def next_beat(self, beat):
-        """Timed from the start, so it stays with the sound."""
-        lub_at = self.started_at + FIRST_LUB + beat * BEAT_EVERY
-        wait = lub_at - self.machine.now()
-        self.delay("lub", wait, lambda: self.lub(beat))
-
-    def lub(self, beat):
-        self.pulse("c_shaker_motor", LUB_MS)
-        self.delay("dub", DUB_AFTER, self.dub)
-        self.next_beat(beat + 1)
-
-    def dub(self):
-        self.pulse("c_shaker_motor", DUB_MS)
 
     # --- the lights
 
     def update_lights(self):
         final = self.gear == TOP_GEAR
-        revs = len(TACH) if final else self.tach
-        for number, light in enumerate(TACH):
-            self.show_light(light, on=number < revs, blinking=self.at_red_line)
-        for number, light in enumerate(GEARS):
-            self.show_light(light, on=number < self.gear - 1)
-
-        self.show_light(SHIFT_LIGHT, on=False, blinking=self.at_red_line)
-        for switch, light in FINAL_RUN.items():
-            made = switch in self.run
-            self.show_light(light, on=final and made, blinking=final and not made)
-
-    def show_light(self, name, on, blinking=False):
-        if blinking:
-            if name in self.blinking:
-                return                                 # in step, not from the start again
-            self.blinking.add(name)
-            self.play_show(flash(name, every=0.17), key=name, priority=11)
-            return
-
-        if name in self.blinking:
-            self.blinking.discard(name)
-            self.stop_show(name)
-        self.light(name, "on" if on else "off", priority=10)
+        self.dashboard.show(len(TACH) if final else self.tach, self.gear, self.at_red_line)
+        self.dashboard.show_run(FINAL_RUN, self.run, final)

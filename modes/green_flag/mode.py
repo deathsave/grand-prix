@@ -12,37 +12,52 @@ row light 2X. A really slow one gets a diss.
 from vukery import Mode, Music, Score, on
 from vukery.shows import flash
 
-from ..shared.chains import FULL, count, is_full, step
-from ..shared.score_displays import SCORE_DISPLAYS
-from ..shared.theme import LIME, ORANGE, RED, YELLOW
-from .scenes import countdown, get_ready, good_lap, green_flag, turn
-from .shows import grooveline_run, lap_chaser, under_green
+from ..shared.chains import FULL, step
+from ..shared.cues import fuel_up
+from ..shared.theme import LIME
+from .laps import LapTimer
+from .scenes import good_lap, green_flag, turn
 
 LAP = 25000
 GOOD_LAP = 10                 # seconds: faster is a good lap, with a callout and a bonus
 GOOD_LAP_BONUS = 5000         # times the multiplier
 GOOD_LAP_FOR = 2              # seconds its time is on the apron
-ON_THE_GRID_FOR = 1           # seconds in the shooter lane before a flipper starts the countdown
 TURN_FOR = 1                  # seconds each turn, and an ordinary lap, is on the apron
 SLOW_LAP = 30                 # seconds: slower, and the driver hears about it
-NEW_PASS = 1                  # seconds without a spin: the next spin is the ball crossing the line
-AROUND_FOR = 0.5              # seconds from the Grooveline lane before a spinner pass ends the lap
 POPS_A_LAP = 10               # rubbing is racing
-RESOURCES = ("fuel", "lube", "tires")
 
 MUSIC_AFTER = 6               # the race's start, or a multiball's end
-CROWD_AFTER = 7
-TRACK_SOUND_AFTER = 1         # once the flag has dropped
-NOTES = ("fn", "gn", "bb", "cn")      # the pops play one
-
-COUNTDOWN_COLORS = {3: RED, 2: ORANGE, 1: YELLOW}
-COUNTDOWN_FOR = 1.5           # past its second, so the next number always takes over
-OVER_EVERYTHING = 2000        # the countdown's scenes, over a multiball's
 
 
 def racing(points):
     """Points times the multiplier, instead of the pit's."""
     return Score(lambda mode: points * mode.player.multiplier, will_block=True)
+
+
+SCORING = {
+    # 500 for Luxury's pops: less than Backfire Pops', which block this
+    "sw_tag_pops": Score(
+        lambda mode: (500 if mode.is_running("luxury") else 50)
+        * mode.player.multiplier,
+        will_block=True,
+    ),
+    "s_grooveline": racing(500),
+    "s_hole_backfire": racing(2500),
+    "s_hole_prix": racing(500),
+    "s_hole_grand": racing(500),
+    "s_spinner": racing(50),
+    "s_target_save": racing(50),
+    "s_target_bonus": racing(50),
+    "s_swerve1": racing(50),
+    "s_swerve2": racing(50),
+    "s_slingshot1": racing(50),
+    "s_slingshot2": racing(50),
+    "s_inlane1": racing(150),
+    "s_inlane2": racing(150),
+    "s_outlane1": racing(250),
+    "s_outlane2": racing(250),
+    "lap_complete": lambda mode: LAP * mode.on_softs() * mode.player.multiplier,
+}
 
 
 class GreenFlag(Mode):
@@ -61,7 +76,7 @@ class GreenFlag(Mode):
         "green_flag_bad_luck",
         "mode_under_red_started",
     )
-    scenes = (green_flag, get_ready, countdown, good_lap, turn)
+    scenes = (green_flag, good_lap, turn)
     music = Music("blinding_lights", after=MUSIC_AFTER)    # a multiball's takes over
 
     player_vars = {
@@ -71,53 +86,13 @@ class GreenFlag(Mode):
         **{f"{chain}_chain": 0 for chain in FULL},
     }
 
-    scoring = {
-        # 500 for Luxury's pops: less than Backfire Pops', which block this
-        "sw_tag_pops": Score(
-            lambda mode: (500 if mode.is_running("luxury") else 50)
-            * mode.player.multiplier,
-            will_block=True,
-        ),
-        "s_grooveline": racing(500),
-        "s_hole_backfire": racing(2500),
-        "s_hole_prix": racing(500),
-        "s_hole_grand": racing(500),
-        "s_spinner": racing(50),
-        "s_target_save": racing(50),
-        "s_target_bonus": racing(50),
-        "s_swerve1": racing(50),
-        "s_swerve2": racing(50),
-        "s_slingshot1": racing(50),
-        "s_slingshot2": racing(50),
-        "s_inlane1": racing(150),
-        "s_inlane2": racing(150),
-        "s_outlane1": racing(250),
-        "s_outlane2": racing(250),
-        "lap_complete": lambda mode: LAP * mode.on_softs() * mode.player.multiplier,
-    }
+    scoring = SCORING
 
-    # the sounds of the track. Red Line makes its own
-    sounds = {
-        "sw_tag_bell": None,                                # not the pit's bell
-        "sw_tag_pops": lambda mode: mode.machine.random.choice(NOTES),
-        "sw_tag_slings": "boing",
-        "sw_tag_swerve": "swerve",
-        "sw_tag_rev": "rev",
-        "s_inlane2": "swoop",
-        "chain_complete": "fly_by",
-    }
-
-    def cue(self, cue):         # vuk me's mode list, and game.cue in specs: fuel up from the pit
-        cue.mode("pit_stop")
-        cue.switch("s_pit_fuel")
+    def cue(self, cue):         # vuk me's mode list, and game.cue in specs
+        fuel_up(cue)
 
     def mode_start(self, on_the_grid=0):
-        self.on_the_grid = bool(on_the_grid)     # a new ball's: the countdown waits for the player
-        self.lap_started = None           # when the ball crossed the line, at the spinner
-        self.coming_around = False        # it's through the Grooveline lane: the spinner ends it
-        self.came_around_at = None
-        self.is_too_soon = False          # this spinner pass came too soon after the lane
-        self.last_spin = None
+        self.lap = LapTimer()
         self.good_laps = 0                # in a row
         self.times_around = 0
 
@@ -125,21 +100,14 @@ class GreenFlag(Mode):
         self.player.resume_green_flag = 0
 
         self.show_scene(green_flag)
-        self.show_scene(get_ready, priority=OVER_EVERYTHING)
-        if not self.on_the_grid:
-            self.play_show(under_green, loops=0)
+        self.post("green_flag_lined_up", on_the_grid=on_the_grid)     # the countdown starts
         self.play_show(flash("tag_lights_mode", LIME, every=0.33))
-        self.show_grooveline_ready()
-
-        self.delay("crowd", CROWD_AFTER, self.play_crowd)
-
 
     def on_softs(self):
         """2 on soft tires, which make a lap worth twice as much (`tire_change`), or 1."""
         return 2 if self.player.is_on_softs else 1
 
     def mode_stop(self):
-        self.stop_sound("at_the_track")
         game = self.machine.game
         if game and game.balls_in_play > 0 and not self.is_running("under_red"):
             self.post("start_backfire_qualification")
@@ -152,41 +120,25 @@ class GreenFlag(Mode):
 
     @on.switch("s_spinner")
     def spinner(self):
-        """A pass spins it many times: only its first spin crosses the line. A pass under half a
-        second after the Grooveline lane doesn't count for laps, spin as it may: the next does."""
+        """The start/finish line: the end of a lap, if the ball's been around, and the start of
+        the next (turn 1)."""
         now = self.machine.now()
-        new_pass = self.last_spin is None or now - self.last_spin > NEW_PASS
-        self.last_spin = now
-        if new_pass:
-            around = now - self.came_around_at if self.coming_around else AROUND_FOR
-            self.is_too_soon = around < AROUND_FOR
-        if self.is_too_soon:
+        if not self.lap.is_crossing(now):
             return
 
-        if self.coming_around or new_pass:
-            self.cross_the_line(now)
+        seconds = self.lap.cross(now)
+        if seconds is None:
+            self.show_turn("Turn 1")
+        else:
+            self.finish_lap(seconds)
 
     @on.switch("s_grooveline")
     def came_around(self):
-        """Through the Grooveline lane: a Grooveline step and a whoosh every pass (a lap lights
-        another), and turn 2, seen, so the player knows it counted."""
+        """Through the Grooveline lane: a Grooveline step every pass (a lap lights another), and
+        turn 2, seen, so the player knows it counted."""
         step(self.player, "grooveline")
-        self.track_sound("whoosh")
-        if self.lap_started is None or self.coming_around:
-            return
-
-        self.coming_around = True
-        self.came_around_at = self.machine.now()
-        self.show_turn("Turn 2")
-
-    def cross_the_line(self, now):
-        """The end of a lap, if the ball's been around, and the start of the next (turn 1)."""
-        if self.coming_around:
-            self.coming_around = False
-            self.finish_lap(now - self.lap_started)
-        else:
-            self.show_turn("Turn 1")
-        self.lap_started = now
+        if self.lap.come_around(self.machine.now()):
+            self.show_turn("Turn 2")
 
     def show_turn(self, words):
         # over the race, under a multiball's scenes
@@ -237,133 +189,3 @@ class GreenFlag(Mode):
         step(self.player, "luxury")
         step(self.player, "grooveline")
         self.post("went_around", times=self.times_around)
-
-    # --- the other chains (spins light Luxury in their own mode, `spins`)
-
-    @on.switch("s_target_save")
-    def grand_target(self):
-        if step(self.player, "grand"):
-            self.player.is_outlane_save_lit = 1
-            self.post("chain_complete", chain="grand")
-
-    @on.switch("s_target_bonus")
-    def prix_target(self):
-        if step(self.player, "prix"):
-            self.post("chain_complete", chain="prix")
-            if count(self.player, "awareness") == 0:
-                self.play_sound("awareness", delay=2)
-
-    @on.event("player_grooveline_chain", "multiball_started", "multiball_stopped")
-    def show_grooveline_ready(self):
-        if is_full(self.player, "grooveline") and not self.is_running("multiball"):
-            self.play_show(grooveline_run)
-        else:
-            self.stop_show(grooveline_run)
-
-    # --- wear and tear
-
-    @on.event("green_flag_degrade_fuel", "green_flag_degrade_lube", "green_flag_degrade_tires")
-    def wear_one(self, event):
-        self.wear(event.removeprefix("green_flag_degrade_"))
-
-    @on.event("green_flag_degrade_all")
-    def wear_everything(self):
-        self.wear(*RESOURCES)
-
-    @on.switch("s_disqualifier")
-    def drop_target(self):
-        self.wear(self.machine.random.choice(RESOURCES))
-
-    def wear(self, *resources):
-        """A level off each. One that runs out means a pit stop, but not during a multiball: there,
-        nothing goes below its last level."""
-        in_multiball = self.is_running("multiball")
-        least = 1 if in_multiball else 0
-        spent = [
-            name
-            for name in resources
-            if self.player.get(f"level_{name}") <= 1 and not in_multiball
-        ]
-        for name in resources:
-            level = self.player.get(f"level_{name}")
-            setattr(self.player, f"level_{name}", max(level - 1, least))
-
-        match resources, spent:
-            case _, []:
-                pass
-            case (resource,), _:
-                self.post(f"pit_required_{resource}")
-            case _:
-                self.post("pit_required")
-
-    # --- the countdown (the under_green show posts it, with its chimes)
-
-    @on.event("sw_left_flipper", "sw_right_flipper")
-    def flipped(self):
-        """A ball starting under green sits on the grid until the player hits a flipper, once it's
-        been in the shooter lane a moment: not a flip left over from the last ball or its bonus."""
-        if self.machine.switches.is_active("s_shooter_lane", ON_THE_GRID_FOR):
-            self.lights_out()
-
-    @on.event("ball_plunged")         # without a flip first: it's racing anyway
-    def lights_out(self):
-        if not self.on_the_grid:
-            return
-        self.on_the_grid = False
-        self.play_show(under_green, loops=0)
-
-    @on.event(*(f"off_the_line_countdown{number}" for number in COUNTDOWN_COLORS))
-    def count_down(self, event):
-        number = int(event.removeprefix("off_the_line_countdown"))
-
-        self.remove_scene(get_ready)
-        self.publish(
-            flag=number,
-            countdown=number,
-            countdown_color=COUNTDOWN_COLORS[number],
-            race="",
-        )
-        self.show_scene(countdown, priority=OVER_EVERYTHING)
-        self.segment_display(SCORE_DISPLAYS.values(), str(number) * 7)
-        self.delay("countdown", COUNTDOWN_FOR, self.end_countdown)
-
-    def end_countdown(self):
-        self.remove_scene(countdown)
-        self.segment_display(SCORE_DISPLAYS.values(), None)
-
-    @on.event("green_flag_dropped")
-    def go(self):
-        self.segment_display(SCORE_DISPLAYS.values(), None)
-        # the same scene, so flag-1 fades into flag-0 (they're off)
-        self.publish(flag=0, countdown="", race="Race!")
-        self.show_scene(countdown, priority=OVER_EVERYTHING)
-        self.delay("countdown", COUNTDOWN_FOR, self.end_countdown)
-        self.play_sound("real_pit", delay=TRACK_SOUND_AFTER)
-
-    # --- the crowd
-
-    def play_crowd(self):
-        if not self.is_running("red_line"):      # which has its own
-            self.play_sound("at_the_track", loops=-1, priority=5000)
-
-    @on.event("mode_red_line_started")
-    def hush_crowd(self):
-        self.stop_sound("at_the_track")
-
-    @on.event("mode_red_line_stopped")
-    def crowd_is_back(self):
-        self.play_crowd()
-
-    @on.event("sw_tag_rev")
-    def rev(self):
-        self.play_show(flash("l_tach", every=0.67), key="tach", loops=0)
-
-    @on.event("went_around")
-    def fly_by(self):
-        self.play_show(lap_chaser(LIME), loops=0)
-        self.track_sound("fly_by")
-
-    def track_sound(self, sound):
-        """One its sounds table can't say: Red Line makes its own."""
-        if not self.is_running("red_line"):
-            self.play_sound(sound)

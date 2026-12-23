@@ -16,6 +16,11 @@ CUED = (
     "pure_evil",
     "pit_stop",
     "rev_match",
+    "countdown",
+    "wear_and_tear",
+    "chain_targets",
+    "race_sounds",
+    "red_line_heart",
 )
 
 

@@ -1,6 +1,7 @@
 """The acts of the attract show. Each is a function of the time (in seconds, from its start) and a
 lamp, that returns the lamp's color then."""
 
+from dataclasses import dataclass
 from math import atan2, cos, exp, hypot, pi, sin
 
 from .colors import (
@@ -62,50 +63,77 @@ def start_lights(t, lamp):
 # --- 2: comets lap the track faster and faster, and the tach climbs through the gears
 
 
-def race(t, lamp):
-    travelled = 6 * t + 124.8 * (t / 12) ** 2.5          # 6 lights a second, up to 32
-    rpm = (t % GEAR / GEAR) ** 0.7
-    flick = int(t * 8) % 2
-    beat = int(t * 6)
+@dataclass(frozen=True)
+class Lap:
+    """Where the race is, t seconds in."""
 
-    match lamp.group:
-        case "loop":
-            color = BLACK
-            for third, racer in enumerate((CYAN, PINK, ORANGE)):
-                head = travelled + third * LOOP / 3
-                color = add(color, dim(racer, comet(head, 5, lamp.number - 1, LOOP)))
-            return color
-        case "grooveline":
-            passing = comet(travelled * 0.6, 3, lamp.number - 1, CHAIN + 4)
-            return dim(gradient((PURPLE, PINK, CYAN), t / 3), passing)
-        case "bonus":
-            return when(comet(travelled * 0.6, 2, lamp.number - 1, CHAIN + 4) > 0.4)
-        case "backbox_match":                            # 10 to 90, and 00 is the red line
-            return when(((lamp.number or 100) / 10 - 0.5) / 10 <= rpm)
-        case "tach":
-            return when(rpm > 0.85)
-        case "grand":                                    # they fill up from the bottom
-            return when((6 - lamp.number) / 5 <= rpm)
-        case "prix":
-            return when(lamp.number / 4 <= rpm)
-        case "swerve":
-            return when(flick == lamp.number % 2)
-        case "backfire":
-            return dim(ORANGE, 0.5 + 0.5 * flick)
-        case "outlane_bottom":
-            return when(beat % 2 == 0)
-        case "outlane_top":
-            return when(beat % 2 == 1)
-        case "multiplier":
-            return when(beat % 3 == lamp.number - 1)
-        case "backbox_player_up":
-            color = gradient(NEON, t * 0.5 + lamp.number / 4)
-            return color if beat % 4 == lamp.number - 1 else BLACK
-        case "backbox_players_in" | "backbox_ball":
-            return when((beat + int(lamp.x * 20)) % 4 == 0)
+    t: float
+    travelled: float          # lights a comet has gone
+    rpm: float                # 0 to 1, through each gear
+    flick: int                # 0 or 1, 8 times a second
+    beat: int                 # 6 a second
+
+    @classmethod
+    def at(cls, t):
+        return cls(
+            t=t,
+            travelled=6 * t + 124.8 * (t / 12) ** 2.5,   # 6 lights a second, up to 32
+            rpm=(t % GEAR / GEAR) ** 0.7,
+            flick=int(t * 8) % 2,
+            beat=int(t * 6),
+        )
+
+
+def race(t, lamp):
+    lap = Lap.at(t)
+    if lit := RACING.get(lamp.group):
+        return lit(lap, lamp)
     if color := PIT.get(lamp.name):
         return dim(color, 0.7 + 0.3 * sin(t * 6 + lamp.x * 10))
     return BLACK
+
+
+def _comets(lap, lamp):
+    """Three of them, a third of a lap apart."""
+    color = BLACK
+    for third, racer in enumerate((CYAN, PINK, ORANGE)):
+        head = lap.travelled + third * LOOP / 3
+        color = add(color, dim(racer, comet(head, 5, lamp.number - 1, LOOP)))
+    return color
+
+
+def _grooveline(lap, lamp):
+    passing = comet(lap.travelled * 0.6, 3, lamp.number - 1, CHAIN + 4)
+    return dim(gradient((PURPLE, PINK, CYAN), lap.t / 3), passing)
+
+
+def _bonus(lap, lamp):
+    return when(comet(lap.travelled * 0.6, 2, lamp.number - 1, CHAIN + 4) > 0.4)
+
+
+def _player_up(lap, lamp):
+    color = gradient(NEON, lap.t * 0.5 + lamp.number / 4)
+    return color if lap.beat % 4 == lamp.number - 1 else BLACK
+
+
+RACING = {
+    "loop": _comets,
+    "grooveline": _grooveline,
+    "bonus": _bonus,
+    # 10 to 90, and 00 is the red line
+    "backbox_match": lambda lap, lamp: when(((lamp.number or 100) / 10 - 0.5) / 10 <= lap.rpm),
+    "tach": lambda lap, lamp: when(lap.rpm > 0.85),
+    "grand": lambda lap, lamp: when((6 - lamp.number) / 5 <= lap.rpm),     # up from the bottom
+    "prix": lambda lap, lamp: when(lamp.number / 4 <= lap.rpm),
+    "swerve": lambda lap, lamp: when(lap.flick == lamp.number % 2),
+    "backfire": lambda lap, lamp: dim(ORANGE, 0.5 + 0.5 * lap.flick),
+    "outlane_bottom": lambda lap, lamp: when(lap.beat % 2 == 0),
+    "outlane_top": lambda lap, lamp: when(lap.beat % 2 == 1),
+    "multiplier": lambda lap, lamp: when(lap.beat % 3 == lamp.number - 1),
+    "backbox_player_up": _player_up,
+    "backbox_players_in": lambda lap, lamp: when((lap.beat + int(lamp.x * 20)) % 4 == 0),
+    "backbox_ball": lambda lap, lamp: when((lap.beat + int(lamp.x * 20)) % 4 == 0),
+}
 
 
 # --- 3: a bar sweeps up, down, right and left
@@ -153,22 +181,41 @@ def shockwaves(t, lamp):
 
 
 def finale(t, lamp):
-    angle = atan2(lamp.y - 0.5, lamp.x - 0.5) / (2 * pi)
-    if t < 3:
-        beam = max(0.0, 1 - (angle - t * 0.7) % 1.0 / 0.3)
-        if lamp.in_color:
-            return dim(gradient(NEON, angle + t * 0.3), 0.35 + 0.65 * beam)
-        return when(beam > 0.5)
-    if t < 4:
-        return gradient(SUNSET, lamp.x * 0.8) if lamp.in_color else ON
-    if t < 5:
-        flash = int((t - 4) * 10) % 2 == 0
-        if lamp.in_color:
-            return HOT_PINK if flash else CYAN
-        return when(flash)
-    if t < 6 and lamp.in_color:
-        return dim(gradient((PINK, PURPLE, VIOLET), lamp.x), 6 - t)
+    for until, part in FINALE:
+        if t < until:
+            return part(t, lamp)
     return BLACK
+
+
+def _beacon(t, lamp):
+    angle = atan2(lamp.y - 0.5, lamp.x - 0.5) / (2 * pi)
+    beam = max(0.0, 1 - (angle - t * 0.7) % 1.0 / 0.3)
+    if lamp.in_color:
+        return dim(gradient(NEON, angle + t * 0.3), 0.35 + 0.65 * beam)
+    return when(beam > 0.5)
+
+
+def _all_on(t, lamp):
+    return gradient(SUNSET, lamp.x * 0.8) if lamp.in_color else ON
+
+
+def _strobe(t, lamp):
+    flash = int((t - 4) * 10) % 2 == 0
+    if lamp.in_color:
+        return HOT_PINK if flash else CYAN
+    return when(flash)
+
+
+def _fade(t, lamp):
+    return dim(gradient((PINK, PURPLE, VIOLET), lamp.x), 6 - t) if lamp.in_color else BLACK
+
+
+FINALE = (                    # until how many seconds in, and what's lit
+    (3, _beacon),
+    (4, _all_on),
+    (5, _strobe),
+    (6, _fade),
+)
 
 
 ACTS = (                      # how many seconds, and the act

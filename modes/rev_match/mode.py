@@ -83,13 +83,17 @@ class RevMatch(Mode):
             self.segment_display(SCORE_DISPLAYS.values(), None)
             return
 
+        self.show_scores()
+        self.play_show(match_chimes, loops=0)
+        self.play_sound("you_matched")
+        self.delay("names", NAMES_AFTER, self.call_names)
+
+    def show_scores(self):
+        """Each player's, blinking for whoever matched."""
         for player in self.machine.game.players:
             matched = player.number in self.matched
             display = SCORE_DISPLAYS[player.number]
             self.segment_display(display, str(player.score), is_flashing=matched)
-        self.play_show(match_chimes, loops=0)
-        self.play_sound("you_matched")
-        self.delay("names", NAMES_AFTER, self.call_names)
 
     def call_names(self):
         for player in self.matched:
