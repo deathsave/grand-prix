@@ -152,3 +152,4 @@ callouts:
   switch_to_hards: {text: "Hold both flippers to switch to hards!", speed: 1.3}
   softs_installed: "Softs installed!"
   hards_installed: "Hards installed!"
+  multiplier_5x: "Five X multiplier! Floor it!" # check

@@ -135,6 +135,8 @@ until you leave Green Flag. At 2X, each lap counts twice.
 - **2X:** two good laps in a row, 5 swerves at the top of the loop during a multiball, or a Slipstream.
 - **One step up** (1X to 2X, 2X to 5X): completing Backfire Pops, and every super jackpot.
 
+Each time it goes up, the apron flashes it, the chimes ring up the multiplier inserts, and it's called out.
+
 The three multiballs
 --------------------
 

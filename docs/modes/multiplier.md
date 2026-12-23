@@ -25,4 +25,19 @@ What it multiplies
 - Spins toward a Luxury insert: each counts that many times.
 - At 2X, a lap counts twice, for the laps and for Grooveline.
 
-The multiplier inserts are lit by `modes/progress_lights/mode.py`.
+Going up
+--------
+
+Each time it goes up (to 2X or 5X), whatever raised it:
+
+- **The apron:** a gold band across the bottom, `2X MULTIPLIER!` or `5X MULTIPLIER!` blinking, for 3
+  seconds (`multiplier_raised`, an overlay, under a jackpot's words).
+- **The inserts:** they climb to the one now lit, each with a chime, higher each time (two for
+  2X, all three for 5X), then it flashes (`multiplier_climb`).
+- **The callout:** `multiplier_2x` or `multiplier_5x`.
+
+One that comes with a super jackpot waits for the super jackpot's own chimes and callout
+(`super_jackpot_callout_stopped`), so the two don't play over each other. Already at 5X, a step
+up changes nothing, and says nothing.
+
+The multiplier inserts are lit by `modes/progress_lights/mode.py`; the climb plays over them.

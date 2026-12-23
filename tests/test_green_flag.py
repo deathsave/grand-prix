@@ -645,6 +645,7 @@ def describe_the_multiplier():
         # this one still paid 1X
         expect(game.player.score - before).to_equal(50 + 500 + 50 + 25000 + 5000)
         expect(game.player.multiplier).to_equal(2)
+        game.advance(1.5)                         # its inserts climb to it
         expect(game.lights("l_multiplier2")).to_be_on()
         expect(game.lights("l_multiplier1")).to_be_off()
 
@@ -710,6 +711,69 @@ def describe_the_multiplier():
         game.switch("s_swerve1")
         expect(game.player.multiplier).to_equal(1)
 
+    def it_says_so_as_it_goes_up(game):
+        racing(game)
+        before = chimes(game)
+        game.post("multiplier_step")              # 2X
+        expect(game.overlays("apron")).to_contain("multiplier_raised")
+        expect(game.screen()).to_contain("2X MULTIPLIER!")
+        expect(game).to_have_played("multiplier_2x", times=1)
+
+        game.advance(0.4)                         # its inserts climb, a chime each
+        expect(chimes(game, before)).to_equal([1, 1, 0])
+
+        game.advance(1.5)                         # then the one lit flashes, and stays
+        expect(game.lights("l_multiplier2")).to_be_on()
+        expect(game.lights("l_multiplier1")).to_be_off()
+
+        game.advance(1.5)
+        expect(game.overlays("apron")).not_to_contain("multiplier_raised")
+
+    def it_climbs_all_three_for_5x(game):
+        racing(game)
+        game.post("multiplier_step")
+        game.advance(3)
+        before = chimes(game)
+        game.post("backfire_complete")
+        expect(game.screen()).to_contain("5X MULTIPLIER!")
+        expect(game).to_have_played("multiplier_5x", times=1)
+
+        game.advance(0.5)
+        expect(chimes(game, before)).to_equal([1, 1, 1])
+
+        game.advance(1.5)
+        expect(game.lights("l_multiplier3")).to_be_on()
+        expect(game.lights("l_multiplier2")).to_be_off()
+
+    def it_waits_for_a_super_jackpots_own_moment(game):
+        racing(game)
+        game.post("luxury_super_jackpot")
+        expect(game.player.multiplier).to_equal(2)
+        expect(game.overlays("apron")).not_to_contain("multiplier_raised")
+
+        game.advance(1.5)                         # the chimes roll, then its callout
+        expect(game).to_have_played("super_jackpot")
+        expect(game).not_to_have_played("multiplier_2x")
+
+        game.finish_sound("super_jackpot")
+        expect(game.overlays("apron")).to_contain("multiplier_raised")
+        expect(game).to_have_played("multiplier_2x", times=1)
+
+    def it_says_nothing_more_at_5x(game):
+        racing(game)
+        game.post("multiplier_step")
+        game.post("multiplier_step")
+        game.post("red_line_checkered_flag")
+        game.advance(1.5)
+        game.finish_sound("super_jackpot")
+        expect(game.player.multiplier).to_equal(5)
+        expect(game).to_have_played("multiplier_5x", times=1)
+
+
+def chimes(game, before=(0, 0, 0)):
+    """How many times each chime has rung, low to high, since `before` (what this said then)."""
+    rung = [game.coils(f"c_chime{side}").pulses for side in (1, 2, 3)]
+    return [now - then for now, then in zip(rung, before, strict=True)]
 
 def describe_the_outlane_save():
     def it_lights_when_grand_completes(game):

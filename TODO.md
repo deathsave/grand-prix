@@ -4,7 +4,7 @@ TODO
 At the shop next
 ----------------
 
-Run UPDATE in maintenance first: it needs `v0.3.64` or later (vukery 0.2.8). Tick each one
+Run UPDATE in maintenance first: it needs `v0.3.65` or later. Tick each one
 off, or note the time if it misbehaves, so `vuk over --logs` can find it.
 
 Maintenance and the start button:
@@ -35,6 +35,9 @@ The playfield:
 - [ ] A game's end: after the match, every score stays up in the backbox for 10 s (the
       winner's blinking), the apron's Death Save animation starts at once, then attract
 - [ ] Pure Evil: its target comes up as it starts, and drops as the ball ends
+- [ ] The multiplier going up (two good laps, or Backfire Pops): the gold band on the apron,
+      the inserts climbing with the chimes, "Two X multiplier engaged!"; again to 5X: "Five X
+      multiplier! Floor it!". Loud enough? Too much?
 
 Also:
 
@@ -96,8 +99,10 @@ In order, each one tested before the next:
     (plastics, backglass)
 11. ~~Bug: xubuntu booted to the lock screen~~ (gone: the machines run
     vukery-os, which has no desktop or lock screen)
-12. Multiplier needs a more in your face callout and/or paird with a slide
-    and/or a light show with those lamps.
+12. ~~Multiplier needs a more in your face callout and/or paird with a slide
+    and/or a light show with those lamps.~~ (done: a band on the apron, its
+    inserts climbing with the chimes, a callout for 2X and for 5X. Check on
+    the machine that the chimes and the band feel right)
 13. ~~The delay of start working after switching credits to freeplay~~ (none
     now: switched in maintenance's ADJUSTMENTS, start works as maintenance
     closes. Note the time if it's seen again on the machine)
