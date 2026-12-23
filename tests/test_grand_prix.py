@@ -5,7 +5,7 @@ Specs are RSpec-style: describe_ blocks group them, it_ functions are the specs.
 """
 
 import pytest
-from playing import in_lane, in_the_pit, plunge, plunged
+from playing import in_lane, in_the_pit, plunge, plunged, racing
 from vukery.testing import expect
 
 AQUA = (1, 255, 242)
@@ -21,6 +21,25 @@ def describe_the_machine():
     def it_finds_its_three_balls(game):
         game.settle()
         expect(game.machine.ball_devices["bd_trough"].balls).to_equal(3)
+
+    @pytest.mark.parametrize("where", ["in_the_pit", "racing", "in_a_multiball"])
+    def it_opens_maintenance_mid_game(game, where):
+        if where == "in_the_pit":
+            in_the_pit(game)
+        else:
+            racing(game)
+        if where == "in_a_multiball":
+            game.player.grooveline_chain = 10
+            game.switch("s_target_multiball")
+            game.advance(3)
+            expect(game.mode("grooveline")).to_be_running()
+
+        game.switch("s_flipper1", "s_flipper2", state="active")    # the combo
+        game.switch("s_start", state="active")
+        game.advance(2.5)
+
+        expect(game.mode("maintenance")).to_be_running()
+        expect(game.machine.game).to_be_none()
 
     @pytest.mark.parametrize("hole", ["grand", "prix", "backfire"])
     def it_kicks_a_ball_out_of_each_hole(game, hole):

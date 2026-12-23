@@ -16,9 +16,6 @@ class EngineSounds(Mode):
         self.has_started = False
         self.racing = False
 
-    def mode_stop(self):
-        self.silence()
-
     @on.switch("s_shooter_lane")
     def ball_in_lane(self):
         self.stop_sound("engine_pace")

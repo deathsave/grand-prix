@@ -77,7 +77,6 @@ class ScoreDisplays(Mode):
         """The last game's scores stay up until the next starts, or attract or maintenance does
         (vukery's final scores keep attract off them for 10 seconds)."""
         self.yet_to_score = 0
-        self.stop_rolling()
         self.remove("score")
         self.remove("winner")
 
@@ -121,17 +120,10 @@ class ScoreDisplays(Mode):
         self.show(number, str(roll.now), "roll")
         self.delay(f"roll{number}", ROLL_FOR / ROLL_STEPS, lambda: self.roll(number))
 
-    def stop_rolling(self):
-        for number in self.rolls:
-            self.cancel_delay(f"roll{number}")
-        self.rolls.clear()
-        self.remove("roll")
-
     # --- the end of a game
 
     @on.event("game_ending", priority=1000)           # before the initials and the match
     def blink_winners(self):
-        self.stop_rolling()
         players = self.machine.game.players
         if len(players) == 1:
             return

@@ -76,7 +76,6 @@ class Pit(Mode):
     }
 
     def mode_start(self):
-        self.ball_ending = False
         self.plunged = False
         self.player.name = DRIVERS[self.player.number - 1]
         self.player.is_playfield_active = 0
@@ -102,15 +101,9 @@ class Pit(Mode):
         if self.player.resume_green_flag or never_raced:
             self.post("green_flag", on_the_grid=1)      # the countdown waits for a flipper
 
-    @on.event("ball_will_end")
-    def ball_over(self):
-        self.player.is_playfield_active = 0
-        self.ball_ending = True
-
     @on.event("mode_green_flag_stopped", "mode_backfire_stopped")
     def back_in_the_pit(self):
-        elsewhere = self.is_running("green_flag", "backfire", "under_red")
-        if self.ball_ending or elsewhere:
+        if self.is_running("green_flag", "backfire", "under_red"):     # the car's elsewhere
             return
         arrows = flash("tag_lights_pit_arrow", YELLOW, every=ARROW_FLASH)
         self.play_show(arrows, key="arrows")

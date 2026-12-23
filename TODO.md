@@ -4,7 +4,7 @@ TODO
 At the shop next
 ----------------
 
-Run UPDATE in maintenance first: it needs `v0.3.66` or later. Tick each one
+Run UPDATE in maintenance first: it needs `v0.3.67` or later. Tick each one
 off, or note the time if it misbehaves, so `vuk over --logs` can find it.
 
 Maintenance and the start button:
@@ -14,7 +14,8 @@ Maintenance and the start button:
 - [ ] Hold all three, but let go before 2 s: nothing happens, no game starts (Dec 22: a game
       started, but the left flipper never registered: test again once it's fixed)
 - [ ] Mid-game, the combo: the game ends, the menu opens, the playfield goes quiet and dark
-      (no music, light show or whooshes on the flippers)
+      (no music, light show or whooshes on the flippers). Try it under green too: before
+      v0.3.67 that took the game down (vukery 0.2.10)
 - [ ] Both flippers together back out of the menu: attract comes back, music and lights
 - [ ] Start, let go: a game starts as it's let go. Again during ball 1: a player joins
 - [ ] In ADJUSTMENTS, switch to free play, leave, press start: a game starts at once

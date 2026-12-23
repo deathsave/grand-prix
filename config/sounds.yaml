@@ -36,13 +36,16 @@ sounds:
   engine_start:
     volume: 0.15
     fade_out: 0.2s
+    mode_end_action: stop       # quiet as the ball ends, not a loop later
   engine_idle:                 # as loud as it starts up, so it doesn't seem to stall
     volume: 0.15
     fade_in: 0.2s
     fade_out: 0.3s
+    mode_end_action: stop
   engine_pace:
     volume: 0.05
     fade_out: 0.5s
+    mode_end_action: stop
   max_rev_end:
     volume: 0.6
 

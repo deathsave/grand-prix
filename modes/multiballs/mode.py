@@ -33,15 +33,10 @@ class Multiballs(Mode):   # smells fine: picking which multiball goes is its job
     }
 
     def mode_start(self):
-        self.ball_ending = False
         self.player.multiballs_played = 0
         self.player.multiballs_completed = 0
         self.player.luxury_lit = 0
         self.show_ready()
-
-    @on.event("ball_will_end")
-    def ball_over(self):
-        self.ball_ending = True
 
     # --- this ball's, for the bonus
 
@@ -147,9 +142,9 @@ class Multiballs(Mode):   # smells fine: picking which multiball goes is its job
         self.post("multiball_stopped")
 
     def goes_on(self):
-        """The ball's still in play: it isn't ending, and the game isn't tilted."""
+        """The ball's still in play, and the game isn't tilted."""
         game = self.machine.game
-        return not self.ball_ending and game.balls_in_play > 0 and not game.is_tilted
+        return game.balls_in_play > 0 and not game.is_tilted
 
     # --- what they sound like
 
