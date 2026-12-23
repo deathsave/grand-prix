@@ -5,7 +5,7 @@ leaves something behind for the next one, or a ball that goes missing between th
 Chance is seeded: the same game every time.
 """
 
-from playing import drop_in, lap, lose, play_out, wait_for
+from playing import drop_in, lap, lose
 from vukery.testing import expect
 
 SEED = 86
@@ -16,8 +16,8 @@ LUXURY_SHOTS = ("s_target_bonus", "prix", "s_spinner", "s_grooveline", "grand", 
 
 def _plunge(game, ball):
     """Ball ``ball`` gets to the shooter lane, and goes."""
-    wait_for(game, lambda: game.machine.game and game.player.ball == ball)
-    wait_for(game, lambda: game.machine.switches["s_shooter_lane"].state == 1)
+    game.wait_for(lambda: game.machine.game and game.player.ball == ball)
+    game.wait_for(lambda: game.machine.switches["s_shooter_lane"].state == 1)
     game.plunge()
     game.advance(1)
 
@@ -57,7 +57,7 @@ def _race(game):
     """Back under green, from the pit if wear and tear sent the car there."""
     if not game.mode("green_flag").is_running():
         game.switch(*PIT)
-        wait_for(game, lambda: game.mode("green_flag").is_running())
+        game.wait_for(lambda: game.mode("green_flag").is_running())
         game.advance(7)                            # the countdown
 
 
@@ -78,9 +78,9 @@ def describe_a_whole_game():
         expect(game).to_have_posted("lap_complete")
 
         game.switch("s_target_multiball")
-        wait_for(game, lambda: game.machine.game.balls_in_play == 2)
+        game.wait_for(lambda: game.machine.game.balls_in_play == 2)
         expect(game.mode("grooveline")).to_be_running()
-        wait_for(game, lambda: game.machine.switches["s_shooter_lane"].state == 1)
+        game.wait_for(lambda: game.machine.switches["s_shooter_lane"].state == 1)
         game.plunge()                                    # its second ball
 
         for shot in range(10):                          # nine jackpots, then the super
@@ -90,7 +90,7 @@ def describe_a_whole_game():
         expect(game).to_have_posted("grooveline_super_jackpot", times=1)
 
         lose(game)
-        wait_for(game, lambda: not game.mode("grooveline").is_running())
+        game.wait_for(lambda: not game.mode("grooveline").is_running())
         expect(game.machine.game.balls_in_play).to_equal(1)
 
         expect(game).to_have_posted("replay_awarded", times=1)   # 500,000: an extra ball
@@ -108,7 +108,7 @@ def describe_a_whole_game():
         _plunge(game, ball=3)
         lose(game)
 
-        play_out(game)
+        game.play_out()
         expect(game).to_have_posted("high_score_enter_initials")   # 1,000,000 and more
         expect(game.machine.game).to_be_none()
         expect(game.machine.ball_devices["bd_trough"].balls).to_equal(3)
@@ -132,7 +132,7 @@ def describe_a_whole_game():
                 lap(game)
                 lose(game)
 
-        play_out(game)
+        game.play_out()
         for player in players:
             expect(player.score).to_be_greater_than(25_000)   # a lap each ball, at least
 
@@ -201,5 +201,5 @@ def describe_a_whole_game():
 
         _down_to_one(game, "red_line")
         lose(game)
-        play_out(game)
+        game.play_out()
         expect(game.machine.ball_devices["bd_trough"].balls).to_equal(3)
