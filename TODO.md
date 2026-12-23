@@ -4,7 +4,7 @@ TODO
 At the shop next
 ----------------
 
-Run UPDATE in maintenance first: it needs `v0.3.62` or later (vukery 0.2.6). Tick each one
+Run UPDATE in maintenance first: it needs `v0.3.64` or later (vukery 0.2.8). Tick each one
 off, or note the time if it misbehaves, so `vuk over --logs` can find it.
 
 Maintenance and the start button:
@@ -27,7 +27,14 @@ The playfield:
       Stop counts down (the ball counts after 200 ms now)
 - [ ] Tires target in the pit, hold both flippers: "Softs on!", and the pit's gauge says
       Softs in purple. Change back: Hards in green
-- [ ] No "No answer from board(s) []" in the log as a game starts
+- [x] No "No answer from board(s) []" in the log as a game starts (the list is never empty now)
+- [ ] "No answer from board(s) [3]" and "[2]" now and then, mid-game (Dec 22: 20:16 and 20:20,
+      and 14 in the log before): a legacy OPP board misses a reply. Board 3 has the left flipper
+      button too, but these don't line up with its missed presses (19:53). Check the boards'
+      USB and chain cables
+- [ ] A game's end: after the match, every score stays up in the backbox for 10 s (the
+      winner's blinking), the apron's Death Save animation starts at once, then attract
+- [ ] Pure Evil: its target comes up as it starts, and drops as the ball ends
 
 Also:
 
@@ -38,11 +45,29 @@ Also:
       three reached the board, and for 35 ms; the right one's last 150-250 ms). It's `s_flipper1`,
       0-3-24: clean and gap the cabinet button's leaf switch, and check its wire to board 0-3.
       Then, in SWITCHES, about 20 slow presses each side: every one should show
-- [ ] vukery-os 0.0.9 (UPDATE, then reboot): it comes up every time over a few power cycles,
-      faster than 0.0.8 (power-on to attract was about 90 s before Dec 22)
+- [x] vukery-os 0.0.9 (UPDATE, then reboot): power-on to attract in about 45 s, from 90
+- [ ] It comes up every time over a few power cycles (wait for attract each time)
+- [ ] In the computer's BIOS, a "fast boot" option, if it has one: its own start is 8 s
 - [ ] Change the `vukery` user's password: it's still the default, and SSH takes it
 - [ ] The hardware below (#10, and the Hardware section): `s_trough1`, the left lanes,
       display 4, the service buttons, the loop gate servo, the tach
+
+Later: vukery and vukery-os
+--------------------------
+
+- [ ] **The splash from power-on** ("vuk_ brace for vukery..."): the screen is black from the
+      firmware's logo until `i915` loads, about 30 s in, and Plymouth draws it. The UKI's own
+      splash (systemd-stub's `.splash`) can't be turned to each machine's rotation (Grand Prix's
+      is inverted). Either Plymouth in the initrd, on the kernel's built-in firmware framebuffer
+      (`efi-framebuffer`, `simple-framebuffer`), or a splash that reads the same either way up
+- [ ] vukery's loading screen stays at least 3 s (`WAITING_AT_LEAST`, so it can be read): 1 s
+      would take 2 s off every start
+- [ ] A game whose packages are broken (a power cut during UPDATE, on vukery-os before 0.0.9)
+      loops on a black screen: vukery-os could see `uv run` fail and reinstall them
+- [ ] `uv run` stays resident for 42 MB while the game runs: `.venv/bin/vuk us` wouldn't
+      (memory's plentiful: 420 MB of 5.3 GB in attract)
+- [ ] The initrd's base (32 MB: perl, gconv, udev's hwdb) and microcode (23 MB) are most of the
+      76 MB UKI, which the firmware reads in 8.5 s
 
 Gameplan
 --------
