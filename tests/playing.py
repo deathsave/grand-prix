@@ -71,7 +71,7 @@ def lose(game):
 def play_out(game):
     """The rest of the game: each ball plunged and lost, each high score signed, then attract."""
     for _ in range(1200):
-        if game.mode("attract").active:
+        if game.mode("attract").is_running():
             return
         if game.scene() == "driver_initials":
             game.switch("s_start", times=3)
@@ -80,4 +80,4 @@ def play_out(game):
             game.advance(1)
             lose(game)
         game.advance(0.5)
-    expect(game.mode("attract").active).to_be_true()
+    expect(game.mode("attract")).to_be_running()

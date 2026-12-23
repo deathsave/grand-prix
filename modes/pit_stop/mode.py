@@ -43,7 +43,7 @@ class PitStop(Mode):
     @on.event("mode_green_flag_started")
     def made_it(self):
         """Green Flag's countdown has the apron: the pit crew says it, and the points go up."""
-        if self.stopping:
+        if self.is_stopping:
             return
         worth = self.worth.value
 

@@ -149,7 +149,7 @@ class Multiballs(Mode):   # smells fine: picking which multiball goes is its job
     def goes_on(self):
         """The ball's still in play: it isn't ending, and the game isn't tilted."""
         game = self.machine.game
-        return not self.ball_ending and game.balls_in_play > 0 and not game.tilted
+        return not self.ball_ending and game.balls_in_play > 0 and not game.is_tilted
 
     # --- what they sound like
 

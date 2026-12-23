@@ -56,7 +56,7 @@ class PureEvil(Mode):
         self.every("bleed", 1, self.bleed)
         self.delay("taunt", FIRST_TAUNT, self.taunt)
         # a quarter of the time, until the target's up
-        lasts = LASTS_WITHOUT_TARGET if self.target.complete else LASTS
+        lasts = LASTS_WITHOUT_TARGET if self.target.is_complete else LASTS
         self.delay("over", lasts, self.leave)
 
     # --- the drop target
@@ -67,7 +67,7 @@ class PureEvil(Mode):
 
     @on.switch(TARGET)
     def target_hit(self):
-        if self.target.complete:
+        if self.target.is_complete:
             return BLOCK              # down, as far as it's read: it bounced, or never came up
         self.leave()
         return None

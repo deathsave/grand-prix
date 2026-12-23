@@ -165,11 +165,11 @@ def describe_the_pit():
             game.switch("s_shooter_lane", state="active")
             game.advance(1)
             expect(game).not_to_have_posted("ball_plunged")
-            expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+            expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
             plunge(game)
             expect(game).to_have_posted("ball_plunged", times=1)
-            expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+            expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_true()
 
         def it_counts_a_ball_plunged_the_moment_it_gets_there(game):   # 0.36 s, on the machine
             game.switch("s_start")
@@ -192,40 +192,40 @@ def describe_the_pit():
 def describe_the_loop_gate():
     def it_shuts_once_the_ball_is_through(game):   # MPF: test_loop_gate
         plunged(game)
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_true()
         game.switch("s_grooveline")
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
     def it_shuts_when_the_ball_hits_anything_else(game):
         plunged(game)
         game.switch("s_swerve1")
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
     def it_shuts_by_itself(game):
         plunged(game)
         game.advance(4.5)
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_true()
         game.advance(0.6)
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
     def it_shuts_when_the_ball_ends(game):
         plunged(game)
         game.drain(is_saved=False)
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
     def it_opens_again_for_a_plunge_that_rolled_back(game):   # MPF: test_soft_plunge_rolls_back
         plunged(game)
         game.advance(2)
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_true()
 
         game.switch("s_shooter_lane", state="active")
         game.advance(0.5)
         expect(game).to_have_posted("ball_rolled_back", times=1)
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
         game.advance(1)              # it stays shut this long
         plunge(game)
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_true()
 
     def it_stays_shut_for_the_left_lanes_of_a_ball_already_racing(game):
         plunged(game)
@@ -235,7 +235,7 @@ def describe_the_loop_gate():
         game.advance(1)
         game.switch("s_shooter_lane", state="inactive")
         game.advance(0.1)
-        expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+        expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
 
 def describe_the_engine():

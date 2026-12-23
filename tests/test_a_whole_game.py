@@ -46,7 +46,7 @@ def _shoot(game, shot):
 
 def _down_to_one(game, mode):
     """Balls drain, once its ball save's over, until ``mode`` is."""
-    while game.mode(mode).active:
+    while game.mode(mode).is_running():
         game.advance(10)
         lose(game)
         game.advance(2)
@@ -55,9 +55,9 @@ def _down_to_one(game, mode):
 
 def _race(game):
     """Back under green, from the pit if wear and tear sent the car there."""
-    if not game.mode("green_flag").active:
+    if not game.mode("green_flag").is_running():
         game.switch(*PIT)
-        wait_for(game, lambda: game.mode("green_flag").active)
+        wait_for(game, lambda: game.mode("green_flag").is_running())
         game.advance(7)                            # the countdown
 
 
@@ -66,11 +66,11 @@ def describe_a_whole_game():
         game.random(seed=SEED)
         game.switch("s_start")
         _plunge(game, ball=1)
-        expect(game.mode("pit").active).to_be_true()
+        expect(game.mode("pit")).to_be_running()
 
         game.switch("s_pit_fuel")                       # a new game only needs fuel
         _race(game)
-        expect(game.mode("green_flag").active).to_be_true()
+        expect(game.mode("green_flag")).to_be_running()
 
         while game.player.grooveline_chain < 10:        # lap to light Grooveline
             _race(game)
@@ -79,7 +79,7 @@ def describe_a_whole_game():
 
         game.switch("s_target_multiball")
         wait_for(game, lambda: game.machine.game.balls_in_play == 2)
-        expect(game.mode("grooveline").active).to_be_true()
+        expect(game.mode("grooveline")).to_be_running()
         wait_for(game, lambda: game.machine.switches["s_shooter_lane"].state == 1)
         game.plunge()                                    # its second ball
 
@@ -90,7 +90,7 @@ def describe_a_whole_game():
         expect(game).to_have_posted("grooveline_super_jackpot", times=1)
 
         lose(game)
-        wait_for(game, lambda: not game.mode("grooveline").active)
+        wait_for(game, lambda: not game.mode("grooveline").is_running())
         expect(game.machine.game.balls_in_play).to_equal(1)
 
         expect(game).to_have_posted("replay_awarded", times=1)   # 500,000: an extra ball
@@ -102,7 +102,7 @@ def describe_a_whole_game():
         lose(game)
 
         _plunge(game, ball=2)
-        expect(game.mode("green_flag").active).to_be_true()   # a ball ended under green
+        expect(game.mode("green_flag")).to_be_running()   # a ball ended under green
         lose(game)
 
         _plunge(game, ball=3)
@@ -158,13 +158,13 @@ def describe_a_whole_game():
             lap(game, seconds=8)
         game.switch("s_target_multiball")
         _all_out(game, balls=2)
-        expect(game.mode("luxury").active).to_be_true()
+        expect(game.mode("luxury")).to_be_running()
         for shot in LUXURY_SHOTS:
             _shoot(game, shot)
         expect(game).to_have_posted("luxury_super_jackpot", times=1)
 
         game.advance(6)                                  # Grooveline's full again: straight on
-        expect(game.mode("grooveline").active).to_be_true()
+        expect(game.mode("grooveline")).to_be_running()
         for shot in range(10):
             _shoot(game, GROOVELINE_SHOTS[shot % 3])
         _down_to_one(game, "grooveline")
@@ -178,7 +178,7 @@ def describe_a_whole_game():
         _all_out(game, balls=1)
         _shoot(game, "backfire")
         _all_out(game, balls=3)
-        expect(game.mode("grand_prix").active).to_be_true()
+        expect(game.mode("grand_prix")).to_be_running()
         game.advance(5)                                  # the holes have kicked their balls out
         for hole in ("grand", "prix", "backfire"):       # back in all three
             _shoot(game, hole)
@@ -189,7 +189,7 @@ def describe_a_whole_game():
         _race(game)                                      # Red Line: all three played
         _shoot(game, "grand")
         _all_out(game, balls=3)
-        expect(game.mode("red_line").active).to_be_true()
+        expect(game.mode("red_line")).to_be_running()
         for _gear in range(4):
             game.switch("s_slingshot1", times=10)        # rev it up
             _shoot(game, "backfire")                     # shift

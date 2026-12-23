@@ -321,9 +321,9 @@ def describe_green_flag():
         def it_opens_the_loop_gate(game):
             racing(game)
             game.switch("s_spinner")
-            expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+            expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_true()
             game.switch("s_grooveline")
-            expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+            expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
         def it_keeps_the_loop_gate_shut_a_second_after_the_ball_is_through(game):
             racing(game)
@@ -331,11 +331,11 @@ def describe_green_flag():
             game.switch("s_grooveline")
 
             game.switch("s_spinner")                   # the same ball, still on its way round
-            expect(game.machine.coils["c_loop_gate"].enabled).to_be_false()
+            expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_false()
 
             game.advance(1)
             game.switch("s_spinner")                   # the next lap
-            expect(game.machine.coils["c_loop_gate"].enabled).to_be_true()
+            expect(game.machine.coils["c_loop_gate"].is_enabled).to_be_true()
 
         def it_goes_around_on_10_pops(game):
             racing(game)
@@ -475,7 +475,7 @@ def describe_the_racing_gods():
         game.post("racing_gods_safety_car")
         game.drain()
         expect(game.player.ball).to_equal(1)
-        expect(game.machine.ball_saves["safety_car"].enabled).to_be_false()
+        expect(game.machine.ball_saves["safety_car"].is_enabled).to_be_false()
 
     def it_slipstreams_to_2x(game):
         racing(game)
@@ -498,12 +498,12 @@ def describe_the_racing_gods():
         racing(game)
         game.post("green_flag_bad_luck")
         expect(game.mode("green_flag")).to_be_stopped()
-        expect(game.machine.flippers["left_flipper"].enabled).to_be_false()
+        expect(game.machine.flippers["left_flipper"].is_enabled).to_be_false()
         for light in ("l_loop01", "l_pit_fuel"):
             expect(game.lights(light)).to_have_color(RED)
 
         game.drain(is_saved=False)
-        expect(game.machine.flippers["left_flipper"].enabled).to_be_true()
+        expect(game.machine.flippers["left_flipper"].is_enabled).to_be_true()
         expect(game.machine.lights["l_loop01"].current_color()).not_to_equal((255, 0, 59))
 
 

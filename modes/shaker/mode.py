@@ -31,7 +31,7 @@ class Shaker(Mode):
 
     @on.event("sw_tag_rev", "sw_tag_swerve", "lap_complete", "spins_complete")
     def race(self):
-        if self.machine.modes["green_flag"].active:
+        if self.is_running("green_flag"):
             self.shake()
 
     @on.event(

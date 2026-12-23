@@ -46,7 +46,7 @@ class HoldForTip(Mode):
 
     def show_tip(self):
         tip = self.current_tip()
-        if tip is None or self.machine.game.tilted:
+        if tip is None or self.machine.game.is_tilted:
             return
         self.shown = evil_tip_in_play if tip.is_evil else tip_in_play
         self.remove_scene(tip_hint)
@@ -59,6 +59,6 @@ class HoldForTip(Mode):
 
     def current_tip(self):
         """The tip for the highest mode that's running and has one."""
-        running = [mode for mode in self.machine.modes.running() if not mode.stopping]
+        running = [mode for mode in self.machine.modes.running() if not mode.is_stopping]
         tips = [tip_for(mode.name) for mode in running]          # the highest comes first
         return next((tip for tip in tips if tip is not None), None)

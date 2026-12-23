@@ -64,6 +64,11 @@ vuk over --logs         # the machine's last game, played again here, with both 
 - Every rule has one, in `tests/`, a file for each feature: `describe_` and
   `it_` functions that take `game`.
 - `expect(...)` only, never a bare `assert`.
+- Each mode's specs cover what it does on its own, started where its rule
+  starts; where a spec starts is a step in `tests/playing.py`. A few whole games
+  in `tests/test_a_whole_game.py` play from start to game over with switches only.
+  [Testing a game](https://vukery.com/getting-started/testing/) has the
+  conventions, and examples of each kind of spec.
 - Fix what chance picks with `game.random(...)`. Game code picks with
   `self.machine.random`.
 

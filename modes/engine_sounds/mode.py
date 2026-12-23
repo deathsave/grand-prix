@@ -13,7 +13,7 @@ class EngineSounds(Mode):
     start_on = "mode_pit_started"
 
     def mode_start(self):
-        self.started = False
+        self.has_started = False
         self.racing = False
 
     def mode_stop(self):
@@ -22,11 +22,11 @@ class EngineSounds(Mode):
     @on.switch("s_shooter_lane")
     def ball_in_lane(self):
         self.stop_sound("engine_pace")
-        if self.started:
+        if self.has_started:
             self.idle()
             return
 
-        self.started = True
+        self.has_started = True
         self.play_sound("engine_start")
         self.delay("idle", ENGINE_STARTS_FOR, self.idle)
 
