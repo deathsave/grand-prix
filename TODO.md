@@ -4,14 +4,15 @@ TODO
 At the shop next
 ----------------
 
-Run UPDATE in maintenance first: it needs `v0.3.55` or later (vukery 0.1.2). Tick each one
+Run UPDATE in maintenance first: it needs `v0.3.62` or later (vukery 0.2.6). Tick each one
 off, or note the time if it misbehaves, so `vuk over --logs` can find it.
 
 Maintenance and the start button:
 
-- [ ] In attract, hold both flippers, then start, for 2 s: the menu opens, no game starts
-- [ ] The same with start first, then both flippers: the menu opens, no game starts
-- [ ] Hold all three, but let go before 2 s: nothing happens, no game starts
+- [x] In attract, hold both flippers, then start, for 2 s: the menu opens, no game starts
+- [x] The same with start first, then both flippers: the menu opens, no game starts
+- [ ] Hold all three, but let go before 2 s: nothing happens, no game starts (Dec 22: a game
+      started, but the left flipper never registered: test again once it's fixed)
 - [ ] Mid-game, the combo: the game ends, the menu opens, the playfield goes quiet and dark
       (no music, light show or whooshes on the flippers)
 - [ ] Both flippers together back out of the menu: attract comes back, music and lights
@@ -30,8 +31,16 @@ The playfield:
 
 Also:
 
-- [ ] Let Claude reach `grand-prix.local` over SSH (add its key), so `vuk over --logs`
+- [x] Let Claude reach `grand-prix.local` over SSH (add its key), so `vuk over --logs`
       works from the laptop
+- [x] A ball left in a hole is kicked out about a second after power-on
+- [ ] **The left flipper button misses presses** (Dec 22, 19:53, in maintenance: one press of
+      three reached the board, and for 35 ms; the right one's last 150-250 ms). It's `s_flipper1`,
+      0-3-24: clean and gap the cabinet button's leaf switch, and check its wire to board 0-3.
+      Then, in SWITCHES, about 20 slow presses each side: every one should show
+- [ ] vukery-os 0.0.9 (UPDATE, then reboot): it comes up every time over a few power cycles,
+      faster than 0.0.8 (power-on to attract was about 90 s before Dec 22)
+- [ ] Change the `vukery` user's password: it's still the default, and SSH takes it
 - [ ] The hardware below (#10, and the Hardware section): `s_trough1`, the left lanes,
       display 4, the service buttons, the loop gate servo, the tach
 
