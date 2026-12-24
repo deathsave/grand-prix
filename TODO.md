@@ -63,7 +63,7 @@ Also:
 - [ ] The hardware below (#10, and the Hardware section): `s_trough1`, the left lanes,
       display 4, the service buttons, the loop gate servo, the tach
 
-Once vukery after 0.2.13 is in (the next UPDATE that brings it):
+After UPDATE to `v0.3.71` or later (vukery 0.2.14):
 
 - [ ] vukery's CobraPin code is rebuilt in small parts (the same bytes to the boards, as its
       specs check): it starts as quickly, every coil fires in COILS, the flippers hold, the
