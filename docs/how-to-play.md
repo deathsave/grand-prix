@@ -260,6 +260,8 @@ Replay, match and champions
 - **Final scores:** after the match, everyone's score stays up in the backbox for 10 seconds, the winner's
   blinking. Press start to play again right away.
 - **High scores:** the Grand Champion and three places, plus the **Laps Champ**, the **Shift Champ**, for the
-  most Red Line shifts in a game, and the **Lap Record**, for the fastest lap.
+  most Red Line shifts in a game, and the **Lap Record**, for the fastest lap. The flippers pick a
+  letter of your initials and start takes it. A wrong letter? Pick **BACK** to take it off. Start on
+  **END** signs it.
 
 ![Grand Prix Pinball Machine](https://github.com/deathsave/grand-prix/raw/main/misc/grand-prix-front.png)

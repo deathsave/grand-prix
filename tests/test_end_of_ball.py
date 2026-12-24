@@ -165,7 +165,7 @@ def describe_high_scores():
         game.advance(0.1)
         expect(game.scene()).to_equal("driver_initials")
         expect(game.screen()).to_contain("Grand Champion")
-        game.switch("s_start", times=3)
+        game.switch("s_start", times=4)   # AAA, then END
         game.advance(0.5)
         expect(game.scene()).to_equal("driver_award")
         expect(game.screen()).to_contain("2,000,000")
@@ -185,7 +185,7 @@ def describe_high_scores():
         game.machine.game.end()
         game.advance(15)   # the bonus comes first
         expect(game.screen()).to_contain("Lap Record")
-        game.switch("s_start", times=3)
+        game.switch("s_start", times=4)   # AAA, then END
         game.advance(0.5)
         expect(game.scene()).to_equal("driver_award")
         expect(game.screen()).to_contain("8.4 s")

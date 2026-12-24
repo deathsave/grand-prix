@@ -27,7 +27,9 @@ High Scores
 
 `modes/high_score/mode.py`: the Grand Champion and three places, the Laps Champ, the Shift Champ
 (Red Line's shifts) and the Lap Record (`best_lap`, in milliseconds: the lowest wins, as `reverse_sort`
-says, and it reads `7.9 s`). The flippers pick a letter and Start takes it. Nobody's the Laps or the Shift
+says, and it reads `7.9 s`). The flippers pick a letter and Start takes it. After the letters come
+BACK, which takes the last one off, and END; once three are in, it waits on END, so a wrong letter can
+still be undone. Nobody's the Laps or the Shift
 Champ, or has the Lap Record, to begin with: the first lap, or shift, takes it.
 
 `modes/lap_record/mode.py` keeps each player's `best_lap`. A lap faster than the record the game started
