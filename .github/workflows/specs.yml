@@ -10,3 +10,5 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync
       - run: uv run vuk you
+      # Sandi Metz's rules: what's past them says why (# smells fine), or it fails
+      - run: uv run vuk what smells --strict
