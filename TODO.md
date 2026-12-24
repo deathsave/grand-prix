@@ -63,6 +63,14 @@ Also:
 - [ ] The hardware below (#10, and the Hardware section): `s_trough1`, the left lanes,
       display 4, the service buttons, the loop gate servo, the tach
 
+Once vukery after 0.2.13 is in (the next UPDATE that brings it):
+
+- [ ] vukery's CobraPin code is rebuilt in small parts (the same bytes to the boards, as its
+      specs check): it starts as quickly, every coil fires in COILS, the flippers hold, the
+      slings and pops fire by themselves, and the lamps and LEDs run attract's shows
+- [ ] A whole game, then the log: no new warnings from `cobrapin` ("No answer from board(s)"
+      as before is the cables, above)
+
 Later: vukery and vukery-os
 --------------------------
 
