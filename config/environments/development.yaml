@@ -3,3 +3,22 @@
 
 logging:
   level: info                   # VUK_LOG=debug overrides this for one run
+
+dashboard:
+  table:
+    flippers:
+      left_flipper:
+        pivot: [0.26, 0.148]
+        length: 0.125
+        rest: -29.6
+        up: 24.6
+      right_flipper:
+        pivot: [0.644, 0.145]
+        length: 0.124
+        rest: -152.2
+        up: 153.6
+    devices:
+      bd_hole_grand:
+        eject: {angle: 313.4, speed: 2.16}
+      bd_hole_prix:
+        eject: {angle: 230.0, speed: 2.05}
