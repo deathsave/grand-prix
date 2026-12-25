@@ -129,18 +129,16 @@ def describe_softs():
         game.switch("s_pit_fuel")
         game.advance(7)
         lap(game)
-        expect(game).not_to_have_posted("green_flag_smooth_sailing")
-        game.machine.random.choice = lambda options: "green_flag_smooth_sailing"
+        expect(game).not_to_have_posted("fate_spinning")
         lap(game)
-        expect(game).to_have_posted("green_flag_smooth_sailing")
+        expect(game).to_have_posted("fate_spinning")
 
 
 def describe_hards():
     def it_brings_them_every_3rd_time_around(game):
         racing(game)
-        game.machine.random.choice = lambda options: "green_flag_smooth_sailing"
         lap(game)
         lap(game)
-        expect(game).not_to_have_posted("green_flag_smooth_sailing")
+        expect(game).not_to_have_posted("fate_spinning")
         lap(game)
-        expect(game).to_have_posted("green_flag_smooth_sailing")
+        expect(game).to_have_posted("fate_spinning")

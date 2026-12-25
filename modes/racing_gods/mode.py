@@ -4,45 +4,64 @@ Usually something wears out. One time in five they're kind. Now and then there's
 rarely it's plain bad luck, which kills the flippers.
 """
 
-from vukery import BallSave, Mode, on
+from vukery import BallSave, Mode, Mystery, Prize, on
 from vukery.shows import lit
 
 from ..shared.theme import RED
+from . import scenes
 
 EVERY = 3                     # times around
 EVERY_ON_SOFTS = 2            # softs are harder on the car (`tire_change`)
 SPONSOR_MONEY = 25000
-
-FATES = {                     # in 100
-    # kind: 20
-    "green_flag_smooth_sailing": 8,
-    "racing_gods_safety_car": 3,
-    "racing_gods_sponsor": 3,
-    "racing_gods_slipstream": 3,
-    "racing_gods_lucky_charm": 3,
-    # wear and tear: 74
-    "green_flag_degrade_fuel": 20,
-    "green_flag_degrade_lube": 20,
-    "green_flag_degrade_tires": 20,
-    "green_flag_degrade_all": 14,
-    # a multi-car wreck
-    "green_flag_under_red": 5,
-    # the ball is over
-    "green_flag_bad_luck": 1,
-}
-DRAW = [fate for fate, odds in FATES.items() for _ in range(odds)]      # one ticket per 1%
 BAD_LUCK = ("bad_luck_blow_out", "bad_luck_seized_up", "bad_luck_fuel_line")
+
+
+def heart_is_out(mode):
+    """The heart on the driver's chest (the outlane save) isn't lit yet."""
+    return not mode.player.is_outlane_save_lit
 
 
 class RacingGods(Mode):
     priority = 2100
     start_on = "mode_pit_started"
 
-    scoring = {"racing_gods_sponsor": SPONSOR_MONEY}
-    sounds = {
-        "green_flag_smooth_sailing": "smooth_sailing",
-        "racing_gods_slipstream": "racing_gods_slipstream",
-    }
+    fate = Mystery(           # weights in 100
+        # kind: 20
+        Prize(None, "green_flag_smooth_sailing", sound="smooth_sailing", weight=8),
+        Prize(
+            None,
+            "racing_gods_safety_car",
+            sound="racing_gods_safety_car",
+            scene=scenes.safety_car,
+            weight=3,
+        ),
+        # with the heart lit already, the next one's given: sponsor money
+        Prize(
+            None,
+            "racing_gods_heart",
+            sound="racing_gods_heart",
+            scene=scenes.heart,
+            weight=3,
+            can_award=heart_is_out,
+        ),
+        Prize(
+            SPONSOR_MONEY,
+            "racing_gods_sponsor",
+            sound="racing_gods_sponsor",
+            scene=scenes.sponsor,
+            weight=3,
+        ),
+        Prize(None, "racing_gods_slipstream", sound="racing_gods_slipstream", weight=3),
+        # wear and tear: 74
+        Prize(None, "green_flag_degrade_fuel", weight=20),
+        Prize(None, "green_flag_degrade_lube", weight=20),
+        Prize(None, "green_flag_degrade_tires", weight=20),
+        Prize(None, "green_flag_degrade_all", weight=14),
+        # a multi-car wreck
+        Prize(None, "green_flag_under_red", weight=5),
+        # the ball is over
+        Prize(None, "green_flag_bad_luck", weight=1),
+    )
 
     ball_save = BallSave(
         name="safety_car",
@@ -56,24 +75,21 @@ class RacingGods(Mode):
     def decide(self, times=0):
         every = EVERY_ON_SOFTS if self.player.is_on_softs else EVERY
         if times % every == 0:
-            self.post(self.machine.random.choice(DRAW))
+            self.fate.spin()
 
     # --- their kindnesses. Slipstream's multiplier is the multiplier mode's
 
     @on.event("racing_gods_safety_car")
     def safety_car(self):
         self.ball_save.enable()
-        self.play_sound("racing_gods_safety_car")
 
     @on.event("racing_gods_sponsor")
     def sponsor(self):
-        self.play_sound("racing_gods_sponsor")
         self.play_sound("cash_register")
 
-    @on.event("racing_gods_lucky_charm")
-    def lucky_charm(self):
+    @on.event("racing_gods_heart")              # Heart of a Champion
+    def heart(self):
         self.player.is_outlane_save_lit = 1
-        self.play_sound("racing_gods_lucky_charm")
 
     # --- their wrath
 

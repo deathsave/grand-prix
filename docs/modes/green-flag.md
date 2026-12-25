@@ -74,16 +74,21 @@ The Racing Gods
 ---------------
 
 Every third time around (every 2nd on [softs](pit.md#hards-or-softs)), `modes/racing_gods/mode.py`
-picks one of these (`FATES`):
+picks one of these: its `fate`, a [mystery](https://vukery.com/modes/mystery/) that decides at once, with these odds in its weights:
 
 | Chance | What happens |
 |---|---|
 | 20% each | fuel, lube or tires wears down a level |
 | 14% | all three do |
 | 8% | smooth sailing: nothing |
-| 3% each | Safety Car (a 15 second ball save), Sponsor Money (25,000), Slipstream (2X), Lucky Charm (the outlane save) |
+| 3% each | Safety Car (a 15 second ball save), Heart of a Champion (the outlane save; Sponsor Money if it's lit already), Sponsor Money (25,000), Slipstream (2X) |
 | 5% | a red flag ([Red Flag](under-red.md)), but not during a multiball |
 | 1% | bad luck: the flippers die, the inserts go red, and the ball drains |
+
+They take 5 seconds to decide, like a wheel: their gifts' pictures slide past on the apron to
+vukery's mystery tick, fast at first and slowing to a stop, and nothing happens until they land. The Safety Car, Heart of a Champion and
+Sponsor Money then show their picture for 2 seconds; the others slide the last one out
+(`modes/racing_gods/scenes.py`, `assets/images/mystery-*.png`).
 
 The drop target (`s_disqualifier`) wears one down too, picked at random.
 

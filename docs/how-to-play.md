@@ -81,7 +81,8 @@ Grooveline lane, then Lap complete. Every pass through the Grooveline lane whoos
 
 ### The Racing Gods
 
-Every 3rd time around (every 2nd on softs), they decide your fate:
+Every 3rd time around (every 2nd on softs), they decide your fate. Their gifts spin past on the
+apron for 5 seconds, slowing down, then they land on one:
 
 | Chance | |
 |---|---|
@@ -91,7 +92,8 @@ Every 3rd time around (every 2nd on softs), they decide your fate:
 | 1 in 100 | **Plain bad luck** kills your flippers for the rest of the ball |
 
 Their blessings are a **Safety Car** (a 15 second ball save), **Sponsor Money** (25,000), a **Slipstream** (2X,
-or 30 more seconds of what you've got) and a **Lucky Charm** (lights the Outlane Save).
+or 30 more seconds of what you've got) and a **Heart of a Champion** (lights the Outlane Save,
+or gives Sponsor Money if it's lit already).
 
 When something runs out, it's back to the pit, unless you can backfire. Not during a multiball, though:
 things still wear down, but nothing runs out until it's over.

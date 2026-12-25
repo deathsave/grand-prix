@@ -24,7 +24,7 @@ Outlane save
 ------------
 
 Completing GRAND lights the heart on the driver's chest (`modes/outlane_save/mode.py`), and so does the
-Racing Gods' Lucky Charm. While it's lit, a ball down an outlane kicks out another one right away, and
+Racing Gods' Heart of a Champion. While it's lit, a ball down an outlane kicks out another one right away, and
 its drain doesn't count. It stays lit, across balls, until it's used.
 
 A drain down the middle doesn't use it, and neither does an outlane while a ball save would give the

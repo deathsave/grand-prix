@@ -4,6 +4,7 @@ outlane save and the extra ball."""
 import pytest
 from playing import (
     HINT,
+    decided,
     drop_in,
     in_lane,
     in_the_pit,
@@ -12,6 +13,7 @@ from playing import (
     plunged,
     racing,
 )
+from vukery.core.mystery import SPINS_FOR
 from vukery.testing import expect
 
 RED = "ff003b"
@@ -464,24 +466,47 @@ def describe_green_flag():
 def describe_the_racing_gods():
     def it_has_100_tickets(game):
         in_lane(game)
-        module = __import__("sys").modules[type(game.mode("racing_gods")).__module__]
-        expect(len(module.DRAW)).to_equal(100)
+        expect(len(game.mode("racing_gods").fate.draw())).to_equal(100)
 
     def it_decides_every_third_time_around(game):
         racing(game)
         lap(game)
         lap(game)
-        game.random("racing_gods_sponsor")
-        expect(game).not_to_have_posted("racing_gods_sponsor")
+        expect(game).not_to_have_posted("fate_spinning")
         lap(game)
+        expect(game).to_have_posted("fate_spinning", times=1)
+
+    def it_decides_once_their_wheel_stops(game):
+        racing(game)
+        game.random("racing_gods_sponsor")
+        game.post("went_around", times=3)
+        game.advance(SPINS_FOR - 0.1)
+        expect(game).not_to_have_posted("racing_gods_sponsor")
+        game.advance(0.2)
         expect(game).to_have_posted("racing_gods_sponsor", times=1)
+
+    def it_turns_their_gifts_on_the_apron_as_they_decide(game):
+        racing(game)
+        game.post("went_around", times=3)
+        game.advance(0.1)
+        expect(game.scene()).to_equal("safety_car")
+        game.advance(0.3)
+        expect(game.scene()).to_equal("heart")
+        expect(game).to_have_played("mystery_tick")
 
     def it_pays_the_sponsor_money(game):
         racing(game)
         before = game.player.score
-        game.post("racing_gods_sponsor")
+        decided(game, "racing_gods_sponsor")
         expect(game.player.score - before).to_equal(25000)
+        expect(game).to_have_played("racing_gods_sponsor")
         expect(game).to_have_played("cash_register")
+        expect(game.scene()).to_equal("sponsor")
+
+    def it_shows_the_safety_car_coming(game):
+        racing(game)
+        decided(game, "racing_gods_safety_car")
+        expect(game.scene()).to_equal("safety_car")
 
     def it_sends_a_safety_car(game):
         racing(game)
@@ -501,11 +526,21 @@ def describe_the_racing_gods():
         game.advance(11)
         expect(game.player.multiplier).to_equal(1)
 
-    def it_lights_the_outlane_save_with_a_lucky_charm(game):
+    def it_lights_the_outlane_save_with_a_heart_of_a_champion(game):
         racing(game)
-        game.post("racing_gods_lucky_charm")
+        decided(game, "racing_gods_heart")
         expect(game.player.is_outlane_save_lit).to_equal(1)
         expect(game.lights("l_outlane_bottom1")).to_be_on()
+        expect(game).to_have_played("racing_gods_heart")
+        expect(game.scene()).to_equal("heart")
+
+    def it_pays_the_sponsor_for_a_heart_already_lit(game):
+        racing(game)
+        game.player.is_outlane_save_lit = 1
+        before = game.player.score
+        decided(game, "racing_gods_heart")
+        expect(game).not_to_have_posted("racing_gods_heart")
+        expect(game.player.score - before).to_equal(25000)
 
     def it_kills_the_flippers_on_bad_luck(game):
         racing(game)

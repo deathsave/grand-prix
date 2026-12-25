@@ -71,7 +71,7 @@ TIPS = (
             "Every 3 laps, the Racing Gods decide your",
             "fate: wear & tear, a wreck, or a blessing",
             "(a safety car, sponsor money, a slipstream",
-            "or a lucky charm)... or plain bad luck!",
+            "or a heart of a champion)... or plain bad luck!",
         ),
     ),
     Tip(
