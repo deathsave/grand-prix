@@ -13,7 +13,7 @@ from playing import (
     plunged,
     racing,
 )
-from vukery.core.mystery import SPINS_FOR
+from vukery.core.mystery import SPINS_FOR, TURNS
 from vukery.testing import expect
 
 RED = "ff003b"
@@ -488,9 +488,10 @@ def describe_the_racing_gods():
     def it_turns_their_gifts_on_the_apron_as_they_decide(game):
         racing(game)
         game.post("went_around", times=3)
-        game.advance(0.1)
+        first_turn, _ = TURNS
+        game.advance(first_turn / 2 + 0.005)
         expect(game.scene()).to_equal("safety_car")
-        game.advance(0.1)
+        game.advance(first_turn)
         expect(game.scene()).to_equal("heart")
         expect(game).to_have_played("mystery_tick")
 
