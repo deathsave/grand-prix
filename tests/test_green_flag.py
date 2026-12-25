@@ -13,7 +13,7 @@ from playing import (
     plunged,
     racing,
 )
-from vukery.core.mystery import SPINS_FOR, TURNS
+from vukery.core.mystery import PRIZE_SECONDS, SPINS_FOR, TURNS
 from vukery.testing import expect
 
 RED = "ff003b"
@@ -490,9 +490,9 @@ def describe_the_racing_gods():
         game.post("went_around", times=3)
         first_turn, _ = TURNS
         game.advance(first_turn / 2 + 0.005)
-        expect(game.scene()).to_equal("safety_car")
+        expect(game.scene()).to_equal("fate_mystery")
         game.advance(first_turn)
-        expect(game.scene()).to_equal("heart")
+        expect(game.scene()).to_equal("safety_car")
         expect(game).to_have_played("mystery_tick")
 
     def it_pays_the_sponsor_money(game):
@@ -526,6 +526,12 @@ def describe_the_racing_gods():
         expect(game.player.multiplier).to_equal(2)
         game.advance(11)
         expect(game.player.multiplier).to_equal(1)
+
+    def it_holds_mystery_up_a_while_for_a_fate_with_no_picture(game):
+        racing(game)
+        decided(game, "green_flag_degrade_tires")
+        game.advance(PRIZE_SECONDS - 0.5)
+        expect(game.scene()).to_equal("fate_mystery")
 
     def it_lights_the_outlane_save_with_a_heart_of_a_champion(game):
         racing(game)

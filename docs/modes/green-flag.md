@@ -87,8 +87,9 @@ picks one of these: its `fate`, a [mystery](https://vukery.com/modes/mystery/) t
 
 They take 5 seconds to decide, like a wheel: their gifts' pictures slide past on the apron,
 each ticking as it arrives, a blur for a couple of seconds, then braking to a stop. Nothing
-happens until they land. The Safety Car, Heart of a Champion and Sponsor Money then slide in
-and stay up for 3 seconds, with their callout as they arrive; the others slide the last one out
+happens until they land. What they land on slides in and stays up for 3 seconds, with its
+callout as it arrives: the Safety Car, Heart of a Champion and Sponsor Money have pictures,
+and the other fates spin past and land as MYSTERY
 (`modes/racing_gods/scenes.py`, `assets/images/mystery-*.png`).
 
 The drop target (`s_disqualifier`) wears one down too, picked at random.
