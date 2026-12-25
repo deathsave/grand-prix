@@ -85,9 +85,10 @@ picks one of these: its `fate`, a [mystery](https://vukery.com/modes/mystery/) t
 | 5% | a red flag ([Red Flag](under-red.md)), but not during a multiball |
 | 1% | bad luck: the flippers die, the inserts go red, and the ball drains |
 
-They take 5 seconds to decide, like a wheel: their gifts' pictures slide past on the apron to
-vukery's mystery tick, fast at first and slowing to a stop, and nothing happens until they land. The Safety Car, Heart of a Champion and
-Sponsor Money then show their picture for 2 seconds; the others slide the last one out
+They take 5 seconds to decide, like a wheel: their gifts' pictures slide past on the apron, each
+ticking as it arrives, fast at first and slowing to a stop, and nothing happens until they land.
+The Safety Car, Heart of a Champion and Sponsor Money then slide in and stay up for 3 seconds,
+with their callout as they arrive; the others slide the last one out
 (`modes/racing_gods/scenes.py`, `assets/images/mystery-*.png`).
 
 The drop target (`s_disqualifier`) wears one down too, picked at random.

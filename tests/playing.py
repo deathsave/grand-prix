@@ -1,6 +1,6 @@
 """Getting the game to where a spec starts."""
 
-from vukery.core.mystery import SPINS_FOR
+from vukery.core.mystery import SLIDE, SPINS_FOR
 
 # over every scene in a game, in the corner (hold_for_tip)
 HINT = "Hold right flipper for mode tips."
@@ -61,7 +61,8 @@ def lose(game):
 
 
 def decided(game, fate):
-    """The Racing Gods have come (as the third time around does), spun, and landed on ``fate``."""
+    """The Racing Gods have come (as the third time around does), spun, and landed on ``fate``,
+    whose picture has slid in."""
     game.random(fate)
     game.post("went_around", times=3)
-    game.advance(SPINS_FOR + 0.1)
+    game.advance(SPINS_FOR + SLIDE + 0.1)

@@ -490,7 +490,7 @@ def describe_the_racing_gods():
         game.post("went_around", times=3)
         game.advance(0.1)
         expect(game.scene()).to_equal("safety_car")
-        game.advance(0.3)
+        game.advance(0.1)
         expect(game.scene()).to_equal("heart")
         expect(game).to_have_played("mystery_tick")
 
