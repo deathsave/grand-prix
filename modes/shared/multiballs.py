@@ -8,7 +8,7 @@ SUPER_JACKPOT_FOR = 3.7       # through the chimes and the callout
 OVER = 10                     # its jackpots' scenes go over its own
 
 
-class MultiballMode(Mode):
+class GrandPrixMultiball(Mode):
     """A multiball's scene and its color. `scenes` is its own scene, then its jackpot's and its
     super jackpot's. Each declares its balls as `multiball`, and its music as `music`."""
 

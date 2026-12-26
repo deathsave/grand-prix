@@ -11,7 +11,7 @@
 from vukery import BallHold, Multiball, Music, on
 
 from ..shared.chains import FULL, empty
-from ..shared.multiballs import OVER, MultiballMode
+from ..shared.multiballs import OVER, GrandPrixMultiball
 from ..shared.theme import PINK
 from .scenes import grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus
 from .shows import grand_chase, prix_chase, swerves
@@ -32,10 +32,9 @@ AREAS = {                     # a hole, and the lights that stay on while it hol
 }
 
 
-class GrandPrix(MultiballMode):
+class GrandPrix(GrandPrixMultiball):
     priority = 3002
     start_on = "grand_prix_qualifier_hit"
-    stop_on = "multiball_grand_prix_ended"
     scenes = (grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus)
     color = PINK
     music = Music("favourite_game", after=2)

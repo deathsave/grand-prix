@@ -8,7 +8,7 @@ from vukery import Multiball, Music, Score, on
 from vukery.shows import flash, lit, unlit
 
 from ..shared.chains import FULL
-from ..shared.multiballs import MultiballMode
+from ..shared.multiballs import GrandPrixMultiball
 from ..shared.theme import PURPLE
 from .scenes import luxury, luxury_jackpot, luxury_super_jackpot
 from .shows import collected
@@ -27,10 +27,9 @@ SHOTS = {                     # and the insert that blinks for each
 }
 
 
-class Luxury(MultiballMode):
+class Luxury(GrandPrixMultiball):
     priority = 3001
     start_on = "luxury_qualifier_hit"
-    stop_on = "multiball_luxury_ended"
     scenes = (luxury, luxury_jackpot, luxury_super_jackpot)
     color = PURPLE
     music = Music("million_dollars", after=1)

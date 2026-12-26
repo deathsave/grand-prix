@@ -9,7 +9,7 @@ from vukery import Multiball, Music, on
 from vukery.shows import flash
 
 from ..shared.chains import FULL
-from ..shared.multiballs import MultiballMode
+from ..shared.multiballs import GrandPrixMultiball
 from ..shared.theme import CYAN
 from .scenes import grooveline, grooveline_jackpot, grooveline_super_jackpot
 
@@ -21,10 +21,9 @@ SHOTS = ("l_grooveline01", "l_multiball", "l_grand1")
 INSERTS = [f"l_grooveline{number:02}" for number in range(10, 0, -1)]      # from the bottom up
 
 
-class Grooveline(MultiballMode):
+class Grooveline(GrandPrixMultiball):
     priority = 3000
     start_on = "grooveline_qualifier_hit"
-    stop_on = "multiball_grooveline_ended"
     scenes = (grooveline, grooveline_jackpot, grooveline_super_jackpot)
     color = CYAN
     music = Music("groove_thing")

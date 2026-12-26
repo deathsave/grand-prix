@@ -81,7 +81,7 @@ class Multiplier(Mode):
         if self.swerves == SWERVES and self.player.multiplier == 1:
             self.player.multiplier = 2
 
-    @on.event("multiball_stopped")
+    @on.event("mode_multiball_stopped")
     def forget_swerves(self):
         self.swerves = 0
 

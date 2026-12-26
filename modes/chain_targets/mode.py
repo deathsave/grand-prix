@@ -35,7 +35,7 @@ class ChainTargets(Mode):
             if count(self.player, "awareness") == 0:
                 self.play_sound("awareness", delay=2)
 
-    @on.event("player_grooveline_chain", "multiball_started", "multiball_stopped")
+    @on.event("player_grooveline_chain", "mode_multiball_started", "mode_multiball_stopped")
     def show_grooveline_ready(self):
         if is_full(self.player, "grooveline") and not self.is_running("multiball"):
             self.play_show(grooveline_run)

@@ -35,7 +35,7 @@ class Shaker(Mode):
             self.shake()
 
     @on.event(
-        "multiball_started",
+        "mode_multiball_started",
         "grooveline_super_jackpot",
         "luxury_super_jackpot",
         "grand_prix_super_jackpot",

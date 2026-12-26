@@ -15,7 +15,7 @@ itself while this runs.
 
 from vukery import Award, Multiball, Music, Score, on
 
-from ..shared.multiballs import MultiballMode
+from ..shared.multiballs import GrandPrixMultiball
 from ..shared.theme import RED
 from .lights import TACH, Dashboard
 from .scenes import red_line, red_line_jackpot, red_line_super_jackpot
@@ -55,10 +55,9 @@ SCORING = {
 }
 
 
-class RedLine(MultiballMode):
+class RedLine(GrandPrixMultiball):
     priority = 4000
     start_on = ("red_line_qualifier_hit", "debug_red_line")
-    stop_on = "multiball_red_line_ended"
     scenes = (red_line, red_line_jackpot, red_line_super_jackpot)
     color = RED
     flash_every = 0.1

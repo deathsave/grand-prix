@@ -1,5 +1,5 @@
 """What every multiball shares: what lights them, what starts them, and what their jackpots sound
-like. Each one is a mode of its own, built on `MultiballMode` (`shared/multiballs.py`).
+like. Each one is a mode of its own, built on `GrandPrixMultiball` (`shared/multiballs.py`).
 
 - **The multiball target** starts Lap of Luxury or Grooveline, once its chain is full. With both
   full it's Luxury first, then Grooveline the moment it's over.
@@ -73,8 +73,8 @@ class Multiballs(Mode):   # smells fine: picking which multiball goes is its job
         "player_is_grand_prix_played",
         "mode_green_flag_started",
         "mode_green_flag_stopped",
-        "multiball_started",
-        "multiball_stopped",
+        "mode_multiball_started",
+        "mode_multiball_stopped",
     )
     def show_ready(self):
         """The multiball lamp blinks while one is ready."""
@@ -105,11 +105,6 @@ class Multiballs(Mode):   # smells fine: picking which multiball goes is its job
     @on.event("mode_grooveline_started")
     def play_grooveline(self):
         empty(self.player, "grooveline")
-        self.post("multiball_started")
-
-    @on.event("mode_luxury_started", "mode_grand_prix_started", "mode_red_line_started")
-    def play(self):
-        self.post("multiball_started")
 
     # --- played, and what's next
 
@@ -139,7 +134,6 @@ class Multiballs(Mode):   # smells fine: picking which multiball goes is its job
 
     def over(self, name):
         setattr(self.player, f"is_{name}_played", 1)
-        self.post("multiball_stopped")
 
     def goes_on(self):
         """The ball's still in play, and the game isn't tilted."""

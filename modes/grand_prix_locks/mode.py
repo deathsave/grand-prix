@@ -38,8 +38,8 @@ class GrandPrixLocks(Mode):
         "player_prix_locked",
         "mode_green_flag_started",
         "mode_green_flag_stopped",
-        "multiball_started",
-        "multiball_stopped",
+        "mode_multiball_started",
+        "mode_multiball_stopped",
     )
     @on.event("ball_drain", priority=-2000)      # once it's been counted
     def update(self):
