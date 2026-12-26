@@ -8,15 +8,15 @@ dashboard:
   table:
     flippers:
       left_flipper:
-        pivot: [0.26, 0.148]
-        length: 0.125
-        rest: -29.6
-        up: 24.6
+        pivot: [0.269, 0.14]
+        length: 0.141
+        rest: -30.8
+        up: 20.6
       right_flipper:
-        pivot: [0.644, 0.145]
-        length: 0.124
-        rest: -152.2
-        up: 153.6
+        pivot: [0.628, 0.138]
+        length: 0.135
+        rest: -149.8
+        up: 155.8
     devices:
       bd_hole_grand:
         eject: {angle: 313.4, speed: 2.16}
