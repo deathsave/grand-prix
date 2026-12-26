@@ -1,7 +1,7 @@
 Grand Prix '86
 ==============
 
-![Output from vuk me](https://github.com/deathsave/grand-prix/raw/main/misc/vuk-me.gif)
+<img src="https://github.com/deathsave/grand-prix/raw/main/misc/vuk-me.gif" alt="Output from vuk me" width="100%">
 
 <span class="gh-only">[Read the documentation](https://grandprix.bhamdiy.com)</span>
 
@@ -24,8 +24,10 @@ cd grand-prix
 uv run vuk me
 ```
 
-That's a picture of the playfield to click, with the game's display beside it. `s` starts a game, `l` is the
-shooter lane, and `f` fuels up.
+![vuk me mid-race: the modes, switches, backbox, apron display and playfield, with balls on it](https://github.com/deathsave/grand-prix/raw/main/docs/images/vuk-me.webp)
+
+That's the playfield, with balls to flip and switches to click, and the game's backbox and display
+beside it. `s` starts a game, `l` is the shooter lane, and `f` fuels up.
 
 Keys in `vuk me`
 ----------------
