@@ -1,7 +1,7 @@
 Grand Prix '86
 ==============
 
-![Display](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/display.jpeg)
+![Output from vuk me](https://github.com/deathsave/grand-prix/raw/main/misc/vuk-me.gif)
 
 <span class="gh-only">[Read the documentation](https://grandprix.bhamdiy.com)</span>
 
