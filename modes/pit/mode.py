@@ -18,9 +18,6 @@ ARROW_FLASH = 0.125
 
 FUEL_REMINDER_EVERY = 45
 
-# bridged on the machine (machine var is_left_lanes_working): they fire with no ball after coils
-LEFT_LANES = ("s_inlane1", "s_outlane1")
-
 
 class Pit(Mode):
     priority = 100
@@ -131,14 +128,6 @@ class Pit(Mode):
         """A player who hasn't scored yet hears what to shoot, every so often."""
         if self.player.score < 10:
             self.play_sound("fuel")
-
-    def adjust_score(self, points, source):
-        """The left lanes score nothing, in any mode, while they're bridged: a flip sets them
-        off."""
-        is_bridged = not self.machine.variables.get("is_left_lanes_working")
-        if source in LEFT_LANES and is_bridged:
-            return 0
-        return points
 
     # --- sounds
 

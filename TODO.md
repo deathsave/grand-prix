@@ -4,7 +4,7 @@ TODO
 At the shop next
 ----------------
 
-Run UPDATE in maintenance first: it needs `v0.3.74` or later. Tick each one
+Run UPDATE in maintenance first: it needs `v0.3.75` or later. Tick each one
 off, or note the time if it misbehaves, so `vuk over --logs` can find it.
 
 Maintenance and the start button:
@@ -50,6 +50,10 @@ The playfield:
       Pot Hole and the Oil Slick, ball 2 plays with one, and the Backfire Hole starts Grand
       Prix with them. Or Grooveline on ball 2 kicks one out to play with. With two players,
       the holes kick theirs out as the ball ends
+
+- [ ] The bridged left lanes are left out (since v0.3.75): maintenance's switch test shows
+      `s_inlane1` and `s_outlane1` NOT WIRED, and flips and slingshots ring no bell and score
+      nothing from them. The right lanes still score and ring
 
 The backbox (vukery's info lights now, since v0.3.73):
 

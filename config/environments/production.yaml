@@ -11,10 +11,13 @@ cobrapin:
       is_opp: true                 # legacy
     1: auto                     # the CobraPin satellite, firmware 3.0.0.0
 
-machine_vars:
-  is_left_lanes_working:        # bridged: they fire together, with no ball, after coils fire
-    initial_value: 0
-    is_persistent: false
+switches:
+  # Wired, but bridged: they fire together, with no ball, after coils fire. Left out, so the game
+  # never hears of them (maintenance shows them NOT WIRED). Once they're fixed, take this out.
+  s_inlane1:
+    is_wired: false
+  s_outlane1:
+    is_wired: false
 
 # Everything, for now, while the player-up lights and the flippers are hunted: about 1 KB a second
 # in a game. 50 MB files, 20 of them, so a game you want to read is still there days later.

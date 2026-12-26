@@ -1,7 +1,10 @@
 """Green Flag, and what goes on around it: the skill shots, the Racing Gods, the multiplier, the
 outlane save and the extra ball."""
 
+from pathlib import Path
+
 import pytest
+import yaml
 from playing import (
     HINT,
     decided,
@@ -898,44 +901,6 @@ def describe_the_outlane_save():
         game.switch("s_outlane2")
         expect(game.player.is_outlane_save_lit).to_equal(1)
 
-    def it_ignores_the_left_outlane_while_its_switch_is_broken(game):
-        racing(game)
-        game.machine.variables.set("is_left_lanes_working", 0)
-        game.player.is_outlane_save_lit = 1
-        game.switch("s_outlane1")
-        expect(game.player.is_outlane_save_lit).to_equal(1)
-
-
-def describe_the_left_lanes_while_theyre_bridged():   # production: they fire after coils
-    @pytest.mark.parametrize("lane", ["s_inlane1", "s_outlane1"])
-    def it_scores_nothing_in_the_pit(game, lane):
-        in_the_pit(game)
-        game.machine.variables.set("is_left_lanes_working", 0)
-        before = game.player.score
-
-        game.switch(lane)
-
-        expect(game.player.score).to_equal(before)
-
-    @pytest.mark.parametrize("lane", ["s_inlane1", "s_outlane1"])
-    def it_scores_nothing_under_green(game, lane):
-        racing(game)
-        game.machine.variables.set("is_left_lanes_working", 0)
-        before = game.player.score
-
-        game.switch(lane)
-
-        expect(game.player.score).to_equal(before)
-
-    def it_scores_the_right_lanes(game):
-        racing(game)
-        game.machine.variables.set("is_left_lanes_working", 0)
-        before = game.player.score
-
-        game.switch("s_inlane2")
-
-        expect(game.player.score - before).to_equal(150)
-
 
 def describe_tune_up():
     def it_fills_something_low(game):
@@ -947,12 +912,6 @@ def describe_tune_up():
         expect(game.mode("green_flag")).to_be_stopped()
         game.switch("s_inlane1")                  # and the last one is racing
         expect(game.mode("green_flag")).to_be_running()
-
-    def it_waits_for_its_switch_to_be_fixed(game):
-        in_the_pit(game)
-        game.machine.variables.set("is_left_lanes_working", 0)
-        game.switch("s_inlane1")
-        expect(game.player.level_fuel).to_equal(1)
 
 
 def describe_the_extra_ball():
@@ -1012,3 +971,10 @@ def describe_the_extra_ball():
             game.switch("s_target_bonus", times=8)
             game.switch("s_inlane2")
         expect(game.player.extra_balls).to_equal(1)
+
+
+def describe_the_left_lanes_on_the_machine():    # bridged: they fire after coils, with no ball
+    def it_leaves_them_out_until_theyre_fixed(game):
+        production = yaml.safe_load(Path("config/environments/production.yaml").read_text())
+        for lane in ("s_inlane1", "s_outlane1"):
+            expect(production["switches"][lane]["is_wired"]).to_be_false()

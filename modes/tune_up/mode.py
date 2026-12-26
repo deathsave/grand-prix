@@ -1,5 +1,5 @@
 """Tune Up: in the pit, the left inlane fills a low resource, picked at random (`tune_up`, which
-the pit fills). Not while the left lanes are bridged (`is_left_lanes_working`).
+the pit fills).
 """
 
 from vukery import Mode, on
@@ -13,8 +13,6 @@ class TuneUp(Mode):
 
     @on.switch("s_inlane1")
     def tune_up(self):
-        if not self.machine.variables.get("is_left_lanes_working"):
-            return
         low = [resource for resource in RESOURCES if level(self.player, resource) < FULL]
         if not low or self.is_running("green_flag"):
             return

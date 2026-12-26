@@ -19,12 +19,7 @@ class OutlaneSave(Mode):
     def mode_start(self):
         self.saved = False    # an outlaned ball is on its way down, already replaced
 
-    @on.switch("s_outlane1")
-    def left_outlane(self):
-        if self.machine.variables.get("is_left_lanes_working"):
-            self.outlane()
-
-    @on.switch("s_outlane2")
+    @on.switch("s_outlane1", "s_outlane2")
     def outlane(self):
         returns = self.machine.playfield.will_ball_return()
         lit = self.player.is_outlane_save_lit == 1
