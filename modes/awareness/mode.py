@@ -5,7 +5,7 @@ puts a PRIX light out, and the hole lights them all again. That lights the extra
 inlane. One a game.
 """
 
-from vukery import Mode, on
+from vukery import ExtraBall, Mode, on
 from vukery.shows import flash, lit
 
 from ..shared.chains import empty, is_full, step
@@ -20,10 +20,7 @@ class Awareness(Mode):
     start_on = "mode_pit_started"
     scenes = (extra_ball, extra_ball_collected)
 
-    player_vars = {
-        "is_extra_ball_lit": 0,
-        "is_extra_ball_collected": 0,     # one a game
-    }
+    extra = ExtraBall(collected_by="s_inlane2", name="awareness")      # one a game
 
     def mode_start(self):
         self.show_lit()
@@ -38,12 +35,10 @@ class Awareness(Mode):
             return
 
         empty(self.player, "awareness")
-        if not (self.player.is_extra_ball_collected or self.player.is_extra_ball_lit):
-            self.light_extra_ball()
+        self.extra.light()
 
-    def light_extra_ball(self):
-        self.player.is_extra_ball_lit = 1
-        self.post("extra_ball_awareness_lit")
+    @on.event("extra_ball_awareness_lit")
+    def lit(self):
         self.play_sound("extra_ball_lit", delay=2)
         self.show_lit()
         self.show_scene(extra_ball, seconds=LIT_FOR)
@@ -53,14 +48,8 @@ class Awareness(Mode):
     def fell_in(self):
         empty(self.player, "awareness")
 
-    @on.switch("s_inlane2")
-    def collect(self):
-        if not self.player.is_extra_ball_lit:
-            return
-        self.player.is_extra_ball_lit = 0
-        self.player.is_extra_ball_collected = 1
-        self.player.extra_balls += 1
-        self.post("extra_ball_awarded")
+    @on.event("extra_ball_awareness_awarded")
+    def collected(self):
         self.play_sound("extra_ball")
         self.show_lit()
 
@@ -68,7 +57,7 @@ class Awareness(Mode):
         self.show_scene(extra_ball_collected, seconds=COLLECTED_FOR)
 
     def show_lit(self):
-        if self.player.is_extra_ball_lit:
+        if self.extra.is_lit:
             self.play_show(lit("l_outlane_top2"))
             self.play_show(flash("tag_lights_prix"))
         else:
