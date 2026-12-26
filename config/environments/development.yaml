@@ -22,3 +22,5 @@ dashboard:
         eject: {angle: 313.4, speed: 2.16}
       bd_hole_prix:
         eject: {angle: 230.0, speed: 2.05}
+    gates:
+      c_loop_gate: [0.191, 0.913]
