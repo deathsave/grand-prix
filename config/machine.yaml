@@ -7,6 +7,7 @@ modes:                          # vukery's own that this game turns on. The rest
   - bonus
   - credits
   - high_score
+  - info_lights
   - match
   - replay
   - tilt

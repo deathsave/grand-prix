@@ -104,6 +104,6 @@ Every mode
 | `loop_gate` | Opens the gate for the first plunge, and for each lap under green |
 | `engine_sounds`, `race_radio` | [The engine and the radio](../media/sound.md) |
 | `score_displays` | [The four score displays](../media/displays.md#the-score-displays) |
-| `progress_lights`, `backbox_lights` | [The inserts and the backbox](../machine/lights.md) |
+| `progress_lights`, `info_lights` | [The inserts and the backbox](../machine/lights.md) |
 | `shaker` | The shaker motor |
 | `spins` | The spinner and the swerves [light Luxury](multiballs/lap-of-luxury.md), in the pit too |

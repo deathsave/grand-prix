@@ -220,7 +220,7 @@ Hardware
   2's lamp still lit while player 3 was up, until partway through the
   ball), so it looked like the wrong player was up. The game took the
   turns in order, and the lamp is set on `ball_starting`, before the
-  ball's fed (`modes/backbox_lights/`; checked locally). Likely an LED
+  ball's fed (`modes/info_lights/`; checked locally). Likely an LED
   update to the second OPP board (the player-up lamps are on its LED
   chain) that was dropped or late. If it happens again, note the time
   and player: `config/environments/production.yaml` logs every board

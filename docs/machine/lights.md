@@ -1,8 +1,9 @@
 Lights
 ======
 
-The inserts that show how the player's doing are lit by `modes/progress_lights/mode.py`, and the backbox by
-`modes/backbox_lights/mode.py`. Modes play their own [shows](../media/shows.md) over them.
+The inserts that show how the player's doing are lit by `modes/progress_lights/mode.py`, and the backbox's
+ball, players, tilt and game over lamps by vukery's info lights (`info_lights:` at the end of the file;
+`modes/info_lights/mode.py` keeps game over steady and blinks a tilt warning). Modes play their own [shows](../media/shows.md) over them.
 
 | Lights | What they show |
 |---|---|

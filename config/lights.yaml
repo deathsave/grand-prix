@@ -665,3 +665,19 @@ light_groups:
     - l_backbox_player_up2
     - l_backbox_player_up3
     - l_backbox_player_up4
+
+info_lights:                    # the backglass's, for vukery's info_lights mode
+  ball_1: l_backbox_ball1
+  ball_2: l_backbox_ball2
+  ball_3: l_backbox_ball3
+  player_1: l_backbox_players_in1
+  player_2: l_backbox_players_in2
+  player_3: l_backbox_players_in3
+  player_4: l_backbox_players_in4
+  up_1: l_backbox_player_up1    # the translite makes it cyan
+  up_2: l_backbox_player_up2
+  up_3: l_backbox_player_up3
+  up_4: l_backbox_player_up4
+  shoot_again: l_backbox_shoot_again
+  tilt: l_backbox_tilt
+  game_over: l_backbox_game_over
