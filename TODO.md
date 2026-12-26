@@ -47,6 +47,13 @@ The playfield:
       the inserts climbing with the chimes, "Two X multiplier engaged!"; again to 5X: "Five X
       multiplier! Floor it!". Loud enough? Too much?
 
+The backbox (vukery's info lights now, since v0.3.73):
+
+- [ ] Through a two-player game: game over steady between games and out at the start; the
+      ball lamp follows the ball, player up follows the turn, players in lights both, shoot
+      again with an extra ball, a tilt warning blinks the tilt lamp, and a tilt stays lit
+      until the next ball
+
 Also:
 
 - [x] Let Claude reach `grand-prix.local` over SSH (add its key), so `vuk over --logs`
