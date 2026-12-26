@@ -4,16 +4,11 @@ and the outlane save. The pit's own inserts are the pit's, and its ball save fla
 The Luxury inserts build all game, but the bonus counts out only the ball's: so a spinner hit runs
 up the ones lit, from the first, to show how far the game's Luxury has got."""
 
-from vukery import Mode, on
+from vukery import Ladder, Mode, on
 
 from ..shared.chains import count
 from .shows import luxury_sweep, sweep_seconds
 
-CHAINS = {
-    "grooveline": "grooveline_chain",
-    "luxury": "luxury_chain",
-    "grand": "grand_letters",
-}
 PRIX = "tag_lights_prix"
 MULTIPLIERS = {1: "l_multiplier1", 2: "l_multiplier2", 5: "l_multiplier3"}
 ONE_EACH = {                  # a player variable, and the light that's on while it's 1
@@ -29,15 +24,18 @@ class ProgressLights(Mode):
     priority = 100
     start_on = "mode_pit_started"
 
+    # the chains, stepped by the modes that earn them (shared/chains.py): each player variable is
+    # its ladder's count
+    grooveline = Ladder("grooveline_chain", name="grooveline_chain")
+    luxury = Ladder("luxury_chain", name="luxury_chain")
+    grand = Ladder("grand_letters", name="grand_chain")
+
     def mode_start(self):
         self.swept_until = 0.0            # once a shot: the spinner spins on
         self.update()
 
     @on.event(
         "player_multiplier",
-        "player_grooveline_chain",
-        "player_luxury_chain",
-        "player_grand_chain",
         "player_prix_chain",
         "player_awareness_chain",
         "player_is_grooveline_played",
@@ -52,8 +50,6 @@ class ProgressLights(Mode):
     def lights_on(self):
         lights = {MULTIPLIERS[self.player.multiplier]}
         lights |= {light for variable, light in ONE_EACH.items() if self.player.get(variable) == 1}
-        for chain, group in CHAINS.items():
-            lights |= set(self.names(group)[:count(self.player, chain)])
 
         # PRIX lights up letter by letter, then awareness puts them out again
         prix = self.names(PRIX)[:count(self.player, "prix")]

@@ -47,5 +47,5 @@ Whoever matched is called out by name. On credit play each of them gets a [credi
 Tilt
 ----
 
-`modes/tilt/mode.py`: "Danger", "Danger, Danger", then tilt. The bob closing again within half a
+`modes/tilt/mode.py`: "Danger", "Danger, Danger", then tilt. The bob's switch going active again within half a
 second is the same warning, and the next ball waits until it's been still for 5 seconds.

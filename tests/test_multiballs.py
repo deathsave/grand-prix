@@ -302,7 +302,7 @@ def describe_grand_prix():
         game.drain(2)                             # the two the holes let go of
         game.advance(5)
         expect(game.player.ball).to_equal(2)
-        expect(game.player.is_grand_locked).to_equal(1)
+        expect(game.player.grand_locked).to_equal(1)
         expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(0)
 
     def it_doesnt_lock_before_grand_is_lit(game):
@@ -310,7 +310,7 @@ def describe_grand_prix():
         drop_in(game, "grand")
         game.advance(3)
         expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(0)
-        expect(game.player.is_grand_locked).to_equal(0)
+        expect(game.player.grand_locked).to_equal(0)
 
     def it_pays_for_each_ball_held(game):
         _start(game, "grand_prix", balls=3)

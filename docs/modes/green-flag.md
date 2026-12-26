@@ -104,8 +104,9 @@ initial launch only: a later plunge on the same ball (a ball save's, a multiball
 outlane save's, a multiball's added ball) lights neither, and isn't late. A plunge that rolls back
 (`ball_rolled_back`) isn't the launch, so the next one still is.
 
-**Backfire:** a ball plunged from the pit, on any ball, has 7 seconds to get into the Backfire Hole. It
-fills everything, and the green flag drops. The swerve lights swing toward the hole while it's open.
+**Backfire:** a ball plunged from the pit, on any ball, has 7 seconds to get into the Backfire Hole,
+hitting one other playfield switch at most on the way (vukery's `SkillShot`, `hits_before=1`). It fills everything, and the green flag drops. The swerve lights swing toward the hole while
+it's open.
 
 ### Off the Line
 

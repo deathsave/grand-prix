@@ -28,7 +28,8 @@ def in_the_pit(game):
     plunged(game)
     game.advance(8)
     game.machine.ball_saves["ball_start"].disable()
-    game.post("pit_stop_over")
+    game.mode("pit_stop").stop()
+    game.advance()
 
 
 def racing(game):

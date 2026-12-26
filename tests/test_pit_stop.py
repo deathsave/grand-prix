@@ -46,7 +46,7 @@ def describe_pit_stop():
         game.machine.ball_saves["ball_start"].disable()
         game.advance(29.9)
 
-        game.machine.events.post("pit_stop_over")          # the same moment
+        game.mode("pit_stop").stop()                       # the same moment
         game.machine.events.post("green_flag")
         game.advance()
 

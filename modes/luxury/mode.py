@@ -30,7 +30,7 @@ SHOTS = {                     # and the insert that blinks for each
 class Luxury(MultiballMode):
     priority = 3001
     start_on = "luxury_qualifier_hit"
-    stop_on = ("multiball_luxury_ended", "luxury_finished")
+    stop_on = "multiball_luxury_ended"
     scenes = (luxury, luxury_jackpot, luxury_super_jackpot)
     color = PURPLE
     music = Music("million_dollars", after=1)
@@ -83,7 +83,7 @@ class Luxury(MultiballMode):
         self.player.is_luxury_super = 1
         self.post("luxury_super_jackpot")              # the multiplier steps up
         self.show_super_jackpot()
-        self.delay("finished", FINISHED_AFTER, lambda: self.post("luxury_finished"))
+        self.stop(after=FINISHED_AFTER)
 
     @on.event("super_jackpot_callout_stopped")
     def say_completed(self):

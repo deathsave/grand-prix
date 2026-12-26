@@ -19,11 +19,8 @@ LATE_WITH = 5                 # seconds left
 class PitStop(Mode):
     priority = 2800           # over the pit's scene
     start_on = "pit_stop_hurry_up"
-    stop_on = (
-        "mode_under_red_started",
-        "pit_stop_over",
-        "ball_will_end",
-    )
+    stop_on = ("mode_under_red_started", "ball_will_end")
+    stop_after = LASTS
     scenes = (pit_stop, pit_stop_clock)
 
     def cue(self, cue):         # the first plunge of the game
@@ -38,7 +35,6 @@ class PitStop(Mode):
         self.play_sound("pit_stop", max_queue_time=1)
 
         self.delay("late", LASTS - LATE_WITH, lambda: self.play_sound("late"))
-        self.delay("over", LASTS, lambda: self.post("pit_stop_over"))
 
     @on.event("mode_green_flag_started")
     def made_it(self):

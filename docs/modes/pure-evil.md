@@ -17,7 +17,7 @@ ball, and never during Red Line.
 Function
 --------
 
-- The drop target comes up. Its switch (`s_disqualifier`) is closed while it's down, so a second
+- The drop target comes up. Its switch (`s_disqualifier`) is active while it's down, so a second
   later the mode checks. Still down? It tries again, up to 3 times, a second apart.
 - Every second costs 1% of the score, for up to 40 seconds.
 - 666 wanders across the other three [score displays](../media/displays.md#the-score-displays).

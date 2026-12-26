@@ -25,7 +25,7 @@ def _lock_both(game):
 
 def _locked(game):
     holds = game.machine.ball_holds
-    return holds["grand_hole"].balls_held + holds["prix_hole"].balls_held
+    return holds["grand"].balls_held + holds["prix"].balls_held
 
 
 def _home(game):
@@ -46,7 +46,7 @@ def describe_the_locks():
         expect(game.mode("luxury")).to_be_running()
         drop_in(game, "grand")
         expect(_locked(game)).to_equal(0)
-        expect(game.player.is_grand_locked).to_equal(0)
+        expect(game.player.grand_locked).to_equal(0)
 
     def it_gives_a_ball_back_to_a_multiball_that_needs_it(game):
         _lock_both(game)
@@ -56,7 +56,7 @@ def describe_the_locks():
         expect(game.machine.game.balls_in_play).to_equal(2)
         expect(_locked(game)).to_equal(1)
         expect(_asked_for(game)).to_equal(0)
-        expect(game.player.is_grand_locked + game.player.is_prix_locked).to_equal(2)
+        expect(game.player.grand_locked + game.player.prix_locked).to_equal(2)
 
     def it_goes_from_one_multiball_into_grand_prix_with_three(game):
         _lock_both(game)

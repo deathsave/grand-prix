@@ -50,8 +50,8 @@ skill shot is the fastest pit stop of all: it pays what's left too, on top of it
 Each pays 25,000 and lights a Luxury insert. They're only for a ball's first launch: not for a ball
 that was saved, or a multiball's.
 
-- **Backfire:** whenever you plunge from the pit, get straight into the Backfire Hole. It fills all three and
-  drops the green flag.
+- **Backfire:** whenever you plunge from the pit, get into the Backfire Hole, hitting one
+  other switch at most on the way. It fills all three and drops the green flag.
 - **Off the Line:** whenever you plunge under green, launch right on the countdown's final ding: Get Ready, 3,
   2, 1, Race! A ball that starts under green waits for you: once it's in the shooter lane, hit a flipper
   to start the countdown.

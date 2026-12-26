@@ -40,8 +40,13 @@ class GrandPrix(MultiballMode):
     color = PINK
     music = Music("favourite_game", after=2)
 
-    # started by hand, once the locked balls have joined in
-    multiball = Multiball(balls=3, shoot_again=20, will_start_with_mode=False)
+    # the locked balls first (grand_prix_locks), then the trough; started once the scene's up
+    multiball = Multiball(
+        balls=3,
+        shoot_again=20,
+        ball_locks=("bd_hole_grand", "bd_hole_prix"),
+        will_start_with_mode=False,
+    )
     holes = BallHold(tuple(AREAS))
 
     def cue(self, cue):         # both locks, then the Backfire hole
@@ -55,7 +60,6 @@ class GrandPrix(MultiballMode):
         self.jackpots = 0     # balls held at once, the most so far
         self.laps = 0
 
-        self.release_locks()
         self.multiball.start()
         super().mode_start()
         self.play_sound("grand_prix_starting")
@@ -67,15 +71,6 @@ class GrandPrix(MultiballMode):
         # here and not in the race, which may have ended first: GRAND and PRIX are earned again
         empty(self.player, "grand")
         empty(self.player, "prix")
-
-    def release_locks(self):
-        """The locked balls join in. They weren't in play, so the multiball counts them now and
-        takes the rest from the trough."""
-        locks = self.machine.modes["grand_prix_locks"]
-        self.machine.game.balls_in_play += locks.release()
-
-        self.player.is_grand_locked = 0
-        self.player.is_prix_locked = 0
 
     # --- the holes
 

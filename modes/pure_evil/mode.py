@@ -18,7 +18,7 @@ LASTS = 40
 LASTS_WITHOUT_TARGET = LASTS * 0.25
 FIRST_TAUNT = 5
 TAUNT_EVERY = 10
-TARGET = "s_disqualifier"     # closed while the target's down
+TARGET = "s_disqualifier"     # active while the target's down
 
 EVIL = ("    666", "666 666", "666    ")          # on the score displays that aren't the player's
 EVIL_EVERY = (0.37, 0.43, 0.5)                    # each at its own pace, so they're never in step

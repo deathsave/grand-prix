@@ -19,7 +19,8 @@ POPS = 10
 class Backfire(Mode):
     priority = 3000
     start_on = "backfire_qualified"
-    stop_on = ("mode_green_flag_started", "backfire_over")
+    stop_on = "mode_green_flag_started"
+    stop_after = LASTS
     scenes = (backfire,)
 
     player_vars = {"backfire_pops": 0}
@@ -47,7 +48,6 @@ class Backfire(Mode):
         self.play_sound("backfire_starting")
 
         self.delay("kick_out", INTRO, self.hole.release_all)
-        self.delay("over", LASTS, lambda: self.post("backfire_over"))
 
     # the scoring table counts after this, so the count moves last
     @on.event("sw_tag_pops", priority=-1)

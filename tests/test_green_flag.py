@@ -576,7 +576,8 @@ def describe_the_racing_gods():
 def describe_the_backfire_skill_shot():
     def it_fills_everything_and_drops_the_green_flag(game):
         plunged(game)
-        game.post("pit_stop_over")        # ball 1's pit stop pays it too: see test_pit_stop
+        game.mode("pit_stop").stop()      # ball 1's pit stop pays it too: see test_pit_stop
+        game.advance()
         expect(game).to_be_flashing("l_swerve1")
         game.switch("s_hole_backfire")
         expect(game.player.score).to_equal(25000)
@@ -592,6 +593,20 @@ def describe_the_backfire_skill_shot():
 
         game.switch("s_hole_backfire")
 
+        expect(game).not_to_have_posted("skill_backfire_hit")
+        expect(game.mode("green_flag")).to_be_stopped()
+
+    def it_counts_with_one_other_switch_first(game):
+        plunged(game)
+        game.switch("s_swerve1")
+        game.switch("s_hole_backfire")
+        expect(game).to_have_posted("skill_backfire_hit", times=1)
+
+    def it_is_missed_off_two_other_switches_first(game):
+        plunged(game)
+        game.switch("s_swerve1")
+        game.switch("s_swerve2")
+        game.switch("s_hole_backfire")
         expect(game).not_to_have_posted("skill_backfire_hit")
         expect(game.mode("green_flag")).to_be_stopped()
 

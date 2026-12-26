@@ -1,6 +1,7 @@
 """Two skill shots, both 25,000 points and a Luxury step.
 
-- **Backfire:** plunge from the pit into the Backfire Hole. Everything's filled, and it's racing.
+- **Backfire:** plunge from the pit into the Backfire Hole, hitting one other switch at most on the
+  way. Everything's filled, and it's racing.
 - **Off the Line:** plunge under a green flag, right on the countdown's final ding.
 
 Both are for the ball's initial launch only. A later plunge on the same ball (a ball save's, the
@@ -8,7 +9,7 @@ outlane save's, a multiball's) lights neither, and isn't late. A plunge that rol
 count as the launch.
 """
 
-from vukery import BLOCK, Mode, on
+from vukery import Mode, SkillShot, on
 
 from ..shared.chains import step
 from ..shared.resources import FULL, RESOURCES
@@ -25,88 +26,48 @@ class SkillShots(Mode):
     priority = 3500           # the hole's skill shot comes before its ordinary points
     start_on = "mode_pit_started"
     scenes = (off_the_line,)
+    scoring = {"skill_backfire_hit": SKILL_SHOT, "off_the_line_hit": SKILL_SHOT}
 
-    def mode_start(self):
-        self.backfire_lit = False
-        self.off_the_line_open = False
-        self.launched = False     # the ball's initial launch is done: no more skill shots
-
-    # --- Backfire
-
-    @on.event("ball_plunged")
-    def plunged(self):
-        if self.launched:                # a save's ball, or a multiball's: not the launch
-            self.close_window()
-            return
-        self.launched = True
-
-        if self.off_the_line_open:
-            self.made_off_the_line()
-        elif not self.is_running("green_flag"):
-            self.backfire_lit = True
-            self.play_show(swerve)
-            self.delay("backfire", BACKFIRE_FOR, self.backfire_over)
-
-    @on.event(
-        "ball_rolled_back",   # the next plunge gets the full time again
-        "mode_green_flag_started",
+    backfire = SkillShot(           # off the launch, from the pit: not under green
+        "s_hole_backfire",
+        lasts=BACKFIRE_FOR,
+        hits_before=1,              # one other switch on the way still counts
+        show=swerve,
+        will_block=True,
+        name="skill_backfire",
     )
-    def backfire_over(self):
-        self.backfire_lit = False
-        self.cancel_delay("backfire")
-        self.stop_show(swerve)
+    on_the_ding = SkillShot(        # the hole too: a plunge the lane didn't see
+        ("ball_plunged", "s_hole_backfire"),
+        lit_on="off_the_line_open",
+        lasts=OFF_THE_LINE_FOR,
+        name="off_the_line",
+    )
 
-    @on.switch("s_hole_backfire")
-    def backfire_hole(self):
-        if self.off_the_line_open:
-            self.made_off_the_line()
-            return None
-        if not self.backfire_lit:
-            return None
+    @on.event("mode_green_flag_started")
+    def racing(self):
+        self.backfire.disable()
 
-        self.made_backfire()
-        return BLOCK
+    @on.event("mode_green_flag_stopped")
+    def pitted(self):
+        self.backfire.enable()
 
+    @on.event("skill_backfire_hit")
     def made_backfire(self):
         """A full car, and a Luxury step: Green Flag starts on it."""
-        self.backfire_over()
         for resource in RESOURCES:
             setattr(self.player, f"level_{resource}", FULL)
-        self.score(SKILL_SHOT, "skill_backfire_hit")
         step(self.player, "luxury")
         self.play_sound("skill_shot")
-        self.post("skill_backfire_hit")
 
-    # --- Off the Line
-
-    @on.event("off_the_line_open")
-    def open_window(self):
-        self.off_the_line_open = True
-        self.delay("off_the_line", OFF_THE_LINE_FOR, self.window_over)
-
-    @on.event("ball_rolled_back")        # it never left: the next plunge is the launch
-    def not_launched(self):
-        self.launched = False
-
-    def close_window(self):
-        self.off_the_line_open = False
-        self.cancel_delay("off_the_line")
-
-    def window_over(self):
-        self.off_the_line_open = False
-        if self.launched:                # what's in the lane isn't the ball's launch
-            return
-        if self.machine.switches.is_active("s_shooter_lane"):
-            self.play_sound("late")              # still sitting there
-            self.post("off_the_line_late")
-
+    @on.event("off_the_line_hit")
     def made_off_the_line(self):
-        self.off_the_line_open = False
-        self.cancel_delay("off_the_line")
-
-        self.score(SKILL_SHOT, "off_the_line_hit")
         step(self.player, "luxury")
         self.play_sound("good")
         self.play_show(off_the_line_chimes, loops=0)
         self.show_scene(off_the_line, priority=1000, seconds=SHOWN_FOR)
-        self.post("off_the_line_hit")
+
+    @on.event("off_the_line_missed")
+    def late(self):
+        if self.machine.switches.is_active("s_shooter_lane"):     # still sitting there
+            self.play_sound("late")
+            self.post("off_the_line_late")
