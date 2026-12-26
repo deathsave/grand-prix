@@ -188,6 +188,9 @@ It's the name of the game!
 1. Hit the **right target** 4 times to light PRIX, then lock a ball in the **Oil Slick**.
 1. Get into the **Backfire Hole** to start the race. 3 balls.
 
+Locks carry over to your next ball. Playing alone, your balls wait in their holes; with more players,
+the holes let them go when your ball ends.
+
 ![Prix](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/prix.jpeg)
 
 You can light and lock them in either order. Now get the balls back into those same three holes:

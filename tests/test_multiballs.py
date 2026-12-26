@@ -295,14 +295,48 @@ def describe_grand_prix():
         expect(game.machine.playfield.balls).to_equal(3)
         expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(0)
 
-    def it_keeps_the_locks_but_not_the_balls_for_the_next_ball(game):
+    def it_keeps_the_locks_and_the_balls_for_the_next_ball(game):
         _lock_both(game)
+        game.drain()
+        game.advance(5)
+        expect(game.player.ball).to_equal(2)
+        expect(game.player.grand_locked).to_equal(1)
+        expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(1)
+
+    def it_lets_another_multiball_on_a_later_ball_have_the_balls_it_needs(game):
+        _lock_both(game)
+        game.drain()                              # the holes keep theirs
+        game.advance(5)
+        game.plunge()
+        game.advance(8)
+        game.post("grooveline_qualifier_hit")
+        game.advance(8)
+        expect(game.machine.game.balls_in_play).to_equal(2)
+        holes = game.machine.ball_devices
+        expect(holes["bd_hole_grand"].balls + holes["bd_hole_prix"].balls).to_equal(1)
+        expect(game.player.grand_locked + game.player.prix_locked).to_equal(2)
+
+    def it_lets_red_line_have_both(game):
+        _lock_both(game)
+        game.drain()
+        game.advance(5)
+        game.plunge()
+        game.advance(8)
+        game.post("red_line_qualifier_hit")
+        game.advance(8)
+        expect(game.machine.game.balls_in_play).to_equal(3)
+        holes = game.machine.ball_devices
+        expect(holes["bd_hole_grand"].balls + holes["bd_hole_prix"].balls).to_equal(0)
+
+    def it_keeps_the_locks_but_not_the_balls_with_more_players(game):
+        _lock_both(game)
+        game.switch("s_start")                    # a second player
         game.drain()
         game.advance(1)
         game.drain(2)                             # the two the holes let go of
         game.advance(5)
-        expect(game.player.ball).to_equal(2)
-        expect(game.player.grand_locked).to_equal(1)
+        expect(game.player.number).to_equal(2)
+        expect(game.game.players[0].grand_locked).to_equal(1)
         expect(game.machine.ball_devices["bd_hole_grand"].balls).to_equal(0)
 
     def it_doesnt_lock_before_grand_is_lit(game):

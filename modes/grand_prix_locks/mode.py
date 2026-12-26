@@ -1,9 +1,10 @@
 """Grand Prix's locks: light GRAND and the Pot Hole keeps a ball, light PRIX and the Oil Slick does.
 
 Each lock kicks out another ball to play on with. With both locked, the Backfire Hole starts Grand
-Prix Multiball. Nothing locks during a multiball: there are only three balls. The holes let go of
-theirs as the player's ball ends, or when another multiball needs them, but the locks still count:
-Grand Prix takes what it's missing from the trough.
+Prix Multiball. Nothing locks during a multiball: there are only three balls. Alone, a player's
+balls stay in the holes from ball to ball. With more players, the holes let go of theirs as each
+ball ends, as when another multiball needs them, but the locks still count: Grand Prix takes what
+it's missing from the trough.
 """
 
 from vukery import Mode, MultiballLock, on

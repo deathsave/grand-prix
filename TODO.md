@@ -4,7 +4,7 @@ TODO
 At the shop next
 ----------------
 
-Run UPDATE in maintenance first: it needs `v0.3.69` or later. Tick each one
+Run UPDATE in maintenance first: it needs `v0.3.74` or later. Tick each one
 off, or note the time if it misbehaves, so `vuk over --logs` can find it.
 
 Maintenance and the start button:
@@ -46,6 +46,10 @@ The playfield:
 - [ ] The multiplier going up (two good laps, or Backfire Pops): its picture on the apron,
       the inserts climbing with the chimes, "Two X multiplier engaged!"; again to 5X: "Five X
       multiplier! Floor it!". Loud enough? Too much?
+- [ ] Locks in a game of one (since v0.3.74): lock GRAND and PRIX, drain. The balls stay in the
+      Pot Hole and the Oil Slick, ball 2 plays with one, and the Backfire Hole starts Grand
+      Prix with them. Or Grooveline on ball 2 kicks one out to play with. With two players,
+      the holes kick theirs out as the ball ends
 
 The backbox (vukery's info lights now, since v0.3.73):
 

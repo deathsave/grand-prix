@@ -71,10 +71,23 @@ def describe_the_locks():
 
     def it_doesnt_start_grand_prix_once_the_ball_is_over(game):
         _lock_both(game)
+        game.switch("s_start")                    # a second player
         game.drain()                              # the holes let go of the other two
         game.advance(3)
         drop_in(game, "backfire")
         expect(game).not_to_have_posted("mode_grand_prix_started")
+
+    def it_starts_grand_prix_on_the_next_ball_when_playing_alone(game):
+        _lock_both(game)
+        game.drain()                              # the holes keep theirs
+        game.advance(5)
+        expect(game.player.ball).to_equal(2)
+
+        game.plunge()
+        game.advance(8)
+        drop_in(game, "backfire")
+        game.advance(4)
+        expect(game.mode("grand_prix")).to_be_running()
 
 
 def describe_grand_prix():
