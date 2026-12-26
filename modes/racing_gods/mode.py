@@ -27,7 +27,13 @@ class RacingGods(Mode):
 
     fate = Mystery(           # weights in 100
         # kind: 20
-        Prize(None, "green_flag_smooth_sailing", sound="smooth_sailing", weight=8),
+        Prize(
+            None,
+            "green_flag_smooth_sailing",
+            sound="smooth_sailing",
+            scene=scenes.smooth_sailing,
+            weight=8,
+        ),
         Prize(
             None,
             "racing_gods_safety_car",
@@ -51,16 +57,22 @@ class RacingGods(Mode):
             scene=scenes.sponsor,
             weight=3,
         ),
-        Prize(None, "racing_gods_slipstream", sound="racing_gods_slipstream", weight=3),
+        Prize(
+            None,
+            "racing_gods_slipstream",
+            sound="racing_gods_slipstream",
+            scene=scenes.slipstream,
+            weight=3,
+        ),
         # wear and tear: 74
-        Prize(None, "green_flag_degrade_fuel", weight=20),
-        Prize(None, "green_flag_degrade_lube", weight=20),
-        Prize(None, "green_flag_degrade_tires", weight=20),
-        Prize(None, "green_flag_degrade_all", weight=14),
+        Prize(None, "green_flag_degrade_fuel", scene=scenes.wear, weight=20),
+        Prize(None, "green_flag_degrade_lube", scene=scenes.wear, weight=20),
+        Prize(None, "green_flag_degrade_tires", scene=scenes.wear, weight=20),
+        Prize(None, "green_flag_degrade_all", scene=scenes.wear, weight=14),
         # a multi-car wreck
         Prize(None, "green_flag_under_red", weight=5),
         # the ball is over
-        Prize(None, "green_flag_bad_luck", weight=1),
+        Prize(None, "green_flag_bad_luck", scene=scenes.bad_luck, weight=1),
     )
 
     ball_save = BallSave(
