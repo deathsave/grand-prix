@@ -58,6 +58,8 @@ sounds:
     volume: 0.2
   crash2:
     volume: 0.6
+  red_line_breathing:           # in a new gear: louder with each step closer to the next
+    volume: 0.65
   real_pit:
     priority: 10
   civil_siren:                  # Pure Evil's siren silences the music
@@ -154,9 +156,10 @@ sounds:
   pit_done5: *steve
   pit_done6: *steve
   pit_done7: *steve
-  quote1: *steve
-  quote2: *steve
-  quote3: *steve
+  quote1: &quote               # the team radio's, Steve's too: 40% under 0.9
+    volume: 0.54
+  quote2: *quote
+  quote3: *quote
   start: *steve
   tires1: *steve
   tires2: *steve

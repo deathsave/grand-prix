@@ -15,6 +15,7 @@ TOTAL_FOR = 4
 TOTAL_FOR_IN_A_HURRY = 1      # with both flippers
 COUNT_FOR = 0.48              # seconds a row's points count up
 COUNT_EVERY = 0.04
+PIT_AMBIENCE = 3              # times as loud as in the pit
 
 
 class GrandPrixBonus(Bonus):
@@ -44,7 +45,7 @@ class GrandPrixBonus(Bonus):
         self.in_a_hurry = False
         self.last_insert_at = self.machine.now()
 
-        self.play_sound("pit_ambience", volume=0.6, loops=-1)
+        self.play_sound("pit_ambience", volume=PIT_AMBIENCE, loops=-1)
         self.play_sound("bonus")
 
     def count(self, entry, score, hits):

@@ -12,8 +12,7 @@ DUB_AFTER = 0.22
 LUB_MS = 60
 DUB_MS = 35
 
-BREATHING = 0.65              # how loud it is in a new gear
-LOUDER_BY = 0.02              # with each step closer to the next one
+LOUDER_BY = 0.03              # times its own, with each step closer to the next gear
 
 
 class RedLineHeart(Mode):
@@ -26,7 +25,7 @@ class RedLineHeart(Mode):
 
     def mode_start(self):
         self.steps = 0                                 # since the last shift
-        self.play_sound("red_line_breathing", loops=-1, volume=BREATHING)
+        self.play_sound("red_line_breathing", loops=-1)
         for sound in ("red_line_heartbeat", "red_line_at_the_track"):
             self.play_sound(sound, loops=-1)
 
@@ -46,8 +45,7 @@ class RedLineHeart(Mode):
     def breathe(self, steps):
         """As loud as it is this many steps after a shift. The tach losing one doesn't calm it."""
         self.steps = steps
-        volume = min(BREATHING + LOUDER_BY * steps, 1.0)
-        self.set_sound_volume("red_line_breathing", volume)
+        self.set_sound_volume("red_line_breathing", 1 + LOUDER_BY * steps)
 
     # --- the heartbeat, in the shaker
 
