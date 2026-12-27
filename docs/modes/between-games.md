@@ -9,7 +9,7 @@ starts.
 
 | Mode | What it does |
 |---|---|
-| `tips` | The apron: Death Save's animation for 12 seconds as a game ends (or attract begins, at power-on), then the high scores for 15, then the Pit Crew's tips for 10 each. The right flipper goes on to the next, the left flipper back. Each slides in from the right, or from the left for the left flipper |
+| `tips` | The apron: Death Save's animation for 12 seconds as a game ends (or attract begins, at power-on), then the high scores for 15, then the Pit Crew's tips for 10 each. The right flipper goes on to the next, the left flipper back, and either skips the animation, to the high scores. Each slides in from the right, or from the left for the left flipper. vukery's [carousel](https://vukery.com/modes/carousels/) turns them |
 | `attract_music` | The Distance, twice (its introduction only once), from the moment the animation starts, then again every 24 minutes |
 | `attract_lights` | The light show, 42 seconds, over and over |
 | `attract_displays` | The [score displays](../media/displays.md#the-score-displays): 1986, 15, 50 and 1337 turn up one at a time, then the four high scores, with the Grand Champion's blinking |

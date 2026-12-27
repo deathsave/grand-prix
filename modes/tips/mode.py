@@ -2,12 +2,13 @@
 over and over, from the moment a game ends.
 
 The right flipper goes on to the next one, and the left flipper back: each slides in from its
-flipper's side. A tip's words come up one at a time, as if someone were typing them.
+flipper's side, and either skips the animation, to the high scores. A tip's words come up one
+at a time, as if someone were typing them.
 """
 
 import re
 
-from vukery import Mode, on
+from vukery import Carousel, Mode, on
 
 from ..shared.tips import TIPS
 from .scenes import death_save, evil_tip, splash, tip
@@ -21,46 +22,46 @@ CURSOR = "_"
 TEXTS = ("title", "line1", "line2", "line3", "line4")
 
 
+def item(shown):
+    """A tip, in its scene: Pure Evil's flashes."""
+    return Carousel.Item(evil_tip if shown.is_evil else tip, value=shown)
+
+
 class Tips(Mode):
     priority = 110
     # as a game ends too, not after its final scores: the scores are on the backbox
     start_on = ("mode_attract_started", "mode_final_scores_started")
     stop_on = ("game_start", "service_mode_entered")        # attract's, and the final scores
     is_game = False         # it runs between games
-    scenes = (death_save, splash, tip, evil_tip)
+    scenes = (death_save,)
+
+    carousel = Carousel(
+        Carousel.Item(splash, seconds=SPLASH_FOR),
+        *(item(shown) for shown in TIPS),
+        seconds=TIP_FOR,
+        next_on="sw_right_flipper",
+        back_on="sw_left_flipper",
+        sound="whoosh",
+        will_start_with_mode=False,
+    )
 
     def mode_start(self):
-        self.page = 0         # 0 is the splash, then a page for each tip
         self.show_scene(death_save)
-        self.delay("page", DEATH_SAVE_FOR, self.show_page)
+        self.delay("carousel", DEATH_SAVE_FOR, self.carousel.show)
 
-    @on.event("sw_right_flipper")
-    def next_page(self):
-        self.turn(1)
-
-    @on.event("sw_left_flipper")
-    def last_page(self):
-        self.turn(-1)
-
-    def turn(self, pages):
-        self.page = (self.page + pages) % (1 + len(TIPS))
-        self.play_sound("whoosh")
-        self.show_page(enters="right" if pages > 0 else "left")
-
-    def show_page(self, enters=None):
+    @on.event("carousel_tips_showing")
+    def showing(self, value):
+        self.cancel_delay("carousel")             # a flipper skipped the animation
         self.cancel_delay("word")
-        if self.page == 0:
+        self.remove_scene(death_save)
+        if value is None:
             self.publish(
                 laps_champ=self.champ("lap_count", "Laps"),
                 shift_champ=self.champ("shift_count", "Shifts"),
                 lap_record=self.record("best_lap"),
             )
-            self.only(splash, enters)
         else:
-            self.show_tip(TIPS[self.page - 1], enters)
-
-        seconds = TIP_FOR if self.page else SPLASH_FOR
-        self.delay("page", seconds, self.next_page)
+            self.show_tip(value)
 
     def champ(self, category, unit):
         entries = self.machine.modes["high_score"].entries(category)
@@ -79,21 +80,13 @@ class Tips(Mode):
         best = entries[0]
         return f"{best.name}: {high_score.formatted(category, best.value)}"
 
-    def show_tip(self, shown, enters):
-        # shown first, so the tip that's leaving keeps its own words
-        self.only(evil_tip if shown.is_evil else tip, enters)
+    def show_tip(self, shown):
         texts = dict.fromkeys(TEXTS, "")
         self.publish(picture=shown.picture, color=shown.color, **texts)
 
         words = [text.format(**self.replay()) for text in (shown.title, *shown.lines)]
         self.to_type = list(zip(TEXTS, words, strict=False))
         self.type_word(1)
-
-    def only(self, scene, enters):
-        self.show_scene(scene, enters=enters)
-        for other in self.scenes:
-            if other is not scene:
-                self.remove_scene(other)
 
     def type_word(self, count):
         """Show the first ``count`` words of the line being typed, then go on to the next word."""

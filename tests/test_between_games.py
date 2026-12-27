@@ -32,9 +32,9 @@ def describe_the_apron():
     def it_lets_a_flipper_skip_the_animation(game):
         game.advance(1)
         game.switch("s_flipper2")
-        expect(game.scene()).to_equal("tip")
+        expect(game.scene()).to_equal("splash")
         game.advance(12)
-        expect(game.scene()).to_equal("tip")              # the next one
+        expect(game.scene()).to_equal("splash")           # its own 15 s, not the animation's
 
     def it_shows_the_high_scores_next(game):
         _high_scores(game)
