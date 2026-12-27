@@ -535,7 +535,9 @@ def describe_the_racing_gods():
         for fate, picture in (
             ("green_flag_smooth_sailing", "smooth_sailing"),
             ("racing_gods_slipstream", "slipstream"),
-            ("green_flag_degrade_tires", "wear"),
+            ("green_flag_degrade_fuel", "fuel"),
+            ("green_flag_degrade_lube", "lube"),
+            ("green_flag_degrade_tires", "tires"),
             ("green_flag_degrade_all", "wear"),
             ("green_flag_bad_luck", "bad_luck"),
         ):

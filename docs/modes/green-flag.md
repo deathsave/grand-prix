@@ -89,7 +89,7 @@ They take 5 seconds to decide, like a wheel: their gifts' pictures slide past on
 each ticking as it arrives, a blur for a couple of seconds, then braking to a stop. Nothing
 happens until they land. What they land on slides in and stays up for 3 seconds, with its
 callout as it arrives: Smooth Sailing, the Safety Car, Heart of a Champion, Sponsor Money,
-the Slipstream and wear and tear (one picture for all four) have pictures, bad luck lands on
+the Slipstream, fuel, lube and tires wearing out, and all three at once have pictures, bad luck lands on
 the red flag, and a wreck brings up [Red Flag](under-red.md)'s own slide. Only a wreck during a
 multiball, which brings no red flag, lands as MYSTERY
 (`modes/racing_gods/scenes.py`, `assets/images/mystery-*.png`).

@@ -29,6 +29,21 @@ def slipstream():
 
 
 @scene
+def fuel():
+    return Scene(Image("mystery-fuel"))
+
+
+@scene
+def lube():
+    return Scene(Image("mystery-lube"))
+
+
+@scene
+def tires():
+    return Scene(Image("mystery-tires"))
+
+
+@scene
 def wear():
     return Scene(Image("mystery-wear"))
 

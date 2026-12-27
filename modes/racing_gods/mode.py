@@ -65,9 +65,9 @@ class RacingGods(Mode):
             weight=3,
         ),
         # wear and tear: 74
-        Prize(None, "green_flag_degrade_fuel", scene=scenes.wear, weight=20),
-        Prize(None, "green_flag_degrade_lube", scene=scenes.wear, weight=20),
-        Prize(None, "green_flag_degrade_tires", scene=scenes.wear, weight=20),
+        Prize(None, "green_flag_degrade_fuel", scene=scenes.fuel, weight=20),
+        Prize(None, "green_flag_degrade_lube", scene=scenes.lube, weight=20),
+        Prize(None, "green_flag_degrade_tires", scene=scenes.tires, weight=20),
         Prize(None, "green_flag_degrade_all", scene=scenes.wear, weight=14),
         # a multi-car wreck
         Prize(None, "green_flag_under_red", weight=5),
