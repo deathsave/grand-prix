@@ -76,6 +76,9 @@ Also:
 - [x] vukery-os 0.0.9 (UPDATE, then reboot): power-on to attract in about 45 s, from 90
 - [ ] It comes up every time over a few power cycles (wait for attract each time)
 - [ ] In the computer's BIOS, a "fast boot" option, if it has one: its own start is 8 s
+- [ ] `vuk on` over SSH (vukery 0.3, vukery-os 0.0.11: UPDATE, then reboot): with the game
+      running, it restarts just the game, attract back in seconds, with no password. Then
+      `vuk off` stops it and `vuk on` starts it again, neither asking for a password
 - [ ] Change the `vukery` user's password: it's still the default, and SSH takes it
 - [ ] The hardware below (#10, and the Hardware section): `s_trough1`, the left lanes,
       display 4, the service buttons, the loop gate servo, the tach
