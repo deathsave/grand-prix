@@ -629,6 +629,13 @@ def describe_the_backfire_skill_shot():
         game.switch("s_hole_backfire")
         expect(game).to_have_posted("skill_backfire_hit", times=1)
 
+    def it_waits_for_a_soft_plunge_that_took_its_time_rolling_back(game):
+        plunged(game)
+        game.advance(3)
+        game.switch("s_shooter_lane", state="active")
+        game.advance(0.5)
+        expect(game).to_have_posted("ball_rolled_back", times=1)
+
 
 def describe_off_the_line():
     def _to_the_window(game):

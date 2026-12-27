@@ -23,7 +23,7 @@ What it does
   hasn't raced yet.
 - The loop gate keeps track of whether the ball has hit anything yet. What a plunge is
   comes from vukery's shooter lane: `ball_plunged` once its switch has been open for 80 ms (it
-  bounces as a ball rolls in), and `ball_rolled_back` for the ball back within 3 seconds, having
+  bounces as a ball rolls in), and `ball_rolled_back` for the ball back within 4 seconds, having
   hit nothing.
 
 The display is the view from the driver's seat. The gauges' pictures follow the levels: 2 is full,

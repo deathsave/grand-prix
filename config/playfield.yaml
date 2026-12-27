@@ -21,7 +21,8 @@ ball_devices:
     # a ball plunged 0.36 s after it got there went uncounted at 500 ms, the default, and the
     # trough called it missing
     entrance_count_delay: 200ms
-    eject_timeouts: 3s            # a ball back this soon, having hit nothing, rolled back
+    # a ball back this soon, having hit nothing, rolled back (a soft plunge took 2.5 to 3 s)
+    eject_timeouts: 4s
     eject_coil: c_auto_kicker
     eject_coil_retry_pulse: 25ms  # from the 5th kick (20 ms first): a launch that rolled back
     is_mechanical_eject: true

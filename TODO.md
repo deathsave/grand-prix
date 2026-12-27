@@ -33,6 +33,8 @@ The playfield:
 - [ ] A lap still shows Turn 1, Turn 2 and Lap complete on the apron
 - [ ] Plunge the moment the ball reaches the shooter lane: the loop gate opens and the Pit
       Stop counts down (the ball counts after 200 ms now)
+- [ ] A soft plunge that rolls back after 2.5 to 3 s waits in the lane for another plunge, not
+      launched by the kicker (a rollback within 4 s now, v0.3.77)
 - [ ] Tires target in the pit, hold both flippers: "Softs on!", and the pit's gauge says
       Softs in purple. Change back: Hards in green
 - [x] No "No answer from board(s) []" in the log as a game starts (the list is never empty now)
