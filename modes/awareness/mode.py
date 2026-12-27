@@ -6,10 +6,10 @@ inlane. One a game.
 """
 
 from vukery import ExtraBall, Mode, on
-from vukery.shows import flash, lit
 
 from ..shared.chains import empty, is_full, step
 from .scenes import extra_ball, extra_ball_collected
+from .shows import extra_ball_lit
 
 LIT_FOR = 10                  # seconds on the display
 COLLECTED_FOR = 3
@@ -20,10 +20,8 @@ class Awareness(Mode):
     start_on = "mode_pit_started"
     scenes = (extra_ball, extra_ball_collected)
 
-    extra = ExtraBall(collected_by="s_inlane2", name="awareness")      # one a game
-
-    def mode_start(self):
-        self.show_lit()
+    # one a game, its show playing while it's lit, ball to ball
+    extra = ExtraBall("s_inlane2", show=extra_ball_lit, name="awareness")
 
     # before Green Flag lights the last letter of PRIX: that hit isn't awareness yet
     @on.switch("s_target_bonus")
@@ -40,7 +38,6 @@ class Awareness(Mode):
     @on.event("extra_ball_awareness_lit")
     def lit(self):
         self.play_sound("extra_ball_lit", delay=2)
-        self.show_lit()
         self.show_scene(extra_ball, seconds=LIT_FOR)
 
     @on.switch("s_hole_prix")
@@ -51,15 +48,5 @@ class Awareness(Mode):
     @on.event("extra_ball_awareness_awarded")
     def collected(self):
         self.play_sound("extra_ball")
-        self.show_lit()
-
         self.remove_scene(extra_ball)             # if it's still up
         self.show_scene(extra_ball_collected, seconds=COLLECTED_FOR)
-
-    def show_lit(self):
-        if self.extra.is_lit:
-            self.play_show(lit("l_outlane_top2"))
-            self.play_show(flash("tag_lights_prix"))
-        else:
-            self.stop_show(lit)
-            self.stop_show(flash)

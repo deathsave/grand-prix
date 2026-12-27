@@ -19,8 +19,7 @@ class GrandPrixReplay(Replay):
     award_seconds = 3
     look = Replay.Look(
         scene=replay,
-        sound="replay",
-        show=replay_chimes,
+        show=replay_chimes,       # the chimes and the callout
         extra_ball="Extra ball",  # {replay.award}
         credit="Free game",
     )

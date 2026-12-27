@@ -39,7 +39,7 @@ class Pit(Mode):
         grace_period=2,
         is_last_ball_only=True,          # not while 2 or more balls are in play
         timer_start_events="sw_playfield_active",
-        light="tag_shoot_again",      # flashes while it's on, faster for its last 5 seconds
+        show=flash("tag_shoot_again"),    # while it's on, faster for its last 5 seconds
     )
 
     scoring = {

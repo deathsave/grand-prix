@@ -5,7 +5,7 @@ rarely it's plain bad luck, which kills the flippers.
 """
 
 from vukery import BallSave, Mode, Mystery, Prize, on
-from vukery.shows import lit
+from vukery.shows import lit, sound
 
 from ..shared.theme import RED
 from . import scenes
@@ -30,14 +30,14 @@ class RacingGods(Mode):
         Prize(
             None,
             "green_flag_smooth_sailing",
-            sound="smooth_sailing",
+            show=sound("smooth_sailing"),
             scene=scenes.smooth_sailing,
             weight=8,
         ),
         Prize(
             None,
             "racing_gods_safety_car",
-            sound="racing_gods_safety_car",
+            show=sound("racing_gods_safety_car"),
             scene=scenes.safety_car,
             weight=3,
         ),
@@ -45,7 +45,7 @@ class RacingGods(Mode):
         Prize(
             None,
             "racing_gods_heart",
-            sound="racing_gods_heart",
+            show=sound("racing_gods_heart"),
             scene=scenes.heart,
             weight=3,
             can_award=heart_is_out,
@@ -53,14 +53,14 @@ class RacingGods(Mode):
         Prize(
             SPONSOR_MONEY,
             "racing_gods_sponsor",
-            sound="racing_gods_sponsor",
+            show=sound("racing_gods_sponsor"),
             scene=scenes.sponsor,
             weight=3,
         ),
         Prize(
             None,
             "racing_gods_slipstream",
-            sound="racing_gods_slipstream",
+            show=sound("racing_gods_slipstream"),
             scene=scenes.slipstream,
             weight=3,
         ),
