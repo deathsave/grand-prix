@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
+# Compresses the images it's given, or the game's own (assets/ and docs/images/), never resizing
+# them: the table's playfield must stay at its size. Only files git knows or would add, so never
+# .venv/ or site/. A file that shrinks by less than MIN_SAVINGS is put back.
+#
+#   scripts/optimize-images.sh                       # assets/ and docs/images/
+#   scripts/optimize-images.sh assets/images/new.png
 set -euo pipefail
 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-MAX_DIMENSION=1200
+cd "$REPO_ROOT"
 MIN_SAVINGS=0.10  # 10%
 MANIFEST="$REPO_ROOT/.optimize-images-manifest"
 
@@ -49,17 +55,6 @@ optimize_image() {
   # Backup original
   cp "$file" "$backup"
 
-  # Get current dimensions
-  local width height
-  width=$(identify -format "%w" "$file" 2>/dev/null)
-  height=$(identify -format "%h" "$file" 2>/dev/null)
-
-  # Resize if larger than MAX_DIMENSION
-  if [ "$width" -gt "$MAX_DIMENSION" ] || [ "$height" -gt "$MAX_DIMENSION" ]; then
-    echo "Resizing $file (${width}x${height} -> max ${MAX_DIMENSION}px)"
-    convert "$file" -resize "${MAX_DIMENSION}x${MAX_DIMENSION}>" "$file"
-  fi
-
   # Optimize based on file type
   case "$ext" in
     png)
@@ -94,19 +89,18 @@ optimize_image() {
 }
 
 echo "Starting image optimization..."
-echo "Max dimension: ${MAX_DIMENSION}px"
 echo "Minimum savings threshold: $(echo "$MIN_SAVINGS * 100" | bc)%"
 echo ""
 
-# Find all images
+if [ $# -eq 0 ]; then
+  set -- assets docs/images
+fi
+
 while read -r img; do
-  # Skip node_modules, .git, misc, etc
-  if [[ "$img" == *"/node_modules/"* ]] || [[ "$img" == *"/.git/"* ]] ||
-     [[ "$img" == "$REPO_ROOT/misc/"* ]]; then
-    continue
-  fi
-  optimize_image "$img"
-done < <(find "$REPO_ROOT" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.gif" -o -iname "*.webp" \))
+  case "$img" in
+    *.[pP][nN][gG]|*.[jJ][pP][gG]|*.[jJ][pP][eE][gG]|*.[wW][eE][bB][pP]) optimize_image "$img" ;;
+  esac
+done < <(git ls-files --cached --others --exclude-standard -- "$@")
 
 echo ""
 echo "Optimization complete!"
