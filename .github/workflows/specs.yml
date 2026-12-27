@@ -12,3 +12,5 @@ jobs:
       - run: uv run vuk you
       # Sandi Metz's rules: what's past them says why (# smells fine), or it fails
       - run: uv run vuk what smells --strict
+      # the docs site: no broken link or anchor
+      - run: uv run mkdocs build --strict
