@@ -9,6 +9,7 @@ at a time, as if someone were typing them.
 import re
 
 from vukery import Carousel, Mode, on
+from vukery.shows import sound
 
 from ..shared.tips import TIPS
 from .scenes import death_save, evil_tip, splash, tip
@@ -41,7 +42,7 @@ class Tips(Mode):
         seconds=TIP_FOR,
         next_on="sw_right_flipper",
         back_on="sw_left_flipper",
-        sound="whoosh",
+        show=sound("whoosh"),
         will_start_with_mode=False,
     )
 
