@@ -15,7 +15,8 @@ Activation
 1. **PRIX:** 4 hits on `s_target_bonus` light it, and then the Oil Slick locks one.
 1. **Backfire:** with both locked, the Backfire Hole starts the multiball.
 
-Each lock kicks out another ball to play on with. In a game of one, the balls stay in their holes
+Each lock shows the ball locked on the apron for 3 seconds, with its callout, and kicks out
+another ball to play on with. In a game of one, the balls stay in their holes
 from ball to ball. With more players, the holes let them go when each ball ends, but the locks still
 count on the player's next one.
 

@@ -10,6 +10,9 @@ it's missing from the trough.
 from vukery import Mode, MultiballLock, on
 
 from ..shared.chains import is_full
+from .scenes import ball_locked
+
+LOCKED_FOR = 3                # seconds on the display
 
 
 def lock(hole, chain):
@@ -25,6 +28,7 @@ def lock(hole, chain):
 class GrandPrixLocks(Mode):
     priority = 2000
     start_on = "mode_pit_started"
+    scenes = (ball_locked,)
 
     grand = lock("bd_hole_grand", "grand")      # the Pot Hole
     prix = lock("bd_hole_prix", "prix")         # the Oil Slick
@@ -63,6 +67,7 @@ class GrandPrixLocks(Mode):
     def locked(self):
         callout = "ball_two_locked" if self.is_ready() else "grand_prix_ball_locked"
         self.play_sound(callout, delay=0.5)
+        self.show_scene(ball_locked, priority=1, seconds=LOCKED_FOR)   # over the race's
 
     def is_ready(self):
         return self.grand.is_lock_full() and self.prix.is_lock_full()

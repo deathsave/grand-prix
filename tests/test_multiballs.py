@@ -286,6 +286,16 @@ def describe_grand_prix():
         expect(game.machine.game.balls_in_play).to_equal(1)
         expect(game.mode("grand_prix")).to_be_stopped()
 
+    def it_shows_each_ball_locked_for_a_moment(game):
+        racing(game)
+        game.switch("s_target_save", times=5)
+        drop_in(game, "grand")
+        game.advance(1)
+        expect(game.scene()).to_equal("ball_locked")
+
+        game.advance(3)
+        expect(game.scene()).not_to_equal("ball_locked")
+
     def it_starts_in_the_backfire_hole_with_all_three(game):
         _lock_both(game)
         drop_in(game, "backfire")
