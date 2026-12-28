@@ -50,4 +50,4 @@ def wear():
 
 @scene
 def bad_luck():
-    return Scene(Image("red-flag"))
+    return Scene(Image("mystery-wreck"))
