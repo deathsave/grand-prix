@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Compresses the images it's given, or the game's own (assets/ and docs/images/), never resizing
 # them: the table's playfield must stay at its size. Only files git knows or would add, so never
-# .venv/ or site/. A file that shrinks by less than MIN_SAVINGS is put back.
+# .venv/ or site/, and never assets/table/: vuk me's maps, whose colors are what the balls feel.
+# A file that shrinks by less than MIN_SAVINGS is put back. Either way, the manifest remembers it
+# at its size, so the next run tries only new and changed images.
 #
 #   scripts/optimize-images.sh                       # assets/ and docs/images/
 #   scripts/optimize-images.sh assets/images/new.png
@@ -85,6 +87,7 @@ optimize_image() {
     # Revert if savings < 10%
     echo "✗ $file: Only $(echo "scale=1; $savings * 100" | bc)% saved, reverting"
     mv "$backup" "$file"
+    manifest_set "$file" "$original_size"      # as small as it gets: not tried again
   fi
 }
 
@@ -98,6 +101,7 @@ fi
 
 while read -r img; do
   case "$img" in
+    assets/table/*) ;;                         # the maps: exact colors
     *.[pP][nN][gG]|*.[jJ][pP][gG]|*.[jJ][pP][eE][gG]|*.[wW][eE][bB][pP]) optimize_image "$img" ;;
   esac
 done < <(git ls-files --cached --others --exclude-standard -- "$@")
