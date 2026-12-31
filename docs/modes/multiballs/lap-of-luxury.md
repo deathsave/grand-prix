@@ -39,5 +39,8 @@ Six blinking inserts, collected once each in any order:
 Each is a **Jackpot** (75,000 × the multiplier). The 6th is the **Super Jackpot** (300,000)
 instead: it steps the multiplier up, and the mode ends 5 seconds later.
 
-A jackpot shows over the `luxury-shot` picture, tinted purple. Grooveline's and Grand Prix's have
-their own (`grooveline-shot`, `grand-prix-shot`), tinted with their colors.
+A jackpot shows the `jackpot` picture, and a super jackpot `super-jackpot`, in every multiball and
+Red Line: their words are in them. Each arrives in blocks and drifts while it's up
+(`assets/shaders/drift.frag`): it starts 15% bigger, so no edge shows, and turns and zooms a
+little, a way the multiball picks at random. `modes/shared/drifts.py` says how far each may go
+without its words leaving the display: "JACKPOT!" reaches its picture's edge, so it hardly moves.

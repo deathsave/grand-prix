@@ -1,9 +1,11 @@
 """Attract: the apron, the lights and the music while the machine waits for a driver."""
 
 import pytest
+from playing import pictures
 from vukery.testing import expect
 
 from modes.shared.tips import TIPS
+from modes.tips.mode import TIP_FOR, WORD_EVERY
 
 
 def _typed(game):
@@ -59,10 +61,10 @@ def describe_the_apron():
         _high_scores(game)
         game.advance(16)
         expect(game.scene()).to_equal("tip")
-        expect(game.images()).to_contain("green-flag-background")
+        expect(pictures(game)).to_contain("green-flag-background")
         expect(game.screen()).to_contain("Get Under Green")
 
-        game.advance(10 * len(TIPS))
+        game.advance(TIP_FOR * len(TIPS))
         expect(game.scene()).to_equal("splash")
 
     def it_turns_with_the_flippers(game):
@@ -74,7 +76,7 @@ def describe_the_apron():
         expect(_typed(game)).to_contain("Lost out there?")
 
         game.switch("s_flipper1", times=3)
-        expect(_typed(game)).to_contain("Replay")
+        expect(_typed(game)).to_contain("Pure Evil")              # round to the last
 
     @pytest.mark.parametrize(("flipper", "side"), [("s_flipper2", 1), ("s_flipper1", -1)])
     def it_slides_in_from_the_flippers_side(game, flipper, side):
@@ -103,18 +105,17 @@ def describe_the_apron():
         _high_scores(game)
         game.switch("s_flipper2")
         expect(game.screen()).to_contain("Get_")
-        game.advance(0.15)
+        game.advance(WORD_EVERY)
         expect(game.screen()).to_contain("Get Under_")
 
-    def it_says_what_a_replay_takes_now(game):
-        game.machine.variables.set("replay_score", 720000)
+    def it_tells_what_a_mode_is_and_how_to_get_to_it(game):
         _high_scores(game)
-        game.switch("s_flipper1")
-        expect(_typed(game)).to_contain("Beat 720,000 for an extra ball!")
+        game.switch("s_flipper2", times=6)
+        expect(_typed(game)).to_contain("Hit the multiball target for 2-ball Grooveline Multiball")
 
     def it_flashes_for_pure_evil(game):
         _high_scores(game)
-        game.switch("s_flipper1", times=2)
+        game.switch("s_flipper1")
         expect(game.scene()).to_equal("evil_tip")
 
     def it_makes_way_for_a_game_and_comes_back(game):

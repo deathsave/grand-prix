@@ -13,7 +13,13 @@ from vukery import BallHold, Multiball, Music, on
 from ..shared.chains import FULL, empty
 from ..shared.multiballs import OVER, GrandPrixMultiball
 from ..shared.theme import PINK
-from .scenes import grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus
+from .scenes import (
+    ARRIVES_WITH,
+    grand_prix,
+    grand_prix_jackpot,
+    grand_prix_super_jackpot,
+    leader_bonus,
+)
 from .shows import grand_chase, prix_chase, swerves
 
 JACKPOT = 100000
@@ -36,6 +42,7 @@ class GrandPrix(GrandPrixMultiball):
     priority = 3002
     start_on = "grand_prix_qualifier_hit"
     scenes = (grand_prix, grand_prix_jackpot, grand_prix_super_jackpot, leader_bonus)
+    arrives_with = ARRIVES_WITH
     color = PINK
     music = Music("favourite_game", after=2)
 

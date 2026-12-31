@@ -7,11 +7,13 @@ import pytest
 import yaml
 from playing import (
     HINT,
+    arrived,
     decided,
     drop_in,
     in_lane,
     in_the_pit,
     lap,
+    pictures,
     plunge,
     plunged,
     racing,
@@ -139,6 +141,12 @@ def describe_green_flag():
                 game.advance(0.05)
             expect(shown).to_equal([["Get Ready"], ["3"], ["2"], ["1"], ["Race!"]])
             expect(game.scene()).to_equal("green_flag")
+
+        def it_gets_ready_over_the_start_line(game):
+            in_the_pit(game)
+            game.switch("s_pit_fuel")
+            expect(game.scene()).to_equal("get_ready")
+            expect(pictures(game)).to_equal(["off-the-line"])
 
         def it_fades_from_flag_to_flag(game):
             in_the_pit(game)
@@ -459,11 +467,16 @@ def describe_green_flag():
             expect(game.player.level_tires).to_equal(0)
             expect(game.mode("green_flag")).to_be_stopped()
 
-        def it_costs_something_to_hit_the_drop_target(game):
+        def it_costs_something_to_stop_pure_evil(game):
             racing(game)
             game.random("lube")
-            game.switch("s_disqualifier")
+            game.post("pure_evil_beaten")
             expect(game.player.level_lube).to_equal(1)
+
+        def it_costs_nothing_when_the_drop_target_just_goes_down(game):
+            racing(game)
+            game.switch("s_disqualifier")
+            expect(game.player.level_lube).to_equal(2)
 
 
 def describe_the_racing_gods():
@@ -547,6 +560,7 @@ def describe_the_racing_gods():
     def it_shows_the_red_flag_for_a_wreck(game):
         racing(game)
         decided(game, "green_flag_under_red")
+        arrived(game)
         expect(game.scene()).to_equal("under_red")
 
     def it_lights_the_outlane_save_with_a_heart_of_a_champion(game):
@@ -809,7 +823,7 @@ def describe_the_multiplier():
         before = chimes(game)
         game.post("multiplier_step")              # 2X
         expect(game.overlays("apron")).to_contain("multiplier_2x")
-        expect(game.images()).to_contain("multiplier-2x")
+        expect(pictures(game)).to_contain("multiplier-2x")
         expect(game).to_have_played("multiplier_2x", times=1)
 
         game.advance(0.4)                         # its inserts climb, a chime each
@@ -828,7 +842,7 @@ def describe_the_multiplier():
         game.advance(3)
         before = chimes(game)
         game.post("backfire_complete")
-        expect(game.images()).to_contain("multiplier-5x")
+        expect(pictures(game)).to_contain("multiplier-5x")
         expect(game).to_have_played("multiplier_5x", times=1)
 
         game.advance(0.5)
@@ -938,6 +952,7 @@ def describe_the_extra_ball():
         expect(game.player.extra_balls).to_equal(0)
 
         game.switch("s_target_bonus")
+        arrived(game)
         expect(game.scene()).to_equal("extra_ball")
         game.switch("s_inlane2")
         expect(game.player.extra_balls).to_equal(1)

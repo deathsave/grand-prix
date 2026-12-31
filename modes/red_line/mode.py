@@ -18,7 +18,7 @@ from vukery import Award, Multiball, Music, Score, on
 from ..shared.multiballs import GrandPrixMultiball
 from ..shared.theme import RED
 from .lights import TACH, Dashboard
-from .scenes import red_line, red_line_jackpot, red_line_super_jackpot
+from .scenes import ARRIVES_WITH, red_line, red_line_jackpot, red_line_super_jackpot
 
 JACKPOT = 250000              # x the gear
 CHECKERED_FLAG = 2000000
@@ -59,6 +59,7 @@ class RedLine(GrandPrixMultiball):
     priority = 4000
     start_on = ("red_line_qualifier_hit", "debug_red_line")
     scenes = (red_line, red_line_jackpot, red_line_super_jackpot)
+    arrives_with = ARRIVES_WITH
     color = RED
     flash_every = 0.1
 

@@ -8,9 +8,10 @@ too. Under a red flag (`under_red`) filling up isn't enough.
 from vukery import BallSave, Mode, on
 from vukery.shows import flash
 
+from ..shared.arrivals import arrive
 from ..shared.resources import FULL, is_full, level
 from ..shared.theme import YELLOW
-from .scenes import pit
+from .scenes import ARRIVES_WITH, pit
 
 DRIVERS = ("Juan", "Deuce", "Trey", "Ford")   # by player number
 
@@ -63,7 +64,7 @@ class Pit(Mode):
     def mode_start(self):
         self.player.name = DRIVERS[self.player.number - 1]
 
-        self.show_scene(pit)
+        arrive(self, pit, ARRIVES_WITH)
         self.back_in_the_pit()
         self.every("fuel_reminder", FUEL_REMINDER_EVERY, self.remind_about_fuel)
 

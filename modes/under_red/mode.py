@@ -10,7 +10,8 @@ Hole still restarts the race, for nothing.
 
 from vukery import Mode, on
 
-from .scenes import under_red
+from ..shared.arrivals import arrive
+from .scenes import ARRIVES_WITH, under_red
 from .shows import grand_flash, pit_chase
 
 REMIND_EVERY = 20
@@ -34,7 +35,7 @@ class UnderRed(Mode):
         self.is_hurrying = True
         self.worth = self.count_from("worth", WORTH, to=LEAST, seconds=LASTS)
 
-        self.show_scene(under_red)
+        arrive(self, under_red, ARRIVES_WITH)
         self.play_show(pit_chase)             # up the pit's inserts, toward the Pot Hole…
         for seconds, every in FLASHES:        # …where GRAND flashes, faster and faster
             self.delay(f"flash{seconds}", seconds, lambda every=every: self.flash(every))

@@ -2,20 +2,22 @@
 
 from vukery.media.scenes import scene
 
-from ..shared.scenes import jackpot_on, mode_slide, super_jackpot_on
-from ..shared.theme import PURPLE
+from ..shared.scenes import a_jackpot, a_super_jackpot, mode_slide, slide_pictures
+
+PICTURE = "luxury"
+ARRIVES_WITH = slide_pictures(PICTURE)
 
 
 @scene
 def luxury():
-    return mode_slide("luxury", "Lap of Luxury Multiball")
+    return mode_slide(PICTURE, "Lap of Luxury Multiball")
 
 
 @scene
 def luxury_jackpot():
-    return jackpot_on(PURPLE, "luxury-shot")
+    return a_jackpot("luxury")
 
 
 @scene
 def luxury_super_jackpot():
-    return super_jackpot_on(PURPLE)
+    return a_super_jackpot("luxury")

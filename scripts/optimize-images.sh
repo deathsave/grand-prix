@@ -60,7 +60,8 @@ optimize_image() {
   # Optimize based on file type
   case "$ext" in
     png)
-      pngquant --quality=65-80 --force --output "$file" "$file" 2>/dev/null || true
+      # no dithering: a picture in blocks (scripts/pixelate_images.py) keeps each block one color
+      pngquant --quality=65-80 --nofs --force --output "$file" "$file" 2>/dev/null || true
       optipng -o7 -quiet "$file" 2>/dev/null || true
       ;;
     jpg|jpeg)

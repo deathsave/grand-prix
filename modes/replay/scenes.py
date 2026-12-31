@@ -1,13 +1,13 @@
 """A replay, on the apron."""
 
-from vukery.media.scenes import Scene, Text, scene
+from vukery.media.scenes import Scene, scene
 
-from ..shared.theme import GOLD, WHITE
+from ..shared.theme import GOLD, WHITE, pixel_text, title_text
 
 
 @scene
 def replay():
-    words = Text("Replay!", y=0.58, size=0.27, color=WHITE)
-    award = Text("{replay.award}", y=0.27, size=0.1, color=WHITE)
+    words = title_text("Replay!", y=0.58, size=0.27, color=WHITE)
+    award = pixel_text("{replay.award}", y=0.27, size=0.1, color=WHITE)
 
     return Scene(words.blinks(every=0.25, will_fade=True), award, background=GOLD)

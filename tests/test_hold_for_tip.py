@@ -4,7 +4,7 @@ import pytest
 from playing import in_the_pit, racing
 from vukery.testing import expect
 
-from modes.shared.tips import tip_for
+from modes.shared.tips import LONGEST, TIPS, UNDER_RED, tip_for
 
 
 def _hold(game, seconds=3.5):
@@ -32,7 +32,16 @@ def describe_holding_the_right_flipper():
     def it_tells_the_pit_about_the_tires(game):
         in_the_pit(game)
         _hold(game)
-        expect(game.screen()).to_contain("Tires target + hold both flippers: Softs pay")
+        tires = "Tires target, then hold both flippers 1 second: hards or softs"
+        expect(game.screen()).to_contain(tires)
+
+    def it_tells_how_to_beat_the_mode_its_in(game):
+        racing(game)
+        _hold(game)
+        screen = game.screen()
+        expect(screen).to_contain("Laps light Grooveline on the left and Luxury on the right")
+        between_games = "light the multiballs, and every 3rd lap the Racing Gods decide"
+        expect(screen).not_to_contain(between_games)
 
     def it_takes_three_seconds(game):
         in_the_pit(game)
@@ -68,7 +77,8 @@ def describe_holding_the_right_flipper():
         racing(game)
         _hold(game)
         expect(game.screen()).to_contain("Under Green")
-        expect(game.screen()).to_contain("Racing Gods every 3rd lap. Wreck? Pot Hole 100K")
+        locks = "Left target 5x lights GRAND, right 4x PRIX: lock their holes"
+        expect(game.screen()).to_contain(locks)
         _let_go(game)
         game.post("pure_evil_enters")
         game.advance(1)
@@ -109,7 +119,7 @@ def describe_the_hint():
     def it_steps_aside_for_the_tire_question(game):
         in_the_pit(game)
         game.switch("s_pit_tires")
-        expect(game.overlays("apron")).to_equal([])
+        expect(game.overlays("apron")).not_to_contain("tip_hint")
         game.advance(5.1)
         expect(game.overlays("apron")).to_equal(["tip_hint"])
 
@@ -135,3 +145,8 @@ def describe_the_hint():
 def it_has_a_tip_for_every_mode(game, mode):
     expect(game.mode(mode).name).to_equal(mode)
     expect(tip_for(mode)).not_to_be_none()
+
+
+def it_fits_every_line_across_the_apron(game):
+    lines = [line for tip in (*TIPS, UNDER_RED) for line in (*tip.about, *tip.playing)]
+    expect([line for line in lines if len(line) > LONGEST]).to_equal([])

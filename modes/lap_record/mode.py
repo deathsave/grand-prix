@@ -9,7 +9,8 @@ just goes on it at the end.
 from vukery import Mode, on
 from vukery.modes import HighScore
 
-from .scenes import lap_record
+from ..shared.arrivals import arrive
+from .scenes import ARRIVES_WITH, lap_record
 
 CATEGORY = "best_lap"
 SHOWN_FOR = 3                 # seconds
@@ -46,7 +47,7 @@ class LapRecord(Mode):
         read = self.high_score().formatted
 
         self.publish(time=read(CATEGORY, lap), was=f"{record.name} {read(CATEGORY, record.value)}")
-        self.show_scene(lap_record, seconds=SHOWN_FOR)
+        arrive(self, lap_record, ARRIVES_WITH, is_dimmed=True, seconds=SHOWN_FOR)
         self.play_sound("fly_by")
         self.post("lap_record_broken", milliseconds=lap)
         self.to_beat = HighScore.Entry(record.label, self.player.name, lap)

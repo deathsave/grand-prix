@@ -2,20 +2,22 @@
 
 from vukery.media.scenes import scene
 
-from ..shared.scenes import jackpot_on, mode_slide, super_jackpot_on
-from ..shared.theme import CYAN
+from ..shared.scenes import a_jackpot, a_super_jackpot, mode_slide, slide_pictures
+
+PICTURE = "grooveline"
+ARRIVES_WITH = slide_pictures(PICTURE)
 
 
 @scene
 def grooveline():
-    return mode_slide("grooveline", "Grooveline Multiball")
+    return mode_slide(PICTURE, "Grooveline Multiball")
 
 
 @scene
 def grooveline_jackpot():
-    return jackpot_on(CYAN, "grooveline-shot")
+    return a_jackpot("grooveline")
 
 
 @scene
 def grooveline_super_jackpot():
-    return super_jackpot_on(CYAN)
+    return a_super_jackpot("grooveline")

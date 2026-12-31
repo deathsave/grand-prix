@@ -11,7 +11,7 @@ from vukery.shows import flash
 from ..shared.chains import FULL
 from ..shared.multiballs import GrandPrixMultiball
 from ..shared.theme import CYAN
-from .scenes import grooveline, grooveline_jackpot, grooveline_super_jackpot
+from .scenes import ARRIVES_WITH, grooveline, grooveline_jackpot, grooveline_super_jackpot
 
 JACKPOT = 30000
 GROWS_BY = 5000
@@ -25,6 +25,7 @@ class Grooveline(GrandPrixMultiball):
     priority = 3000
     start_on = "grooveline_qualifier_hit"
     scenes = (grooveline, grooveline_jackpot, grooveline_super_jackpot)
+    arrives_with = ARRIVES_WITH
     color = CYAN
     music = Music("groove_thing")
 

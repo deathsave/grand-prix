@@ -1,8 +1,10 @@
 """The multiballs: what lights them, how they take turns, and their shots."""
 
 import pytest
-from playing import HINT, drop_in, lap, racing
+from playing import HINT, drop_in, lap, pictures, racing
 from vukery.testing import expect
+
+from modes.shared.arrivals import ARRIVES_IN
 
 
 def _start(game, multiball, balls=2):
@@ -112,7 +114,7 @@ def describe_every_multiball():
         game.player.level_fuel = 1
 
         game.post("green_flag_degrade_all")
-        game.switch("s_disqualifier")
+        game.post("pure_evil_beaten")
 
         expect(game.mode("green_flag")).to_be_running()
         expect(game).not_to_have_posted("pit_required")
@@ -177,13 +179,13 @@ def describe_grooveline():
             game.switch("s_target_multiball")
             expect(game.player.score - before).to_equal(30000 + 5000 * hit)
             expect(game.scene()).to_equal("grooveline_jackpot")
-            expect(game.images()).to_equal(["grooveline-shot"])
+            expect(pictures(game)).to_equal(["jackpot"])
         expect(game.lights("l_grooveline10")).to_be_on()
 
         before = game.player.score
         game.switch("s_target_multiball")
         expect(game.player.score - before).to_equal(250000)
-        expect(game.screen()).to_equal(["SUPER JACKPOT!", HINT])
+        expect(pictures(game)).to_equal(["super-jackpot"])
         expect(game.player.is_grooveline_super).to_equal(1)
         game.advance(2)
         expect(game).to_have_played("super_jackpot")
@@ -238,12 +240,22 @@ def describe_luxury():
         expect(["luxury_start1", "luxury_start2"]).to_contain(first)
         expect(second).to_equal("luxury_starting")
 
-    def it_shows_a_jackpot_over_its_picture(game):
+    def it_shows_a_jackpot_in_its_picture(game):
         _start(game, "luxury")
         game.switch("s_spinner")
         expect(game.scene()).to_equal("luxury_jackpot")
-        expect(game.images()).to_equal(["luxury-shot"])
-        expect(game.screen()).to_equal(["Jackpot!", HINT])
+        expect(pictures(game)).to_equal(["jackpot"])
+        expect(game.screen()).to_equal([HINT])                   # its words are in it
+
+    def it_turns_and_zooms_the_jackpot_a_little_its_own_way(game):
+        _start(game, "luxury")
+        game.random(-1, 12, 0)                        # left, 1.2 degrees, no more zoom
+        game.switch("s_spinner")
+        (drifting,) = game.display.shaders_on("apron")
+        values = dict(drifting.values)
+        expect(values["turn"]).to_equal(-1.2)
+        expect(values["zoom_by"]).to_equal(0)
+        expect(values["seconds"]).to_equal(ARRIVES_IN)          # in blocks, dissolving in
 
     def it_says_its_done_after_the_super_jackpot(game):
         _start(game, "luxury")

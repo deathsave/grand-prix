@@ -1,6 +1,6 @@
 """Hards or softs: a hit of the tires target in the pit asks, and holding both flippers answers."""
 
-from playing import in_the_pit, lap, racing
+from playing import arrived, in_the_pit, lap, racing
 from vukery.testing import expect
 
 
@@ -26,6 +26,7 @@ def describe_the_question():
     def it_comes_with_a_tires_hit_in_the_pit(game):
         in_the_pit(game)
         game.switch("s_pit_tires")
+        arrived(game)
         expect(game.mode("tire_change")).to_be_running()
         expect(game.scene()).to_equal("tire_question")
         expect(game.screen()).to_contain("for Softs")
@@ -94,6 +95,7 @@ def describe_the_answer():
         _on_softs(game)
         game.advance(3)
         game.switch("s_pit_tires")
+        arrived(game)
         expect(game.screen()).to_contain("for Hards")
         _hold(game)
         expect(game.player.is_on_softs).to_equal(0)

@@ -26,7 +26,8 @@ Function
 Deactivation
 ------------
 
-1. Hitting the drop target (`s_disqualifier`).
+1. Hitting the drop target (`s_disqualifier`). It posts `pure_evil_beaten`, and
+   [wear and tear](green-flag.md) takes a level of fuel, lube or tires for it.
 1. 40 seconds, or 10 (a quarter) if the target never came up: there's nothing to hit. The log says
    so ("Still down after 3 reset attempt(s)").
 1. The ball ending.

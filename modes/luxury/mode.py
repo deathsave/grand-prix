@@ -10,7 +10,7 @@ from vukery.shows import flash, lit, unlit
 from ..shared.chains import FULL
 from ..shared.multiballs import GrandPrixMultiball
 from ..shared.theme import PURPLE
-from .scenes import luxury, luxury_jackpot, luxury_super_jackpot
+from .scenes import ARRIVES_WITH, luxury, luxury_jackpot, luxury_super_jackpot
 from .shows import collected
 
 JACKPOT = 75000
@@ -31,6 +31,7 @@ class Luxury(GrandPrixMultiball):
     priority = 3001
     start_on = "luxury_qualifier_hit"
     scenes = (luxury, luxury_jackpot, luxury_super_jackpot)
+    arrives_with = ARRIVES_WITH
     color = PURPLE
     music = Music("million_dollars", after=1)
 

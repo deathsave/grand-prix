@@ -16,8 +16,8 @@ from .scenes import death_save, evil_tip, splash, tip
 
 DEATH_SAVE_FOR = 12           # the animation's 10 seconds, and a look at the last of it
 SPLASH_FOR = 15
-TIP_FOR = 10
-WORD_EVERY = 0.15             # the longest tip takes about 7.5 s
+TIP_FOR = 15                  # long enough to read one, once it's typed
+WORD_EVERY = 0.1              # the longest tip takes about 7 s
 LINE_AFTER = 0.3
 CURSOR = "_"
 TEXTS = ("title", "line1", "line2", "line3", "line4")
@@ -85,7 +85,7 @@ class Tips(Mode):
         texts = dict.fromkeys(TEXTS, "")
         self.publish(picture=shown.picture, color=shown.color, **texts)
 
-        words = [text.format(**self.replay()) for text in (shown.title, *shown.lines)]
+        words = [shown.title, *shown.about]
         self.to_type = list(zip(TEXTS, words, strict=False))
         self.type_word(1)
 
@@ -102,11 +102,3 @@ class Tips(Mode):
         self.to_type.pop(0)
         if self.to_type:
             self.delay("word", LINE_AFTER, lambda: self.type_word(1))
-
-    def replay(self):
-        """What the Replay tip says: the score to beat now, and what it's worth."""
-        free_play = self.machine.settings.get("free_play")
-        return {
-            "replay_score": f"{self.machine.modes['replay'].current_score:,}",
-            "replay_award": "an extra ball" if free_play else "a free game",
-        }

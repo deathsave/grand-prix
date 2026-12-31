@@ -27,7 +27,9 @@ What it does
   hit nothing.
 
 The display is the view from the driver's seat. The gauges' pictures follow the levels: 2 is full,
-1 is partial and 0 is empty.
+1 is partial and 0 is empty. A low one (partial or empty) flashes on its blank dial
+(`gauge-blank`), in time with its insert. `pit_gauges` publishes which are low, for the
+whole ball, so they flash under green too.
 
 Pit Stop
 --------

@@ -1,53 +1,55 @@
 """The Racing Gods' gifts, on the apron, as each is given."""
 
-from vukery.media.scenes import Image, Scene, scene
+from vukery.media.scenes import Scene, scene
+
+from ..shared.pixels import pixelated
 
 
 @scene
 def safety_car():
-    return Scene(Image("mystery-safety-car"))
+    return Scene(pixelated("mystery-safety-car"))
 
 
 @scene
 def heart():
-    return Scene(Image("mystery-heart"))
+    return Scene(pixelated("mystery-heart"))
 
 
 @scene
 def sponsor():
-    return Scene(Image("mystery-sponsor"))
+    return Scene(pixelated("mystery-sponsor"))
 
 
 @scene
 def smooth_sailing():
-    return Scene(Image("mystery-smooth"))
+    return Scene(pixelated("mystery-smooth"))
 
 
 @scene
 def slipstream():
-    return Scene(Image("mystery-slipstream"))
+    return Scene(pixelated("mystery-slipstream"))
 
 
 @scene
 def fuel():
-    return Scene(Image("mystery-fuel"))
+    return Scene(pixelated("mystery-fuel"))
 
 
 @scene
 def lube():
-    return Scene(Image("mystery-lube"))
+    return Scene(pixelated("mystery-lube"))
 
 
 @scene
 def tires():
-    return Scene(Image("mystery-tires"))
+    return Scene(pixelated("mystery-tires"))
 
 
 @scene
 def wear():
-    return Scene(Image("mystery-wear"))
+    return Scene(pixelated("mystery-wear"))
 
 
 @scene
 def bad_luck():
-    return Scene(Image("mystery-wreck"))
+    return Scene(pixelated("mystery-wreck"))

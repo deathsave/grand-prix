@@ -94,7 +94,8 @@ have pictures, and a multi-car wreck brings up [Red Flag](under-red.md)'s own sl
 multiball, which brings no red flag, lands as MYSTERY
 (`modes/racing_gods/scenes.py`, `assets/images/mystery-*.png`).
 
-The drop target (`s_disqualifier`) wears one down too, picked at random.
+Stopping [Pure Evil](pure-evil.md) wears one down too, picked at random: it posts
+`pure_evil_beaten` as its drop target is knocked down. The coil lowering the target costs nothing.
 
 Skill shots
 -----------
@@ -111,7 +112,7 @@ it's open.
 ### Off the Line
 
 Each green flag starts `under_green` (`modes/countdown/shows.py`): the chimes and signal lights count down
-with "Get Ready", 3, 2, 1 and "Race!" on the display. A plunge within about half a second of the
+with "Get Ready" (over the start line, `off-the-line`, darkened), 3, 2, 1 and "Race!" on the display. A plunge within about half a second of the
 final ding is Off the Line. Still in the lane when it closes? You'll hear about it.
 
 ![The countdown](../images/screens/countdown.jpg)

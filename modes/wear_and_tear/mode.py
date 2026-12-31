@@ -1,6 +1,7 @@
 """Wear and tear: under green, the car wears out. The Racing Gods take a level of fuel, lube or
-tires, or all three, and a hit on Pure Evil's target takes one at random. One that runs out means
-a pit stop, but not during a multiball: there, nothing goes below its last level.
+tires, or all three, and knocking down Pure Evil's target, to stop it, takes one at random. One
+that runs out means a pit stop, but not during a multiball: there, nothing goes below its last
+level.
 """
 
 from vukery import Mode, on
@@ -25,8 +26,8 @@ class WearAndTear(Mode):
     def wear_everything(self):
         self.wear(*RESOURCES)
 
-    @on.switch("s_disqualifier")
-    def drop_target(self):
+    @on.event("pure_evil_beaten")
+    def beat_evil(self):
         self.wear(self.machine.random.choice(RESOURCES))
 
     def wear(self, *resources):

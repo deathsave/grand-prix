@@ -2,8 +2,22 @@
 
 from vukery.core.mystery import SLIDE, SPINS_FOR
 
+from modes.shared.arrivals import ARRIVES_IN
+
 # over every scene in a game, in the corner (hold_for_tip)
 HINT = "Hold right flipper for mode tips."
+
+
+def arrived(game):
+    """A scene that arrives (`modes/shared/arrivals.py`) has: it's on the apron."""
+    game.advance(ARRIVES_IN)
+
+
+def pictures(game):
+    """The pictures on the apron, as the player sees them: the backgrounds, in blocks (shaders),
+    then what's over them."""
+    shaders = game.display.shaders_on(game.machine.media.default_display)
+    return [shader.picture for shader in shaders if shader.picture] + game.images()
 
 
 def in_lane(game, players=1):

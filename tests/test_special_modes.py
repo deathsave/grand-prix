@@ -1,7 +1,7 @@
 """Backfire Pops, Under Red and Pure Evil."""
 
 import pytest
-from playing import drop_in, in_the_pit, lap, racing
+from playing import arrived, drop_in, in_the_pit, lap, racing
 from vukery.testing import expect
 
 
@@ -85,6 +85,7 @@ def describe_under_red():
         expect(game.mode("under_red")).to_be_running()
         expect(game.mode("green_flag")).to_be_stopped()
         expect(game.mode("backfire_hurry_up")).to_be_stopped()
+        arrived(game)
         expect(game.screen()).to_contain("Red Flag")
         before = game.player.score
         game.switch("s_spinner")
@@ -127,7 +128,7 @@ def describe_under_red():
     def describe_its_restart():   # a hurry-up: red flags are rare
         def it_shows_what_its_worth(game):
             _red_flag(game)
-            expect(game.screen()).to_contain("100,000")
+            expect(game.display.values["under_red"]["worth"]).to_equal("100,000")   # on its way
             game.advance(10)
             expect(game.screen()).to_contain("55,440")            # 9.9 seconds down
 
@@ -306,6 +307,18 @@ def describe_pure_evil():
         game.advance(3)
 
         expect(game.coils("c_disqualifier_down")).to_have_pulsed(times=3)
+
+    def it_makes_the_car_pay_when_its_knocked_down(game):
+        _evil_lap(game)
+        game.advance(1.5)                                       # up, as far as it's read
+        game.switch("s_disqualifier", state="active")
+        expect(game).to_have_posted("pure_evil_beaten")
+
+    def it_costs_nothing_when_it_runs_out(game):
+        _evil_lap(game)
+        game.advance(40.5)
+        game.switch("s_disqualifier", state="active")          # the coil knocks it down
+        expect(game).not_to_have_posted("pure_evil_beaten")
 
     def it_leaves_a_target_that_was_hit_alone(game):
         _evil_lap(game)

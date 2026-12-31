@@ -25,7 +25,7 @@ Rules, shows, multiballs, ball saves, ball holds and player variables are Python
 | `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` | `config/sounds.yaml`, `config/media.yaml` | 240 sounds, in a folder for each track, and numbered files are the pools. Only the 20 with a setting are listed; see [Media](#media) for the settings left out |
 | `keyboard.yaml` | `config/keyboard.yaml` | as is. The `ctrl` keys that fire coils do nothing: `vuk me` never fires a coil |
 | `monitor/` | `config/dashboard.yaml`, `assets/images/{playfield,backbox}.jpg` | 129 positions, replotted for a picture each. `s_tilt` and `s_credit` are in the cabinet, so they're only in the list |
-| `images/`, `sounds/`, `videos/`, `fonts/` | `assets/` | one folder each, without `preload/` and what was under it. `aldrich` (its license is next to it) is for paragraphs and numbers |
+| `images/`, `sounds/`, `videos/`, `fonts/` | `assets/` | one folder each, without `preload/` and what was under it. `jersey10` (its license is next to it), a pixel font, has replaced `aldrich` for all but the biggest titles |
 | `pit`: scoring, resources, driver names, pit inserts and arrows | mode `pit` | a pit target fills its resource if it's low; all three full posts `green_flag` |
 | `timed_switches.yaml` (`shooter_lane_plunged`), `shooter_lane_rolled_back` | vukery's `ball_plunged` and `ball_rolled_back`, from `bd_shooter_lane` | 80 ms open is a plunge (its `exit_count_delay`); back within 4 s (its `eject_timeouts`), having hit nothing, is a rollback |
 | `diverters.yaml` (`loop_gate`) | mode `loop_gate` | opens for the first plunge and for each lap under green, for 5 s at most, with the 1 s cool down |

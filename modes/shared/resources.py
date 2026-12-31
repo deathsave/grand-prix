@@ -2,6 +2,7 @@
 
 RESOURCES = ("fuel", "lube", "tires")
 FULL = 2
+LOW_FLASH = 0.25              # seconds on, and off: a low one's insert and gauge
 
 
 def level(player, resource):

@@ -1,12 +1,13 @@
 """Pit Stop: the first ball's hurry-up, from the plunge to getting under green."""
 
-from playing import in_lane, plunge, plunged
+from playing import arrived, in_lane, plunge, plunged
 from vukery.testing import expect
 
 
 def describe_pit_stop():
     def it_counts_down_from_the_first_plunge(game):
         plunged(game)
+        arrived(game)
         expect(game.mode("pit_stop")).to_be_running()
         expect(game.scene()).to_equal("pit_stop")
         expect(game.screen()).to_contain("Pit Stop!")

@@ -2,9 +2,15 @@
 
 from vukery.media.scenes import scene
 
-from ..shared.scenes import drivers_seat
+from ..shared.pixels import pixelated
+from ..shared.scenes import drivers_seat, seat_pictures
+
+BACKGROUND = "pit-background"
+MIRROR = "pit-mirror"
+ARRIVES_WITH = seat_pictures(BACKGROUND, MIRROR)
 
 
 @scene
 def pit():
-    return drivers_seat("pit-background", "pit-mirror")
+    # stopped in the pit: the view holds still
+    return drivers_seat(pixelated(BACKGROUND), pixelated(MIRROR))

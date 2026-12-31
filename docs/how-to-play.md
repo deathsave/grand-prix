@@ -77,7 +77,6 @@ Grooveline lane, then Lap complete. Every pass through the Grooveline lane whoos
 - Laps light the Grooveline inserts on the left and the Luxury inserts on the right. Every pass
   through the Grooveline lane lights another Grooveline insert, so a full lap lights two.
 - 10 pop bumper hits get you around the track too: they light the inserts, without the lap's points.
-- Stay off the drop target. Each hit wears out your fuel, lube or tires.
 
 ### The Racing Gods
 
@@ -124,7 +123,8 @@ faster as it drops. Make it in time and you get what's left.
 ![Pure Evil](https://github.com/deathsave/grand-prix/raw/main/misc/images/art/pure-evil.jpeg)
 
 Straight from James Cameron's nightmares, it shows up on a lap picked at random. Every second costs you 1% of
-your score, for up to 40 seconds. **Hit the drop target** to stop the bleeding.
+your score, for up to 40 seconds. Its drop target pops up: **hit it** to stop the bleeding. Your car
+pays for it, though: it takes a level of fuel, lube or tires, picked at random.
 
 ![Pure Evil](images/screens/pure-evil.jpg)
 

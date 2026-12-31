@@ -1,8 +1,9 @@
 """A tip on the apron, between games (`tips`) and in one (`hold_for_tip`)."""
 
-from vukery.media.scenes import Image, Scene, Text
+from vukery.media.scenes import Scene
 
-from .theme import DIMMED, PINK, READABLE, WHITE
+from .pixels import pixelated
+from .theme import DIMMED, PINK, WHITE, pixel_text
 
 
 def tip_page(mode):
@@ -17,11 +18,18 @@ def evil_tip_page(mode):
 
 
 def _header(color):
-    return Text("Pit Crew Tip", x=0.05, y=0.88, size=0.067, color=color, anchor="left")
+    return pixel_text(
+        "Pit Crew Tip",
+        x=0.05,
+        y=0.88,
+        size=0.067,
+        color=color,
+        anchor="left",
+    )
 
 
 def _title(mode):
-    return Text(
+    return pixel_text(
         f"{{{mode}.title}}",
         x=0.05,
         y=0.74,
@@ -33,17 +41,16 @@ def _title(mode):
 
 def _tip(mode, header, title):
     lines = [
-        Text(
+        pixel_text(
             f"{{{mode}.line{number}}}",
             x=0.05,
             y=0.65 - 0.11 * number,
             size=0.046,
             color=WHITE,
             anchor="left",
-            font=READABLE,
         )
         for number in (1, 2, 3, 4)
     ]
     dimmed = Scene(background=DIMMED)
 
-    return Scene(Image(f"{{{mode}.picture}}"), dimmed.placed(), header, title, *lines)
+    return Scene(pixelated(f"{{{mode}.picture}}"), dimmed.placed(), header, title, *lines)

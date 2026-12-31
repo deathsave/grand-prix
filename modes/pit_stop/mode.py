@@ -7,7 +7,8 @@ back.
 
 from vukery import Mode, on
 
-from .scenes import pit_stop, pit_stop_clock
+from ..shared.arrivals import arrive
+from .scenes import ARRIVES_WITH, pit_stop, pit_stop_clock
 
 WORTH = 50000
 LEAST = 5000                  # what it's worth as the time runs out
@@ -30,7 +31,7 @@ class PitStop(Mode):
     def mode_start(self):
         self.worth = self.count_from("worth", WORTH, to=LEAST, seconds=LASTS)
 
-        self.show_scene(pit_stop, seconds=SHOWN_FOR)
+        arrive(self, pit_stop, ARRIVES_WITH, is_dimmed=True, seconds=SHOWN_FOR)
         self.show_scene(pit_stop_clock, is_overlay=True)
         self.play_sound("pit_stop", max_queue_time=1)
 

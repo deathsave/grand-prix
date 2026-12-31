@@ -2,17 +2,18 @@
 
 The drop target comes up (the self-dropping `disqualifier`, config/playfield.yaml, raises it as
 Pure Evil enters and drops it as it leaves, trying again until it moves). Knock it down to stop
-the bleeding, or last 40 seconds. If the target won't come up, there's nothing to hit, so it's
-over in a quarter of that. Each ball has its own evil lap. It stays out of
-Red Line, which has a mood of its own.
+the bleeding, at the cost of a level of fuel, lube or tires (wear and tear's), or last 40
+seconds. If the target won't come up, there's nothing to hit, so it's over in a quarter of that.
+Each ball has its own evil lap. It stays out of Red Line, which has a mood of its own.
 """
 
 from vukery import BLOCK, Mode, on
 from vukery.shows import flash
 
+from ..shared.arrivals import arrive
 from ..shared.score_displays import SCORE_DISPLAYS
 from ..shared.theme import RED
-from .scenes import pure_evil
+from .scenes import ARRIVES_WITH, pure_evil
 
 LASTS = 40
 LASTS_WITHOUT_TARGET = LASTS * 0.25
@@ -53,7 +54,7 @@ class PureEvil(Mode):
 
     def enter(self):
         """The apron, the lights, the siren, and the other players' score displays."""
-        self.show_scene(pure_evil)
+        arrive(self, pure_evil, ARRIVES_WITH)
         self.play_show(flash("tag_rgb", RED, every=0.125))
         self.play_sound("pure_evil_enters")
         self.play_sound("civil_siren", loops=-1)
@@ -72,6 +73,7 @@ class PureEvil(Mode):
     def target_hit(self):
         if self.target.is_complete:
             return BLOCK              # down, as far as it's read: it bounced, or never came up
+        self.post("pure_evil_beaten")               # the car pays for it
         self.leave()
         return None
 

@@ -1,12 +1,14 @@
 """The end of ball bonus, as a race's results board: a line for each thing that paid, its points
-counting up, then the total. The Luxury inserts go out one a second to the chimes, as the 1976
-game's bonus did, and the bonus isn't over until the last one's out.
+counting up, then the total, over a picture without words, picked at random. The Luxury inserts
+go out one a second to the chimes, as the 1976 game's bonus did, and the bonus isn't over until
+the last one's out.
 
 Laps pay for the whole game so far, every ball: they're the hard part. The rest is this ball's
 (`multiballs` counts it)."""
 
 from vukery.modes import Bonus, Entry
 
+from ..shared.backgrounds import WORDLESS
 from .scenes import results_board
 from .shows import luxury_countdown
 
@@ -39,6 +41,7 @@ class GrandPrixBonus(Bonus):
     # vukery's steps (super() does the paying), each with the board's look
 
     def begin(self):
+        self.publish(picture=self.machine.random.choice(WORDLESS))     # before the board's up
         super().begin()
         self.rows = 0
         self.totaled = False

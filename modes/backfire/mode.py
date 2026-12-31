@@ -7,9 +7,10 @@ multiplier and puts the car back under green.
 from vukery import BallHold, Mode, Music, Score, on
 from vukery.shows import flash
 
+from ..shared.arrivals import arrive
 from ..shared.chains import step
 from ..shared.theme import ORANGE
-from .scenes import backfire
+from .scenes import ARRIVES_WITH, backfire
 
 INTRO = 5                     # the hole holds the ball
 LASTS = INTRO + 30
@@ -43,7 +44,7 @@ class Backfire(Mode):
     def mode_start(self):
         self.player.backfire_pops = 1           # what the next pop pays, in thousands
 
-        self.show_scene(backfire)
+        arrive(self, backfire, ARRIVES_WITH)
         self.play_show(flash("tag_lights_mode", ORANGE, every=0.2))
         self.play_sound("backfire_starting")
 

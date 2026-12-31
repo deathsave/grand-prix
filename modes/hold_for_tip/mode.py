@@ -53,7 +53,7 @@ class HoldForTip(Mode):
         self.show_scene(self.shown, enters="right")
 
         lines = {f"line{number}": "" for number in (1, 2, 3, 4)}
-        lines |= {f"line{number}": line for number, line in enumerate(tip.lines, start=1)}
+        lines |= {f"line{number}": line for number, line in enumerate(tip.held(), start=1)}
         self.publish(title=tip.title, color=tip.color, picture=tip.picture, **lines)
         self.play_sound("tip_callout", max_queue_time=CALLOUT_WAITS)
 

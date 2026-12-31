@@ -1,6 +1,6 @@
 """The Lap Record: each player's fastest lap, and a scene for a lap that beats the record."""
 
-from playing import lap, racing
+from playing import arrived, lap, racing
 from vukery.testing import expect
 
 
@@ -26,6 +26,7 @@ def describe_beating_the_record():
         _record(game, "RIX", 9000)
         racing(game)
         lap(game, seconds=8)
+        arrived(game)
         expect(game.scene()).to_equal("lap_record")
         expect(game.screen()).to_contain("8.0 s")
         expect(game.screen()).to_contain("beat RIX 9.0 s")
@@ -47,6 +48,7 @@ def describe_beating_the_record():
         lap(game, seconds=8.5)                    # faster than RIX, not than the lap before
         expect(game.scene()).not_to_equal("lap_record")
         lap(game, seconds=7)
+        arrived(game)
         expect(game.screen()).to_contain("beat Juan 8.0 s")
 
     def it_has_nothing_to_beat_on_an_empty_table(game):

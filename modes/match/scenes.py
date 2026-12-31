@@ -1,11 +1,12 @@
 """The match, on the apron, with the tach and the number from `rev_match`."""
 
-from vukery.media.scenes import Image, Scene, Text, scene
+from vukery.media.scenes import Scene, scene
 
-from ..shared.theme import CYAN, READABLE
+from ..shared.pixels import pixelated
+from ..shared.theme import CYAN, pixel_text
 
 
 @scene
 def rev_match():
-    number = Text("{rev_match.number}", y=0.15, size=0.31, color=CYAN, font=READABLE)
-    return Scene(Image("match-{rev_match.reading}"), number)
+    number = pixel_text("{rev_match.number}", y=0.15, size=0.31, color=CYAN)
+    return Scene(pixelated("match-{rev_match.reading}"), number)

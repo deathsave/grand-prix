@@ -5,12 +5,21 @@ Specs are RSpec-style: describe_ blocks group them, it_ functions are the specs.
 """
 
 import pytest
-from playing import in_lane, in_the_pit, plunge, plunged, racing
+from playing import arrived, in_lane, in_the_pit, pictures, plunge, plunged, racing
 from vukery.testing import expect
+
+from modes.shared.resources import LOW_FLASH
 
 AQUA = (1, 255, 242)
 CYAN = (0, 233, 255)
 
+
+
+def _gauges(game, behind):
+    """The gauges' pictures, over their blank dials."""
+    shown = pictures(game)[len(behind) :]
+    expect(shown[::2]).to_equal(["gauge-blank"] * 3)
+    return shown[1::2]
 
 def describe_the_machine():
     def it_has_every_device_from_the_mpf_config(game):
@@ -93,13 +102,27 @@ def describe_the_pit():
 
     def it_shows_a_gauge_for_each_level(game):
         plunged(game)
-        game.advance(2.1)                          # the pit stop's slide is up
-        behind = ["pit-background", "pit-mirror", "rear-view"]
-        expect(game.images()).to_equal([*behind, "lube-2", "tires-2", "fuel-1"])
+        arrived(game)
+        game.advance(2.1)                          # the pit stop's slide is over
+        behind = ["pit-background", "pit-mirror", "rear-view", "grand-prix-logo"]
+        expect(_gauges(game, behind)).to_equal(["lube-2", "tires-2", "fuel-1"])
 
         game.player.level_tires = 1
         game.switch("s_pit_fuel")
-        expect(game.images()).to_equal([*behind, "lube-2", "tires-1", "fuel-2"])
+        expect(_gauges(game, behind)).to_equal(["lube-2", "tires-1", "fuel-2"])
+
+    def it_flashes_a_low_gauge(game):
+        plunged(game)
+        arrived(game)
+        game.advance(2.1)
+        seen = []
+        for _ in range(2):
+            seen.append(pictures(game))
+            game.advance(LOW_FLASH)
+
+        expect(["fuel-1" in shown for shown in seen]).to_equal([True, False])    # low: on, off
+        expect(all("lube-2" in shown for shown in seen)).to_equal(True)          # full: steady
+        expect(all(shown.count("gauge-blank") == 3 for shown in seen)).to_equal(True)
 
     @pytest.mark.parametrize(
         ("switch", "points"),

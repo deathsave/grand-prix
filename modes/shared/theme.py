@@ -1,4 +1,6 @@
-"""Grand Prix's colors: MPF's named_colors.yaml."""
+"""Grand Prix's colors (MPF's named_colors.yaml), and its pixel font."""
+
+from vukery.media.scenes import Text
 
 CYAN = "00e9ff"       # full lube; Grooveline
 AQUA = "01fff2"       # full fuel
@@ -16,4 +18,16 @@ WHITE = "ffffff"
 LIGHT_RED = "ff6b6b"  # Pure Evil's tip
 DIMMED = "000000cc"     # over a picture, so words stand out
 
-READABLE = "aldrich"    # paragraphs and numbers, where still-time is hard to read
+READABLE = "jersey10"   # in blocks, as the apron is: all but the biggest titles, in still-time
+TALLER = 1.4            # its letters are smaller for their size than the titles'
+SHADOW = 2              # display pixels down and right: just enough to lift words off a picture
+
+
+def pixel_text(text, size=0.1, **place):
+    """A line in READABLE, as tall at its `size` as a title is at its own."""
+    return Text(text, size=size * TALLER, font=READABLE, shadow_offset=SHADOW, **place)
+
+
+def title_text(text, size=0.1, **place):
+    """A title, in the apron's own font, over its shadow."""
+    return Text(text, size=size, shadow_offset=SHADOW, **place)

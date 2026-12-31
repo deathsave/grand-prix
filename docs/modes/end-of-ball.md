@@ -5,7 +5,8 @@ Bonus
 -----
 
 `modes/bonus/` is vukery's bonus: its entries say what pays, and its steps, overridden, are the
-results board it looks and sounds like.
+results board it looks and sounds like. The board goes over a picture picked at random from those
+with no words in them (`WORDLESS`, `modes/shared/backgrounds.py`), darkened.
 
 | Line | Points |
 |---|---|

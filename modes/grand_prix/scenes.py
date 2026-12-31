@@ -1,28 +1,31 @@
 """Grand Prix Multiball, on the apron."""
 
-from vukery.media.scenes import Scene, Text, scene
+from vukery.media.scenes import Scene, scene
 
-from ..shared.scenes import jackpot_on, mode_slide, super_jackpot_on
-from ..shared.theme import PINK, WHITE
+from ..shared.scenes import a_jackpot, a_super_jackpot, mode_slide, slide_pictures
+from ..shared.theme import PINK, WHITE, title_text
+
+PICTURE = "grand-prix"
+ARRIVES_WITH = slide_pictures(PICTURE)
 
 
 @scene
 def grand_prix():
-    return mode_slide("grand-prix", "Grand Prix Multiball")
+    return mode_slide(PICTURE, "Grand Prix Multiball")
 
 
 @scene
 def grand_prix_jackpot():
-    return jackpot_on(PINK, "grand-prix-shot")
+    return a_jackpot("grand_prix")
 
 
 @scene
 def grand_prix_super_jackpot():
-    return super_jackpot_on(PINK)
+    return a_super_jackpot("grand_prix")
 
 
 @scene
 def leader_bonus():
-    words = Text("Leader Bonus!", y=0.62, size=0.19, color=WHITE)
-    worth = Text("{grand_prix.leader_bonus:,}", y=0.35, size=0.23, color=WHITE)
+    words = title_text("Leader Bonus!", y=0.62, size=0.19, color=WHITE)
+    worth = title_text("{grand_prix.leader_bonus:,}", y=0.35, size=0.23, color=WHITE)
     return Scene(words.blinks(every=0.25, will_fade=True), worth, background=PINK)

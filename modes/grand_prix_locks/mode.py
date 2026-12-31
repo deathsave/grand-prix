@@ -9,8 +9,9 @@ it's missing from the trough.
 
 from vukery import Mode, MultiballLock, on
 
+from ..shared.arrivals import arrive
 from ..shared.chains import is_full
-from .scenes import ball_locked
+from .scenes import ARRIVES_WITH, ball_locked
 
 LOCKED_FOR = 3                # seconds on the display
 
@@ -67,7 +68,7 @@ class GrandPrixLocks(Mode):
     def locked(self):
         callout = "ball_two_locked" if self.is_ready() else "grand_prix_ball_locked"
         self.play_sound(callout, delay=0.5)
-        self.show_scene(ball_locked, priority=1, seconds=LOCKED_FOR)   # over the race's
+        arrive(self, ball_locked, ARRIVES_WITH, priority=1, seconds=LOCKED_FOR)   # over the race's
 
     def is_ready(self):
         return self.grand.is_lock_full() and self.prix.is_lock_full()

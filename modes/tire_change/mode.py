@@ -9,8 +9,9 @@ as much (`green_flag`), and the Racing Gods decide every 2nd time around, not ev
 
 from vukery import Mode, on
 
+from ..shared.arrivals import arrive, leave
 from ..shared.tires import COLORS, NAMES, compound
-from .scenes import tire_question, tires_on
+from .scenes import ARRIVES_WITH, tire_question, tires_on
 
 ASKS_FOR = 5                  # seconds
 HOLD_FOR = 1                  # seconds, both flippers
@@ -36,7 +37,7 @@ class TireChange(Mode):
         other = 1 - self.player.is_on_softs
 
         self.publish(other=NAMES[other], other_color=COLORS[other])
-        self.show_scene(tire_question)
+        arrive(self, tire_question, ARRIVES_WITH, is_dimmed=True)
         self.play_sound(f"switch_to_{NAMES[other].lower()}")
         self.stop(after=ASKS_FOR)
 
@@ -55,7 +56,7 @@ class TireChange(Mode):
         # a quick driver doesn't wait for the question
         self.stop_sound(f"switch_to_{tires.lower()}")
         self.publish(**compound(self.player.is_on_softs))
-        self.remove_scene(tire_question)
+        leave(self, tire_question)
         self.show_scene(tires_on)
         self.play_sound("pit_tires")
         self.delay("installed", INSTALLED_AFTER, self.installed)

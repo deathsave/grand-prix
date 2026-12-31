@@ -1,9 +1,12 @@
 """What happens once the ball, or the game, is over."""
 
 from itertools import pairwise
+from pathlib import Path
 
-from playing import HINT, in_the_pit, plunge, plunged
+from playing import HINT, in_the_pit, pictures, plunge, plunged
 from vukery.testing import expect
+
+from modes.shared.backgrounds import WORDLESS
 
 CHIMES = ("c_chime1", "c_chime2", "c_chime3")
 
@@ -34,6 +37,14 @@ def describe_the_bonus():
         before = game.player.score
         game.drain(is_saved=False)
         return before
+
+    def it_puts_the_board_over_a_picture_without_words(game):
+        in_the_pit(game)
+        game.player.lap_count = 1
+        game.random("mystery-smooth")
+        game.drain(is_saved=False)
+        expect(game.scene()).to_equal("results_board")
+        expect(pictures(game)).to_equal(["mystery-smooth"])
 
     def it_puts_up_a_line_for_each_thing_earned(game):
         _drain(game, luxury_lit=3, lap_count=7, multiballs_played=1)
@@ -132,11 +143,11 @@ def describe_rev_match():
         expect(game.scene()).to_equal("rev_match")
         expect(game).to_have_played("rev", times=1)
         game.advance(0.5)
-        expect(game.images()).not_to_contain("match-none")
+        expect(pictures(game)).not_to_contain("match-none")
 
         game.advance(5)
         expect(game).to_have_played("rev", times=3)
-        expect(game.images()).to_contain("match-40")
+        expect(pictures(game)).to_contain("match-40")
         expect(game.screen()).to_equal(["40"])
         expect(game.lights("l_backbox_match40")).to_be_on()
         expect(game.lights("l_backbox_match50")).to_be_off()
@@ -148,14 +159,14 @@ def describe_rev_match():
     def it_calls_out_who_matched(game):
         _end_game(game, score=120, players=2, match=(True, 20))
         game.advance(7)
-        expect(game.images()).to_contain("match-20")
+        expect(pictures(game)).to_contain("match-20")
         said = [sound for sound in game.sounds() if sound.startswith(("you_matched", "name"))]
         expect(said[-3:]).to_equal(["you_matched", "name1", "name2"])
 
     def it_goes_all_the_way_up_for_00(game):
         _end_game(game, score=100, match=(True, 0))
         game.advance(6)
-        expect(game.images()).to_contain("match-00")
+        expect(pictures(game)).to_contain("match-00")
         expect(game.lights("l_backbox_match00")).to_be_on()
 
 
@@ -327,3 +338,10 @@ def describe_the_team_radio():
         said = [sound for sound in game.sounds() if sound.startswith(("name", "player_up"))]
         expect(said[0]).to_equal("name1")
         expect(said[1]).to_start_with("player_up")
+
+
+def describe_the_pictures_without_words():
+    def it_has_each_one(game):
+        folder = Path(__file__).parent.parent / "assets" / "images"
+        missing = [name for name in WORDLESS if not list(folder.glob(f"{name}.*"))]
+        expect(missing).to_equal([])

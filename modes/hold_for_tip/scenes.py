@@ -1,8 +1,8 @@
 """The tip for what's being played, on the apron."""
 
-from vukery.media.scenes import Scene, Text, scene
+from vukery.media.scenes import Scene, scene
 
-from ..shared.theme import READABLE, WHITE
+from ..shared.theme import WHITE, pixel_text
 from ..shared.tip_pages import evil_tip_page, tip_page
 
 HINT_WIDTH = 0.39             # of the display: the words and a bit either side
@@ -22,13 +22,12 @@ def evil_tip_in_play():
 @scene
 def tip_hint():
     """In the top right corner, over whatever's showing: how to get the tip."""
-    words = Text(
+    words = pixel_text(
         "Hold right flipper for mode tips.",
         x=0.95,
         size=0.5,
         color=WHITE,
         anchor="right",
-        font=READABLE,
     )
     box = Scene(
         words,
