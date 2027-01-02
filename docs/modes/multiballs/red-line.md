@@ -24,6 +24,8 @@ Shots
 
 Each shift counts in `shift_count`.
 
+At the red line its picture turns to the tach in the red, with SHIFT! over it, until it shifts.
+
 ![At the red line](../../images/screens/red-line-shift.jpg)
 
 Sound

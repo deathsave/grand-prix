@@ -20,6 +20,7 @@ DIMMED = "000000cc"     # over a picture, so words stand out
 
 READABLE = "jersey10"   # in blocks, as the apron is: all but the biggest titles, in still-time
 TALLER = 1.4            # its letters are smaller for their size than the titles'
+OUTLINE = 4             # pixels of black around words over a busy picture
 SHADOW = 2              # display pixels down and right: just enough to lift words off a picture
 
 

@@ -15,10 +15,18 @@ itself while this runs.
 
 from vukery import Award, Multiball, Music, Score, on
 
-from ..shared.multiballs import GrandPrixMultiball
+from ..shared.arrivals import arrive, leave
+from ..shared.multiballs import OVER, GrandPrixMultiball
 from ..shared.theme import RED
 from .lights import TACH, Dashboard
-from .scenes import ARRIVES_WITH, red_line, red_line_jackpot, red_line_super_jackpot
+from .scenes import (
+    ARRIVES_WITH,
+    SHIFT_WITH,
+    red_line,
+    red_line_jackpot,
+    red_line_shift,
+    red_line_super_jackpot,
+)
 
 JACKPOT = 250000              # x the gear
 CHECKERED_FLAG = 2000000
@@ -58,7 +66,7 @@ SCORING = {
 class RedLine(GrandPrixMultiball):
     priority = 4000
     start_on = ("red_line_qualifier_hit", "debug_red_line")
-    scenes = (red_line, red_line_jackpot, red_line_super_jackpot)
+    scenes = (red_line, red_line_jackpot, red_line_super_jackpot, red_line_shift)
     arrives_with = ARRIVES_WITH
     color = RED
     flash_every = 0.1
@@ -116,6 +124,7 @@ class RedLine(GrandPrixMultiball):
 
         self.at_red_line = True
         self.publish(shift="SHIFT!")
+        arrive(self, red_line_shift, SHIFT_WITH, priority=OVER - 1)   # under its jackpots
         self.play_sound("red_line_drums", loops=-1)
         self.post("red_line_redline", gear=self.gear)
 
@@ -129,6 +138,7 @@ class RedLine(GrandPrixMultiball):
     def shift(self):
         self.at_red_line = False
         self.publish(shift="")
+        leave(self, red_line_shift)
         self.stop_sound("red_line_drums")
 
         self.shift_jackpot()

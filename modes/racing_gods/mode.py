@@ -9,7 +9,9 @@ from vukery.shows import lit, sound
 
 from ..shared.theme import RED
 from . import scenes
+from .scenes import safety_car_save
 
+SAVE_SHOWN_FOR = 2            # seconds
 EVERY = 3                     # times around
 EVERY_ON_SOFTS = 2            # softs are harder on the car (`tire_change`)
 SPONSOR_MONEY = 25000
@@ -82,6 +84,7 @@ class RacingGods(Mode):
         grace_period=2,
         will_start_with_mode=False,
     )
+    scenes = (safety_car_save,)      # the gifts' scenes are their prizes'
 
     @on.event("went_around")
     def decide(self, times=0):
@@ -94,6 +97,10 @@ class RacingGods(Mode):
     @on.event("racing_gods_safety_car")
     def safety_car(self):
         self.ball_save.enable()
+
+    @on.event("ball_save_safety_car_saving_ball")
+    def safety_car_saved(self):
+        self.show_scene(safety_car_save, seconds=SAVE_SHOWN_FOR)
 
     @on.event("racing_gods_sponsor")
     def sponsor(self):

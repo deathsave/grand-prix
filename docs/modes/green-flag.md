@@ -93,6 +93,8 @@ the Slipstream, fuel, lube and tires wearing out, all three at once, and bad luc
 have pictures, and a multi-car wreck brings up [Red Flag](under-red.md)'s own slide. Only a wreck during a
 multiball, which brings no red flag, lands as MYSTERY
 (`modes/racing_gods/scenes.py`, `assets/images/mystery-*.png`).
+When the Safety Car gives a drained ball back, its own picture is up for 2 seconds
+(`safety-car-ball-save`).
 
 Stopping [Pure Evil](pure-evil.md) wears one down too, picked at random: it posts
 `pure_evil_beaten` as its drop target is knocked down. The coil lowering the target costs nothing.

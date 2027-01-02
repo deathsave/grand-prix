@@ -451,6 +451,8 @@ def describe_red_line():
         _red_line(game)
         _rev_up(game)
         expect(game.screen()).to_contain("SHIFT!")
+        game.advance(0.5)                          # its picture arrives
+        expect(game.scene()).to_equal("red_line_shift")
         expect(game).to_be_flashing("l_backbox_match50")
         before = game.player.score
         game.switch("s_slingshot1")
@@ -462,6 +464,8 @@ def describe_red_line():
         _red_line(game)
         _rev_up(game)
         game.switch("s_hole_backfire")
+        game.advance(0.1)
+        expect(game.scene()).not_to_equal("red_line_shift")
         expect(game.last_posted("red_line_shift")["value"]).to_equal(250000)
         expect(game.player.shift_count).to_equal(1)
         expect(game.lights("l_signal1")).to_be_on()

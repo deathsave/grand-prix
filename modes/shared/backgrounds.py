@@ -11,6 +11,7 @@ WORDLESS = (
     "green-flag-background",
     "grooveline",
     "grooveline-shot",
+    "leader-bonus",
     "luxury-shot",
     "mystery-fuel",
     "mystery-heart",
@@ -23,5 +24,7 @@ WORDLESS = (
     "mystery-wreck",
     "off-the-line",
     "red-flag",
+    "red-line-shot",
+    "safety-car-ball-save",
     "splash",
 )

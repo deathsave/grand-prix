@@ -16,7 +16,7 @@ GAME = Path(__file__).parents[1]
 sys.path[:0] = [str(GAME / "tests")]
 
 from playing import in_the_pit, lap, racing
-from vukery.mc.app import FontBook, ImageBook, draw
+from vukery.mc.app import Brushes, FontBook, ImageBook, draw
 from vukery.testing import GameRig
 
 OUT = GAME / "docs" / "images" / "screens"
@@ -258,7 +258,7 @@ class Camera:
         for _ in range(2):            # the first draw loads the pictures
             pyglet.clock.tick()
             self.window.dispatch_events()
-            draw(self.window, game.display, DISPLAY, self.fonts, self.images)
+            draw(self.window, game.display, DISPLAY, Brushes(self.fonts, self.images))
             drawn = pyglet.image.get_buffer_manager().get_color_buffer()
             drawn.save(str(self.raw))
             self.window.flip()

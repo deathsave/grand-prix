@@ -531,6 +531,7 @@ def describe_the_racing_gods():
         game.drain()
         expect(game.player.ball).to_equal(1)
         expect(game.machine.ball_saves["safety_car"].is_enabled).to_be_false()
+        expect(game.scene()).to_equal("safety_car_save")
 
     def it_slipstreams_to_2x(game):
         racing(game)

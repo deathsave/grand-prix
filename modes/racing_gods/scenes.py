@@ -11,6 +11,12 @@ def safety_car():
 
 
 @scene
+def safety_car_save():
+    """The safety car brings a drained ball back."""
+    return Scene(pixelated("safety-car-ball-save"))
+
+
+@scene
 def heart():
     return Scene(pixelated("mystery-heart"))
 
