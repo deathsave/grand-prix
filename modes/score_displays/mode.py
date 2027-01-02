@@ -74,8 +74,8 @@ class ScoreDisplays(Mode):
 
     @on.event("game_starting", "final_scores_ended", "service_mode_entered")
     def start_over(self):
-        """The last game's scores stay up until the next starts, or attract or maintenance does
-        (vukery's final scores keep attract off them for 10 seconds)."""
+        """The last game's scores stay under whatever's over them until the next starts, or
+        attract or maintenance does. Between games, `attract_displays` shows them itself."""
         self.yet_to_score = 0
         self.remove("score")
         self.remove("winner")

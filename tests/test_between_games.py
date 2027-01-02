@@ -125,6 +125,17 @@ def describe_the_apron():
         game.advance(15)
         expect(game.scene()).to_equal("death_save")
 
+    def it_begins_with_the_music_as_a_game_ends(game):
+        game.start_game()
+        game.machine.game.end()
+        game.advance(7.5)                # the match
+        expect(game).to_have_played("the_distance", times=1)         # at power-on
+
+        game.advance(0.6)
+
+        expect(game.scene()).to_equal("death_save")
+        expect(game).to_have_played("the_distance", times=2)
+
     def it_carries_on_as_attract_starts_after_the_final_scores(game):
         game.start_game()
         game.machine.game.end()

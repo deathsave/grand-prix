@@ -67,6 +67,10 @@ def describe_between_games():
         expect(shown(game)).to_equal(["1000000", "650000", "350000", "150000"])
         expect(blinking(game)).to_equal([1])
 
+    def it_keeps_the_high_scores_up_until_a_game_is_played(game):
+        game.advance(60)
+        expect(shown(game)).to_equal(["1000000", "650000", "350000", "150000"])
+
     def it_makes_way_for_a_game(game):
         game.advance(5)
         in_lane(game)
@@ -205,17 +209,37 @@ def describe_the_end_of_a_game():
         game.advance(1)
         expect(shown(game)).to_equal(["0", "", "", ""])
 
-    def it_keeps_the_scores_up_for_10_seconds(game):
+    def it_keeps_the_scores_up_until_the_match_is_over(game):
         _end(game, [120, 80], match=(False, 40))
-        game.advance(14)                      # the match's 5 s, and 9 of the final scores'
+        game.advance(7.5)                     # the match's 5 s, and most of its 8
 
-        expect(game.mode("attract")).to_be_stopped()
+        expect(game.mode("final_scores")).to_be_stopped()
         expect(shown(game)).to_equal(["120", "80", "", ""])
 
-    def it_goes_back_to_attract(game):
+    def it_says_its_piece_as_death_saves_animation_starts(game):
         _end(game, [120, 80], match=(False, 40))
-        game.advance(35)
+        game.advance(8.2)
+        expect(game.scene()).to_equal("death_save")
+        expect(shown(game)).to_equal(["", "", "", ""])
+        game.advance(1.2)
+        expect(shown(game)).to_equal(["1986", "", "", ""])
+
+    def it_shows_the_last_games_scores_for_20_seconds_after_its_piece(game):
+        _end(game, [120, 80], match=(False, 40))
+        game.advance(20)                      # as the drums come in
         expect(game.mode("attract")).to_be_running()
+        expect(shown(game)).to_equal(["120", "80", "", ""])
+        expect(blinking(game)).to_equal([])
+        game.advance(19.5)
+        expect(shown(game)).to_equal(["120", "80", "", ""])
+
+    def it_takes_turns_with_the_high_scores_every_10_seconds(game):
+        _end(game, [120, 80], match=(False, 40))
+        game.advance(40)
+        expect(shown(game)).to_equal(["1000000", "650000", "350000", "150000"])
+        game.advance(10)
+        expect(shown(game)).to_equal(["120", "80", "", ""])
+        game.advance(10)
         expect(shown(game)).to_equal(["1000000", "650000", "350000", "150000"])
 
 

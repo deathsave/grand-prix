@@ -30,7 +30,7 @@ def item(shown):
 
 class Tips(Mode):
     priority = 110
-    # as a game ends too, not after its final scores: the scores are on the backbox
+    # as a game ends too, not after its final scores: with the music and the score displays'
     start_on = ("mode_attract_started", "mode_final_scores_started")
     stop_on = ("game_start", "service_mode_entered")        # attract's, and the final scores
     is_game = False         # it runs between games

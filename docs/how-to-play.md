@@ -263,8 +263,9 @@ Replay, match and champions
   score. 50 games without one, and it's halved.
 - **Rev Match:** after the game, the backbox revs to the red line twice, then settles on a number. If your score
   ends in it, you're called out by name, and if you paid, it's a free game.
-- **Final scores:** after the match, everyone's score stays up in the backbox for 10 seconds, the winner's
-  blinking. Press start to play again right away.
+- **Final scores:** after the match, the backbox says its piece, and as the music's drums come in,
+  everyone's score is back up for 20 seconds. Then the high scores and your game's scores take turns.
+  Press start to play again right away.
 - **High scores:** the Grand Champion and three places, plus the **Laps Champ**, the **Shift Champ**, for the
   most Red Line shifts in a game, and the **Lap Record**, for the fastest lap. The flippers pick a
   letter of your initials and start takes it. A wrong letter? Pick **BACK** to take it off. Start on

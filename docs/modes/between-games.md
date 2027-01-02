@@ -1,18 +1,17 @@
 Between Games
 =============
 
-Four modes run with vukery's attract mode, and stop as a game starts. After a game, vukery's
-final scores come first: for 10 seconds the score displays keep every player's score (the
-winner's blinking), and attract's music, lights and score display messages wait. The apron
-doesn't: `tips` starts as the game ends (`mode_final_scores_started`), and carries on as attract
-starts.
+Four modes run with vukery's attract mode, and stop as a game starts. Death Save's animation, the
+music and the score displays' 1986 start together: at power-on as attract starts, and after a game
+as it ends (`mode_final_scores_started`), once the match is over. They carry on as attract starts,
+10 seconds later; only the lights wait for it.
 
 | Mode | What it does |
 |---|---|
 | `tips` | The apron: Death Save's animation for 12 seconds as a game ends (or attract begins, at power-on), then the high scores for 15, then the Pit Crew's tips for 15 each. The right flipper goes on to the next, the left flipper back, and either skips the animation, to the high scores. Each slides in from the right, or from the left for the left flipper. vukery's [carousel](https://vukery.com/modes/carousels/) turns them |
 | `attract_music` | The Distance, twice (its introduction only once), from the moment the animation starts, then again every 24 minutes |
 | `attract_lights` | The light show, 42 seconds, over and over |
-| `attract_displays` | The [score displays](../media/displays.md#the-score-displays): 1986, 15, 50 and 1337 turn up one at a time, then the four high scores, with the Grand Champion's blinking |
+| `attract_displays` | The [score displays](../media/displays.md#the-score-displays): 1986, 15, 50 and 1337 turn up one at a time, then, as the music's drums come in (11.8 seconds), the four high scores, with the Grand Champion's blinking. Once a game's been played since the machine was turned on, its scores come first, for 20 seconds, then the high scores and its scores take turns, 10 seconds each |
 
 ![The high scores](../images/screens/attract.jpg)
 

@@ -51,7 +51,7 @@ shows:
 | 666 | [Pure Evil](../modes/pure-evil.md): on the three that aren't the player's, each at its own pace | `pure_evil` |
 | 3, 2, 1 | [Off the Line](../modes/green-flag.md)'s start tree, on all four | `green_flag` |
 | The match's spin | A game ends: every digit runs up and down with the revs, then settles on the match number. Then the scores, with whoever matched blinking | `rev_match` |
-| 1986, 15, 50, 1337 | [Between games](../modes/between-games.md), then the high scores | `attract_displays` |
+| 1986, 15, 50, 1337 | [Between games](../modes/between-games.md), then the high scores, or the last game's scores and the high scores in turn | `attract_displays` |
 | The winner | A game for more than one ends: the best score blinks | `score_displays` |
 | A roll-up | 20,000 points or more at once: the score counts up to its new total in 0.6 seconds | `score_displays` |
 | The scores | A game. Whoever's up has theirs blinking until they score | `score_displays` |

@@ -257,6 +257,7 @@ def describe_a_whole_game():
         expect(game).to_have_posted("high_score_enter_initials")   # the Laps Champ, the Lap Record
         expect(game.machine.game).to_be_none()
 
+        game.advance(12)                                 # 1986, 15, 50, 1337, then the drums
         scores = [game.segment_displays(f"display{number}").text for number in (1, 2, 3, 4)]
         expect(scores).to_equal([str(player.score) for player in players])     # the final scores
         expect(game.machine.ball_devices["bd_trough"].balls).to_equal(3)
