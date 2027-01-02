@@ -148,7 +148,7 @@ def describe_rev_match():
         game.advance(5)
         expect(game).to_have_played("rev", times=3)
         expect(pictures(game)).to_contain("match-40")
-        expect(game.screen()).to_equal(["40"])
+        expect(game.screen()).to_equal(["Rev Match", "40"])
         expect(game.lights("l_backbox_match40")).to_be_on()
         expect(game.lights("l_backbox_match50")).to_be_off()
         expect(game).not_to_have_played("you_matched")
