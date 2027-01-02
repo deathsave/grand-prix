@@ -42,6 +42,19 @@ def describe_pit_stop():
 
         expect(game).not_to_have_posted("pit_stop_made")
 
+    def it_is_lost_to_a_drain_the_ball_save_puts_back(game):
+        plunged(game)
+        game.advance(5)
+
+        game.drain()
+
+        expect(game.mode("pit_stop")).to_be_stopped()
+        expect(game.player.ball).to_equal(1)            # the ball was saved
+
+        game.switch("s_pit_fuel")
+
+        expect(game).not_to_have_posted("pit_stop_made")
+
     def it_pays_nothing_under_green_as_its_clock_runs_out(game):
         plunged(game)
         game.machine.ball_saves["ball_start"].disable()

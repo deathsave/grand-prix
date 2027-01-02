@@ -44,7 +44,8 @@ they've ever raced, posts `pit_stop_hurry_up` (`first_plunge`) and starts it:
 - Getting under green before then pays what's left (`pit_stop_made`), with one of the pit crew's
   `pit_done` callouts. The Backfire skill shot drops the green flag, so it pays what's left too,
   on top of the skill shot's 25,000.
-- It ends with the ball, or under a red flag.
+- It ends with the ball, under a red flag, or with a drain, even one a ball save (or the outlane
+  save) puts back: it listens for `ball_drain` before the ball saves claim it.
 
 Only ball 1: once a driver has raced, leaving Green Flag starts [Backfire](backfire-pops.md)'s
 hurry-up instead.
