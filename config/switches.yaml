@@ -47,7 +47,7 @@ switches:
     - tag_bell
   # N/C 0-2-18 -> 0-2-25
   s_flipper1:                   # the left button: MPF's config had the two the other way around
-    number: 0-3-24
+    number: 0-3-30
     tags:
     - left_flipper
   s_slingshot2:
